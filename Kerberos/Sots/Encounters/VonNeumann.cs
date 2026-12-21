@@ -547,11 +547,11 @@ namespace Kerberos.Sots.Encounters
 
 		private void BuildProject(GameSession game, ref VonNeumannInfo vi)
 		{
-			int num = Math.Min(game.AssetDatabase.GlobalVonNeumannData.BuildRate, (int)((double)vi.Resources * (double)game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier]));
+			int num = Math.Min(game.AssetDatabase.GlobalVonNeumannData.BuildRate, (int)((double)vi.Resources * Convert.ToDouble(game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier])));
 			DesignInfo designInfo = game.GameDatabase.GetDesignInfo(vi.ProjectDesignId.Value);
 			if (vi.ConstructionProgress + num > designInfo.ProductionCost || this.ForceVonNeumannAttackCycle)
 			{
-				vi.Resources -= (int)((double)(designInfo.ProductionCost - vi.ConstructionProgress) / (double)game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier]);
+				vi.Resources -= (int)((double)(designInfo.ProductionCost - vi.ConstructionProgress) / Convert.ToDouble(game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier]));
 				string name = "";
 				int? projectDesignId1 = vi.ProjectDesignId;
 				int designId1 = VonNeumann.StaticShipDesigns[VonNeumann.VonNeumannShipDesigns.SeekerMothership].DesignId;
@@ -582,7 +582,7 @@ namespace Kerberos.Sots.Encounters
 			}
 			else
 			{
-				vi.Resources -= (int)((double)game.AssetDatabase.GlobalVonNeumannData.BuildRate / (double)game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier]);
+				vi.Resources -= (int)((double)game.AssetDatabase.GlobalVonNeumannData.BuildRate / Convert.ToDouble(game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier]));
 				vi.ConstructionProgress += num;
 			}
 		}
@@ -595,9 +595,9 @@ namespace Kerberos.Sots.Encounters
 			if (fleetInfo == null)
 			{
 				DesignInfo designInfo = game.GameDatabase.GetDesignInfo(VonNeumann.StaticShipDesigns[VonNeumann.VonNeumannShipDesigns.CollectorMothership].DesignId);
-				if ((double)vi.Resources > (double)designInfo.ProductionCost / (double)game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier])
+				if ((double)vi.Resources > (double)designInfo.ProductionCost / Convert.ToDouble(game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier]))
 				{
-					vi.Resources -= (int)((double)designInfo.ProductionCost / (double)game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier]);
+					vi.Resources -= (int)((double)designInfo.ProductionCost / Convert.ToDouble(game.AssetDatabase.DefaultStratModifiers[StratModifiers.OverharvestModifier]));
 					vi.FleetId = new int?(game.GameDatabase.InsertFleet(this.PlayerId, 0, vi.SystemId, vi.SystemId, "Von Neumann Collector", FleetType.FL_NORMAL));
 					game.GameDatabase.InsertShip(vi.FleetId.Value, VonNeumann.StaticShipDesigns[VonNeumann.VonNeumannShipDesigns.CollectorMothership].DesignId, null, (ShipParams)0, new int?(), 0);
 					fleetInfo = game.GameDatabase.GetFleetInfo(vi.FleetId.Value);
