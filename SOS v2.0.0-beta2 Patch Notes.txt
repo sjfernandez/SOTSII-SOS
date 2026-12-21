@@ -1,0 +1,84 @@
+Save Our SOTS2 v2.0.0-beta2
+===========================
+
+Community patch for Sword of the Stars II. Builds on WILLDIEH's original SOS,
+Rossinna's updates, and zerk-js's v2.0.0-beta0.
+
+Changes since v2.0.0-beta1.
+
+
+Install
+-------
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of the
+   Stars II install folder.
+2. Extract this archive into the Sword of the Stars II folder (the one that has
+   bin and assets in it) and overwrite when asked.
+
+Saves from beta0 and beta1 load fine. The save format hasn't changed.
+
+
+Fixes
+-----
+
+Saves growing forever in long games
+  Two things piled up in every save and never got deleted: battle records, and
+  the ship designs AI empires retire (they retire some nearly every turn). By
+  turn 200 that's a lot of dead weight, and the forums have 27 to 120 MB saves
+  to show for it.
+  - Battle records older than 20 turns get deleted. Nothing in the game looks
+    back further than 10, except one AI check for "has this system ever seen a
+    battle", so the latest battle in each system always stays.
+  - Retired AI designs get deleted once nothing uses them anymore. A design
+    with ships still flying, a build order, a retrofit or anything else
+    pointing at it stays put until that's gone. Your own designs and NPC
+    designs (pirates, Von Neumann and friends) are never touched.
+  - The game already compacts the save every 20 turns, so the freed space
+    actually comes off the file size.
+  - An old save with a big backlog gets cleaned 500 designs per turn so no
+    single turn stalls. Give it a few turns.
+  - Look for "Save cleanup: deleted ..." in your log to see it working. If it
+    ever fails it logs "Save cleanup failed" and skips that turn. It won't
+    crash the game.
+
+Crash from a " in a name
+  Name a fleet, design or empire something like The "Best" Fleet and the game
+  would crash the next time it saved that name. Text went into the database
+  without escaping, so the quote broke the query. Quotes are escaped now,
+  everywhere text gets saved: fleet, design, province, planet and empire
+  names, build queue names, the game name, multiplayer usernames and a few
+  more.
+
+
+Testing
+-------
+
+Played 15 turns of a new game on this build: research, ship design, building
+and fleet management. No errors in the log, every save and autosave worked,
+the cleanup ran on 8 of those turns, and the finished save passed SQLite's own
+integrity and reference checks.
+
+That game had no battles, so the battle record cleanup has only been tested
+outside the game so far.
+
+
+Known issues
+------------
+
+- Independent races are still off (EE_INDEPENDENT is 0 in
+  assets\base\commonassets.xml) because of a random crash from Rossinna's era.
+  The cause is still unknown.
+- Morrigi colony traps may still desync multiplayer games.
+- An existing long save won't shrink right away. The cleanup works through the
+  backlog first, then the next 20-turn compaction hands the space back.
+- Still a beta. 15 turns is a smoke test, not a full campaign.
+
+Found a crash? Open an issue on GitHub and attach your log from
+"[USER]\AppData\Local\Sword of the Stars II\log\" plus the save file.
+
+
+Thanks
+------
+
+WILLDIEH for SOS, Rossinna for keeping it alive, zerk-js for beta0, and Saskia
+and Rawrafox for their fixes in beta1.
