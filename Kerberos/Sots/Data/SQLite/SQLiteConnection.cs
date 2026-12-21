@@ -7,9 +7,11 @@
 using Kerberos.Sots.Engine;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 
 namespace Kerberos.Sots.Data.SQLite
 {
@@ -224,52 +226,155 @@ namespace Kerberos.Sots.Data.SQLite
 			this.OpenDatabase(path);
 		}
 
+		private const int SQLITE_BUSY = 5;
+		private const int SQLITE_LOCKED = 6;
+		private const int BackupBusyRetries = 20;
+		private const int BackupBusyRetryDelayMs = 50;
+
+		private static string GetErrorMessage(IntPtr db)
+		{
+			return SQLiteConnection.GetResultCodeDescription(SQLiteConnection.sqlite3_errcode(db)) + " > " + SQLiteConnection.sqlite3_errmsg16(db);
+		}
+
+		// Copies the whole "main" database from one connection to another. The backup
+		// handle is always released, even when a step fails, so a failed save can't
+		// leave the destination file half-open for the next save.
 		private void PerformBackup(IntPtr from, IntPtr to)
 		{
 			this.ExecuteNonQueryReferenceUTF8("PRAGMA OPTIMIZE");
 			IntPtr backupHandle = SQLiteConnection.sqlite3_backup_init(to, "main", from, "main");
 			if (backupHandle == IntPtr.Zero)
-				throw new SQLiteException("Could not initialize db backup: " + this.GetErrorMessage());
-			int num = 0;
-			while (num == 0)
-				num = SQLiteConnection.sqlite3_backup_step(backupHandle, -1);
-			if (num != 101)
-				throw new SQLiteException("Could not perform backup step: " + this.GetErrorMessage());
-			SQLiteConnection.sqlite3_backup_finish(backupHandle);
+				throw new SQLiteException("Could not initialize db backup: " + SQLiteConnection.GetErrorMessage(to));
+			bool finished = false;
+			try
+			{
+				int retries = 0;
+				int result;
+				while (true)
+				{
+					result = SQLiteConnection.sqlite3_backup_step(backupHandle, -1);
+					if (result == SQLITE_DONE)
+						break;
+					if (result == SQLITE_OK)
+						continue;
+					if ((result == SQLITE_BUSY || result == SQLITE_LOCKED) && retries < BackupBusyRetries)
+					{
+						++retries;
+						Thread.Sleep(BackupBusyRetryDelayMs);
+						continue;
+					}
+					throw new SQLiteException("Could not perform backup step: " + SQLiteConnection.GetResultCodeDescription(result) + " > " + SQLiteConnection.sqlite3_errmsg16(to));
+				}
+				finished = true;
+				result = SQLiteConnection.sqlite3_backup_finish(backupHandle);
+				if (result != SQLITE_OK)
+					throw new SQLiteException("Could not finish db backup: " + SQLiteConnection.GetErrorMessage(to));
+			}
+			finally
+			{
+				if (!finished)
+					SQLiteConnection.sqlite3_backup_finish(backupHandle);
+			}
 		}
 
 		private static IntPtr OpenDatabaseCore(string path)
 		{
 			IntPtr db;
 			if (SQLiteConnection.sqlite3_open(Encoding.UTF8.GetBytes(path), out db) != 0)
-				throw new SQLiteException("Could not open database '" + path + "'");
+			{
+				// sqlite3_open can hand back a connection even when it fails; it must still be closed.
+				string error = db != IntPtr.Zero ? SQLiteConnection.GetErrorMessage(db) : "out of memory";
+				if (db != IntPtr.Zero)
+					SQLiteConnection.sqlite3_close(db);
+				throw new SQLiteException("Could not open database '" + path + "': " + error);
+			}
 			return db;
 		}
 
 		private void CloseDatabaseCore(IntPtr dbPtr)
 		{
 			if (SQLiteConnection.sqlite3_close(dbPtr) != 0)
-				throw new SQLiteException("Could not close database: " + this.GetErrorMessage());
+				throw new SQLiteException("Could not close database: " + SQLiteConnection.GetErrorMessage(dbPtr));
+		}
+
+		// Used on cleanup paths, where throwing would hide the original error.
+		private static void CloseDatabaseQuietly(IntPtr dbPtr)
+		{
+			if (dbPtr != IntPtr.Zero)
+				SQLiteConnection.sqlite3_close(dbPtr);
 		}
 
 		public void LoadBackup(string path)
 		{
 			IntPtr num = SQLiteConnection.OpenDatabaseCore(path);
-			this.PerformBackup(num, this._db);
+			try
+			{
+				this.PerformBackup(num, this._db);
+			}
+			catch
+			{
+				SQLiteConnection.CloseDatabaseQuietly(num);
+				throw;
+			}
 			this.CloseDatabaseCore(num);
 		}
 
+		// Writes the database to a temporary file next to the target, then swaps it
+		// into place. A failed or interrupted save leaves the previous file intact,
+		// and every save starts from a fresh file instead of overwriting one that
+		// might be locked or damaged.
 		public void SaveBackup(string path)
 		{
-			IntPtr num = SQLiteConnection.OpenDatabaseCore(path);
-			this.PerformBackup(this._db, num);
-			this.CloseDatabaseCore(num);
+			string tempPath = path + ".tmp";
+			if (File.Exists(tempPath))
+				File.Delete(tempPath);
+			try
+			{
+				IntPtr num = SQLiteConnection.OpenDatabaseCore(tempPath);
+				try
+				{
+					this.PerformBackup(this._db, num);
+				}
+				catch
+				{
+					SQLiteConnection.CloseDatabaseQuietly(num);
+					throw;
+				}
+				this.CloseDatabaseCore(num);
+				if (File.Exists(path))
+					File.Replace(tempPath, path, null, true);
+				else
+					File.Move(tempPath, path);
+			}
+			catch
+			{
+				try
+				{
+					if (File.Exists(tempPath))
+						File.Delete(tempPath);
+				}
+				catch (IOException)
+				{
+				}
+				catch (UnauthorizedAccessException)
+				{
+				}
+				throw;
+			}
 		}
 
 		public void Reload()
 		{
 			IntPtr to = SQLiteConnection.OpenDatabaseCore(":memory:");
-			this.PerformBackup(this._db, to);
+			try
+			{
+				this.PerformBackup(this._db, to);
+			}
+			catch
+			{
+				SQLiteConnection.CloseDatabaseQuietly(to);
+				throw;
+			}
 			this.CloseDatabaseCore(this._db);
 			this._db = to;
 		}

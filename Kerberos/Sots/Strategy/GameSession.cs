@@ -1552,7 +1552,18 @@ namespace Kerberos.Sots.Strategy
 			//string str = Regex.Replace(Path.GetFileNameWithoutExtension(this._saveGameName), pattern, string.Empty);
 			string str = Path.GetFileNameWithoutExtension(this._saveGameName);
 			str = str + " " + suffix;
-			this.Save(Path.Combine(this.App.SaveDir, str + ".sots2save"));
+			string filename = Path.Combine(this.App.SaveDir, str + ".sots2save");
+			// Autosaves run in the middle of turn processing (one right before combat).
+			// Nothing above this catches exceptions, so a failed autosave used to crash
+			// the game. Losing one autosave is better than losing the session.
+			try
+			{
+				this.Save(filename);
+			}
+			catch (Exception ex)
+			{
+				GameSession.Warn("Autosave to '" + filename + "' failed, continuing without it: " + ex.ToString());
+			}
 		}
 
 		public void Save(string filename)
