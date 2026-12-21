@@ -174,7 +174,9 @@ namespace Kerberos.Sots.Combat
 			this.m_FramesElapsed = 0;
 			this.m_FleetID = 0;
 			this.m_AIType = OverallAIType.AGGRESSIVE;
-			this.m_Random = new Random();
+			// Seed from the shared generator: new Random() seeds from the clock, so AIs
+			// created in the same few milliseconds would all make the same choices.
+			this.m_Random = new Random(App.GetSafeRandom().Next());
 			this.m_SpottedEnemies = new CombatZoneEnemySpotted(starSystem);
 			this.m_CloakedEnemyDetection = new CloakedShipDetection();
 			this._currentDiploStates = diploStates;

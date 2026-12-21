@@ -872,7 +872,6 @@ namespace Kerberos.Sots.Strategy
 					Kerberos.Sots.PlayerFramework.Player playerObject2 = this.GetPlayerObject(playerInfo.ID);
 					playerObject2.SetAI(!this.App.GameSetup.IsMultiplayer || this.App.Network.IsHosting);
 					this.OtherPlayers.Add(playerObject2);
-					Thread.Sleep(100);
 				}
 			}
 			if ((flags & GameSession.Flags.ResumingGame) == (GameSession.Flags)0)
@@ -904,7 +903,6 @@ namespace Kerberos.Sots.Strategy
 						if (this.GetPlayerObject(playerInfo.ID) == null)
 						{
 							this.AddPlayerObject(playerInfo, Kerberos.Sots.PlayerFramework.Player.ClientTypes.AI);
-							Thread.Sleep(100);
 						}
 					}
 				}

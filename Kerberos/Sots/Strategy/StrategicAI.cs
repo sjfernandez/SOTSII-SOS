@@ -108,7 +108,9 @@ namespace Kerberos.Sots.Strategy
 			this._game = game;
 			this._player = player;
 			this._db = game.GameDatabase;
-			this._random = new Random();
+			// Seed from the shared generator: new Random() seeds from the clock, so AIs
+			// created in the same few milliseconds would all make the same choices.
+			this._random = new Random(App.GetSafeRandom().Next());
 			this.m_IsOldSave = this._db.GetUnixTimeCreated() == 0.0;
 			this.m_AvailableFullFleets = new List<FleetInfo>();
 			this.m_AvailableShortFleets = new List<FleetInfo>();
