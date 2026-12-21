@@ -182,13 +182,13 @@ namespace Kerberos.Sots.Data
 				ID = row[0].SQLiteValueToInteger(),
 				IntelMissionID = row[1].SQLiteValueToInteger(),
 				auto = row[2].SQLiteValueToBoolean(),
-				value = row[3].ToSQLiteValue()
+				value = row[3]
 			};
 		}
 
 		public void InsertCounterIntelResponse(int intelmission_id, bool auto = true, string value = "")
 		{
-			this.db.ExecuteNonQuery(string.Format(Queries.InsertCounterIntelResponse, (object)intelmission_id.ToSQLiteValue(), (object)auto.ToSQLiteValue(), (object)value), false, true);
+			this.db.ExecuteNonQuery(string.Format(Queries.InsertCounterIntelResponse, (object)intelmission_id.ToSQLiteValue(), (object)auto.ToSQLiteValue(), (object)value.ToSQLiteValue()), false, true);
 		}
 
 		public IEnumerable<CounterIntelResponse> GetCounterIntelResponses(
@@ -2101,7 +2101,7 @@ namespace Kerberos.Sots.Data
 
 		public int? GetLastClientPlayerID(string username)
 		{
-			return this.db.ExecuteIntegerQueryDefault(string.Format(Queries.GetPlayerClientInfo, (object)username), new int?());
+			return this.db.ExecuteIntegerQueryDefault(string.Format(Queries.GetPlayerClientInfo, (object)username.ToSQLiteValue()), new int?());
 		}
 
 		public int InsertPlayer(
@@ -2607,7 +2607,7 @@ namespace Kerberos.Sots.Data
 
 		public int InsertNameValuePair(string name, string value)
 		{
-			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertNameValuePair, (object)name, (object)value));
+			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertNameValuePair, (object)name.ToSQLiteValue(), (object)value.ToSQLiteValue()));
 		}
 
 		internal static string GetNameValue(SQLiteConnection db, string name)
@@ -4044,7 +4044,7 @@ namespace Kerberos.Sots.Data
 					XChange = x,
 					YChange = y
 				};
-			this.db.ExecuteNonQuery(string.Format(Queries.InsertGovernmentAction, (object)playerId, (object)description, (object)govActionValues.YChange, (object)govActionValues.XChange, (object)this.GetTurnCount(), (object)this.assetdb.MaxGovernmentShift), false, true);
+			this.db.ExecuteNonQuery(string.Format(Queries.InsertGovernmentAction, (object)playerId, (object)description.ToSQLiteValue(), (object)govActionValues.YChange, (object)govActionValues.XChange, (object)this.GetTurnCount(), (object)this.assetdb.MaxGovernmentShift), false, true);
 		}
 
 		public void UpdateGovernmentInfo(GovernmentInfo government)
@@ -5172,7 +5172,7 @@ namespace Kerberos.Sots.Data
 
 		public void UpdateOrbitalObjectInfo(OrbitalObjectInfo info)
 		{
-			this.db.ExecuteNonQuery(string.Format(Queries.UpdateOrbitalObjectInfo, (object)info.ID, info.ParentID.HasValue ? (object)info.ParentID.ToString() : (object)"NULL", (object)info.StarSystemID, (object)info.OrbitalPath, (object)info.Name), false, true);
+			this.db.ExecuteNonQuery(string.Format(Queries.UpdateOrbitalObjectInfo, (object)info.ID, info.ParentID.HasValue ? (object)info.ParentID.ToString() : (object)"NULL", (object)info.StarSystemID, (object)info.OrbitalPath, (object)info.Name.ToSQLiteValue()), false, true);
 		}
 
 		public void UpdatePlanetInfrastructure(int orbitalObjectID, float infrastructure)
@@ -5259,7 +5259,7 @@ namespace Kerberos.Sots.Data
 
 		public void UpdateProvinceInfo(ProvinceInfo pi)
 		{
-			this.db.ExecuteNonQuery(string.Format(Queries.UpdateProvinceInfo, (object)pi.ID, (object)pi.PlayerID, (object)pi.Name, (object)pi.CapitalSystemID), false, true);
+			this.db.ExecuteNonQuery(string.Format(Queries.UpdateProvinceInfo, (object)pi.ID, (object)pi.PlayerID, (object)pi.Name.ToSQLiteValue(), (object)pi.CapitalSystemID), false, true);
 		}
 
 		public TerrainInfo ParseTerrainInfo(Row row)
@@ -5822,7 +5822,7 @@ namespace Kerberos.Sots.Data
 		public void UpdateFleetInfo(FleetInfo fleet)
 		{
 			this._dom.CachedSystemStratSensorRanges.Clear();
-			this.db.ExecuteNonQuery(string.Format(Queries.UpdateFleetInfo, (object)fleet.ID, (object)fleet.AdmiralID.ToOneBasedSQLiteValue(), (object)fleet.SupportingSystemID.ToOneBasedSQLiteValue(), (object)fleet.Name, (object)fleet.TurnsAway, (object)fleet.SupplyRemaining, (object)fleet.PlayerID), false, true);
+			this.db.ExecuteNonQuery(string.Format(Queries.UpdateFleetInfo, (object)fleet.ID, (object)fleet.AdmiralID.ToOneBasedSQLiteValue(), (object)fleet.SupportingSystemID.ToOneBasedSQLiteValue(), (object)fleet.Name.ToSQLiteValue(), (object)fleet.TurnsAway, (object)fleet.SupplyRemaining, (object)fleet.PlayerID), false, true);
 			this.UpdateCachedFleetInfo(fleet);
 		}
 
@@ -6853,12 +6853,12 @@ namespace Kerberos.Sots.Data
 
 		public int InsertInvoice(string name, int playerId, bool isFavorite)
 		{
-			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertInvoice, (object)name, (object)playerId, (object)isFavorite.ToSQLiteValue()));
+			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertInvoice, (object)name.ToSQLiteValue(), (object)playerId, (object)isFavorite.ToSQLiteValue()));
 		}
 
 		public int InsertInvoiceInstance(int playerId, int systemId, string name)
 		{
-			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertInvoiceInstance, (object)playerId, (object)systemId, (object)name));
+			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertInvoiceInstance, (object)playerId, (object)systemId, (object)name.ToSQLiteValue()));
 		}
 
 		public void RemoveFavoriteInvoice(int invoiceId)

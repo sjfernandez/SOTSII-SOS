@@ -11,9 +11,14 @@ namespace Kerberos.Sots.Data.SQLite
 {
 	internal static class SQLiteInteropExtensions
 	{
+		// Text values go inside double-quoted SQL literals ("{0}"), so a " in a
+		// name (fleet, design, empire...) has to be doubled or it ends the literal
+		// early and breaks the query.
 		public static string ToSQLiteValue(this string value)
 		{
-			return value;
+			if (value == null)
+				return null;
+			return value.Replace("\"", "\"\"");
 		}
 
 		public static string ToNullableSQLiteValue(this string value)
