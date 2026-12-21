@@ -61,3 +61,10 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+###############################################################################
+# Windows scripts must keep CRLF line endings (batch files can misbehave
+# without them), including in release archives made with git archive.
+###############################################################################
+*.bat   text eol=crlf
+*.ps1   text eol=crlf
