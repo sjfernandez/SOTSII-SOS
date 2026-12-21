@@ -264,7 +264,7 @@ namespace Kerberos.Sots.Data
 			foreach (DesignSectionInfo designSection in value.DesignSections)
 			{
 				designSection.DesignInfo = value;
-				int designSectionId = db.ExecuteIntegerQuery(string.Format(Queries.InsertDesignSection.ToSQLiteValue(), (object)num.ToSQLiteValue(), (object)designSection.FilePath.ToSQLiteValue()));
+				int designSectionId = db.ExecuteIntegerQuery(string.Format(Queries.InsertDesignSection, (object)num.ToSQLiteValue(), (object)designSection.FilePath.ToSQLiteValue()));
 				designSection.ID = designSectionId;
 				if (designSection.WeaponBanks == null)
 					designSection.WeaponBanks = new List<WeaponBankInfo>();

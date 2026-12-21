@@ -7032,7 +7032,7 @@ namespace Kerberos.Sots.Data
 		  string mountId,
 		  ModuleEnums.StationModuleType moduleType)
 		{
-			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertQueuedStationModule.ToSQLiteValue(), (object)designSectionId.ToSQLiteValue(), (object)moduleId.ToSQLiteValue(), (object)weaponId.ToNullableSQLiteValue(), (object)mountId.ToSQLiteValue(), (object)((int)moduleType).ToSQLiteValue()));
+			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertQueuedStationModule, (object)designSectionId.ToSQLiteValue(), (object)moduleId.ToSQLiteValue(), (object)weaponId.ToNullableSQLiteValue(), (object)mountId.ToSQLiteValue(), (object)((int)moduleType).ToSQLiteValue()));
 		}
 
 		public IEnumerable<string> GetDesignSectionNames(int designID)
