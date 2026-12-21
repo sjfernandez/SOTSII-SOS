@@ -1,0 +1,84 @@
+Save Our SOTS2 v2.0.0-beta1
+===========================
+
+Community patch for Sword of the Stars II. Builds on WILLDIEH's original SOS,
+Rossinna's updates, and zerk-js's v2.0.0-beta0.
+
+Changes since v2.0.0-beta0.
+
+
+Install
+-------
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of the
+   Stars II install folder.
+2. Extract this archive into the Sword of the Stars II folder (the one that has
+   bin and assets in it) and overwrite when asked.
+
+Saves from v2.0.0-beta0 should load fine. The save format hasn't changed.
+
+
+Fixes
+-----
+
+Crash when entering combat
+  If an autosave file got damaged (a crash or a full disk mid-save will do it),
+  every later save to that name failed. The game autosaves right before every
+  battle and nothing caught that failure, so you'd crash each time you entered
+  combat. This is likely the "autosaves stopped working, then pre-combat CTD"
+  report on the forums.
+  - Saves now go to a temp file first and only replace the old save once the
+    write finishes. A failed save leaves your previous save alone.
+  - A failed autosave gets logged and the game keeps going. Look for "Autosave
+    to ... failed" in your log if autosaves ever go missing.
+
+AI players making identical choices
+  Every AI got its random numbers from the system clock, and AIs created at the
+  same moment got the same sequence. SOS worked around it with a 100 ms pause
+  per player during setup. Each AI now gets its own seed, for both the strategic
+  AI and the combat AI. The pauses are gone, so game setup is a little faster.
+
+Von Neumann crash
+  The Von Neumann encounter could crash during turn processing (a bad number
+  conversion on the overharvest modifier). Fixed in all 5 places it happened.
+  Based on a partial fix by Saskia.
+
+Tarka admiral voice lines (Saskia)
+  Tarka admirals had no voice lines because the code checked for the faction
+  name "tarkas" instead of the admiral race "tarka". Male Tarka admirals use the
+  B voice set and female ones use A.
+
+Station upgrade sound (Saskia)
+  The "station upgraded" event now plays its sound cue like "station built"
+  already did.
+
+
+Under the hood
+--------------
+
+- Compiler warning cleanup by Rawrafox. No gameplay change, it just makes real
+  warnings easier to spot.
+- Built as an optimized Release build. Still targets .NET 4.0, same as before.
+
+
+Known issues
+------------
+
+- Independent races are still off (EE_INDEPENDENT is 0 in
+  assets\base\commonassets.xml) because of a random crash from Rossinna's era.
+  The cause is still unknown.
+- Morrigi colony traps may still desync multiplayer games.
+- Saves keep growing in long games. Old combat data and retired AI ship designs
+  are never cleaned out.
+- This is a beta. The fixes compile and the save fix was tested outside the
+  game, but this build hasn't had a long playtest yet.
+
+Found a crash? Open an issue on GitHub and attach your log from
+"[USER]\AppData\Local\Sword of the Stars II\log\" plus the save file.
+
+
+Thanks
+------
+
+WILLDIEH for SOS, Rossinna for keeping it alive, zerk-js for beta0, and Saskia
+and Rawrafox for the fixes in this release.
