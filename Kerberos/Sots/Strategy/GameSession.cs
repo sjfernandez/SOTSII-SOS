@@ -1495,6 +1495,36 @@ namespace Kerberos.Sots.Strategy
 			}
 		}
 
+		// Caps the first cleanup on an old save that has years of retired designs, so
+		// that one turn doesn't take noticeably longer. The rest go on later turns.
+		private const int MaxRetiredDesignsDeletedPerTurn = 500;
+
+		// Keeps saves from growing without limit in long games: drops old battle
+		// records and retired AI ship designs nothing refers to any more. Runs on the
+		// host only; multiplayer clients replay the deletes from the query history.
+		// The database is already vacuumed every 20 turns, which gives the space back.
+		private void CleanUpOldSaveData()
+		{
+			try
+			{
+				this._db.CullOldCombatData(GameDatabase.CombatDataTurnsToKeep);
+				HashSet<int> designIdsInUse = this._db.GetDesignIDsInCombatData();
+				designIdsInUse.UnionWith(this.CombatData.GetDesignIDs());
+				List<int> aiPlayerIds = this.m_Players.Where<Kerberos.Sots.PlayerFramework.Player>((Func<Kerberos.Sots.PlayerFramework.Player, bool>)(x => x.IsAI() && x.IsStandardPlayer && x.Faction.IsPlayable)).Select<Kerberos.Sots.PlayerFramework.Player, int>((Func<Kerberos.Sots.PlayerFramework.Player, int>)(x => x.ID)).ToList<int>();
+				List<int> designIds = this._db.GetRetiredDesignsSafeToDelete((IEnumerable<int>)aiPlayerIds, (ICollection<int>)designIdsInUse);
+				foreach (int designId in designIds.Take<int>(GameSession.MaxRetiredDesignsDeletedPerTurn))
+					this._db.DeleteRetiredDesign(designId);
+				if (designIds.Count > 0)
+					GameSession.Trace(string.Format("Save cleanup: deleted {0} of {1} retired AI designs.", (object)Math.Min(designIds.Count, GameSession.MaxRetiredDesignsDeletedPerTurn), (object)designIds.Count));
+			}
+			catch (Exception ex)
+			{
+				// Cleanup is housekeeping. If anything goes wrong, skip it this turn
+				// rather than take the game down.
+				GameSession.Warn("Save cleanup failed, skipping it this turn: " + ex.ToString());
+			}
+		}
+
 		public void NextTurn()
 		{
 			this.m_MCCarryOverData.ClearData();
@@ -1512,6 +1542,8 @@ namespace Kerberos.Sots.Strategy
 			this.PullTradeIncome();
 			this.UpdatePlayerViews();
 			this._db.CullQueryHistory(2);
+			if (this.App.Network.IsHosting || !this.App.GameSetup.IsMultiplayer)
+				this.CleanUpOldSaveData();
 			if (this.App.Network.IsHosting || !this.App.GameSetup.IsMultiplayer)
 				this._db.IncrementTurnCount();
 			this._app.GameSetup.SavePlayerSlots(this._db);

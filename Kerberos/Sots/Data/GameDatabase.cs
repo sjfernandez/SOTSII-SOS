@@ -2923,6 +2923,78 @@ namespace Kerberos.Sots.Data
 			this.db.ExecuteNonQuery(string.Format("DELETE FROM query_history WHERE turn <= {0}", (object)(this.GetTurnCount() - numTurnsToKeep).ToSQLiteValue()), true, true);
 		}
 
+		// Battle records were never deleted, so they piled up in every save. Every
+		// reader looks back 10 turns or less, except one AI check that asks whether a
+		// system has ever seen combat, so the latest battle in each system is kept too.
+		public const int CombatDataTurnsToKeep = 20;
+
+		public void CullOldCombatData(int numTurnsToKeep)
+		{
+			this.db.ExecuteNonQuery(string.Format("DELETE FROM combat_data WHERE turn <= {0} AND turn < (SELECT MAX(newer.turn) FROM combat_data AS newer WHERE newer.system_id = combat_data.system_id);", (object)(this.GetTurnCount() - numTurnsToKeep).ToSQLiteValue()), false, false);
+		}
+
+		// Ship designs referenced by the battle records still in the save. Code that
+		// reads those records looks the designs up without a null check, so they must
+		// not be deleted.
+		public HashSet<int> GetDesignIDsInCombatData()
+		{
+			HashSet<int> designIds = new HashSet<int>();
+			foreach (Row row in this.db.ExecuteTableQuery("SELECT data, version FROM combat_data;", true).Rows)
+			{
+				if (row[0] == null)
+					continue;
+				using (MemoryStream stream = new MemoryStream(row[0].SQLiteValueToByteArray()))
+				{
+					Kerberos.Sots.Strategy.CombatData combat = new Kerberos.Sots.Strategy.CombatData(new ScriptMessageReader(true, stream), row[1].SQLiteValueToInteger());
+					foreach (PlayerCombatData player in combat.GetPlayers())
+					{
+						foreach (Kerberos.Sots.Strategy.ShipData ship in player.ShipData)
+							designIds.Add(ship.designID);
+					}
+				}
+			}
+			return designIds;
+		}
+
+		// Retired designs (hidden from the design list) owned by the given players that
+		// nothing in the save refers to any more. The AI retires designs almost every
+		// turn and they were never deleted, only hidden.
+		public List<int> GetRetiredDesignsSafeToDelete(IEnumerable<int> playerIds, ICollection<int> designIdsInUse)
+		{
+			List<int> players = playerIds.ToList<int>();
+			if (players.Count == 0)
+				return new List<int>();
+			string query = string.Format("SELECT d.id FROM designs AS d WHERE d.visible_to_player = \"False\" AND d.player_id IN ({0})"
+				+ " AND NOT EXISTS (SELECT 1 FROM ships WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM stations WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM freighters WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM build_orders WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM retrofit_orders WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM retrofitstation_orders WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM invoice_build_orders WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM loa_fleet_ship_def WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM ai_intel_designs WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM turn_events WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM von_neumann WHERE project_design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM design_modules WHERE design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM designs AS other WHERE other.retrofit_design_id = d.id)"
+				+ " AND NOT EXISTS (SELECT 1 FROM design_section_weapon_banks AS bank WHERE bank.design_id = d.id"
+				+ " AND bank.design_section_id NOT IN (SELECT id FROM design_sections WHERE design_id = d.id));",
+				(object)string.Join(",", players.Select<int, string>((Func<int, string>)(id => id.ToSQLiteValue())).ToArray<string>()));
+			return this.db.ExecuteIntegerArrayQuery(query).Where<int>((Func<int, bool>)(id => !designIdsInUse.Contains(id))).ToList<int>();
+		}
+
+		public void DeleteRetiredDesign(int designId)
+		{
+			if (!this._dom.designs.ContainsKey(designId))
+				return;
+			// Weapon banks point at their section without ON DELETE CASCADE, so they have
+			// to go first. Everything else hanging off the design cascades.
+			this.db.ExecuteNonQuery(string.Format("DELETE FROM design_section_weapon_banks WHERE design_section_id IN (SELECT id FROM design_sections WHERE design_id = {0});", (object)designId.ToSQLiteValue()), false, false);
+			this._dom.designs.Remove(designId);
+			this._dom.CachedPlayerDesignNames.Clear();
+		}
+
 		public IEnumerable<int> GetStandardPlayerIDs()
 		{
 			return this._dom.players.GetStandardPlayerIDs();

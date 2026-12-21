@@ -32,6 +32,19 @@ namespace Kerberos.Sots.Strategy
 			this._combatData.Add(new CombatData(mr, version));
 		}
 
+		// Ship designs referenced by battles held in memory this session.
+		public IEnumerable<int> GetDesignIDs()
+		{
+			foreach (CombatData combat in this._combatData)
+			{
+				foreach (PlayerCombatData player in combat.GetPlayers())
+				{
+					foreach (ShipData ship in player.ShipData)
+						yield return ship.designID;
+				}
+			}
+		}
+
 		public CombatData GetFirstCombatInSystem(GameDatabase db, int systemID, int turn)
 		{
 			foreach (CombatData combatData in this._combatData)
