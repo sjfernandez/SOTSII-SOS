@@ -23892,7 +23892,7 @@
             <label id="endurance_value" font="var:subText" right="parent:right" justify="right" width="parent:width" text="00" color="var:subTextValue_color"/>
           </panel>
           <panel height="12" clipping="false">
-            <label font="var:subText" left="2" width="100" text="@UI_ENDURANCE_COLON" color="var:subTextTitle_color"/>
+            <label font="var:subText" left="2" width="100" text="@UI_SPEED_COLON" color="var:subTextTitle_color"/>
             <label id="speed_value" font="var:subText" right="parent:right" justify="right" width="parent:width" text="00,000" color="var:subTextValue_color"/>
           </panel>
           <panel height="12" clipping="false">
@@ -27188,7 +27188,7 @@
         </panel>
 
         <panel height="20" top="7" width="parent:width-10" clipping="false">
-          <label font="var:subText" right="var:sliderOffset" justify="right" width="100" top="parent:top-2" text="UI_GENERAL_EQUILIBRIUM_COLON" color="var:subTextTitle_color"/>
+          <label font="var:subText" right="var:sliderOffset" justify="right" width="100" top="parent:top-2" text="@UI_GENERAL_EQUILIBRIUM_COLON" color="var:subTextTitle_color"/>
           <label id="civEqualibText" font="Tiny_NO" left="parent:left" right="var:sliderOffset" justify="right" top="parent:top+8" text="50% (20%)" color="var:subTextValue_color"/>
           <panel height="18" left="var:sliderOffset" right="parent:right">
             <label font="var:SlidersubText" left="2" width="parent:width" text="@UI_GENERAL_MAX_CIV_POP" color="var:subTextTitle_color"/>
