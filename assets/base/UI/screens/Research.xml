@@ -549,7 +549,7 @@
       </panel>
     </button2>
     
-    <panel id="research_slider" template="ResearchSlider" left="parent:right-245" right="parent:right-5" top="piechart:bottom+14"  ></panel>
+    <panel id="research_slider" template="ResearchSlider_Slate" left="parent:right-245" right="parent:right-5" top="piechart:bottom+14"  ></panel>
     
     <label font="SubTitleBold" text="@UI_RESEARCH_SAVINGS" left="parent:right-245"  top="piechart:bottom"></label>
     <label font="SubTitleBold" text="@UI_RESEARCH_RESEARCH" right="parent:right-15" justify="right"  top="piechart:bottom"></label>
@@ -641,19 +641,19 @@
       </panel>
 
       <anim_image id="LGlow"  bottom="parent:top+45" right="parent:left+30" input="false" width="100" height="sprite:TopBar_GLOW_LC:height:50%" >
-        <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
-        <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,55" frame_count="15" input="false"></add_frame>
-        <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,25" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,27" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,25" frame_count="7" input="false"></add_frame>
       </anim_image>
       <anim_image id="RGlow" bottom="parent:top+45" left="parent:right-50" input="false"  width="100" height="sprite:TopBar_GLOW_RC:height:50%" >
-        <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
-        <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,55" frame_count="15" input="false"></add_frame>
-        <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,25" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,27" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,25" frame_count="7" input="false"></add_frame>
       </anim_image>
       <anim_image bottom="parent:top+45" left="LGlow:right" right="RGlow:left" input="false"    height="sprite:TopBar_GLOW_RC:height:50%">
-        <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,50" frame_count="7" input="false"></add_frame>
-        <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,55" frame_count="15" input="false"></add_frame>
-        <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,25" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,27" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,25" frame_count="7" input="false"></add_frame>
 
       </anim_image>
 
