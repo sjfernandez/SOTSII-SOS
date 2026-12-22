@@ -74,7 +74,7 @@ namespace Kerberos.Sots.UI
 				color.X = playerInfo.PrimaryColor.X * (float)byte.MaxValue;
 				color.Y = playerInfo.PrimaryColor.Y * (float)byte.MaxValue;
 				color.Z = playerInfo.PrimaryColor.Z * (float)byte.MaxValue;
-				color.W = (float)byte.MaxValue;
+				color.W = 170f;
 			}
 			game.UI.AddItem(panelName, string.Empty, orbital.ID, string.Empty);
 			string itemGlobalId = game.UI.GetItemGlobalID(panelName, string.Empty, orbital.ID, string.Empty);
@@ -115,7 +115,7 @@ namespace Kerberos.Sots.UI
 				color.X = playerInfo.PrimaryColor.X * (float)byte.MaxValue;
 				color.Y = playerInfo.PrimaryColor.Y * (float)byte.MaxValue;
 				color.Z = playerInfo.PrimaryColor.Z * (float)byte.MaxValue;
-				color.W = (float)byte.MaxValue;
+				color.W = 170f;
 			}
 			string planetListId = panelName;
 			bool flag = game.GameDatabase.CanColonizePlanet(game.LocalPlayer.ID, planetInfo.ID, game.GameDatabase.GetStratModifier<int>(StratModifiers.MaxColonizableHazard, game.LocalPlayer.ID)) || colonyIntelForPlanet != null && colonyIntelForPlanet.OwningPlayerID == game.LocalPlayer.ID;

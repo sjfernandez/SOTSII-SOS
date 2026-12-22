@@ -15402,15 +15402,15 @@
 
   <panel_template id="hazard_good">
     <panel shape="parent" input="false" children_input="false" hidden="false">
-      <image sprite="Hazard_BG" color="14,200,40,150" width="parent:width"></image>
-      <image sprite="Hazard_GL" color="200,255,230,150" width="parent:width"></image>
+      <image sprite="Hazard_BG" color="60,150,90,110" width="parent:width"></image>
+      <image sprite="Hazard_GL" color="150,200,170,70" width="parent:width"></image>
     </panel>
   </panel_template>
 
   <panel_template id="hazard_bad">
     <panel shape="parent" input="false" children_input="false" hidden="false">
-      <image sprite="Hazard_BG" color="200,20,14,180" width="parent:width"></image>
-      <image sprite="Hazard_GL" color="255,140,70,150" width="parent:width"></image>
+      <image sprite="Hazard_BG" color="180,66,52,140" width="parent:width"></image>
+      <image sprite="Hazard_GL" color="225,140,110,80" width="parent:width"></image>
     </panel>
   </panel_template>
 
