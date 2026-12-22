@@ -1,0 +1,702 @@
+<gui>
+  <object_host id="Research" shape="parent">
+
+    <panel id="gameTutorialButton" template="IconButton" tooltip="@UI_TOOLTIP_TUTORIAL" left="parent:right-162" top="parent:bottom-40">
+      <var id="icon" value="QuestionMark" />
+    </panel>
+
+    <panel id="gameSalvageProjectsButton" template="IconButton" tooltip="@UI_TOOLTIP_SALVAGE_PROJECTS" left="parent:right-200" top="parent:bottom-40">
+      <var id="icon" value="RepairIcon" />
+    </panel>
+
+    <panel id="gameSpecialProjectsButton" template="IconButton" tooltip="@UI_TOOLTIP_SPECIAL_PROJECTS" left="parent:right-238" top="parent:bottom-40">
+      <var id="icon" value="SpecialProject_Icon" />
+    </panel>
+    
+    <panel id="pulselines" left="parent:left" right="parent:right" bottom="parent:bottom-45" top="parent:top" input="false" children_input="false">
+
+      <var id="BrightRedBorder" value="23,130,239"></var>
+      <var id="DarkRedBorder" value="23,30,39"></var>
+      <var id="Blank" value="0,0,0,0"></var>
+      <!--LeftLines-->
+      <anim_image loop="10000"  id="LeftSpan_A" left="parent:left" width="parent:width:25%" bottom="parent:bottom-10" height="sprite:L_HL_F1:height" >
+
+        <add_frame sprite="L_HL_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="L_HL_F1" frame_count="20" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="43" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="LeftMidFill" left="LeftSpan_A:right" width="sprite:L_MF_F1:width" bottom="parent:bottom-10" height="sprite:L_MF_F1:height" >
+
+        <add_frame sprite="L_MF_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="L_MF_F1" frame_count="30" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F2" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F3" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F4" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F5" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F6" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F7" frame_count="36" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F7" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F7" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_MF_F7" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+
+      <anim_image loop="10000"  id="LeftBottomCorner" right="parent:width:50%-210" width="sprite:L_BC_F1:width" bottom="parent:bottom-28" height="sprite:L_BC_F1:height" >
+
+        <add_frame sprite="L_BC_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="L_BC_F1" frame_count="41" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_BC_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_BC_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_BC_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_BC_F5" frame_count="24" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_BC_F5" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_BC_F5" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_BC_F5" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+
+      <anim_image loop="10000"  id="LeftSpan_B" left="LeftMidFill:right" right="LeftBottomCorner:left" bottom="parent:bottom-28" height="sprite:L_HL_F1:height">
+
+        <add_frame sprite="L_HL_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="L_HL_F1" frame_count="31" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="32" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="LeftVSpan" right="parent:width:50%-200" bottom="LeftBottomCorner:top" top="parent:bottom-40" width="sprite:L_VS_F1:width" >
+
+        <add_frame sprite="L_VS_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="L_VS_F1" frame_count="49" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F6" frame_count="14" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F6" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="LeftTopCorner" left="LeftVSpan:left+5" bottom="LeftVSpan:top" height="sprite:L_TC_F1:height" width="sprite:L_TC_F1:width" >
+
+        <add_frame sprite="L_TC_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="L_TC_F1" frame_count="59" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F4" frame_count="8" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F4" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F4" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F4" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+
+
+
+
+
+
+      <!--Right Lines-->
+      <anim_image loop="10000"  id="RightSpan_A" right="parent:right" width="parent:width:25%" bottom="parent:bottom-10" height="sprite:L_HL_F1:height">
+
+
+        <add_frame sprite="R_HL_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="R_HL_F1" frame_count="20" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="43" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="RightMidFill" right="RightSpan_A:left" width="sprite:R_MF_F1:width" bottom="RightSpan_A:bottom" height="sprite:R_MF_F1:height" >
+
+        <add_frame sprite="R_MF_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="R_MF_F1" frame_count="30" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F2" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F3" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F4" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F5" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F6" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F7" frame_count="36" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F7" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F7" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="R_MF_F7" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="RightBottomCorner" left="parent:width:50%+210" width="sprite:R_BC_F1:width" bottom="parent:bottom-28" height="sprite:R_BC_F1:height" >
+        <add_frame sprite="R_BC_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="R_BC_F1" frame_count="41" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_BC_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_BC_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_BC_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_BC_F5" frame_count="24" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_BC_F5" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_BC_F5" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="R_BC_F5" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="RightSpan_B" right="RightMidFill:left" left="RightBottomCorner:right" bottom="parent:bottom-28" height="sprite:L_HL_F1:height">
+        <add_frame sprite="R_HL_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="R_HL_F1" frame_count="31" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="32" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="RightVSpan" left="parent:width:50%+200" bottom="RightBottomCorner:top" top="parent:bottom-40" width="sprite:R_VS_F1:width" >
+
+        <add_frame sprite="R_VS_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="R_VS_F1" frame_count="49" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_VS_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_VS_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_VS_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_VS_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_VS_F6" frame_count="14" color="var:BrightRedBorder"></add_frame>
+        .          <add_frame sprite="R_VS_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        .          <add_frame sprite="R_VS_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        .          <add_frame sprite="R_VS_F6" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="RightTopCorner" right="RightVSpan:right-5" bottom="RightVSpan:top" height="sprite:R_TC_F1:height" width="sprite:R_TC_F1:width" >
+        <add_frame sprite="R_TC_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="R_TC_F1" frame_count="59" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_TC_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_TC_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_TC_F4" frame_count="8" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_TC_F4" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_TC_F4" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="R_TC_F4" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="RightSpan_C" right="RightTopCorner:left" top="RightTopCorner:top+6" left="LeftTopCorner:right" height="sprite:R_HL_F1:height">
+        <add_frame sprite="R_HL_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="R_HL_F1" frame_count="65" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F2" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F3" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F4" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F5" frame_count="1" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="R_HL_F6" frame_count="100" color="var:Blank"></add_frame>
+      </anim_image>
+
+
+      <panel left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom-100">
+        <anim_image loop="10000"  id="RightSpan_A" right="parent:right" width="parent:width:25%" bottom="parent:bottom-10" height="sprite:L_HL_F1:height">
+
+
+          <add_frame sprite="R_HL_F1" frame_count="20" color="var:Blank"></add_frame>
+          <add_frame sprite="R_HL_F1" frame_count="20" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="43" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="100" color="var:Blank"></add_frame>
+
+        </anim_image>
+
+        <anim_image loop="10000"  id="RightMidFill" right="RightSpan_A:left" width="sprite:R_MF_F1:width" bottom="RightSpan_A:bottom" height="sprite:R_MF_F1:height" >
+
+          <add_frame sprite="R_MF_F1" frame_count="20" color="var:Blank"></add_frame>
+          <add_frame sprite="R_MF_F1" frame_count="30" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F2" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F3" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F4" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F5" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F6" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F7" frame_count="36" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F7" frame_count="500" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F7" frame_count="100" color="var:DarkRedBorder"></add_frame>
+          <add_frame sprite="R_MF_F7" frame_count="100" color="var:Blank"></add_frame>
+
+        </anim_image>
+
+        <anim_image loop="10000"  id="RightBottomCorner" left="parent:left+400" width="sprite:R_BC_F1:width" bottom="parent:bottom-28" height="sprite:R_BC_F1:height" >
+          <add_frame sprite="R_BC_F1" frame_count="20" color="var:Blank"></add_frame>
+          <add_frame sprite="R_BC_F1" frame_count="41" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_BC_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_BC_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_BC_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_BC_F5" frame_count="24" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_BC_F5" frame_count="500" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_BC_F5" frame_count="100" color="var:DarkRedBorder"></add_frame>
+          <add_frame sprite="R_BC_F5" frame_count="100" color="var:Blank"></add_frame>
+
+        </anim_image>
+
+        <anim_image loop="10000"  id="RightSpan_B" right="RightMidFill:left" left="RightBottomCorner:right" bottom="parent:bottom-28" height="sprite:L_HL_F1:height">
+          <add_frame sprite="R_HL_F1" frame_count="20" color="var:Blank"></add_frame>
+          <add_frame sprite="R_HL_F1" frame_count="31" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="32" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="100" color="var:Blank"></add_frame>
+
+        </anim_image>
+
+        <anim_image loop="10000"  id="RightVSpan" left="parent:left+400" bottom="RightBottomCorner:top" top="parent:bottom-20" width="sprite:R_VS_F1:width" >
+
+          <add_frame sprite="R_VS_F1" frame_count="20" color="var:Blank"></add_frame>
+          <add_frame sprite="R_VS_F1" frame_count="49" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_VS_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_VS_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_VS_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_VS_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_VS_F6" frame_count="14" color="var:BrightRedBorder"></add_frame>
+          .          <add_frame sprite="R_VS_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+          .          <add_frame sprite="R_VS_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+          .          <add_frame sprite="R_VS_F6" frame_count="100" color="var:Blank"></add_frame>
+
+        </anim_image>
+
+        <anim_image loop="10000"  id="RightTopCorner" right="parent:left+400" bottom="RightVSpan:top" height="sprite:R_TC_F1:height" width="sprite:R_TC_F1:width" >
+          <add_frame sprite="R_TC_F1" frame_count="20" color="var:Blank"></add_frame>
+          <add_frame sprite="R_TC_F1" frame_count="59" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_TC_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_TC_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_TC_F4" frame_count="8" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_TC_F4" frame_count="500" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_TC_F4" frame_count="100" color="var:DarkRedBorder"></add_frame>
+          <add_frame sprite="R_TC_F4" frame_count="100" color="var:Blank"></add_frame>
+
+        </anim_image>
+
+        <anim_image loop="10000"  id="RightSpan_C" right="RightTopCorner:left" top="RightTopCorner:top+6" left="parent:left" height="sprite:R_HL_F1:height">
+          <add_frame sprite="R_HL_F1" frame_count="20" color="var:Blank"></add_frame>
+          <add_frame sprite="R_HL_F1" frame_count="65" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F2" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F3" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F4" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F5" frame_count="1" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="2" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+          <add_frame sprite="R_HL_F6" frame_count="100" color="var:Blank"></add_frame>
+        </anim_image>
+
+      </panel>
+    </panel>
+
+    <fade_panel id="researching_details" shape="parent" hidden="true" input="false" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" debug="false">
+
+
+      <panel id="researchingPanel" template="Chipped_Corner_GlossPanel" top="parent:top+60" height="70" width="480" hcenter="parent:hcenter" clipping="false">
+        <var id="BG_color" value="22,81,121,150"></var>
+        <var id="H_color" value="145,21,49,79"></var>
+        <var id="R_color" value="0,0,0,0,"></var>  
+          <panel id="researchingPanel"  top="parent:top+70" height="parent:height+14" width="parent:width-20" hcenter="parent:hcenter" >
+
+          <button2 id="select_researching_tech" children_input="false" shape="researching_tech_icon">
+            <panel id="idle"></panel>
+            <panel id="mouse_over"></panel>
+            <panel id="pressed"></panel>
+            <panel id="disabled"></panel>
+          </button2>
+        </panel>
+      </panel>
+
+      <panel id="cancel_research_button" template="menubutton" width="80" height="20" top="parent:top+105" left="researchingPanel:left+85">
+        <var id="menuLabel" value="@UI_GENERAL_CANCEL"></var>
+      </panel>
+      <panel id="boost_research_button" template="menubutton" width="120" height="20" top="parent:top+105" left="cancel_research_button:right + 5">
+        <var id="menuLabel" value="@UI_BOOST_RESEARCH"></var>
+      </panel>
+      
+      
+      <image id="researching_tech_icon" sprite="advanced_robotics" left="researchingPanel:left+20" top="65" width="60" height="60" debug="false"></image>
+      <label id="researching_tech_name" font="StandardHeaderBold" text="Researching Advanced Robotics" left="researching_tech_icon:left+80" top="parent:top+63" justify="right" right="researching_tech_icon:left+435" input="false"/>
+      <label id="researching_progress" font="Standard_NO" text="Progress: 56% (142 turns)" left="researching_tech_icon:right+5" top="parent:top+106" justify="right" right="researching_tech_icon:right+370" input="false"/>
+
+
+
+      <progress_bar id="researchProgress" left="researching_tech_icon:right+5" width="370" top="parent:top+90" height="11" range="0,100" clipping="false" >
+        <image3  left="parent:left" right="parent:right" left_cap="GlossSlider_BG_LC" center_fill="GlossSlider_BG_F" right_cap="GlossSlider_BG_RC" color="0,0,0" input="false"></image3>
+
+        <panel  id="track_idle" left="0" right="parent:right"  height="11" input="false">
+          <image3 left="parent:left-8" top="1" right="parent:right+9"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC"  color="100,100,100"   input="false"></image3>
+        </panel>
+        <panel id="overlay_idle" left="" right="parent:right"  height="11" input="false">
+          <image3 left="parent:left-8" top="1" right="parent:right + 10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="200,120,50" input="false"></image3>
+        </panel>
+
+        <anim_image hcenter="parent:hcenter" width="parent:width:110%" bottom="parent:bottom" height="sprite:GlossSlider_MGLOW:height" input="false">
+          <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="254,190,157,120" input="false"></add_frame>
+          <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="254,190,250,150" input="false"></add_frame>
+          <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="254,190,157,130" input="false"></add_frame>
+        </anim_image>
+        <anim_image hcenter="parent:hcenter" width="parent:width:105%" bottom="parent:bottom" height="sprite:GlossSlider_BGLOW:height" input="false">
+          <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
+          <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="254,190,250,140" input="false"></add_frame>
+          <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
+        </anim_image>
+        <image3  left="parent:left" right="parent:right"  left_cap="GlossSlider_REF_LC" center_fill="GlossSlider_REF_F" right_cap="GlossSlider_REF_RC" color="255,255,255,200" input="false"></image3>
+
+
+      </progress_bar>
+
+      <fade_panel id="BoostResearchPanel" width="480" height="50" hcenter="parent:hcenter" top="researching_tech_icon:bottom + 6" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
+        <panel input="false" width="parent:width" height="parent:height">
+          <panel template="Chipped_Corner_GlossPanel" width="parent:width" height="parent:height">
+            <var id="BG_color" value="22,81,121,150"></var>
+            <var id="H_color" value="145,21,49,79"></var>
+            <var id="R_color" value="0,0,0,0,"></var>
+          </panel>
+          <label id="boost_title" text="@UI_RESEARCH_BOOST_RESEARCH" font="var:sub_label" left="parent:left+20" right="parent:right-20" top="2" color="255,255,255"></label>
+          <label id="boost_value" text="value" font="var:sub_label" justify="right" left="parent:left+20" right="parent:right-20" top="2" color="255,255,255"></label>
+          <panel template="FillSlider"  left="parent:left+20" right="parent:right-20" top="25" clipping="false">
+            <var id="slider_id" value="boost_slider"/>
+          </panel>
+        </panel>
+      </fade_panel>
+    <!--
+       <fleet_item id="boostArea" expanded_height="130" collapsed_height="30" top="researching_tech_icon:bottom-20" left="researching_tech_icon:left+5" width="400" expand_duration="0.1" input="false">
+
+          <panel id="expand_button" template="menubutton" top="parent:top" left="parent:left+165" width="100" height="18">
+            <var id="menuLabel" value="BOOST"></var>
+          </panel>
+
+          <panel template="boxpanel_scale" top="parent:top+30" left="parent:left" width="parent:width" height="100"></panel>
+          <slider id="projectRate" left="parent:left+5" top="parent:top+30" right="parent:right-5" height="5" draw_layer="150">
+            <image id="track_idle" sprite="SolidWhite" color="150,150,150" height="8" width="parent:width" input="false"></image>
+            <image id="overlay_idle" sprite="SolidWhite" color="200,100,30" height="6" top="2" width="parent:width" input="false"></image>
+            <image id="thumb_idle" sprite="SolidWhite" color="220,180,50" height="8" width="5" input="false"></image>
+            <image id="thumb_mouseover" sprite="SolidWhite" color="240,220,160" height="8" width="5" input="false"></image>
+            <image id="thumb_pressed" sprite="SolidWhite" color="220,250,140" height="8" width="5" input="false"></image>
+          </slider>
+            
+        </fleet_item>
+        -->
+      
+    </fade_panel>
+    
+    
+    
+    
+    
+    <!--<image id="researching_tech_icon" sprite="advanced_robotics" hcenter="parent:hcenter" vcenter="parent:vcenter" width="60" height="60" debug="false"></image>-->
+
+    <panel id="techFloater" width="900" height="1500" input="false">
+      <panel id="techOutline" template="boxpanel_scale" left="355" top="900" width="100" height="100">
+        <var id="box_bgcolor" value="0,0,0,0"></var>
+      </panel>
+
+      <!--<image id="selected_tech_icon" left="355" top="0" width="100" height="100" input="false" color="255,255,255,100" debug="false"/>-->
+
+      <panel id="start_research" shape="parent" input="false">
+        <panel id="start_research_button" template="ST_MiddleButton" width="200" height="40" top="parent:top+1010" hcenter="405">
+          <var id="label" value="@UI_GENERAL_RESEARCH_TECH"></var>
+        </panel>
+      </panel>
+
+      <panel id="start_feasibility" shape="parent" hidden="false" input="false">
+        <panel id="start_feasibility_button" template="ST_MiddleButton" width="200" height="40" top="parent:top+1010" hcenter="405">
+          <var id="label" value="@UI_RESEARCH_STUDY_FEASIBILITY"></var>
+        </panel>
+      </panel>
+
+      <button2 id="selectedTechDetailsButton" template="menubutton" width="100" height="20" bottom="parent:top+900" left="355" debug="false" input="true" tooltip="@UI_TOOLTIP_DETAILS_BUTTON">
+        <var id="menuLabel" value="@UI_RESEARCH_DETAILS_BUTTON"/>
+      </button2>
+
+      <panel id="selectedTechInfoButton" template="IconButton" tooltip="@UI_TOOLTIP_ENCYCLOPEDIA" bottom="parent:top+900" right="455" visible="false">
+        <var id="icon" value="SotspediaIcon" />
+      </panel>
+
+      <fade_panel id="floaterLeft" shape="parent"  fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false" clipping="false">
+        <panel id="leftBox" template="boxpanel_scale" right="330" top="900" width="350" height="selected_tech_desc:height+35">
+          <var id="box_bgcolor" value="0,0,0,155"></var>
+
+          <label id="selected_tech_name" left="parent:left+10" top="parent:top" text="Advanced Robotics" font="StandardHeaderBold"></label>
+          <label id="selected_tech_time" left="parent:left+10" right="parent:right-10" justify="right" top="parent:top" text="999 Turns" font="StandardHeaderBold"></label>
+          <image left="parent:left+10" top="parent:top+25" width="250" height="2" sprite="SolidWhite" color="255,255,255,100"></image>
+          <panel id="selected_tech_desc" template="StandardTextBox" left="parent:left" dynamic_size="true" top="parent:top+30" width="350" text=""></panel>
+        </panel>
+      </fade_panel>
+      
+      <fade_panel id="floaterRight" shape="parent"  fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+        <panel id="rightBox" template="boxpanel_scale" left="480" top="900" width="350" height="selected_tech_desc:height+35">
+          <var id="box_bgcolor" value="0,0,0,155"></var>
+
+          <label id="selected_tech_name_right" left="parent:left+10" top="parent:top" text="Advanced Robotics" font="StandardHeaderBold"></label>
+          <label id="selected_tech_time_right" left="parent:left+10" right="parent:right-10" justify="right" top="parent:top" text="999 Turns" font="StandardHeaderBold"></label>
+          <image left="parent:left+10" top="parent:top+25" width="250" height="2" sprite="SolidWhite" color="255,255,255,100"></image>
+          <panel id="selected_tech_desc_right" template="StandardTextBox" left="parent:left" dynamic_size="true" top="parent:top+30" width="350" text=""></panel>
+        </panel>
+      </fade_panel>
+      
+      <fade_panel id="weaponFader" shape="parent"  fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">    
+        <panel id="selectedTechWeaponDetails" template="WeaponInfo" left="350" bottom="880" hidden="false"/>
+      </fade_panel>
+    </panel>
+
+
+
+
+    <fade_panel id="feasibility_details" shape="parent" hidden="false" input="false" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" debug="false">
+
+
+      <panel id="researchingPanel" template="Chipped_Corner_GlossPanel" top="parent:top+60" height="70" width="480" hcenter="parent:hcenter" clipping="false">
+        <var id="BG_color" value="22,81,121,150"></var>
+        <var id="H_color" value="145,21,49,79"></var>
+        <var id="R_color" value="0,0,0,0,"></var>
+        <panel id="researchingPanel" top="parent:top-20" height="parent:height+14" width="parent:width-20" hcenter="parent:hcenter" >
+
+
+          <button2 id="select_researching_tech" children_input="false" shape="researching_tech_icon">
+            <panel id="idle"></panel>
+            <panel id="mouse_over"></panel>
+            <panel id="pressed"></panel>
+            <panel id="disabled"></panel>
+          </button2>
+        </panel>
+      </panel>
+
+      <panel id="cancel_feasibility_button" template="menubutton" width="80" height="20" top="parent:top+105" left="researchingPanel:left+85">
+        <var id="menuLabel" value="CANCEL"></var>
+      </panel>
+
+
+      <image id="feasibility_tech_icon" sprite="advanced_robotics" left="researchingPanel:left+20" top="65" width="60" height="60" debug="false"></image>
+      <label id="feasibility_tech_name" font="StandardHeaderBold" text="Studying Advanced Robotics" left="feasibility_tech_icon:left+70" top="parent:top+63" justify="left" right="feasibility_tech_icon:left+435" input="false"/>
+    </fade_panel>
+
+    
+    
+
+    <!-- selected tech info -->
+    <!--<panel id="selectedTechInfo" left="10" top="58" width="300" height="350" input="false" debug="false">
+
+
+      <panel id="header" left="0" top="0" width="parent:width" height="64" input="false">
+        <image id="selected_tech_icon" width="45" height="45" input="false" debug="false"/>
+        <label id="selected_tech_name" font="StandardHeaderBold" text="@UI_RESEARCH_TECHNOLOGY_NAME" left="selected_tech_icon:right+10" top="selected_tech_icon:top" right="parent:right" clipping="false" input="false" debug="false"/>
+        <label id="selected_tech_status" font="Standard_NO" text="53 turns" left="selected_tech_name:left" top="selected_tech_name:bottom-3" right="selected_tech_name:right" clipping="false" input="false" debug="false"/>
+        <button2 id="selectedTechDetailsButton" template="menubutton" left="selected_tech_name:left" top="selected_tech_status:bottom+4" height="20" debug="false" input="true" 
+                 tooltip="@UI_TOOLTIP_DETAILS_BUTTON">
+          <var id="menuLabel" value="@UI_RESEARCH_DETAILS_BUTTON"/>
+        </button2>
+      </panel>
+
+      <panel id="selected_tech_desc" template="StandardTextBox" font="StandardText" left="0" top="header:bottom+10" right="parent:right" bottom="parent:bottom" input="false" debug="false"/>
+    </panel>-->
+
+    <piechart id="piechart" right="parent:right-20" bottom="parent:bottom-95" width="64" height="64"></piechart>
+    <button2 id="game_budget_pie" width="71" height="71" hcenter="piechart:hcenter" vcenter="piechart:vcenter">
+      <panel id="idle" shape="parent" input="false">
+        <image sprite="Budget_ring" color="25,68,142" input="false"></image>
+        <image sprite="Budget_glow" color="25,68,142,180" top="1" left="1" input="false"></image>
+        <image sprite="Budget_ref" color="255,255,255,100" top="1" hcenter="parent:hcenter" input="false"></image>
+      </panel>
+
+      <panel id="mouse_over" shape="parent" input="false">
+        <image sprite="Budget_ring" color="25,68,142" input="false"></image>
+        <image sprite="Budget_glow" color="125,168,242,160" top="1" left="1" input="false"></image>
+        <image sprite="Budget_ref" color="255,255,255,100" top="1" hcenter="parent:hcenter" input="false"></image>
+      </panel>
+
+      <panel id="pressed" shape="parent" input="false">
+        <image sprite="Budget_ring" color="125,68,42" input="false"></image>
+        <image sprite="Budget_glow" color="242,168,125,160" top="1" left="1" input="false"></image>
+        <image sprite="Budget_ref" color="255,200,100,60" top="1" hcenter="parent:hcenter" input="false"></image>
+      </panel>
+
+      <panel id="disabled" shape="parent" input="false">
+        <image sprite="Budget_ring" color="125,68,42" input="false"></image>
+        <image sprite="Budget_glow" color="25,68,142,80" top="1" left="1" input="false"></image>
+        <image sprite="Budget_ref" color="255,160,100,60" top="1" hcenter="parent:hcenter" input="false"></image>
+      </panel>
+    </button2>
+    
+    <panel id="research_slider" template="ResearchSlider" left="parent:right-245" right="parent:right-5" top="piechart:bottom+14"  ></panel>
+    
+    <label font="SubTitleBold" text="@UI_RESEARCH_SAVINGS" left="parent:right-245"  top="piechart:bottom"></label>
+    <label font="SubTitleBold" text="@UI_RESEARCH_RESEARCH" right="parent:right-15" justify="right"  top="piechart:bottom"></label>
+
+    <!--<column left="parent:left+5" width="240" bottom="parent:bottom-70" item_spacing="even">
+      <var id="sub_label" value="StandardMedTitle_Bold"></var>
+      <var id="sub_label_color" value="125,125,160"></var>
+      <label text="@UI_EMPIRESUMMARY_CURRENT_PROJECT" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
+      <label text="@UI_EMPIRESUMMARY_SPECIAL_PROJECT" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
+      <label text="@UI_EMPIRESUMMARY_SALVAGE_RESEARCH" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
+    </column>-->
+    
+    <column left="parent:left+5" width="240" bottom="parent:bottom-70" item_spacing="even">
+      <panel height="4" />
+      <var id="sub_label" value="StandardMedTitle_Bold"></var>
+      <var id="sub_label_color" value="125,125,160"></var>
+      <label text="@UI_EMPIRESUMMARY_CURRENT_PROJECT" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
+      <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+        <var id="slider_id" value="currentProjectSliderR"/>
+      </panel>
+      <panel height="4" />
+      <label text="@UI_EMPIRESUMMARY_SPECIAL_PROJECT" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
+      <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+        <var id="slider_id" value="specialProjectSliderR"/>
+      </panel>
+      <panel height="4" />
+      <label text="@UI_EMPIRESUMMARY_SALVAGE_RESEARCH" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
+      <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+        <var id="slider_id" value="salvageResearchSliderR"/>
+      </panel>
+      
+    </column>
+
+      <panel id="gameScreenFrame" template="ScreenFrame_Widget" shape="parent"  input="false">
+      <var id="screen_title" value="RESEARCH"></var>
+    </panel>
+
+    <!--<panel hidden="true" id="start_research" template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="330" left="parent:left-150" >
+      <var id="BG_color" value="0,0,20,140"></var>
+      <panel id="start_research_button" template="ST_MiddleButton" bottom="parent:bottom-15" width="200" left="parent:left+115">
+        <var id="label" value="@UI_RESEARCH_RESEARCH_ITEM"></var>
+      </panel>
+    </panel>
+    <panel id="start_feasibility" template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="360" left="parent:left-150" >
+      <var id="BG_color" value="0,0,20,140"></var>
+      <panel id="start_feasibility_button" template="ST_MiddleButton" bottom="parent:bottom-15" width="230" left="parent:left+115">
+        <var id="label" value="@UI_RESEARCH_STUDY_FEASIBILITY"></var>
+      </panel>
+    </panel>-->
+
+    <!--reseach projects panel-->
+    <panel vcenter="parent:vcenter" width="300" height="200" hidden="true">
+      <row id="buttons" bottom="content:bottom" hcenter="content:hcenter">
+        <panel id="start_project_button" template="ST_MiddleButton" width="120">
+          <var id="label" value="START"></var>
+        </panel>
+        <panel id="cancel_project_button" template="ST_MiddleButton" width="120">
+          <var id="label" value="CANCEL"></var>
+        </panel>
+      </row>
+
+      <label id="label" text="@UI_RESEARCH_RESEARCH_PROJECTS" hcenter="content:hcenter" top="content:top"></label>
+
+      <panel id="research_projects" template="StandardListBox"
+             hspan="content" bottom="buttons:top - 10" top="label:bottom + 10">
+      </panel>
+    </panel>
+
+
+    <panel template="Chipped_Corner_Panel" bottom="parent:bottom-30" height="145" width="390" hcenter="parent:hcenter" >
+      <var id="BG_color" value="0,0,0,180"></var>
+    </panel>
+    <panel template="Chipped_Corner_GlossPanel" bottom="parent:bottom-40" height="130" width="370" hcenter="parent:hcenter" clipping="false">
+      <var id="BG_color" value="22,81,121,150"></var>
+      <var id="H_color" value="145,21,49,79"></var>
+      <var id="R_color" value="0,0,0,0,"></var>
+      <label font="StandardHeaderBold" text="@UI_RESEARCH_RESEARCH_DISCIPLINE" color="160,200,255,125" hcenter="parent:hcenter" top="3"></label>
+      <image id="discipline_icon" width="64" height="64" sprite="energyweaps_tree" top="50" left="10" debug="false"></image>
+      <label id="selected_tech_family_name" font="StandardMediumTitleBold" justify="hcenter" hspan="parent:hspan" top="20"></label>
+
+      <panel left="discipline_icon:right+10" right="parent:right-10" top="48" height="50" debug="false">
+
+        <!-- ex. Modules Installed: 20 -->
+        <label id="moduleCountLabel" font="StandardHeaderBold" color="160,200,255,125" justify="left" left="parent:left" right="parent:right" top="0" debug="false"/>
+
+        <!-- ex. 40% Bonus to Research Projects-->
+        <label id="moduleBonusLabel" font="StandardHeaderBold" color="160,200,255,125" justify="left" left="0" right="parent:right" top="20" debug="false"/>-->
+
+      </panel>
+
+      <anim_image id="LGlow"  bottom="parent:top+45" right="parent:left+30" input="false" width="100" height="sprite:TopBar_GLOW_LC:height:50%" >
+        <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,55" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+      </anim_image>
+      <anim_image id="RGlow" bottom="parent:top+45" left="parent:right-50" input="false"  width="100" height="sprite:TopBar_GLOW_RC:height:50%" >
+        <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,55" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+      </anim_image>
+      <anim_image bottom="parent:top+45" left="LGlow:right" right="RGlow:left" input="false"    height="sprite:TopBar_GLOW_RC:height:50%">
+        <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,55" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+
+      </anim_image>
+
+
+
+      <panel template="Chipped_Corner_GlossPanel"  left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom">
+        <var id="BG_color" value="0,0,0,0"></var>
+        <var id="H_color" value="0,0,0,0,"></var>
+        <var id="R_color" value="255,255,255,255,"></var>
+      </panel>
+
+    </panel>
+
+    <panel id="familyList" template="v3ListBox" item_template="SpriteButtonSpecial" top="parent:bottom-40" bottom="parent:bottom-10" hcenter="parent:hcenter-16" orientation="horizontal" dynamic_size="true" dynamic_width="true" stretch_items="true" input="false" selection_template="" debug="false"></panel>
+
+    <column id="debugControls" right="parent:right" vcenter="parent:vcenter" hidden="true">
+      <panel id="debugShowNormal" template="ST_MiddleButton" text="@UI_RESEARCH_NORMAL"></panel>
+      <panel id="debugShowAll" template="ST_MiddleButton" text="Show All"></panel>
+      <panel id="debugShowHuman" template="ST_MiddleButton" text="@UI_RESEARCH_HUMAN"></panel>
+      <panel id="debugShowHiver" template="ST_MiddleButton" text="@UI_RESEARCH_HIVER"></panel>
+      <panel id="debugShowTarkas" template="ST_MiddleButton" text="@UI_RESEARCH_TARKAS"></panel>
+      <panel id="debugShowLiir" template="ST_MiddleButton" text="@UI_RESEARCH_LIIR"></panel>
+      <panel id="debugShowZuul" template="ST_MiddleButton" text="@UI_RESEARCH_ZUUL"></panel>
+      <panel id="debugShowMorrigi" template="ST_MiddleButton" text="@UI_RESEARCH_MORRIGI"></panel>
+    </column>
+
+    <panel id="prevTechFamily" template="Left_Cycle_Bright" right="parent:hcenter-210" bottom="parent:bottom-76"></panel>
+    <panel id="nextTechFamily" template="Right_Cycle_Bright" left="parent:hcenter+210" bottom="parent:bottom-76"></panel>
+
+
+
+    <anim_image id="research_mask" loop="1" top="-50" right="parent:right" left="parent:left+200" height="250" hidden="true" input="false">
+      <add_frame sprite="woosh_1" right="parent:right" frame_count="1" color="100,255,255,0" width="20" height="0100" vcenter="parent:vcenter" input="false"></add_frame>
+      <add_frame sprite="woosh_2" right="parent:right" frame_count="2" color="100,255,255,250"  width="20" height="0100" vcenter="parent:vcenter" input="false"></add_frame>
+      <add_frame sprite="woosh_3" right="parent:right" frame_count="2" color="100,255,255,255" width="20" height="0100" vcenter="parent:vcenter" input="false"></add_frame>
+      <add_frame sprite="woosh_4" right="parent:right" frame_count="10" color="100,255,255,255" width="20" height="0100" vcenter="parent:vcenter" input="false"></add_frame>
+      <add_frame sprite="woosh_4" right="parent:right" frame_count="2" color="100,255,255,0" width="20" height="0100" vcenter="parent:vcenter" input="false"></add_frame>
+    </anim_image>
+
+    <fade_panel id="ResearchScreenTutorial" width="1024" height="768" hcenter="parent:hcenter" vcenter="parent:vcenter" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
+      <image shape="parent" sprite="Tut_ResearchScreenTutorial"></image>
+      <button2 id="researchScreenTutImage" shape="parent"></button2>
+    </fade_panel>
+
+  </object_host>
+</gui>

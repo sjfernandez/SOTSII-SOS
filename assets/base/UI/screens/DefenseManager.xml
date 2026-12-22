@@ -1,0 +1,54 @@
+<gui>
+  <object_host id="DefenseManager" shape="parent" input ="false">
+
+    <panel id="InfoPanelSize" left="parent:left" width="300" height="1"></panel>
+
+    <panel id="fleetDetailsWidget" template="FleetDetailsWidget" left="10" top="60" bottom="parent:bottom-210" width="200" >
+      <var id="headerlabel" value="@UI_MISSIONAVAILABLEFLEETS_FLEETS_IN_SYSTEM" />
+    </panel>
+
+    <panel width ="parent:width-10" height="147" left="parent:left+10" top="parent:bottom-200"  clipping="false" input="false">
+      <panel id="fleetsTab" template="SysHeader" left="30" width="parent:width"></panel>
+
+      <panel template="boxpanel_scale" top="parent:top+30" left="parent:left+10" height="110" width="parent:width-40" input="false">
+        <list_box2 id="defenseItemTray" template="v3ListBox" item_template="defenseManagerItem" height="100" width="parent:width-40" clipping="false" drag_target="true" hscroll_enabled="true" drag_source="true" input="true" left="parent:left-14" right="parent:right" top="parent:top" orientation="horizontal"/>
+      </panel>
+
+      <label id="command_capacity" left="50" top="4" width="200" text="CP /"></label>
+
+      <panel shape="parent" input="false" children_input="false" clipping="false">
+        <var id="BG_color" value="56,130,165,189"></var>
+        <var id="OL_color" value="156,178,265,189"></var>
+        <var id="REF_color" value="50,255,255,125"></var>
+        <var id="G_color" value="60,180,200,255"></var>
+        <var id="Left_Tab" value="50"></var>
+        <var id="Right_Tab" value="20"></var>
+        <var id="BRC_Offset" value="35"></var>
+        <var id="blank" value="0,0,0,0"></var>
+
+        <image id="TLC" sprite="SysBracket_TLC_tab" color="var:BG_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:blank" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:blank" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="BLC" sprite="SysBracket_BLC" color="var:BG_color" left="parent:left" bottom="parent:bottom" input="false"></image>
+        <image id="BRC" hidden="true" sprite="SysBracket_BRC" color="var:BG_color" right="parent:right-var:BRC_Offset" top="BF:top" input="false"></image>
+        <image id="BF"  sprite="SysBracket_BF"  color="var:BG_color" left="BLC:right" right="BRC:left" bottom="parent:bottom" input="false"></image>
+        <image id="LF"  sprite="SysBracket_LF"  color="var:BG_color" left="parent:left" top="TLC:bottom" bottom="BLC:top" input="false"></image>
+        <image sprite="SysBracket_OL_TLC"       color="var:OL_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:OL_color" left="TLC:right-23" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="TLC:right-26" width="3" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_LF"        color="var:OL_color" top="LF:top" bottom="LF:bottom"  input="false"></image>
+        <image id="REF_LC" sprite="SysBracket_REF_LC_single" left="parent:left" top="parent:top" color="var:REF_color" input="false"></image>
+
+        <label text="var:headerlabel" font="StandardMedTitle_Bold" left="55" right="parent:right"  top="2" input="false"></label>
+      </panel>
+    </panel>
+
+    <panel id="gameScreenFrame" template="ScreenFrame_Widget" shape="parent"  input="false">
+      <var id="screen_title" value="@UI_DEFENSEMANAGER_TITLE"></var>
+    </panel>
+
+    <panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="460" right="parent:right+30" hidden="var:exitbutton">
+      <var id="BG_color" value="0,0,20,100"></var>
+    </panel>
+  </object_host>
+</gui>

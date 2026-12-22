@@ -1,0 +1,386 @@
+<gui>
+  <skin>
+    <panel_template id="InvoiceSummaryPopup">
+      <panel shape="parent">
+        <image sprite="SolidWhite" color="0,0,0,160" shape="parent" layer="-50" input="true" />
+        <panel id="pnlInvoiceSummary" template="Chipped_Corner_GlossPanel" width="600" height="400" hcenter="parent:hcenter" vcenter="parent:vcenter" >
+          <var id="BG_color" value="43,27,18"></var>
+          <var id="R_color" value="0,0,0,0,"></var>
+          <label id="lblInvoiceName" font="StandardMediumTitleBold"  top="3" left="15" right="parent:right-35"></label>
+
+          <panel id="gameRandomizeSummaryShipNames" tooltip="@UI_RANDOMIZE_SHIPNAMES_TOOLTIP" template="menubutton" bottom="48" height="25" width="125" right="parent:right - 35">
+            <var id="menuLabel" value="@UI_RANDOMIZE_SHIPNAMES"></var>
+          </panel>
+
+          <panel id="btnCloseInvoiceSummary" template="ST_MiddleButton" bottom="parent:bottom-5" width="200" hcenter="parent:hcenter">
+            <var id="label" value="@UI_GENERAL_BACK"></var>
+          </panel>
+
+          <column id="totals_labels" bottom="btnCloseInvoiceSummary:top - 5" left="content:left" right="content:hcenter">
+            <label text="@UI_BUILD_TOTAL_SAVINGS_COST" font="StandardMediumTitleBold" justify="right"></label>
+            <label text="@UI_BUILD_TOTAL_BUILD_TIME" font="StandardMediumTitleBold" justify="right"></label>
+          </column>
+
+          <column bottom="totals_labels:bottom" left="totals_labels:right + 5" right="content:right">
+            <label id="lblInvoiceTotalSavings" font="StandardMediumTitleBold" text="999,999,999,999"></label>
+            <label id="lblInvoiceTotalTurns" font="StandardMediumTitleBold" text="9999 Turns"></label>
+          </column>
+
+          <panel left="10" top="50" bottom="totals_labels:top-5" right="parent:right-10" clipping="false">
+            <image id="border" left="parent:left+10" top="parent:top" right="parent:right-15" bottom="parent:bottom" sprite="SolidWhite" color="0,0,0,125" margins="5">
+              <image sprite="SolidWhite" top="parent:top" left="parent:left" bottom="parent:bottom" width="2" color="0,0,0"></image>
+              <image sprite="SolidWhite" top="parent:top" right="parent:right" bottom="parent:bottom" width="2" color="0,0,0"></image>
+              <image sprite="SolidWhite" top="parent:top" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+              <image sprite="SolidWhite" bottom="parent:bottom" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+            </image>
+            <panel template="v3ListBox" id="lstBuildOrderList" selection_template="StandardListBoxSelection" clipping="false" left="border:content_left" width="border:content_width" top="border:content_top" height="border:content_height" item_template="InvoiceItem" />
+          </panel>
+
+          <panel id="btnRemoveInvoiceItem" template="TrashCan" bottom="parent:bottom-100" right="parent:right-5"></panel>
+          <panel template="Chipped_Corner_GlossPanel"  left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom">
+            <var id="BG_color" value="0,0,0,0"></var>
+            <var id="H_color" value="0,0,0,0,"></var>
+            <var id="R_color" value="255,255,255,255,"></var>
+          </panel>
+        </panel>
+      </panel>
+    </panel_template>
+  </skin>
+  
+  <panel id="Build" shape="parent" input="false">
+    <panel id="loaBuildWarning" shape="parent" input="false">
+      <label font="StandardListDivider" text="Loa Energy Low - Cannot Build Fleet Assets" justify="hcenter"  width="parent:width" bottom="parent:bottom-5" color="255,0,0"/>
+      <anim_image width="parent:width" bottom="parent:bottom-5">
+        <add_frame sprite="SolidWhite" shape="parent" color="0,0,0" frame_count="40"/>
+        <add_frame sprite="SolidWhite" shape="parent" color="0,0,0,0" frame_count="80"/>
+        <add_frame sprite="SolidWhite" shape="parent" color="0,0,0" frame_count="40"/>
+      </anim_image>
+    </panel>
+    <panel id="gameTutorialButton" template="IconButton" tooltip="@UI_TOOLTIP_TUTORIAL" left="parent:right-160" top="parent:bottom-40">
+      <var id="icon" value="QuestionMark" />
+    </panel>
+    <panel id="gameDesignScreen" template="IconButton" top="parent:bottom-40"  left="parent:right-200"  tooltip="@UI_TOOLTIP_DESIGN">
+      <var id="icon" value="DesignIcon" />
+    </panel>
+    <panel id="DesignList" template="Chipped_Corner_GlossPanel" left="10" width="250" top="60" bottom="parent:height:53%-5">
+      <var id="BG_color" value="18,27,43"></var>
+      <var id="R_color" value="0,0,0,0"></var>
+      <var id="H_color" value="200,200,255,100"></var>
+      <label id="title" text="@UI_BUILD_AVAILABLE_DESIGNS" font="StandardMediumTitleBold"  justify="hcenter" left="15" right="parent:right-15" top="3"></label>
+
+
+      <panel id="gameClassList" tooltip="@UI_TOOLTIP_CHANGELISTDESIGNS" template="ShipDesign_DDL" top="title:bottom + 5" hcenter="content:hcenter"></panel>
+      <panel id="gameAddDesignButton" tooltip="@UI_TOOLTIP_ADDTOBUILD" text="@UI_BUILD_ADD_TO_INVOICE" template="ST_MiddleButton" bottom="parent:bottom - 20" width="200" hcenter="content:hcenter"></panel>
+
+      <panel left="10" top="gameClassList:bottom+15" right="parent:right-10" bottom="gameAddDesignButton:top - 5" clipping="false">
+        <image id="border" left="parent:left" top="parent:top" right="parent:right" bottom="parent:bottom" sprite="SolidWhite" color="0,0,0,125">
+          <image sprite="SolidWhite" top="parent:top" left="parent:left" bottom="parent:bottom" width="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" top="parent:top" right="parent:right" bottom="parent:bottom" width="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" top="parent:top" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" bottom="parent:bottom" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+        </image>
+        <panel template="v3ListBox" id="gameDesignList" item_template="designListItem" selection_template="" left="border:left" right="border:right - 4" top="border:top + 4" bottom="border:bottom - 4" clipping="false" input="false"></panel>
+      </panel>
+    </panel>
+    <panel id="Construction Que" template="Chipped_Corner_GlossPanel" left="10" width="250" bottom="parent:bottom-60" top="DesignList:bottom+10" >
+      <var id="BG_color" value="18,27,43"></var>
+      <var id="R_color" value="0,0,0,0"></var>
+      <var id="H_color" value="200,200,255,100"></var>
+      <label text="@UI_BUILD_BUILD_QUEUE" font="StandardMediumTitleBold" justify="hcenter" left="15" right="parent:right-15" top="3"></label>
+
+      <panel id="StandardListBox" left="10" top="40" right="parent:right-10" bottom="parent:bottom-40" clipping="false">
+        <image id="border" left="parent:left" top="parent:top" right="parent:right" bottom="parent:bottom" sprite="SolidWhite" color="0,0,0,125">
+          <image sprite="SolidWhite" top="parent:top" left="parent:left" bottom="parent:bottom" width="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" top="parent:top" right="parent:right" bottom="parent:bottom" width="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" top="parent:top" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" bottom="parent:bottom" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+        </image>
+        <panel template="v3ListBox" tooltip="@UI_TOOLTIP_BUILDQUEUE" id="gameInvoiceList" left="border:left + 4" right="border:right - 4" top="border:top + 4" bottom="border:bottom - 4" selection_template="StandardListBoxSelection" item_template="InvoiceListItem" clipping="false">
+
+        </panel>
+        
+      </panel>
+      <panel id="invoiceRemove" template="TrashCan" bottom="parent:bottom-10" right="parent:right-20"></panel>
+
+    </panel>
+
+    <panel id="ShipInfo"  template="Chipped_Corner_GlossPanel" top="60" right="parent:right-10" left="DesignList:right+10" bottom="DesignList:bottom" clipping="false" drawbehind3d="true">
+      <var id="BG_color" value="18,27,43,125"></var>
+      <var id="R_color" value="0,0,0,0,"></var>
+      <object_host id="designShip" hcenter="parent:hcenter-40" vcenter="parent:vcenter" width="parent:width-370" height="parent:height:94%" input="false" ></object_host>
+      
+      <panel id="ShipAttribute" template="ShipAttributes" left="10" top="10" width="200" height="120" ></panel>
+      <panel id="WeaponPanel" top="ShipAttribute:bottom+5" left="10" bottom="parent:bottom-10" width="146"  clipping="false">
+        <panel id="StandardListBox"  shape="parent" clipping="false">
+          <image left="parent:left+10" top="parent:top" right="parent:right" bottom="parent:bottom" sprite="SolidWhite" color="0,0,0,125" clipping="false">
+            <image sprite="SolidWhite" top="parent:top" left="parent:left" bottom="parent:bottom" width="2" color="0,0,0"></image>
+            <image sprite="SolidWhite" top="parent:top" right="parent:right" bottom="parent:bottom" width="2" color="0,0,0"></image>
+            <image sprite="SolidWhite" top="parent:top" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+            <image sprite="SolidWhite" bottom="parent:bottom" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+          </image>
+          
+          <panel id="page" template="WeaponSelectorPage" left="parent:left+10" top="parent:top" right="parent:right" bottom="parent:bottom" clipping="false"/>
+
+
+        </panel>
+      </panel>
+          
+      
+          
+      <panel template="ShipPerformance" right="parent:right-10" bottom="parent:bottom-17" width="220" height="135">
+
+      </panel>
+
+      <panel template="ShipProductionCost" id="ShipProductionCost" right="parent:right-5"  top="parent:top+5" height="155" width="240" hidden="true"></panel>
+
+   
+      <panel id="guide" left="parent:left+160" right="parent:right-10" input="false"/>
+
+      <panel template="ShipCost" id="ShipCost" right="parent:right-10"  top="parent:top+10" width="240" hidden="false"></panel>
+      <label id="designNameTag" font="StandardHeaderBold" left="parent:left+170" right="parent:right-230" justify="hcenter" top="10" text="Design Name"/>
+      <panel id="attributeNameTagPanel" tooltip="Test Test Test" left="parent:left+220" right="parent:right-280" top="30" height="20" debug ="false" hidden="true">
+        <label id="attributeNameTag" color="120,170,200" font="Standard_NO" justify="hcenter" width="parent:width" text="Attribute Ability"/>
+      </panel>
+      <label id="commandTag" font="Standard_NO" text="@UI_BUILD_COMMAND_SECTION" justify="hcenter" width="130" hcenter="guide:width:11%+160" bottom="parent:bottom-3" height="20"/>
+      <label id="missionTag" font="Standard_NO" text="@UI_BUILD_MISSION_SECTION" justify="hcenter" width="190" hcenter="guide:width:41%+160" bottom="parent:bottom-3" height="20"/>
+      <label id="engineTag" font="Standard_NO"  text="@UI_BUILD_ENGINE_SECTION" justify="hcenter" width="240" hcenter="guide:width:80%+160" bottom="parent:bottom-3" height="20"/>
+   
+
+      <panel template="Chipped_Corner_GlossPanel"  left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom" drawbehind3d="true" input="false">
+        <var id="BG_color" value="0,0,0,0"></var>
+        <var id="H_color" value="0,0,0,0,"></var>
+        <var id="R_color" value="255,255,255,255,"></var>
+      </panel>
+
+      <anim_image id="LGlow"  left="parent:left-160" input="false" width="sprite:TopBar_GLOW_LC:width" height="sprite:TopBar_GLOW_LC:height">
+        <add_frame sprite="TopBar_GLOW_LC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="TopBar_GLOW_LC" color="255,255,255,55" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="TopBar_GLOW_LC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+      </anim_image>
+      <anim_image id="RGlow"  right="parent:right+150" input="false"  width="sprite:TopBar_GLOW_RC:width" height="sprite:TopBar_GLOW_RC:height">
+        <add_frame sprite="TopBar_GLOW_RC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="TopBar_GLOW_RC" color="255,255,255,55" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="TopBar_GLOW_RC" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+      </anim_image>
+      <anim_image  left="LGlow:right" right="RGlow:left" input="false"  height="193" >
+        <add_frame sprite="TopBar_GLOW_MF" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+        <add_frame sprite="TopBar_GLOW_MF" color="255,255,255,55" frame_count="15" input="false"></add_frame>
+        <add_frame sprite="TopBar_GLOW_MF" color="255,255,255,50" frame_count="7" input="false"></add_frame>
+
+      </anim_image>
+
+      <fade_panel id="weaponInfo" left="parent:left+150" top="parent:top" height="300" width="450"  fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+        <panel shape="parent" template="WeaponInfo"></panel>
+      </fade_panel>
+      <fade_panel id="moduleInfo" left="parent:left+150" top="parent:top" height="300" width="450"  fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+        <panel shape="parent" template="ModuleInfo"></panel>
+      </fade_panel>
+    </panel>
+
+
+    <panel id="division"  left="DesignList:right+10" right="parent:right-10" input="false" ></panel>
+    
+    
+    <panel id="ConstructionOrder" top="ShipInfo:bottom+10" right="division:hcenter-5" left="DesignList:right+10" bottom="parent:bottom-60" >
+      <panel id="invoicePanelNormal" template="Chipped_Corner_GlossPanel" shape="parent">
+        <var id="BG_color" value="43,27,18"></var>
+        <var id="R_color" value="0,0,0,0,"></var>
+      </panel>
+      <panel id="invoicePanelPrototype" template="Chipped_Corner_GlossPanel" shape="parent" hidden="true">
+        <var id="BG_color" value="60,8,60"></var>
+        <var id="R_color" value="0,0,0,0,"></var>
+      </panel>
+      
+      <label id="newInvoiceText" text="@UI_BUILD_NEW_INVOICE" font="StandardMediumTitleBold"  top="3" left="15" right="parent:right-35"></label>
+      <panel id="gameRandomizeShipNames" tooltip="@UI_RANDOMIZE_SHIPNAMES_TOOLTIP" template="menubutton" bottom="48" height="25" width="125" right="parent:right - 35">
+        <var id="menuLabel" value="@UI_RANDOMIZE_SHIPNAMES"></var>
+      </panel>
+      <panel id="gameSubmitOrder" tooltip="@UI_TOOLTIP_SUBMITBUILD" template="ST_MiddleButton" bottom="parent:bottom-5" width="200" hcenter="parent:hcenter">
+        <var id="label" value="@UI_BUILD_SUBMIT_ORDER"></var>
+      </panel>
+
+
+      <column id="totals_labels" bottom="gameSubmitOrder:top - 5" left="content:left" right="content:hcenter">
+        <label text="@UI_BUILD_TOTAL_SAVINGS_COST" font="StandardMediumTitleBold" justify="right"></label>
+        <label text="@UI_BUILD_TOTAL_BUILD_TIME" font="StandardMediumTitleBold" justify="right"></label>
+      </column>
+
+      <column bottom="totals_labels:bottom" left="totals_labels:right + 5" right="content:right">
+        <label id="lblInvoiceTotalSavings" font="StandardMediumTitleBold" text="999,999,999,999"></label>
+        <label id="lblInvoiceTotalTurns" font="StandardMediumTitleBold" text="9999 Turns"></label>
+      </column>
+      
+      <panel left="10" top="50" bottom="totals_labels:top-5" right="parent:right-10" clipping="false">
+        <image id="border" left="parent:left+10" top="parent:top" right="parent:right-15" bottom="parent:bottom" sprite="SolidWhite" color="0,0,0,125" margins="5">
+          <image sprite="SolidWhite" top="parent:top" left="parent:left" bottom="parent:bottom" width="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" top="parent:top" right="parent:right" bottom="parent:bottom" width="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" top="parent:top" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+          <image sprite="SolidWhite" bottom="parent:bottom" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+        </image>
+        <panel template="v3ListBox" id="lstInvoiceItemList" selection_template="StandardListBoxSelection" clipping="false" left="border:content_left" width="border:content_width" top="border:content_top" height="border:content_height" item_template="InvoiceItem" />
+      </panel>
+
+        <panel id="btnRemoveOrderItem" template="TrashCan" bottom="parent:bottom-100" right="parent:right-5"></panel>
+      <panel template="Chipped_Corner_GlossPanel"  left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom">
+        <var id="BG_color" value="0,0,0,0"></var>
+        <var id="H_color" value="0,0,0,0,"></var>
+        <var id="R_color" value="255,255,255,255,"></var>
+      </panel>
+    </panel>
+    
+    <panel id="FinancialDetails" left="division:hcenter+5" top="ShipInfo:bottom+10" height="140" right="parent:right-10">
+      <label text="@UI_BUILD_FINANCIAL_DETAILS" font="StandardMediumTitleBold" left="4" top="3"></label>
+      <piechart id="piechart" left="20" top="40" width="70" height="70"></piechart>
+      <button2 id="game_budget_pie" width="71" height="71" hcenter="piechart:hcenter" vcenter="piechart:vcenter">
+        <panel id="idle" shape="parent" input="false">
+          <image sprite="Budget_ring" color="25,68,142" input="false"></image>
+          <image sprite="Budget_glow" color="25,68,142,180" top="1" left="1" input="false"></image>
+          <image sprite="Budget_ref" color="255,255,255,100" top="1" hcenter="parent:hcenter" input="false"></image>
+        </panel>
+
+        <panel id="mouse_over" shape="parent" input="false">
+          <image sprite="Budget_ring" color="25,68,142" input="false"></image>
+          <image sprite="Budget_glow" color="125,168,242,160" top="1" left="1" input="false"></image>
+          <image sprite="Budget_ref" color="255,255,255,100" top="1" hcenter="parent:hcenter" input="false"></image>
+        </panel>
+
+        <panel id="pressed" shape="parent" input="false">
+          <image sprite="Budget_ring" color="125,68,42" input="false"></image>
+          <image sprite="Budget_glow" color="242,168,125,160" top="1" left="1" input="false"></image>
+          <image sprite="Budget_ref" color="255,200,100,60" top="1" hcenter="parent:hcenter" input="false"></image>
+        </panel>
+
+        <panel id="disabled" shape="parent" input="false">
+          <image sprite="Budget_ring" color="125,68,42" input="false"></image>
+          <image sprite="Budget_glow" color="25,68,142,80" top="1" left="1" input="false"></image>
+          <image sprite="Budget_ref" color="255,160,100,60" top="1" hcenter="parent:hcenter" input="false"></image>
+        </panel>
+      </button2>
+      <panel width="71" height="71" hcenter="piechart:hcenter" vcenter="piechart:vcenter" input="false">
+        <image sprite="Budget_ring" color="25,68,142" input="false"></image>
+        <image sprite="Budget_glow" color="25,68,142,180" top="1" left="1" input="false"></image>
+        <image sprite="Budget_ref" color="255,255,255,100" top="1" hcenter="parent:hcenter" input="false"></image>
+      </panel>
+      
+      <label text="@UI_BUILD_FLEET_MAINTENANCE" font="StandardHeaderBold" left="140" top="40"></label>
+
+      <column left="150" top="60">
+        <label text="@UI_BUILD_CURRENT" font="StandardHeaderBold" ></label>
+        <label text="@UI_BUILD_PROJECTED_COSTS" font="StandardHeaderBold" ></label>
+        <label text="@UI_BUILD_TOTAL" font="StandardHeaderBold" ></label>
+      </column>
+
+      <column left="150" top="60" right="parent:right-10">
+        <label id="financeCurrent" text="500" font="StandardHeaderBold" justify="right"></label>
+        <label id="financeProjectedCost" text="500" font="StandardHeaderBold"  justify="right"></label>
+        <label id="financeTotal" text="1000" font="StandardHeaderBold"  justify="right"></label>
+      </column>
+
+    </panel>
+
+    <panel id="ConstructionSite" left="division:hcenter+5" top="FinancialDetails:bottom+5" right="parent:right-10" bottom="parent:bottom-60" >
+      <panel id="partMiniSystem" template="SystemMiniMap" vcenter="parent:vcenter+10" height="parent:height:80%" width="parent:height:80%"></panel>
+      <label id="sysnameValue" text="VeryLongSystemNameSystemVeryLongSystemNameSystemVeryLongSystemNameSystem" font="StandardMediumTitleBold" left="parMiniSystem:right+10" top="0"></label>
+      <label id="sysproductionlabel" text="@UI_BUILD_PRODUCTION" font="StandardHeaderBold" left="partMiniSystem:right+10" top="40"></label>
+      <label id="sysproductionValue" text="999 999" font="StandardHeaderBold" justify="right" right="parent:right" top="40"></label>
+      <label id="sysincomelabel" text="@UI_BUILD_INCOME" font="StandardHeaderBold" left="partMiniSystem:right+10" top="65"></label>
+      <label id="sysincomeValue" text="99 999 999" font="StandardHeaderBold" justify="right" right="parent:right" top="65"></label>
+      <label id="CvsTlabel" text="@UI_BUILD_SHIP_CONSTRUCTION" font="StandardHeaderBold" left="partMiniSystem:right+10" top="90"></label>
+      <label id="CvsTValue" text="999%" font="StandardHeaderBold" justify="right" right="parent:right" top="90"></label>
+    </panel>
+
+    <panel id="gameScreenFrame" template="ScreenFrame_NB_Widget" shape="parent"  input="false" />
+    
+    <panel template="Chipped_Corner_Panel" bottom="parent:bottom+25" height="70" width="150" right="parent:right+30" hidden="var:exitbutton">
+      <var id="BG_color" value="0,0,20,100"></var>
+    </panel>
+    <panel id="gameExitButton" template="ST_MiddleButton" bottom="parent:bottom-10" width="150" right="parent:right+40" hidden="var:exitbutton">
+      <var id="label" value="@UI_GENERAL_BACK"></var>
+    </panel>
+
+
+
+
+    <panel id="submit_dialog" hidden="true" shape="parent" input="false">
+      <image sprite="SolidWhite" color="0,0,0,160" shape="parent" layer="-50"></image>
+
+      <panel  template="Chipped_Corner_Panel"  width="320" height="120" hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
+        <var id="BG_color" value="10,40,60,240"></var>
+        <label text="@UI_BUILD_ENTER_INVOICE" font="StandardHeaderBold" hcenter="parent:hcenter" justify="center"></label>
+
+        <panel id="addToInvoiceFavorites" tooltip="@UI_TOOLTIP_FAVEINVOICE"  template="SML_togglebutton" left="10" top="62"></panel>
+        <label text="@UI_BUILD_ADD_INVOICE_FAVORITES" font="Standard_NO" left="35" right="parent:right-10" top="60" justify="left" color="50,150,196" input="false"></label>
+
+        <row id="buttons" center_items="true" hcenter="content:hcenter" bottom="content:bottom - 5">
+          <panel id="submit_dialog_ok" enabled="false" template="ST_MiddleButton" bottom="content:bottom" hcenter="content:hcenter">
+            <var id="label" value="@UI_GENERAL_OK"></var>
+          </panel>
+          <panel id="submit_dialog_cancel" template="ST_MiddleButton" bottom="content:bottom" hcenter="content:hcenter">
+            <var id="label" value="@UI_GENERAL_CANCEL"></var>
+          </panel>
+        </row>
+
+        <anim_image id="edit_bg" left="parent:left+5" right="parent:right-5" top="25" height="30">
+          <add_frame frame_count="30" sprite="SolidWhite" shape="parent" color="0,0,0"></add_frame>
+          <add_frame frame_count="60" sprite="SolidWhite" shape="parent" color="30,30,30"></add_frame>
+          <add_frame frame_count="30" sprite="SolidWhite" shape="parent" color="0,0,0"></add_frame>
+        </anim_image>
+
+        <edit_box id="edit_design_name" tooltip="@UI_TOOLTIP_NAMESHIP" left="edit_bg:left+5" right="edit_bg:right-5" vcenter="edit_bg:vcenter" height="22"></edit_box>
+
+        <label id="event_text" left="parent:left+5" right="parent:right-5" top="30"></label>
+        <panel template="Chipped_Corner_GlossReflection" shape="parent">
+          <var id="BG_color" value="0,0,0,0"></var>
+        </panel>
+      </panel>
+
+    </panel>
+
+    <panel id="LoaCubeDialog" hidden="true" shape="parent" input="false">
+      <panel   width="520" height="150"  hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
+        <panel template="Large_ChippedCorner_Panel" shape="parent">
+          <var id="BG_color" value="0,0,0"></var>
+          <var id="OL_color" value="13,220,255,150"></var>
+          <var id="GL_color" value="50,212,255,200"></var>
+          <var id="SH_color" value="0,0,0,100"></var>
+          <var id="R_color" value="100,200,255,50"></var>
+          <var id="RH_color" value="63,114,255,70"></var>
+          <var id="CG_color" value="63,220,255,60"></var>
+          <var id="WG_color" value="63,214,255,300"></var>
+        </panel>
+        <label text="LOA CUBE" font="StandardHeaderBold" color="13,220,255" hcenter="parent:hcenter" justify="center" top="parent:top + 10"></label>
+
+        <panel id="LoaPointSlider" bottom="content:bottom - 75" width="350" hcenter="parent:hcenter" tooltip="@UI_LOA_CONSTRUCTION_POINTS_TO_BUILD" template="CubeSlider">
+          <var id="label" value="@UI_CONSTRUCTION_POINTS"></var>
+          <var id="label2" value="999"></var>
+          <var id="labelfont" value="StandardSmallTitleBold"></var>
+        </panel>
+
+        <panel template="boxpanel_scale" width="200" height="20" hcenter="parent:hcenter" top="LoaPointSlider:bottom+5" input="false">
+          <edit_box id="LoaPointValue" top="2" hcenter="parent:hcenter" height="parent:height" width="parent:width-10" text="999,999,999" justify="hcenter"/>
+        </panel>
+
+        <row id="buttons" center_items="true" hcenter="content:hcenter" bottom="content:bottom - 20">
+          <panel id="loa_dialog_ok" enabled="true" template="ST_MiddleButton" bottom="content:bottom" hcenter="content:hcenter">
+            <var id="label" value="@UI_GENERAL_OK"></var>
+          </panel>
+          <panel id="loa_dialog_cancel" template="ST_MiddleButton" bottom="content:bottom" hcenter="content:hcenter">
+            <var id="label" value="@UI_GENERAL_CANCEL"></var>
+          </panel>
+        </row>
+
+        <label id="event_text" left="parent:left+5" right="parent:right-5" top="30"></label>
+      </panel>
+    </panel>
+
+    <fade_panel id="BuildScreenTutorial" width="1024" height="768" hcenter="parent:hcenter" vcenter="parent:vcenter" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
+      <image shape="parent" sprite="Tut_BuildScreenTutorial"></image>
+      <button2 id="buildScreenTutImage" shape="parent"></button2>
+    </fade_panel>
+
+    <panel id="pnlInvoiceSummaryPopup" template="InvoiceSummaryPopup" hidden="true" />
+
+
+  </panel>
+
+</gui>

@@ -1,0 +1,502 @@
+<gui>
+  <skin>
+
+    
+    
+    <panel_template id="ValueSpinner">
+      <panel width="parent:width" height="20">
+        <var id="value_width" value="70"/>
+        <label font="SubTitleBold" justify="left" text="var:text"/>
+        <panel id="var:spinner_id" template="tiny_spinner" right="parent:right"/>
+        <label id="value" font="Standard_NO" justify="right" text="@UI_GAMESETUP_TEST" width="var:value_width" right="parent:right-14"/>
+      </panel>
+    </panel_template>
+
+    <panel_template id="ValueSlider">
+      <panel width="300" height="24" clipping="false">
+        <var id="value_width" value="70"/>
+
+        <panel left="parent:left" right="parent:right" height="18" input="false">
+          <panel height="parent:height" left="parent:right-var:value_width" right="parent:right" input="false">
+            <label id="value" text="" font="Standard_NO" justify="right" left="parent:left+3" right="parent:right-3" top="parent:top" bottom="parent:bottom-2" input="false"/>
+          </panel>
+          <label text="var:text" font="SubTitleBold" justify="left" height="parent:height" left="parent:left" right="parent:right-var:value_width-4" input="false" />
+        </panel>
+
+        <slider id="var:slider_id" top="parent:top+20" width="parent:width" height="11" range="0,100" clipping="false">
+          <image3  left="parent:left" right="parent:right" left_cap="GlossSlider_BG_LC" center_fill="GlossSlider_BG_F" right_cap="GlossSlider_BG_RC" input="false"></image3>
+
+          <panel id="track_idle" left="0" right="parent:right"  height="11" input="false">
+            <image3 left="parent:left" top="1" right="parent:right"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="0,0,0" input="false"></image3>
+          </panel>
+          <panel id="overlay_idle" left="" right="parent:right"  height="11" input="false">
+            <image3 left="parent:left-8" top="1" right="parent:right+10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="250,120,30"  input="false"></image3>
+          </panel>
+
+          <anim_image hcenter="parent:hcenter" width="parent:width:110%" bottom="parent:bottom" height="sprite:GlossSlider_MGLOW:height" input="false" clipping="false">
+            <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="254,190,157,150" input="false"></add_frame>
+            <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="254,190,250,180" input="false"></add_frame>
+            <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="254,190,157,150" input="false"></add_frame>
+          </anim_image>
+          <anim_image hcenter="parent:hcenter" width="parent:width:105%" bottom="parent:bottom" height="sprite:GlossSlider_BGLOW:height" input="false" clipping="false">
+            <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
+            <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="254,190,250,180" input="false"></add_frame>
+            <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
+          </anim_image>
+          <image3  left="parent:left" right="parent:right"  left_cap="GlossSlider_REF_LC" center_fill="GlossSlider_REF_F" right_cap="GlossSlider_REF_RC" color="255,255,255,200" input="false" clipping="false"></image3>
+          <panel id="thumb_idle" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+            <anim_image loop="1" input="false" vcenter="parent:vcenter" width="sprite:Slider_TrackBall:width" height="sprite:Slider_TrackBall:height" clipping="false">
+              <add_frame  sprite="Slider_TrackBall" frame_count="30" color="283,220,50,250" input="false"></add_frame>
+              <add_frame  sprite="Slider_TrackBall" frame_count="30" color="83,190,255,50" input="false"></add_frame>
+            </anim_image>
+            <image  input="false" sprite="Slider_Marker" color="283,160,30" clipping="false"></image>
+          </panel>
+          <panel id="thumb_mouseover" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false"> 
+
+            <image  input="false" sprite="Slider_TrackBall" vcenter="parent:vcenter" color="283,220,50,250" clipping="false"></image>
+            <image  input="false" sprite="Slider_Marker" clipping="false" ></image>
+          </panel>
+          <panel id="thumb_pressed" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+            <image  input="false" sprite="Slider_TrackBall" vcenter="parent:vcenter" color="255,290,20,250" clipping="false"></image>
+            <image  input="false" sprite="Slider_Marker" clipping="false" ></image>
+          </panel>
+
+        </slider>
+
+      </panel>
+    </panel_template>
+
+    <panel_template id="FactionToggle" width="80" height="content:height" debug="true">
+      <panel shape="parent" clipping="false" input="false">
+        <var id="faction_name" value="(unnamed)"/>
+        <panel id="var:faction_checkbox_id" template="FactionCheckBox" hcenter="parent:hcenter" top="parent:top" width="50" height="100" clipping="false">
+          <var id="bkg_sprite"  value="normBKG" />
+        </panel>
+        <text_box2 id="label_value" font="SubTitleBold" justify="hcenter" width="parent:width" top="parent:top+100" height="30" text="var:faction_name" input="false"/>
+      </panel>
+    </panel_template>
+    
+    <panel_template id="Tab_Right">
+      <panel id="on_idle" clipping="false" input="false">
+        <var id="Left_Tab" value="0"></var>
+        <var id="Right_Tab" value="20"></var>
+        <var id="BG_color" value="56,130,165,189"></var>
+        <var id="P_BG_color" value="56,130,165,230"></var>
+        <var id="OL_color" value="156,178,265,189"></var>
+        <var id="MO_OL_color" value="156,200,265,230"></var>
+        <var id="REF_color" value="50,255,255,125"></var>
+        <var id="MO_REF_color" value="50,255,255,180"></var>
+        <var id="P_REF_color" value="50,255,255,200"></var>
+        <var id="G_color" value="60,180,200,255"></var>
+        <var id="blank" value="0,0,0,0"></var>
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color" right="parent:right" flipx="true" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" right="parent:left" flipx="true" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:BG_color" right="TLC:left"  left="parent:left" flipx="true" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:BG_color" right="parent:right" flipx="true" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:BG_color"  flipx="true" top="TF:bottom" right="var:Right_Tab" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:BG_color" right="Insert_LC:left" left="Insert_RC:right" flipx="true" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:OL_color" right="parent:right" flipx="true" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:OL_color" right="parent:left" flipx="true" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:OL_color" right="Insert_LC:right" flipx="true" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:OL_color" right="Insert_RC:right" flipx="true" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:OL_color" right="Insert_MF:right" left="Insert_MF:left" flipx="true" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:OL_color" right="TLC:left" left="Insert_MF:left-6" flipx="true" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:OL_color" right="Insert_RC:left" left="parent:left" flipx="true" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" right="parent:right" flipx="true" top="parent:top" color="var:REF_color" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" left="TRC:left" flipx="true" top="parent:top" color="var:REF_color" input="false"></image>
+        <image sprite="SysBracket_REF_MF" right="REF_LC:left" left="REF_RC:right" flipx="true" top="parent:top" color="var:REF_color" input="false"></image>
+
+        <image id="G_LC" sprite="NotchPanel_GL_LC" right="parent:right+30"  flipx="true"     bottom="TF:bottom+7"   top="TF:top"     color="var:G_color" input="false"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_RC" left="TRC:left-50"  flipx="true"        bottom="TF:bottom+7"  top="TF:top"   color="var:G_color" input="false"></image>
+        <image sprite="NotchPanel_GL_FMF" right="G_LC:left" left="G_RC:right" flipx="true" bottom="TF:bottom+7"  top="TF:top"  color="var:G_color" input="false"></image>
+      </panel>
+    </panel_template>
+    <panel_template id="Tab_Left">
+      <panel id="on_idle" clipping="false" shape="parent" input="false">
+        <var id="Left_Tab" value="0"></var>
+        <var id="Right_Tab" value="20"></var>
+        <var id="BG_color" value="56,130,165,189"></var>
+        <var id="P_BG_color" value="56,130,165,230"></var>
+        <var id="OL_color" value="156,178,265,189"></var>
+        <var id="MO_OL_color" value="156,200,265,230"></var>
+        <var id="REF_color" value="50,255,255,125"></var>
+        <var id="MO_REF_color" value="50,255,255,180"></var>
+        <var id="P_REF_color" value="50,255,255,200"></var>
+        <var id="G_color" value="60,180,200,255"></var>
+        <var id="blank" value="0,0,0,0"></var>
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:BG_color" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:BG_color" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:BG_color" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:BG_color" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:OL_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:OL_color" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:OL_color" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:OL_color" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:OL_color" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:OL_color" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:REF_color" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:REF_color" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:REF_color" input="false"></image>
+
+        <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-30"        bottom="TF:bottom+7"   top="TF:top"     color="var:G_color" input="false"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+50"         bottom="TF:bottom+7"  top="TF:top"   color="var:G_color" input="false"></image>
+        <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:G_color" input="false"></image>
+      </panel>
+    </panel_template>
+
+    <panel_template id="Frame_Left">
+      <panel   width="180" height="240"  clipping="false" input="false">
+
+        <panel shape="parent" input="false" children_input="false" clipping="false">
+          <var id="BG_color" value="56,130,165,189"></var>
+          <var id="OL_color" value="156,178,265,189"></var>
+          <var id="REF_color" value="50,255,255,125"></var>
+          <var id="G_color" value="60,180,200,255"></var>
+          <var id="Left_Tab" value="50"></var>
+          <var id="Right_Tab" value="20"></var>
+          <var id="BRC_Offset" value="-38"></var>
+          <var id="blank" value="0,0,0,0"></var>
+
+          <image id="TLC" sprite="SysBracket_TLC_tab" color="var:BG_color" left="parent:left" top="parent:top"  input="false"></image>
+          <image id="TRC" sprite="SysBracket_TRC" color="var:blank" left="parent:right" top="parent:top" input="false"></image>
+          <image id="TF"  sprite="SysBracket_TF"  color="var:blank" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+          <image id="BLC" sprite="SysBracket_BLC" color="var:BG_color" left="parent:left" bottom="parent:bottom" input="false"></image>
+          <image id="BRC" hidden="true" sprite="SysBracket_BRC" color="var:BG_color" right="parent:right-var:BRC_Offset" top="BF:top" input="false"></image>
+          <image id="BF"  sprite="SysBracket_BF"  color="var:BG_color" left="BLC:right" right="BRC:left" bottom="parent:bottom" input="false"></image>
+          <image id="LF"  sprite="SysBracket_LF"  color="var:BG_color" left="parent:left" top="TLC:bottom" bottom="BLC:top" input="false"></image>
+
+
+
+          <image sprite="SysBracket_OL_TLC"       color="var:OL_color" left="parent:left" top="parent:top"  input="false"></image>
+
+          <image sprite="SysBracket_OL_TRC"       color="var:OL_color" left="TLC:right-23" top="parent:top" input="false"></image>
+          <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="TLC:right-26" width="3" top="parent:top" input="false"></image>
+
+
+          <image sprite="SysBracket_OL_LF"        color="var:OL_color" top="LF:top" bottom="LF:bottom"  input="false"></image>
+
+
+
+          <image id="REF_LC" sprite="SysBracket_REF_LC_single" left="parent:left" top="parent:top" color="var:REF_color" input="false"></image>
+
+
+        </panel>
+
+
+
+      </panel>
+    </panel_template>
+    <panel_template id="Frame_Right">
+      <panel   width="180" height="240"  clipping="false" input="false">
+        <panel shape="parent" input="false" children_input="false" clipping="false">
+          <var id="BG_color" value="56,130,165,189"></var>
+          <var id="OL_color" value="156,178,265,189"></var>
+          <var id="REF_color" value="50,255,255,125"></var>
+          <var id="G_color" value="60,180,200,255"></var>
+          <var id="Left_Tab" value="50"></var>
+          <var id="Right_Tab" value="20"></var>
+          <var id="BRC_Offset" value="-38"></var>
+          <var id="blank" value="0,0,0,0"></var>
+
+          <image id="TLC" sprite="SysBracket_TLC_tab" color="var:BG_color" flipx="true" right="parent:right" top="parent:top"  input="false"></image>
+          <image id="TRC" sprite="SysBracket_TRC" color="var:blank" left="parent:right" top="parent:top" input="false"></image>
+          <image id="TF"  sprite="SysBracket_TF"  color="var:blank" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+          <image id="BLC" sprite="SysBracket_BLC" color="var:BG_color" flipx="true" right="parent:right" bottom="parent:bottom" input="false"></image>
+          <image id="BRC" hidden="true" sprite="SysBracket_BRC" color="var:BG_color" flipx="true" left="parent:left+var:BRC_Offset" top="BF:top" input="false"></image>
+          <image id="BF"  sprite="SysBracket_BF"  color="var:BG_color" right="BLC:left" left="BRC:right" flipx="true" bottom="parent:bottom" input="false" ></image>
+          <image id="LF"  sprite="SysBracket_LF"  color="var:BG_color" right="parent:right" top="TLC:bottom" bottom="BLC:top" input="false" flipx="true"></image>
+
+
+
+          <image sprite="SysBracket_OL_TLC"       color="var:OL_color" flipx="true" right="parent:right" top="parent:top"  input="false"></image>
+
+          <image sprite="SysBracket_OL_TRC"       color="var:OL_color" right="TLC:left+23" flipx="true" top="parent:top" input="false"></image>
+          <image sprite="SysBracket_OL_TF"        color="var:OL_color" right="TLC:left+26" flipx="true" width="3" top="parent:top" input="false"></image>
+
+
+          <image sprite="SysBracket_OL_LF"        color="var:OL_color" flipx="true" top="LF:top" right="parent:right" bottom="LF:bottom"  input="false"></image>
+
+
+
+          <image id="REF_LC" sprite="SysBracket_REF_LC_single" flipx="true" right="parent:right" top="parent:top" color="var:REF_color" input="false"></image>
+
+
+        </panel>
+
+
+
+      </panel>
+    </panel_template>
+  </skin>
+
+  <panel id="GameSetup" shape="parent" input="false">
+    <var id="sliderHeight" value="38"/>
+    <var id="spinnerHeight" value="20"/>
+
+    <!--Settings Area (factions, sliders, etc)-->
+    <panel id="SettingsArea" left="content:left" width="content:width" height="contents:native_height" bottom="parent:bottom - 65" >
+
+      <row id="contents" hcenter="content:hcenter" vspan="content:vspan" item_spacing="10" stretch_items="false" center_items="false">
+
+        <column id="GameParams1" max_width="300" stretch_items="true" item_spacing="10" clipping="false">
+
+          <panel id="TurnTimesPanel" width="250" template="Chipped_Corner_BottomFadePanel" left="10" clipping="false" height="120">
+
+            <column id="contents" top="5" item_spacing="10" stretch_items="true" hcenter="parent:hcenter" width="parent:width-10" clipping="false">
+
+              <panel template="ValueSlider" tooltip="@UI_TOOLTIP_STRAT_TIME_LIMIT" width="parent:width" height="var:sliderHeight">
+                <var id="slider_id" value="gameStrategyTurnLength"/>
+                <var id="text" value="@UI_GAMESETUP_STRATEGIC_TURN_TIME"/>
+              </panel>
+
+              <panel template="ValueSlider" tooltip="@UI_TOOLTIP_COMBAT_TIME_LIMIT" width="parent:width" height="var:sliderHeight">
+                <var id="slider_id" value="gameCombatTurnLength"/>
+                <var id="text" value="@UI_GAMESETUP_COMBAT_TURN_TIME"/>
+              </panel>
+
+            </column>
+          </panel>
+
+          <panel id="FinancialPanel" template="Chipped_Corner_BottomFadePanel" top="TurnTimesPanel:bottom-20" height="110" clipping="false">
+
+            <column id="contents"  item_spacing="10" clipping="false" hcenter="parent:hcenter" width="parent:width-10" >
+
+              <panel template="ValueSlider" tooltip="@UI_TOOLTIP_ECONOMIC_EFFICIENCY" width="parent:width" height="var:sliderHeight">
+                <var id="slider_id" value="gameEconomicEfficiency"/>
+                <var id="text" value="@UI_GAMESETUP_ECONOMIC_EFFICIENCY"/>
+              </panel>
+
+              <panel template="ValueSlider" tooltip="@UI_TOOLTIP_RESEARCH_EFFICIENCY" width="parent:width" height="var:sliderHeight">
+                <var id="slider_id" value="gameResearchEfficiency"/>
+                <var id="text" value="@UI_GAMESETUP_RESEARCH_EFFICIENCY"/>
+              </panel>
+
+            </column>
+          </panel>
+
+        </column>
+        <panel id="FactionsPanel" tooltip="@UI_TOOLTIP_EXCLUDE_FACTIONS" template="Chipped_Corner_BottomFadePanel" width="450" height="300">
+            <var id="item_width" value="100"></var>
+          <label id="title_text" font="Standard_NO" width="parent:width" justify="hcenter" text="@UI_GAMESETUP_AVAILABLE_FACTIONS"></label>
+
+          <row width="parent:width-10" tooltip="@UI_TOOLTIP_EXCLUDE_FACTIONS" hcenter="parent:hcenter" item_spacing="even" height="130" top="20">
+
+            <panel template="FactionToggle" width="var:item_width" height="parent:height" >
+              <var id="faction_checkbox_id" value="gameFaction_human"/>
+              <var id="faction_name" value="@FACTION_SOL_FORCE"/>
+              <var id="on_sprite" value="normhuman"/>
+              <var id="off_sprite" value="normhumanoff"/>
+            </panel>
+
+            <panel template="FactionToggle" width="var:item_width" height="parent:height">
+              <var id="faction_checkbox_id" value="gameFaction_hiver"/>
+              <var id="faction_name" value="@FACTION_HIVER_IMPERIUM"/>
+              <var id="on_sprite" value="normhiver"/>
+              <var id="off_sprite" value="normhiveroff"/>
+            </panel>
+
+            <panel template="FactionToggle" width="var:item_width" height="parent:height">
+              <var id="faction_checkbox_id" value="gameFaction_tarkas"/>
+              <var id="faction_name" value="@FACTION_TARKASIAN_EMPIRE"/>
+              <var id="on_sprite" value="normtark"/>
+              <var id="off_sprite" value="normtarkoff"/>
+            </panel>
+
+            <panel template="FactionToggle" width="var:item_width" height="parent:height">
+              <var id="faction_checkbox_id" value="gameFaction_liir_zuul"/>
+              <var id="faction_name" value="@FACTION_LIIR_ZUUL_ALLIANCE"/>
+              <var id="on_sprite" value="normliir"/>
+              <var id="off_sprite" value="normliiroff"/>
+            </panel>
+
+          </row>
+          <row width="parent:width-10" tooltip="@UI_TOOLTIP_EXCLUDE_FACTIONS" hcenter="parent:hcenter" item_spacing="even" height="130" top="160">
+
+            <!-- Placeholder teaser -->
+            <panel id="gameFaction_loa_frame" template="FactionToggle" width="var:item_width" height="parent:height" hidden="false">
+              <var id="faction_checkbox_id" value="gameFaction_loa"/>
+              <var id="faction_name" value="@FACTION_LOA"/>
+              <var id="on_sprite" value="normloa"/>
+              <var id="off_sprite" value="normloaoff"/>
+            </panel>
+
+            <panel template="FactionToggle" width="var:item_width" height="parent:height">
+              <var id="faction_checkbox_id" value="gameFaction_zuul"/>
+              <var id="faction_name" value="@FACTION_SUULKA_HORDE"/>
+              <var id="on_sprite" value="normsuulka"/>
+              <var id="off_sprite" value="normsuulkaoff"/>
+            </panel>
+
+            <panel template="FactionToggle" width="var:item_width" height="parent:height">
+              <var id="faction_checkbox_id" value="gameFaction_morrigi"/>
+              <var id="faction_name" value="@FACTION_MORRIGI_CONFEDERATION"/>
+              <var id="on_sprite" value="normmorrigi"/>
+              <var id="off_sprite" value="normmorrigioff"/>
+            </panel>
+
+            <!-- Placeholder teaser -->
+            <panel template="FactionToggle" width="var:item_width" height="parent:height" hidden="true">
+              <var id="faction_checkbox_id" value=""/>
+              <var id="faction_name" value=""/>
+              <var id="on_sprite" value=""/>
+              <var id="off_sprite" value=""/>
+            </panel>
+
+          </row>
+        </panel>
+        <column id="GameParams2" max_width="300" stretch_items="true" item_spacing="10">
+
+          <panel id="InitialBonusesPanel" template="Chipped_Corner_BottomFadePanel"
+                 width="250" height="140">
+            <column id="contents"  item_spacing="10"   hcenter="parent:hcenter" width="parent:width-10"  clipping="false">
+
+              <panel template="ValueSpinner" tooltip="@UI_TOOLTIP_NUMBER_OF_PLAYERS" width="parent:width" height="var:spinnerHeight">
+                <var id="spinner_id" value="gameNumPlayers"/>
+                <var id="spinner_up_id" value="gameNumPlayers_up"/>
+                <var id="spinner_down_id" value="gameNumPlayers_down"/>
+                <var id="text" value="@UI_GAMESETUP_NUMBER_OF_PLAYERS"/>
+              </panel>
+
+              <panel template="ValueSpinner" tooltip="@UI_TOOLTIP_STARTINGSYSTEMS" width="parent:width" height="var:spinnerHeight">
+                <var id="spinner_id" value="gameInitialSystems"/>
+                <var id="spinner_up_id" value="gameInitialSystems_up"/>
+                <var id="spinner_down_id" value="gameInitialSystems_down"/>
+                <var id="text" value="@UI_GAMESETUP_INITIAL_SYSTEMS"/>
+              </panel>
+
+              <panel template="ValueSpinner" tooltip="@UI_TOOLTIP_STARTINGTECHS" width="parent:width" height="var:spinnerHeight">
+                <var id="spinner_id" value="gameInitialTechs"/>
+                <var id="spinner_up_id" value="gameInitialTechs_up"/>
+                <var id="spinner_down_id" value="gameInitialTechs_down"/>
+                <var id="text" value="@UI_GAMESETUP_INITIAL_TECHNOLOGIES"/>
+              </panel>
+
+              <panel template="ValueSlider" tooltip="@UI_TOOLTIP_STARTINGSAVINGS" width="parent:width" height="var:sliderHeight">
+                <var id="slider_id" value="gameInitialTreasury"/>
+                <var id="text" value="@UI_GAMESETUP_INITIAL_TREASURY"/>
+              </panel>
+
+            </column>
+          </panel>
+
+          <!--TODO: Remove magic "background:color"-->
+          <panel id="EncountersPanel" template="Chipped_Corner_BottomFadePanel" width="250" height="140"  top="InitialBonusesPanel:bottom-20" clipping="false">
+            <column id="contents"  item_spacing="10"  hcenter="parent:hcenter" width="parent:width-10"  clipping="false">
+              <panel template="ValueSlider" tooltip="@UI_TOOLTIP_NUMBER_RANDOM_ENCOUNTERS" width="parent:width" height="var:sliderHeight">
+                <var id="slider_id" value="gameRandomEncounterFrequency"/>
+                <var id="text" value="@UI_GAMESETUP_RANDOM_ENCOUNTERS"/>
+              </panel>
+              <panel template="ValueSlider" tooltip="@UI_TOOLTIP_NUMBER_GRAND_MENACES" width="parent:width" height="var:sliderHeight">
+                <var id="slider_id" value="gameGrandMenaces"/>
+                <var id="text" value="@UI_GAMESETUP_GRAND_MENACES"/>
+              </panel>
+              <panel id="victoryToggle" tooltip="@UI_TOOLTIP_VICTORY_CONDITIONS" template="menubutton" height="20">
+                <var id="menuLabel" value="@UI_GAMESETUP_VICTORY_CONDITION"></var>
+              </panel>
+            </column>
+          </panel>
+
+        </column>
+
+
+
+      </row>
+    </panel>
+
+    
+    
+    <panel width="2000" input="false" children_input="false" right="parent:hcenter-490" bottom="parent:bottom-50" top="parent:bottom-370">
+      <panel template="Frame_Right" shape="parent"></panel>
+      <panel template="Tab_Right" width="parent:width" right="parent:right-30" top="parent:top"></panel>
+      <panel template="Chipped_Corner_GlossPanel" width="parent:width" right="parent:right-10" top="parent:top+30" bottom="parent:bottom-10">
+        <var id="BG_color" value="0,40,60,100"></var>
+      </panel>
+    </panel>
+
+    <panel width="2000" input="false" children_input="false" left="parent:hcenter+490" bottom="parent:bottom-50" top="parent:bottom-370">
+      <panel template="Frame_Left" shape="parent"></panel>
+      <panel template="Tab_Left" width="parent:width" left="parent:left+30" top="parent:top"></panel>
+      <panel template="Chipped_Corner_GlossPanel" width="parent:width" left="parent:left+10" top="parent:top+30" bottom="parent:bottom-10">
+        <var id="BG_color" value="0,40,60,100"></var>
+      </panel>
+    </panel>
+    
+    <!--Star Map Area-->
+    <panel id="StarMapArea" left="parent:left" width="parent:width" top="parent:top+50" bottom="SettingsArea:top-10"  >
+      <panel id="AvailableMapsPanel" template="Frame_Left" left="parent:left" right="parent:hcenter" height="parent:height" input="false">
+        <panel id="gameMapsCheckbox" template="SysTab" tooltip="@UI_TOOLTIP_LIST_MAPS" left="30" width="80" checked="true">
+          <var id="label" value="@UI_GAMESETUP_AVAILABLE_MAPS"></var>
+        </panel>
+        <panel id="gameScenariosCheckbox" template="SysTab" tooltip="@UI_TOOLTIP_LIST_SCENARIOS" left="115" width="105">
+          <var id="label" value="@UI_GAMESETUP_AVAILABLE_SCENARIOS"></var>
+        </panel>
+        <panel id="gameStarMapList" visible="false" top="30" right="200" left="5" template="v3ListBox" item_spacing="2" item_template="Map_Item" selection_template="Map_SelectionItem" bottom="parent:bottom-10"></panel>
+        <panel id="gameScenarioList" visible="false" top="30" right="200" left="5" template="v3ListBox" item_spacing="2" item_template="Map_Item" selection_template="Map_SelectionItem" bottom="parent:bottom-10"></panel>
+      </panel>
+      <panel id="MapSummaryPanel" template="Frame_Right" right="parent:right" left="parent:hcenter" height="parent:height">
+        <panel template="Tab_Right" right="parent:right-30" width="170"></panel>
+        <label id="title_text" justify="hcenter" font="Standard_NO" right="parent:right-30" left="parent:right-200" top="2" text="@UI_GAMESETUP_MAP_SUMMARY"></label>
+      </panel>
+      <panel template="Chipped_Corner_Panel" right="parent:right-10" top="30" width="220" bottom="parent:bottom-10">
+        <var id="BG_color" value="0,40,60,100"></var>
+        <panel id="mapsummary_Content" template="StandardTextBox" font="Standard_NO" width="parent:width-20" height="parent:height-20" vcenter="parent:vcenter" hcenter="parent:hcenter"></panel>
+      </panel>
+
+      <!--preview area-->
+      <panel id="PreviewArea" left="240" right="parent:right-240"  bottom="parent:bottom" top="parent:top" clipping="false">
+
+        <!--<image id="starmapPreviewImage" best_fit="true" left="parent:left+20" right="parent:right-20" top="parent:top+20" bottom="parent:bottom-20"/>-->
+
+        <!--map image-->
+        <object_host id="starmapPreviewImage" left="parent:left+20" right="parent:right-20" top="parent:top+20" bottom="parent:bottom-20" background="true"/>
+
+        <row item_spacing="24" bottom="parent:bottom" hcenter="parent:hcenter" height="var:sliderHeight+8" clipping="false" input="false">
+
+          <panel template="ValueSlider" tooltip="@UI_TOOLTIP_PLANET_SIZE" width="250" height="var:sliderHeight">
+            <var id="slider_id" value="gameStarMapPlanetSizeSlider"/>
+            <var id="text" value="@UI_GAMESETUP_PLANETARY_SIZE"/>
+          </panel>
+
+          <panel template="ValueSlider" tooltip="@UI_TOOLTIP_PLANET_RESOURCES" width="250" height="var:sliderHeight">
+            <var id="slider_id" value="gameStarMapPlanetResSlider"/>
+            <var id="text" value="@UI_GAMESETUP_PLANETARY_RESOURCES"/>
+          </panel>
+
+        </row>
+      </panel>
+    </panel>
+
+    <!--Screen border-->
+    <panel template="ValueSlider" hcenter="parent:hcenter" width="200" top="80" height="var:sliderHeight">
+      <var id="slider_id" value="gameModeSlider"/>
+    </panel>
+    <label id="mapLabel" width="parent:width" text="MAP TITLE" top="60" justify="hcenter" font="StandardHeaderBold"></label>
+    <label id="victoryLabel" width="parent:width" text="@UI_GAMESETUP_VICTORY_CONDITION" font="StandardMedTitle_Bold" color="255,255,255,200" top="80" justify="hcenter"></label>
+
+    <panel id="gameScreenFrame" template="ScreenFrame_NB_Widget" shape="parent"  input="false">
+      <var id="screen_title" value="@UI_GAMESETUP_GAME_SETUP"></var>
+      <var id="label" value="@UI_GAMESETUP_CANCEL_GAME"></var>
+    </panel>
+    <panel template="Chipped_Corner_Panel" bottom="parent:bottom+25" height="70" width="340" right="parent:right+30" hidden="var:exitbutton">
+      <var id="BG_color" value="0,0,20,100"></var>
+    </panel>
+    <panel id="gameBackButton" template="ST_MiddleButton" bottom="parent:bottom-10" width="170" right="parent:right+30" hidden="var:exitbutton">
+      <var id="label" value="@UI_GAMESETUP_CANCEL_GAME"></var>
+    </panel>
+    <panel id="gamePlayerSetupButton" template="ST_MiddleButton" bottom="parent:bottom-10" width="180" right="parent:right-130" hidden="var:exitbutton">
+      <var id="label" value="@UI_GAMESETUP_CREATE_GAME"></var>
+    </panel>
+
+  </panel>
+</gui>
