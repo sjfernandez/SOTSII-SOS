@@ -362,6 +362,31 @@
 					</panel>
 					<slider_value id="immigrationvalue" text="999" font="var:text_med" justify="right" right="parent:right-4" width="40" top="TaxRate:bottom+15" slider="immigrationslider" ></slider_value>
 			  </panel>
+				  <!-- Summary box from the original game, in slate -->
+				  <panel id="Summary_Tab" height="142" width="parent:width" clipping="false">
+				  	<panel template="boxpanel_scale" left="parent:left-4" top="parent:top" right="parent:right+4" bottom="parent:bottom">
+				  		<var id="box_bgcolor" value="34,44,60,200"/>
+				  		<var id="box_olcolor" value="92,112,140,190"/>
+				  	</panel>
+				  	<label id="summaryTitle" text="@UI_EMPIRESUMMARY_SUMMARY" font="var:text_large" justify="left" left="parent:left+4" top="parent:top+3" width="parent:width"/>
+				  	<label id="turn_label" text="Turn 999" font="var:text_large" justify="right" right="parent:right-4" top="parent:top+3" width="parent:width"/>
+				  	<panel template="boxpanel_scale" left="parent:left" top="parent:top+26" right="parent:right" bottom="parent:bottom-3">
+				  		<var id="box_bgcolor" value="0,0,0,64"/>
+				  		<var id="box_olcolor" value="92,112,140,130"/>
+				  	</panel>
+				  	<label id="summaryGovernmentValueLabel" text="@UI_EMPIRESUMMARY_GOVERNMENT" font="var:text_med" color="112,186,122" justify="left" left="parent:left+8" top="parent:top+28" width="parent:width"/>
+				  	<label id="summaryGovernmentValue" text="999 999 999 999" font="var:text_med" color="112,186,122" justify="right" right="parent:right-4" top="parent:top+28" width="parent:width"/>
+				  	<label id="summaryResearchValueLabel" text="@UI_EMPIRESUMMARY_RESEARCH" font="var:text_med" color="182,136,210" justify="left" left="parent:left+8" top="parent:top+46" width="parent:width"/>
+				  	<label id="summaryResearchValue" text="999 999 999 999" font="var:text_med" color="182,136,210" justify="right" right="parent:right-4" top="parent:top+46" width="parent:width"/>
+				  	<label id="summaryExpensesValueLabel" text="@UI_EMPIRESUMMARY_EXPENSES" font="var:text_med" color="214,104,96" justify="left" left="parent:left+8" top="parent:top+64" width="parent:width"/>
+				  	<label id="summaryExpensesValue" text="999 999 999 999" font="var:text_med" color="214,104,96" justify="right" right="parent:right-4" top="parent:top+64" width="parent:width"/>
+				  	<label id="summaryTradeValueLabel" text="@UI_EMPIRE_TRADE_INCOME" font="var:text_med" color="112,186,122" justify="left" left="parent:left+8" top="parent:top+82" width="parent:width"/>
+				  	<label id="summaryTradeValue" text="999 999 999 999" font="var:text_med" color="112,186,122" justify="right" right="parent:right-4" top="parent:top+82" width="parent:width"/>
+				  	<label id="summarySavingsValueLabel" text="@UI_EMPIRESUMMARY_CURRENT_SAVINGS" font="var:text_med" color="255,255,255" justify="left" left="parent:left+8" top="parent:top+100" width="parent:width"/>
+				  	<label id="summarySavingsValue" text="999 999 999 999" font="var:text_med" color="255,255,255" justify="right" right="parent:right-4" top="parent:top+100" width="parent:width"/>
+				  	<label id="summaryProjectedValueLabel" text="@UI_EMPIRESUMMARY_PROJECTED_SAVINGS" font="var:text_med" color="255,255,255" justify="left" left="parent:left+8" top="parent:top+118" width="parent:width"/>
+				  	<label id="summaryProjectedValue" text="999 999 999 999" font="var:text_med" color="255,255,255" justify="right" right="parent:right-4" top="parent:top+118" width="parent:width"/>
+				  </panel>
 				  <panel height="15" width="parent:width" clipping="false">
 					<label id="label" text="@UI_EMPIRESUMMARY_POPULATION" font="var:text_large" justify="left" width="parent:width"/>
 					<label id="populationvalue" text="999 999 999 999" font="var:text_large" justify="right" width="parent:width"/>

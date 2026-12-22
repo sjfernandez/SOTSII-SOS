@@ -699,6 +699,7 @@ namespace Kerberos.Sots.GameStates
 			this.App.UI.SetText("economyvalue", text36);
 			this.App.UI.SetText("biospherevalue", text37);
 			this.App.UI.SetText("tradeunitsvalue", text38);
+			this.App.UI.SetText("summaryTradeValue", text38);
 			this.App.UI.SetText("averagemoralevalue", text39);
 			if (BuildLists)
 			{
