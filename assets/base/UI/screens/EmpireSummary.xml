@@ -347,7 +347,16 @@
 		<!-- Turn summary -->
 		<panel id="TurnInfo" width="parent:width:24%" max_width="350" height="parent:height" clipping="false">
 
-			  <column id="Values Tab"  width="parent:width" height="parent:height" item_spacing="even">
+			<!-- Slate frame to match the other columns -->
+			<panel template="boxpanel_scale" left="parent:left-4" top="parent:top" right="parent:right+4" bottom="parent:bottom">
+				<var id="box_bgcolor" value="34,44,60,200"/>
+				<var id="box_olcolor" value="92,112,140,190"/>
+			</panel>
+			<panel template="boxpanel_scale" left="parent:left" top="parent:top+4" right="parent:right" bottom="parent:bottom-4">
+				<var id="box_bgcolor" value="0,0,0,192"/>
+				<var id="box_olcolor" value="92,112,140,150"/>
+			</panel>
+			  <column id="Values Tab"  width="parent:width-16" hcenter="parent:hcenter" height="parent:height" item_spacing="even">
 			  <panel width="parent:width" left="parent:left"  clipping="false">
 				
 					<label id="TaxRate" text="@UI_EMPIRESUMMARY_TAX_RATE" font="var:text_med" justify="left" left="parent:left"/>
