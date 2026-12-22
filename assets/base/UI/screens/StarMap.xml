@@ -1,0 +1,346 @@
+<gui>
+
+  <skin>
+    
+    <panel_template id="NotchPanel_scale">
+      <panel  width="150" height="200" children_input="false" clipping="flase">
+        <var id="BG_color" value="13,64,76,185"></var>
+        <var id="OL_color" value="213,264,255,185"></var>
+        <var id="G_color" value="40,90,200,200"></var>
+        <var id="Corner_Indent" value=""></var>
+        <var id="Top_Shift" value=""></var>
+        <var id="Bottom_Shift" value=""></var>
+
+        <!--Background-->
+        <image id="TLC1" sprite="NotchPanel_TLC1" left="parent:left" top="23" color="var:BG_color"></image>
+        <image id="BLC" sprite="NotchPanel_TLC1" flipy="true" left="parent:left" bottom="parent:bottom" color="var:BG_color" ></image>
+        <image id="LSF" sprite="NotchPanel_LSF" top="TLC1:bottom" bottom="BLC:top" color="var:BG_color"></image>
+        <image id="BRC" sprite="NotchPanel_BRC"  right="parent:right" bottom="parent:bottom" color="var:BG_color"></image>
+        <image id="BF" sprite="NotchPanel_TLC1F" flipy="true" left="BLC:right" bottom="parent:bottom" right="BRC:left" color="var:BG_color"></image>
+        <image id="TLC2" sprite="NotchPanel_TLC2" left="var:Corner_Indent" top="parent:top" color="var:BG_color"></image>
+        <image id="TLC1F" sprite="NotchPanel_TLC1F" left="TLC1:right" top="TLC1:top" right="TLC2:left" color="var:BG_color"></image>
+
+
+        <image id="TRC" sprite="NotchPanel_TRC" right="parent:right" top="parent:top" color="var:BG_color"></image>
+        <image id="TLC2F" sprite="NotchPanel_TLC2F" left="TLC2:right" right="TRC:left" top="parent:top" color="var:BG_color"></image>
+
+
+        <image id="RTF" sprite="NotchPanel_RTF" right="parent:right" top="parent:top+var:Top_Shift" color="var:BG_color"></image>
+        <image id="RBF" sprite="NotchPanel_RBF" right="parent:right" top="parent:bottom-var:Bottom_Shift" color="var:BG_color"></image>
+        <image id="RMF" sprite="SolidWhite" right="parent:right-4" top="RTF:bottom" bottom="RBF:top" left="RBF:left" color="var:BG_color"></image>
+        <image id="RTG1" sprite="SolidWhite" right="parent:right" left="RBF:left" top="TLC2F:bottom" bottom="RTF:top" color="var:BG_color"></image>
+        <image id="RTG2" sprite="SolidWhite" right="parent:right" left="TLC2F:right" top="TRC:bottom" bottom="RTG1:top" color="var:BG_color"></image>
+        <image id="RBG" sprite="SolidWhite" right="parent:right-1" left="RBF:left" top="RBF:bottom" bottom="BRC:top" color="var:BG_color"></image>
+        <image id="RFG" sprite="SolidWhite" right="RTG1:left" left="BRC:left" top="TLC2F:bottom" bottom="BRC:top" color="var:BG_color"></image>
+        <image id="CF" sprite="SolidWhite" left="LSF:right" right="RFG:left" top="TLC1:bottom" bottom="BLC:top" color="var:BG_color"></image>
+
+        <!--Outline-->
+        <image  sprite="NotchPanel_OL_TLC1" left="parent:left" top="23" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_TLC1" flipy="true" left="parent:left" bottom="parent:bottom" color="var:OL_color" ></image>
+        <image  sprite="NotchPanel_OL_LSF" top="TLC1:bottom" bottom="BLC:top" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_BRC"  right="parent:right" bottom="parent:bottom" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_TLC1F" flipy="true" left="BLC:right" bottom="parent:bottom" right="BRC:left" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_TLC2" left="var:Corner_Indent" top="parent:top" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_TLC1F" left="TLC1:right" top="TLC1:top" right="TLC2:left" color="var:OL_color"></image>
+
+        <image  sprite="NotchPanel_OL_TRC" right="parent:right" top="parent:top" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_TLC2F" left="TLC2:right" right="TRC:left" top="parent:top" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_RTF" right="parent:right" top="parent:top+var:Top_Shift" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_RBF" right="parent:right" top="parent:bottom-var:Bottom_Shift" color="var:OL_color"></image>
+
+        <image  sprite="NotchPanel_OL_RSF" right="parent:right" top="TRC:bottom" bottom="RTF:top" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_RSF" right="parent:right-1" top="RBF:bottom" bottom="BRC:top" color="var:OL_color"></image>
+        <image  sprite="NotchPanel_OL_RSF" left="parent:right-5" top="RTF:bottom" bottom="RBF:top" color="var:OL_color"></image>
+
+        <!--Glow-->
+        <image id="G_LC" sprite="NotchPanel_GL_RC" left="parent:left-50"   flipx="true"    bottom="parent:bottom+23" top="parent:bottom-150"     color="var:G_color"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_LC" right="parent:right+20"  flipx="true"   bottom="parent:bottom+23" top="parent:bottom-150"  color="var:G_color"></image>
+        <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" flipx="true" bottom="parent:bottom+23" top="parent:bottom-150"    color="var:G_color"></image>
+      </panel>
+    </panel_template>
+    <panel_template id="TurnEventWidget">
+      <panel clipping="false" width="225" height="100" >
+        <panel id="btnturnEventImageButton" template="InvisibleButton" left="5"  width="200" height="100"/>
+        <image id="turnEventImage" width="200" height="100" left="5" input="false"/>
+        <panel id="turnEventMessage" template="StandardTextBox" right="parent:right" bottom="parent:top-5" width="250" height="120" input="false" font="Standard_NO" justify="bottom" />
+        <panel id="turnEventNext" template="eventNext" right="parent:right" />
+        <panel id="turnEventPrevious" template="eventPrev" right="parent:left" />
+      </panel>
+    </panel_template>
+
+    <panel_template id="ProvinceSelectDetails">
+      <panel template="Chipped_Corner_GlossPanel_StealsInput" width="250" height="300">
+        <var id="BG_color" value="43,27,18" />
+        <var id="R_color" value="0,0,0,0" />
+        <label id="lblTitle" text="@UI_PROVINCESELECTDETAILS_PROVINCE_EDIT_MODE" hcenter="parent:hcenter" top="10" font="StandardMediumTitleBold"/>
+        <text_box2 id="lblDescription" left="10" top="lblTitle:bottom+10" right="parent:right-10" text="Select some systems that you want to be in your province...  You need to select 1 more system before you can create your province." />
+        <panel id="btnNextStage" template="ST_MiddleButton" hcenter="parent:hcenter" bottom="parent:bottom-15">
+          <var id="label" value="Next"></var>
+        </panel>
+      </panel>
+    </panel_template>
+  </skin>
+<panel id="StarMap" shape="parent">
+  <object_host id="OH_StarMap" width="parent:width" height="parent:height" background="true"/>
+  <object_host id="OH_StarMap_Offset" width="parent:width+300" height="parent:height" background="true" hidden="true"/>
+  
+    <!-- popup is recognized and moved about by game code -->
+    <panel id="StarSystemPopup" template="StarMapSystemTooltip" hidden="true" input="false" children_input="false">
+    </panel>
+
+  <fade_panel id="leftSideWidget" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
+    <fade_panel id="systemDetailsWidget" top="125"  left="0" width="funfun:width" height="funfun:height"  fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+      <panel  id="funfun"       template="SystemDetailsWidget"          top="0"                               left="0"                             />
+    </fade_panel >
+    <panel id="planetDetailsWidget"         template="PlanetDetailsWidget"          top="systemDetailsWidget:top"           left="systemDetailsWidget:right + 10"/>
+
+    <fade_panel id="colonyDetailsWidget" top="systemDetailsWidget:top" left="planetDetailsWidget:right + 10" width="funfun:width" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+      <panel id="colonyDetailsWidget"         template="ColonyDetailsWidget"          top="0"      hidden="false"     left="0"/>
+    </fade_panel >
+  
+    <fade_panel id="fleetAndPlanetDetailsWidget" top="systemDetailsWidget:bottom-8" left="systemDetailsWidget:left" bottom="parent:bottom-55" width="funfun:width" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+      <panel template="boxpanel_scale" top="27" left="8" right="210" bottom="parent:bottom-6">
+        <var id="box_olcolor" value="130,200,240,100"/>
+        <var id="box_bgcolor" value="0,10,20,190"/>
+      </panel>
+      <panel id="funfun" template="FleetAndPlanetDetailsWidget"  top="0"  width="280" left="0"  bottom="parent:bottom" />
+    </fade_panel >
+  
+    <panel id="pnlProvinceEditWindow" template="ProvinceSelectDetails" left="10" top="130" clipping="false" hidden="true">
+    </panel>
+  </fade_panel >
+
+  <fade_panel id="bottomBarWidget" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
+    <panel template="Chipped_Corner_Panel" bottom="parent:bottom-65" height="100" width="200" right="parent:right-5" >
+      <var id="BG_color" value="0,0,200,50"></var>
+    </panel>
+    <panel id="pulselines" left="parent:left" right="parent:right" bottom="parent:bottom-45" top="parent:top" input="false" children_input="false">
+
+      <var id="BrightRedBorder" value="23,130,239"></var>
+      <var id="DarkRedBorder" value="23,30,39"></var>
+      <var id="Blank" value="0,0,0,0"></var>
+      <!--LeftLines-->
+      <anim_image loop="10000"  id="LeftSpan_A" left="parent:left" right="parent:right-220" bottom="parent:bottom-10" height="sprite:L_HL_F1:height" >
+
+        <add_frame sprite="L_HL_F1" frame_count="40" color="var:Blank"></add_frame>
+        <add_frame sprite="L_HL_F1" frame_count="20" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="43" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_HL_F6" frame_count="80" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="LeftVSpan" right="parent:right-210" bottom="parent:bottom-11" top="parent:bottom-70" width="sprite:L_VS_F1:width">
+
+        <add_frame sprite="L_VS_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="L_VS_F1" frame_count="49" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F4" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F5" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F6" frame_count="14" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F6" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F6" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_VS_F6" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+
+      <anim_image loop="10000"  id="LeftTopCorner" left="LeftVSpan:left+5" bottom="LeftVSpan:top" height="sprite:L_TC_F1:height" width="sprite:L_TC_F1:width" >
+
+        <add_frame sprite="L_TC_F1" frame_count="20" color="var:Blank"></add_frame>
+        <add_frame sprite="L_TC_F1" frame_count="59" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F2" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F3" frame_count="2" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F4" frame_count="8" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F4" frame_count="500" color="var:BrightRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F4" frame_count="100" color="var:DarkRedBorder"></add_frame>
+        <add_frame sprite="L_TC_F4" frame_count="100" color="var:Blank"></add_frame>
+
+      </anim_image>
+    </panel>
+
+    <panel id="gameTutorialButton" template="IconButton" tooltip="@UI_TOOLTIP_TUTORIAL" left="parent:right-162" top="parent:bottom-40">
+      <var id="icon" value="QuestionMark" />
+    </panel>
+
+    <panel id ="gameScreenFrame" template="ScreenFrame_NT_Widget" shape="parent"  input="false">
+      <var id="screen_title" value="@UI_STARMAP_STAR_MAP"></var>
+      <var id="button_text" value="@UI_STARMAP_MENU"></var>
+    </panel>
+
+
+
+    <panel id="turnEventWidget" template="TurnEventWidget" input="false"  right="parent:right-5" bottom="parent:bottom-60" />
+    <panel id="gameEventHistoryButton" template="IconButton" tooltip="@UI_TOOLTIP_EVENT_HISTORY" left="turnEventWidget:left" bottom="parent:bottom-5">
+      <var id="icon" value="HistoryIcon" />
+    </panel>
+    
+    <panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="390" left="parent:left-150" >
+      <var id="BG_color" value="0,0,20,140"></var>
+    </panel>
+
+    <panel id="gameEndTurnButton" template="EndTurnButton" bottom="parent:bottom-10" width="160" left="parent:left-30">
+      <var id="label" value="@UI_STARMAP_END_TURN"></var>
+    </panel>
+    <label id="turn_count" left="gameEndTurnButton:right" bottom="gameEndTurnButton:bottom" font="StandardHeaderBold" text="TURN 9999" width="200" color="12,145,189" draw_layer="1"></label>
+    <panel id="viewModeDropdown" template="starmapViewModeDropdown" left="parent:left+245" top="parent:bottom-40"/>
+
+
+    <panel id="eventTicker" template="boxpanel_scale" left="312" right="parent:right-230" bottom="parent:bottom-6" top="parent:bottom-45">
+      <var id="box_bgcolor" value="20,50,80,80"/>
+      <var id="box_olcolor" value="50,100,200,180"/>
+      <panel id="event_list" template="v3ListBox" orientation="horizontal" item_template="tickerEvent_Item" vscroll_enabled="false" hscroll_enabled="false" h_autoscrollspeed="0.077" clickdragscroll="true" left="0" right="parent:right-4" height="parent:height">
+      </panel>
+    </panel>
+    
+  </fade_panel>
+  
+  <fade_panel id="topLeftWidget" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
+    <panel template="NotchPanel" width="600" top="-77">
+      <var id="BG_color" value="13,64,76,200"></var>
+    </panel>
+
+    <panel id="gameEmpireBar" template="EmpireHeader">
+    </panel>
+
+    <button2 id="researchCubeButton" tooltip="@UI_TOOLTIP_RESEARCHCUBE" left="500" top="4" width="80" height="80">
+      <object_host id="idle" left="parent:left+5" top="parent:top+5" right="parent:right-5" bottom="parent:bottom-5" draw_layer="1" background="false" input="false"/>
+      <object_host id="mouse_over" left="parent:left" top="parent:top" right="parent:right" bottom="parent:bottom" draw_layer="1" background="false" input="false"/>
+      <object_host id="pressed" left="parent:left+2" top="parent:top+2" right="parent:right-2" bottom="parent:bottom-2" draw_layer="1" background="false" input="false"/>
+    </button2>
+
+
+    <panel id="gameGateInfo" template="boxpanel_scale" left="602" top="44" height="32" width="106" hidden="false" input="false">
+      <var id="box_bgcolor" value="25,60,80"></var>
+      <var id="box_olcolor" value="120,200,240,120"></var>
+      <image sprite="Hiver_Gate_Icon" left="6" top="1" width="30" height="30" tooltip="@UI_TOOLTIP_HIVER_GATE_NETWORK"  color="200,230,250"/>
+      <label id="gateUsedPower" text="999" left="42" right="66" top ="parent:top" bottom="parent:bottom" justify="right,vcenter" font="Standard_NO" color="190,220,240" clipping="false"></label>
+      <label id="gateTotalPower" text="999" left="74" right="parent:right" top ="parent:top" bottom="parent:bottom" justify="left,vcenter" font="Standard_NO"  color="190,220,240" clipping="false"></label>
+      <image sprite="SolidWhite" left="68" width="2" vcenter="parent:vcenter" height="parent:height-18"  color="190,220,240"/>
+    </panel>
+
+    <panel id="gameNGPInfo" template="boxpanel_scale" left="602" top="10" height="32" width="106" hidden="false" input="false">
+      <var id="box_bgcolor" value="25,60,80"></var>
+      <var id="box_olcolor" value="120,200,240,120"></var>
+      <image sprite="Loa_Gate_Icon" left="6" top="4" width="27" height="25" tooltip="@UI_TOOLTIP_NGP_GATE_NETWORK"  color="200,230,250"/>
+      <label id="gateCapacity" text="999" left="42" right="parent:right-5" top ="parent:top" bottom="parent:bottom" justify="left,vcenter" font="Standard_NO" color="190,220,240" clipping="false"></label>
+    </panel>
+
+    <row id="ScreenNavButtons" left="165" top="parent:top+85" item_spacing="5">
+      <panel id="gameResearchButton" template="IconButton" tooltip="@UI_TOOLTIP_RESEARCH" enable_rightclicks="true">
+        <var id="icon" value="ResearchIcon" />
+      </panel>
+      <panel id="gameDesignButton" template="IconButton" tooltip="@UI_TOOLTIP_DESIGN">
+        <var id="icon" value="DesignIcon" />
+      </panel>
+      <panel id="gameDiplomacyButton" template="IconButton" tooltip="@UI_TOOLTIP_DIPLOMACY">
+        <var id="icon" value="DiplomacyManager" />
+      </panel>
+      <panel id="gameStationManagerButton" template="IconButton" tooltip="@UI_TOOLTIP_STATION_MANAGER">
+        <var id="icon" value="StationManager"></var>
+        <label id="numStationsReady" font="Standard_NO" color="255,120,30" left="parent:right-18" right="parent:right" top="parent:bottom-18" justify="right" text=""></label>
+      </panel>
+      <panel id="gamePlanetSummaryButton" template="IconButton" tooltip="@UI_TOOLTIP_PLANET_SUMMARY">
+        <var id="icon" value="Planet_Summary"></var>
+      </panel>
+      <panel id="gamePopulationManagerButton" template="IconButton" tooltip="@UI_TOOLTIP_POPULATION_MANAGER">
+        <var id="icon" value="PopManager" />
+      </panel>
+      <panel id="gameFleetSummaryButton" template="IconButton" tooltip="@UI_TOOLTIP_FLEET_SUMMARY">
+        <var id="icon" value="Fleet_Summary"></var>
+      </panel>
+      <panel id="gameComparativeAnalysysButton" template="IconButton" tooltip="@UI_TOOLTIP_COMPARATIVE_ANALYSIS">
+        <var id="icon" value="CompAnylsis" />
+      </panel>
+      <panel width="15" height="2"/>
+
+      <panel id="gameProvinceModeButton" template="IconToggle" tooltip="@UI_TOOLTIP_TOGGLE_PROVINCE">
+        <var id="icon" value="ProvinceMode" />
+      </panel>
+      <panel id="gameSotspediaButton" template="IconButton" tooltip="@UI_TOOLTIP_ENCYCLOPEDIA">
+        <var id="icon" value="SotspediaIcon" />
+      </panel>
+
+<!--  Removed, I don't think we are using this anymore - WG Feb.3rd 2012
+      <panel id="debugTestCombatButton" template="StandardButton">
+        <var id="label" value="TEST COMBAT" />
+      </panel>-->
+    </row>
+
+    <panel id="playerDropdown" template="playersDropdown" left="parent:right-310" top="parent:top"/>
+  </fade_panel>
+  
+  <panel id="fleetRightClickMenu" hidden="true" width="220">
+    <panel template="boxpanel_scale" shape="parent" input="false"></panel>
+    <panel id="lstFleetRightClickMenu" item_template="menubutton" template="v3ListBox" width="parent:width-5" top="3" clipping="false" />
+  </panel>
+  
+  <fade_panel id="tradePopup" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
+
+    <panel template="boxpanel_scale" left="parent:hcenter-400"  bottom="parent: vcenter-5" width="300" top="parent: vcenter-205" id="freighterList_Box">
+      <panel id="freighterList" template="v4ListBox" item_template="designListItem" top="4" left="4" right="parent:right-4" bottom="parent:bottom-34"/>
+      <panel id="Build_Freighter" template="menubutton" bottom="parent:bottom-4" height="25" left="4" right="parent:right-4">
+        <var id="menuLabel" value="Build Freighter"/>
+      </panel>
+    </panel>
+    <panel template="boxpanel_scale" left="parent:hcenter-400" top="parent:vcenter+5" width="300" height="tradePlanetList:height-10">
+
+      <panel id="tradePlanetList" template="v3ListBox" selection_template="" item_template="TradePlanetItem" left="parent:left-10" right="parent:right" top="parent:top+5" bottom="parent:bottom" dynamic_size="true">
+      </panel>
+
+    </panel>
+  </fade_panel>
+  
+  <anim_image id="TurnUpdate" loop="1" shape="parent" input="false" draw_layer="200" flash_once="true">
+    <add_frame sprite="TU_1" frame_count="3" color="50,80,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_2" frame_count="3" color="50,80,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_3" frame_count="3" color="50,80,255,255" input="false" ></add_frame>
+    <add_frame sprite="TU_4" frame_count="3" color="50,80,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_5" frame_count="3" color="50,80,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_6" frame_count="3" color="50,80,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_7" frame_count="3" color="50,80,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_8" frame_count="30" color="50,80,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_8" frame_count="100" color="255,255,255,0" input="false"></add_frame>
+  </anim_image>
+  
+  <anim_image id="TurnUpdate2" loop="1" width="parent:width"  height="100" vcenter="parent:vcenter" input="false" draw_layer="200" flash_once="true" >
+    <add_frame sprite="TU_1" frame_count="1" color="255,255,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_2" frame_count="1" color="255,255,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_3" frame_count="1" color="255,255,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_4" frame_count="1" color="255,255,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_5" frame_count="1" color="255,255,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_6" frame_count="1" color="255,255,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_7" frame_count="1" color="255,255,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_8" frame_count="30" color="255,255,255,255" input="false"></add_frame>
+    <add_frame sprite="TU_8" frame_count="100" color="255,255,255,0" input="false"></add_frame>
+  </anim_image>
+  
+  <fade_panel id="TurnUpdateText" shape="parent" fade_time="0.08" color="255,255,255,255"  fade_color="255,255,255,0" hidden="true" input="false">
+    <label id="UpdateLabel" text="PROCESSING..." font="StandardLargeTitle" left="parent:left" right="parent:right" justify="hcenter" vcenter="parent:vcenter"/>
+  </fade_panel>
+
+  <fade_panel id="StarMapTutorial" width="1024" height="768" hcenter="parent:hcenter" vcenter="parent:vcenter" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
+    <image shape="parent" sprite="Tut_StarMapTutorial"></image>
+    <button2 id="starMapTutImage" shape="parent"></button2>
+  </fade_panel>
+
+  <fade_panel id="TradeTutorial" width="1024" height="768" hcenter="parent:hcenter" vcenter="parent:vcenter" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
+    <image shape="parent" sprite="Tut_TradeTutorial"></image>
+    <button2 id="starMapTutImage" shape="parent"></button2>
+  </fade_panel>
+
+
+  <panel id="btnChat" template="IconButton" tooltip="@UI_OPENCHAT" left="280" top="parent:bottom-40">
+    <var id="icon" value="" />
+  </panel>
+  <image sprite="chat_icon" left="285" top="parent:bottom-34" height="20" input="false"/>
+
+
+
+</panel>
+</gui>
