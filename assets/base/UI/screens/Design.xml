@@ -1,0 +1,349 @@
+<gui>
+  <panel id="Design" shape="parent" input="false">
+
+    <!--Combat UI Panel-->
+    <panel id="pnlDesignWeaponTest" shape="parent" input="false" hidden="true">
+      <panel id="gameScreenFrame" template="ScreenFrame_Widget" shape="parent"  input="false">
+        <var id="screen_title" value="@UI_DESIGNWEAPONTEST_SHIP_DESIGN_WEAPON_TEST"></var>
+      </panel>
+
+
+      <panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="560" left="parent:left-150" >
+        <var id="BG_color" value="0,0,20,140"></var>
+      </panel>
+        <panel id="missileTest_1" template="ST_MiddleButton" bottom="parent:bottom-10" width="150" left="parent:left-20">
+        <var id="label" value="@UI_DESIGN_TEST_FIRE_5_MISSILES"></var>
+      </panel>
+      <panel id="missileTest_2" template="ST_MiddleButton" bottom="parent:bottom-10" width="150" left="parent:left+120">
+        <var id="label" value="@UI_DESIGN_TEST_FIRE_10_MISSILES"></var>
+      </panel>
+      <panel id="missileTest_3" template="ST_MiddleButton" bottom="parent:bottom-10" width="150" left="parent:left+260">
+        <var id="label" value="@UI_DESIGN_TEST_FIRE_20_MISSILES"></var>
+      </panel>
+
+      <panel id="pnlWeaponsTest" template="WeaponPanel" left="parent:left" right="parent:right" top="parent:top+50" bottom="parent:bottom-50" input="false" clipping="false"/>
+
+      <column id="debugStuff" width="350" right="parent:right" top="parent:top + 50" hidden="true">
+        <label text="@UI_DESIGNWEAPONTEST_EMPIRE_COLOR"></label>
+        <icon_list id="debugEmpireColors" selection_sprite="colorboxselector" height="sprite:colorboxselector:height"/>
+
+        <panel height="10"></panel>
+        <label text="@UI_DESIGNWEAPONTEST_SHIP_COLOR"></label>
+        <panel id="debugShipColor" template="ColorPickerHSV" width="300"/>
+
+        <panel height="15"></panel>
+
+        <column width="200">
+          <panel id="debugAnimTracks" template="StandardDDL"></panel>
+          <panel id="debugAnimEdit" template="EditConstructionQue_Item" width="parent:width" height="26"></panel>
+          <panel height="5"></panel>
+          <panel id="debugAnimMode" template="StandardDDL"></panel>
+          <panel id="debugPlayAnim" template="StandardButton">
+            <var id="label" value="PLAY"></var>
+          </panel>
+          <panel id="debugStopAnim" template="StandardButton">
+            <var id="label" value="STOP"></var>
+          </panel>
+        </column>
+      </column>
+
+    </panel>
+
+    <panel id="pnlMainDesign" shape="parent">
+      <image sprite="SolidWhite" color="0,0,0" shape="parent" input="false"></image>
+      
+
+      <panel id="gameTutorialButton" template="IconButton" tooltip="@UI_TOOLTIP_TUTORIAL" left="parent:right-162" top="parent:bottom-40">
+        <var id="icon" value="QuestionMark" />
+      </panel>
+
+      <object_host id="designShip" bottom="parent:bottom-60" top="120" left="DesignList:right+10"  right="parent:right-10"></object_host>
+
+      <panel id="ShipPerformance"  template="ShipPerformance" left="parent:left+10"  width="240" bottom="parent:bottom-50" >
+      </panel>
+
+      <panel template="ShipCost" id="ShipCost" right="DesignList:right" bottom="ShipPerformance:top-5" left="parent:left+10" height="155" >
+      </panel>
+      <panel template="ShipProductionCost" id="ShipProductionCost" right="DesignList:right" bottom="ShipPerformance:top-5" left="parent:left+10" height="155" >
+      </panel>
+
+      <panel template="ShipAttributes" height="120" left="parent:left+10" right="ShipCost:right-10" bottom="ShipCost:top-10" ></panel>
+
+      <panel id="DesignList" template="Chipped_Corner_GlossPanel" left="10" width="250" top="53" bottom="parent:bottom-485">
+        <var id="BG_color" value="18,27,43"></var>
+        <var id="R_color" value="0,0,0,0"></var>
+        <var id="H_color" value="200,200,255,100"></var>
+        <label id="title" text="@UI_DESIGN_SHIP_DESIGNS" font="StandardMediumTitleBold" left="20" right="parent:right" justify="hcenter" top="1"></label>
+
+        <panel id="gameClassList" template="ShipDesign_DDL" top="title:bottom + 2" hcenter="content:hcenter" ></panel>
+
+
+        <panel id="gameCommitButton" tooltip="@UI_TOOLTIP_SAVEDESIGN" template="ST_MiddleButton" bottom="parent:bottom-5" width="200" hcenter="parent:hcenter">
+          <var id="label" value="@UI_DESIGN_SUBMIT_DESIGN"></var>
+        </panel>
+
+        <panel id="StandardListBox" template="boxpanel_scale" left="10" top="gameClassList:bottom+5" right="parent:right-10" bottom="gameCommitButton:top-5" clipping="false">
+          <var id="box_bgcolor" value="5,5,5"></var>
+          <var id="box_olcolor" value="50,50,50,190"></var>
+          <panel template="v3ListBox" id="gameDesignList" item_template="designListItem" selection_template="" shape="parent" clipping="false"></panel>
+        </panel>
+        
+        <!--trash can
+        <panel id="designRemove" template="TrashCan" bottom="parent:bottom-42" right="parent:right-1"></panel>-->
+
+      </panel>
+
+      <!--<panel id="gameWeaponSelector" template="WeaponSelector" hidden="true"/>-->
+
+      <!-- Selector placement-->
+      <panel right="parent:right-10" bottom="parent:bottom-60" width="350" height="210" input="false">
+
+        <!--Weapon Design Selector-->
+        <panel id="gameDesignSelector" template="StandardAnimatedBorder" shape="parent" hidden="true">
+          <panel id="gameWeaponDesignList" shape="content" template="StandardListBox" item_template="DesignList_Item"/>
+        </panel>
+
+        <!--Module Selector-->
+        <!--<panel id="gameModuleSelector" template="StandardAnimatedBorder" shape="parent" hidden="true">
+          <panel id="gameModuleList" shape="content" template="StandardListBox"/>
+        </panel>-->
+
+      </panel>
+    
+      <var id="master_BG_color" value="35,101,149,60"></var>
+      <var id="master_H_color" value="155,255,255,125"></var>
+
+      <panel id="BankFilterHeader" left="200" bottom="parent:bottom-10" width="75" height="20">
+        <label id="bankFilterHeaderLabel" text="@UI_GENERAL_FILTERS" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+        <panel id="expandFilters" checked="true" top="5" left="bankFilterHeaderLabel:right+5" template="expand_button" width="10" height="10"/>
+      </panel>
+      <panel id="BankFilter" left="DesignList:right+20" bottom="parent:bottom-10" width="600" height="20" hidden="false" input="false">
+        <row item_spacing="5">
+          <row item_spacing="5">
+            <panel id="filterAll" template="SML_togglebutton"/>
+            <label text="@UI_GENERAL_ALL" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+          </row>
+          <row item_spacing="5">
+            <panel id="filterLight" template="SML_togglebutton"/>
+            <label text="@UI_GENERAL_LIGHT" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+          </row>
+          <row item_spacing="5">
+            <panel id="filterMedium" template="SML_togglebutton"/>
+            <label text="@UI_GENERAL_MEDIUM" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+          </row>
+          <row item_spacing="5">
+            <panel id="filterHeavy" template="SML_togglebutton"/>
+            <label text="@UI_GENERAL_HEAVY" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+          </row>
+          <row item_spacing="5">
+            <panel id="filterVeryHeavy" template="SML_togglebutton"/>
+            <label text="@UI_GENERAL_VERY HEAVY" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+          </row>
+          <row item_spacing="5">
+            <panel id="filterSuperHeavy" template="SML_togglebutton"/>
+            <label text="@UI_GENERAL_SUPER_HEAVY" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+          </row>
+          <row item_spacing="5">
+            <panel id="filterModules" template="SML_togglebutton"/>
+            <label text="@UI_GENERAL_MODULES" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+          </row>
+        </row>
+      </panel>
+
+      <row input="false" top="60" left="260" right="parent:right" clipping="false" item_spacing="even">
+
+        <panel width="200" input="false" clipping="false">
+          <panel id="gameCommandList" template="ShipDesign_DDL" width="200" ></panel>
+          <panel id="CommandDesign" width="200" top="30" template="DesignScreenSectionItem"></panel>
+        </panel>
+        <panel width="200" input="false" clipping="false">
+          <panel id="gameMissionList" template="ShipDesign_DDL" width="200"></panel>
+          <panel id="MissionDesign" width="200" top="30" template="DesignScreenSectionItem"></panel>
+        </panel>
+        <panel width="200" input="false" clipping="false">
+          <panel id="gameEngineList" template="ShipDesign_DDL" width="200" ></panel>
+          <panel id="EngineDesign" width="200"  top="30" template="DesignScreenSectionItem"></panel>
+        </panel>
+      </row>
+      <panel id="pnlWeapons" bottom="BankFilter:top-20" left="BankFilter:left" width="215" height="300" input="false" hidden="false" debug="false" clipping="false"/>
+
+      <panel id="gameScreenFrame" template="ScreenFrame_Widget" shape="parent"  input="false">
+        <var id="screen_title" value="@UI_DESIGN_SHIP_DESIGN"/>
+      </panel>
+
+      <panel id="gameDebugControls" right="parent:right" bottom="weapon_panel:top-10"
+             height="contents:native_height" width="contents:native_width"
+             input="false" hidden="true">
+
+        <image shape="parent" sprite="SolidWhite" color="0,0,0" input="false"></image>
+        <row id="contents" shape="parent">
+          <column width="150">
+            <!--Dev Factions-->
+            <panel id="FactionsArea" template="StandardAnimatedBorder" height="this:top_margin + 22 + this:bottom_margin">
+              <var id="border_color" value="var:DesignBlue"></var>
+              <var id="title_text" value="FACTIONS"></var>
+
+              <panel id="debugFactionsList" template="StandardDDL" shape="content"></panel>
+            </panel>
+
+            <panel id="debugAutoAssignModules" template="StandardToggle">
+              <var id="label" value="AUTO MODULES"></var>
+            </panel>
+
+            <panel height="10"></panel>
+
+            <panel id="combatAddCurrentDesign"       template="StandardButton">
+              <var id="label" value="ADD  DESIGN"></var>
+            </panel>
+            <panel id="combatAddCurrentDesignX10"    template="StandardButton">
+              <var id="label" value="ADD  DESIGN  x10"></var>
+            </panel>
+            <panel id="combatAddCurrentDesignAsAI"   template="StandardButton">
+              <var id="label" value="ADD  DESIGN  as  AI"></var>
+            </panel>
+
+            <panel height="10"></panel>
+
+            <panel id="combatStartRandom"      template="StandardButton">
+              <var id="label" value="RANDOM  SYSTEM"></var>
+            </panel>
+            <panel id="combatStart"            template="StandardButton">
+              <var id="label" value="DEEP  SPACE"></var>
+            </panel>
+            <!--
+          <panel id="combatStartNearStar"    template="StandardButton">
+            <var id="label" value="COMMON  STAR"></var>
+          </panel>
+          <panel id="combatStartNearBigStar" template="StandardButton">
+            <var id="label" value="SUPER  GIANT"></var>
+          </panel>
+          <panel id="combatStartNearEarth"   template="StandardButton">
+            <var id="label" value="EARTH"></var>
+          </panel>
+          <panel id="combatStartNearSaturn"  template="StandardButton">
+            <var id="label" value="SATURN"></var>
+          </panel>
+          -->
+            <panel id="combatNuPlanets"  template="StandardButton">
+              <var id="label" value="NU PLANETS"></var>
+            </panel>
+            <panel id="combatStartScratch"     template="StandardButton">
+              <var id="label" value="RELOAD  COMBAT"></var>
+            </panel>
+          </column>
+        </row>
+      </panel>
+
+      <panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="330" left="parent:left-150" >
+        <var id="BG_color" value="0,0,20,140"></var>
+
+      </panel>
+      <panel id="weaponTest" template="ST_MiddleButton" bottom="parent:bottom-10" width="200" left="parent:left-35">
+        <var id="label" value="@UI_DESIGN_WEAPON_TEST"></var>
+      </panel>
+
+      <panel id="submit_dialog" template="Chipped_Corner_Panel" hidden="true" width="320" height="90" hcenter="parent:hcenter" vcenter="parent:vcenter">
+
+        <var id="BG_color" value="50,60,65,220"></var>
+        <label id="submit_dialog_title" text="@UI_DESIGN_ENTER_DESIGN_NAME" font="StandardHeaderBold" hcenter="parent:hcenter" justify="center"></label>
+
+        <row id="buttons" center_items="true" hcenter="content:hcenter" bottom="content:bottom - 5">
+          <panel id="submit_dialog_ok" template="ST_MiddleButton" bottom="content:bottom" hcenter="content:hcenter">
+            <var id="label" value="@UI_GENERAL_OK"></var>
+          </panel>
+          <panel id="submit_dialog_cancel" template="ST_MiddleButton" bottom="content:bottom" hcenter="content:hcenter">
+            <var id="label" value="@UI_GENERAL_CANCEL"></var>
+          </panel>
+        </row>
+
+        <anim_image id="edit_bg" left="parent:left+5" right="parent:right-5" top="25" height="30" input="false">
+          <add_frame frame_count="30" sprite="SolidWhite" shape="parent" color="0,0,0"></add_frame>
+          <add_frame frame_count="60" sprite="SolidWhite" shape="parent" color="30,30,30"></add_frame>
+          <add_frame frame_count="30" sprite="SolidWhite" shape="parent" color="0,0,0"></add_frame>
+        </anim_image>
+
+        <edit_box id="edit_design_name" left="edit_bg:left+5" right="edit_bg:right-5" vcenter="edit_bg:vcenter" height="22"></edit_box>
+
+        <label id="event_text" left="parent:left+5" right="parent:right-5" top="30"></label>
+        <panel template="Chipped_Corner_GlossReflection" shape="parent">
+          <var id="BG_color" value="0,0,0,0"></var>
+        </panel>
+      </panel>
+
+      <fade_panel id="DesignScreenTutorial" width="1024" height="768" hcenter="parent:hcenter" vcenter="parent:vcenter" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
+        <image shape="parent" sprite="Tut_DesignScreenTutorial"></image>
+        <button2 id="designScreenTutImage" shape="parent"></button2>
+      </fade_panel>
+
+      
+      <label id="designNameTag" font="StandardHeaderBold" left="parent:left+240" right="parent:right" justify="hcenter" top="parent:bottom-90" text="Design Name"/>
+      <!--<label id="attributeNameTag" color="120,170,200" font="Standard_NO" left="parent:left+240" right="parent:right" justify="hcenter" top="parent:bottom-67"  text="Attribute Ability" hidden="true"/>-->
+      <panel id="attributeNameTagPanel" tooltip="Test Test Test" left="parent:left+440" right="parent:right - 200" top="parent:bottom-67" height="20" debug ="false" hidden="true">
+        <label id="attributeNameTag" color="120,170,200" font="Standard_NO" justify="hcenter" width="parent:width" text="Attribute Ability"/>
+      </panel>
+
+
+
+      <panel id="RetrofitCostPanel" template="boxpanel_scale" left="parent:right-214" top="parent:bottom-150" bottom="parent:bottom-67" right="parent:right - 10" hidden="true">
+        <var id="box_bgcolor" value="25,40,50,200"></var>
+        <var id="box_olcolor" value="220,150,20"></var>
+        <label color="120,170,200" font="StandardHeaderBold" justify="hcenter" width="parent:width" text="@UI_RETROFIT_COST_TITLE"/>
+        <label id="game_designretrofitcost" color="220,170,30" font="Standard_NO" top ="parent:top + 30" justify="hcenter" width="parent:width" text="1000000"/>
+      </panel>
+      <panel id="gameRetrofitButton" tooltip="@UI_RETROFIT_BUTTON_TOOLTIP" template="menubutton" bottom="parent:bottom-69" height="20" right="parent:right - 12" width="200" hidden="true">
+        <var id="menuLabel" value="@UI_RETROFIT_BUTTON"></var>
+      </panel>
+
+
+
+
+      <anim_image id="DesignUpdate1" loop="1" left="parent:left+240"  right="parent:right" height="50" vcenter="parent:bottom-70" input="false" draw_layer="200" flash_once="true" >
+        <add_frame sprite="TU_1" frame_count="5"   color="200,255,255,255" input="false"></add_frame>
+        <add_frame sprite="TU_2" frame_count="1"   color="200,255,255,255" input="false"></add_frame>
+        <add_frame sprite="TU_3" frame_count="1"   color="200,255,255,255" input="false"></add_frame>
+        <add_frame sprite="TU_4" frame_count="1"   color="200,255,255,255" input="false"></add_frame>
+        <add_frame sprite="TU_5" frame_count="1"   color="200,255,255,255" input="false"></add_frame>
+        <add_frame sprite="TU_6" frame_count="1"   color="200,255,255,255" input="false"></add_frame>
+        <add_frame sprite="TU_7" frame_count="1"   color="200,255,255,255" input="false"></add_frame>
+        <add_frame sprite="TU_8" frame_count="30"  color="200,255,255,255" input="false"></add_frame>
+        <add_frame sprite="TU_8" frame_count="100" color="200,255,255,0" input="false"></add_frame>
+      </anim_image>
+      <anim_image id="DesignUpdate2" loop="1"  left="parent:left+240"  right="parent:right"   height="50" vcenter="parent:bottom-70" input="false" draw_layer="200" flash_once="true" >
+        <add_frame sprite="TU_1" frame_count="1"   color="200,255,255,255"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_2" frame_count="1"   color="200,255,255,255"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_3" frame_count="1"   color="200,255,255,255"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_4" frame_count="1"   color="200,255,255,255"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_5" frame_count="1"   color="200,255,255,255"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_6" frame_count="1"   color="200,255,255,255"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_7" frame_count="1"   color="200,255,255,255"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_8" frame_count="30"  color="200,255,255,255" flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_8" frame_count="100" color="200,255,255,0"  flipx="true" input="false"></add_frame>
+      </anim_image>
+      <anim_image id="DesignUpdate3" loop="1" left="parent:left+240"  right="parent:right" height="40" vcenter="parent:bottom-70" input="false" draw_layer="200" flash_once="true" >
+        <add_frame sprite="TU_1" frame_count="5"   color="100,150,255,855" input="false"></add_frame>
+        <add_frame sprite="TU_2" frame_count="1"   color="100,150,255,855" input="false"></add_frame>
+        <add_frame sprite="TU_3" frame_count="1"   color="100,150,255,855" input="false"></add_frame>
+        <add_frame sprite="TU_4" frame_count="1"   color="100,150,255,855" input="false"></add_frame>
+        <add_frame sprite="TU_5" frame_count="1"   color="100,150,255,855" input="false"></add_frame>
+        <add_frame sprite="TU_6" frame_count="1"   color="100,150,255,855" input="false"></add_frame>
+        <add_frame sprite="TU_7" frame_count="1"   color="100,150,255,855" input="false"></add_frame>
+        <add_frame sprite="TU_8" frame_count="30"  color="100,150,255,855" input="false"></add_frame>
+        <add_frame sprite="TU_8" frame_count="100" color="100,150,255,0" input="false"></add_frame>
+      </anim_image>
+      <anim_image id="DesignUpdate4" loop="1"  left="parent:left+240"  right="parent:right"   height="40" vcenter="parent:bottom-70" input="false" draw_layer="200" flash_once="true" >
+        <add_frame sprite="TU_1" frame_count="1"   color="100,150,255,855"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_2" frame_count="1"   color="100,150,255,855"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_3" frame_count="1"   color="100,150,255,855"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_4" frame_count="1"   color="100,150,255,855"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_5" frame_count="1"   color="100,150,255,855"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_6" frame_count="1"   color="100,150,255,855"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_7" frame_count="1"   color="100,150,255,855"  flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_8" frame_count="30"  color="100,150,255,855" flipx="true" input="false"></add_frame>
+        <add_frame sprite="TU_8" frame_count="100" color="100,150,255,0"  flipx="true" input="false"></add_frame>
+      </anim_image>
+        
+    </panel>
+
+  <panel id="gameWeaponsPanel2" template="WeaponPanel" input="false" clipping="false"/>
+  </panel>
+</gui>
