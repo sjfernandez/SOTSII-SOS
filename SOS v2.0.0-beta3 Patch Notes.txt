@@ -1,0 +1,94 @@
+Save Our SOTS2 v2.0.0-beta3
+===========================
+
+Community patch for Sword of the Stars II. Builds on WILLDIEH's original SOS,
+Rossinna's updates, and zerk-js's v2.0.0-beta0.
+
+Changes since v2.0.0-beta2. This one is mostly about how the game looks.
+
+
+Install
+-------
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of the
+   Stars II install folder.
+2. Extract this archive into the Sword of the Stars II folder (the one that has
+   bin and assets in it) and overwrite when asked.
+3. Optional: run the 4 GB patch. See below.
+
+Saves from the earlier betas load fine and pick up the new colors. The save
+format hasn't changed.
+
+
+New look
+--------
+
+Slate interface
+  The bright teal and blue frames are now a dark, flat slate: panels, the bars
+  across the top and bottom, pop-up windows, buttons, tabs and scroll bars.
+  Text and icons are easier to read against it.
+
+Empire colors
+  The 10 empire colors are softer, and the old dark blue is now light enough to
+  read on a black map.
+
+Star map
+  - Suns, nebulae and background stars are toned down, so your systems and
+    fleets stand out.
+  - The selection ring is dimmer, and stays sharp when you zoom out. It used to
+    swap to a blurry version.
+  - The budget pie matches the slider next to it: purple for research, green
+    for savings.
+
+
+4 GB patch
+----------
+
+The game is 32-bit, so Windows caps it at 2 GB of memory. Long games can run
+into that. The "SOS 4GB Patch" folder has a small script that raises the cap to
+4 GB on 64-bit Windows.
+
+Close the game and double-click "SOS 4GB Patch.bat". It backs up your mars.exe
+first, and "SOS 4GB Patch - Undo.bat" puts it back. The README in that folder
+has the details.
+
+
+Fixes
+-----
+
+- Population Manager showed "JILIBRIUM_COLON" where it should say
+  "Equilibrium:".
+- Fleet Summary listed "Endurance:" twice. The second one was the fleet's
+  speed, and now says "Speed:".
+
+
+Testing
+-------
+
+Checked in game on an existing save: the star map, research, ship design,
+diplomacy and the manager windows. No errors in the log.
+
+No battle has been played with the new look yet. Combat shares some of the
+recolored buttons and frames, so tell me if anything there is hard to read.
+
+
+Known issues
+------------
+
+- A few bright spots are left: the slider and green glow on the research
+  screen, the empire screen's colored sections, and some blue text in ship
+  design.
+- Independent races are still off (EE_INDEPENDENT is 0 in
+  assets\base\commonassets.xml) because of a random crash from Rossinna's era.
+  The cause is still unknown.
+- Morrigi colony traps may still desync multiplayer games.
+- Still a beta. Keep a backup of any save you care about.
+
+Found a crash? Open an issue on GitHub and attach your log from
+"[USER]\AppData\Local\Sword of the Stars II\log\" plus the save file.
+
+
+Thanks
+------
+
+WILLDIEH for SOS, Rossinna for keeping it alive, and zerk-js for beta0.
