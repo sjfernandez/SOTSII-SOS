@@ -187,7 +187,7 @@
         <label id="admiralManagerHeader" text="@UI_DIPLOMACY_INDEPENDENT_FACTIONS" font="StandardHeaderBold" hcenter="parent:hcenter" top="parent:top+1"/>
         <panel template="boxpanel_scale" left="parent:left+10" right="parent:right-10" top="parent:top+30" bottom="parent:bottom-7">
           <var id="box_bgcolor" value="0,0,0"/>
-          <var id="box_olcolor" value="10,100,150"/>
+          <var id="box_olcolor" value="84,100,126"/>
           <panel id="factionList" template="v3ListBox" left="parent:left+4" right="parent:right-4" top="parent:top+4" bottom="parent:bottom-4" item_template="Independent_Faction_Item"/>
 
         </panel>
@@ -196,7 +196,7 @@
       <panel id="pnlIndyPlayerSummary" left="parent:width:20%+155" right="parent:right" vcenter="parent:vcenter" height="320">
         <panel template="boxpanel_scale" vcenter="parent:vcenter" hcenter="parent:hcenter" height="320" width="660">
           <var id="box_bgcolor" value="0,0,0"/>
-          <var id="box_olcolor" value="10,100,150"/>
+          <var id="box_olcolor" value="84,100,126"/>
         </panel>
         <label id="lblPlayerName" left="10" width="parent:width" top="5" font="StandardHeaderBold" />
         <row hcenter="parent:hcenter" height="320" width="660" top="10" >

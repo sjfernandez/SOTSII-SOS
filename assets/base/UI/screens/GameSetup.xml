@@ -82,14 +82,14 @@
       <panel id="on_idle" clipping="false" input="false">
         <var id="Left_Tab" value="0"></var>
         <var id="Right_Tab" value="20"></var>
-        <var id="BG_color" value="56,130,165,189"></var>
-        <var id="P_BG_color" value="56,130,165,230"></var>
-        <var id="OL_color" value="156,178,265,189"></var>
-        <var id="MO_OL_color" value="156,200,265,230"></var>
-        <var id="REF_color" value="50,255,255,125"></var>
-        <var id="MO_REF_color" value="50,255,255,180"></var>
-        <var id="P_REF_color" value="50,255,255,200"></var>
-        <var id="G_color" value="60,180,200,255"></var>
+        <var id="BG_color" value="44,56,74,215"></var>
+        <var id="P_BG_color" value="66,84,110,235"></var>
+        <var id="OL_color" value="130,150,180,140"></var>
+        <var id="MO_OL_color" value="165,185,215,220"></var>
+        <var id="REF_color" value="150,170,200,50"></var>
+        <var id="MO_REF_color" value="170,190,220,90"></var>
+        <var id="P_REF_color" value="190,210,240,120"></var>
+        <var id="G_color" value="70,90,120,90"></var>
         <var id="blank" value="0,0,0,0"></var>
         <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color" right="parent:right" flipx="true" top="parent:top" input="false"></image>
         <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" right="parent:left" flipx="true" top="parent:top" input="false"></image>
@@ -120,14 +120,14 @@
       <panel id="on_idle" clipping="false" shape="parent" input="false">
         <var id="Left_Tab" value="0"></var>
         <var id="Right_Tab" value="20"></var>
-        <var id="BG_color" value="56,130,165,189"></var>
-        <var id="P_BG_color" value="56,130,165,230"></var>
-        <var id="OL_color" value="156,178,265,189"></var>
-        <var id="MO_OL_color" value="156,200,265,230"></var>
-        <var id="REF_color" value="50,255,255,125"></var>
-        <var id="MO_REF_color" value="50,255,255,180"></var>
-        <var id="P_REF_color" value="50,255,255,200"></var>
-        <var id="G_color" value="60,180,200,255"></var>
+        <var id="BG_color" value="44,56,74,215"></var>
+        <var id="P_BG_color" value="66,84,110,235"></var>
+        <var id="OL_color" value="130,150,180,140"></var>
+        <var id="MO_OL_color" value="165,185,215,220"></var>
+        <var id="REF_color" value="150,170,200,50"></var>
+        <var id="MO_REF_color" value="170,190,220,90"></var>
+        <var id="P_REF_color" value="190,210,240,120"></var>
+        <var id="G_color" value="70,90,120,90"></var>
         <var id="blank" value="0,0,0,0"></var>
         <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color" left="parent:left" top="parent:top" input="false"></image>
         <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" left="parent:right" top="parent:top" input="false"></image>
@@ -159,10 +159,10 @@
       <panel   width="180" height="240"  clipping="false" input="false">
 
         <panel shape="parent" input="false" children_input="false" clipping="false">
-          <var id="BG_color" value="56,130,165,189"></var>
-          <var id="OL_color" value="156,178,265,189"></var>
-          <var id="REF_color" value="50,255,255,125"></var>
-          <var id="G_color" value="60,180,200,255"></var>
+          <var id="BG_color" value="44,56,74,215"></var>
+          <var id="OL_color" value="130,150,180,140"></var>
+          <var id="REF_color" value="150,170,200,50"></var>
+          <var id="G_color" value="70,90,120,90"></var>
           <var id="Left_Tab" value="50"></var>
           <var id="Right_Tab" value="20"></var>
           <var id="BRC_Offset" value="-38"></var>
@@ -200,10 +200,10 @@
     <panel_template id="Frame_Right">
       <panel   width="180" height="240"  clipping="false" input="false">
         <panel shape="parent" input="false" children_input="false" clipping="false">
-          <var id="BG_color" value="56,130,165,189"></var>
-          <var id="OL_color" value="156,178,265,189"></var>
-          <var id="REF_color" value="50,255,255,125"></var>
-          <var id="G_color" value="60,180,200,255"></var>
+          <var id="BG_color" value="44,56,74,215"></var>
+          <var id="OL_color" value="130,150,180,140"></var>
+          <var id="REF_color" value="150,170,200,50"></var>
+          <var id="G_color" value="70,90,120,90"></var>
           <var id="Left_Tab" value="50"></var>
           <var id="Right_Tab" value="20"></var>
           <var id="BRC_Offset" value="-38"></var>
@@ -420,7 +420,7 @@
       <panel template="Frame_Right" shape="parent"></panel>
       <panel template="Tab_Right" width="parent:width" right="parent:right-30" top="parent:top"></panel>
       <panel template="Chipped_Corner_GlossPanel" width="parent:width" right="parent:right-10" top="parent:top+30" bottom="parent:bottom-10">
-        <var id="BG_color" value="0,40,60,100"></var>
+        <var id="BG_color" value="22,29,40,140"></var>
       </panel>
     </panel>
 
@@ -428,7 +428,7 @@
       <panel template="Frame_Left" shape="parent"></panel>
       <panel template="Tab_Left" width="parent:width" left="parent:left+30" top="parent:top"></panel>
       <panel template="Chipped_Corner_GlossPanel" width="parent:width" left="parent:left+10" top="parent:top+30" bottom="parent:bottom-10">
-        <var id="BG_color" value="0,40,60,100"></var>
+        <var id="BG_color" value="22,29,40,140"></var>
       </panel>
     </panel>
     
@@ -449,7 +449,7 @@
         <label id="title_text" justify="hcenter" font="Standard_NO" right="parent:right-30" left="parent:right-200" top="2" text="@UI_GAMESETUP_MAP_SUMMARY"></label>
       </panel>
       <panel template="Chipped_Corner_Panel" right="parent:right-10" top="30" width="220" bottom="parent:bottom-10">
-        <var id="BG_color" value="0,40,60,100"></var>
+        <var id="BG_color" value="22,29,40,140"></var>
         <panel id="mapsummary_Content" template="StandardTextBox" font="Standard_NO" width="parent:width-20" height="parent:height-20" vcenter="parent:vcenter" hcenter="parent:hcenter"></panel>
       </panel>
 

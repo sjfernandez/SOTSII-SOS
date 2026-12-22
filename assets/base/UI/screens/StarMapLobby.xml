@@ -4,7 +4,7 @@
     <panel_template id="ScreenFrame_NT_Widget">
       <title_frame shape="parent" input="false">
         <panel id="Static" shape="parent" input="false" >
-          <var id="static" value="50,120,150,125"></var>
+          <var id="static" value="90,108,135,90"></var>
           <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="20" input="false">
             <anim_image loop="1" shape="parent" input="false">
               <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
@@ -164,7 +164,7 @@
 
 
         <panel id="BottomBar" bottom="parent:bottom" right="parent:right" left="parent:left" input="false" height="54" clipping="false">
-          <var id="LBG" value="15,180,218"></var>
+          <var id="LBG" value="62,78,104"></var>
 
           <image id="C_BG_LC" sprite="BottomBar_CBG_LC" left="parent:left" input="false"  color="var:LBG"></image>
           <image id="C_BG_RC" sprite="BottomBar_CBG_RC" right="parent:right" input="false"  color="var:LBG"></image>
@@ -180,57 +180,57 @@
 
 
           <anim_image left="parent:left" top="C_BG_LC:top" input="false" width="sprite:TopBar_WL_LC:width" height="sprite:TopBar_WL_LC:height">
-            <add_frame sprite="BottomBar_WL_LC" color="255,255,255,200" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_LC" color="255,255,255,255" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_LC" color="255,255,255,200" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_LC" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_LC" color="150,170,200,110" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_LC" color="150,170,200,70" frame_count="15" input="false"></add_frame>
           </anim_image>
           <anim_image sprite="BottomBar_WL_RC" right="parent:right" top="C_BG_LC:top" input="false" width="sprite:TopBar_WL_RC:width" height="sprite:TopBar_WL_RC:height" >
-            <add_frame sprite="BottomBar_WL_RC" color="255,255,255,200" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_RC" color="255,255,255,255" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_RC" color="255,255,255,200" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_RC" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_RC" color="150,170,200,110" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_RC" color="150,170,200,70" frame_count="15" input="false"></add_frame>
           </anim_image>
           <anim_image left="C_BG_LC:right" right="C_BG_RC:left" top="C_BG_LC:top" input="false" height="sprite:BottomBar_WL_MF:height">
-            <add_frame sprite="BottomBar_WL_MF" color="255,255,255,200" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_MF" color="255,255,255,255" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_MF" color="255,255,255,200" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_MF" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_MF" color="150,170,200,110" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_MF" color="150,170,200,70" frame_count="15" input="false"></add_frame>
           </anim_image>
 
           <anim_image left="parent:left" top="C_BG_LC:top" input="false" width="sprite:BottomBar_WL_LC:width" height="sprite:BottomBar_WL_LC:height">
-            <add_frame sprite="BottomBar_WL_LC" color="255,255,255,200" frame_count="25" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_LC" color="255,255,255,255" frame_count="25" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_LC" color="255,255,255,200" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_LC" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_LC" color="150,170,200,110" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_LC" color="150,170,200,70" frame_count="25" input="false"></add_frame>
           </anim_image>
           <anim_image sprite="BottomBar_WL_RC" right="parent:right" top="C_BG_LC:top" input="false" width="sprite:BottomBar_WL_RC:width" height="sprite:BottomBar_WL_RC:height" >
-            <add_frame sprite="BottomBar_WL_RC" color="255,255,255,200" frame_count="25" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_RC" color="255,255,255,255" frame_count="25" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_RC" color="255,255,255,200" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_RC" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_RC" color="150,170,200,110" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_RC" color="150,170,200,70" frame_count="25" input="false"></add_frame>
           </anim_image>
           <anim_image left="C_BG_LC:right" right="C_BG_RC:left" top="C_BG_LC:top" input="false" height="sprite:BottomBar_WL_MF:height">
-            <add_frame sprite="BottomBar_WL_MF" color="255,255,255,200" frame_count="25" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_MF" color="255,255,255,255" frame_count="25" input="false"></add_frame>
-            <add_frame sprite="BottomBar_WL_MF" color="255,255,255,200" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_MF" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_MF" color="150,170,200,110" frame_count="25" input="false"></add_frame>
+            <add_frame sprite="BottomBar_WL_MF" color="150,170,200,70" frame_count="25" input="false"></add_frame>
           </anim_image>
 
 
-          <image sprite="BottomBar_REF_LC" left="parent:left" input="false" ></image>
-          <image sprite="BottomBar_REF_RC" right="parent:right" input="false" ></image>
-          <image sprite="BottomBar_REF_MF" left="C_BG_LC:right" right="C_BG_RC:left" input="false"  ></image>
+          <image sprite="BottomBar_REF_LC" color="255,255,255,60" left="parent:left" input="false" ></image>
+          <image sprite="BottomBar_REF_RC" color="255,255,255,60" right="parent:right" input="false" ></image>
+          <image sprite="BottomBar_REF_MF" color="255,255,255,60" left="C_BG_LC:right" right="C_BG_RC:left" input="false"  ></image>
 
 
           <anim_image id="LGlow"  left="parent:left-200" input="false" width="sprite:BottomBar_GLOW_LC:width" height="sprite:BottomBar_GLOW_LC:height" bottom="parent:bottom">
-            <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
-            <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,17" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,20" frame_count="7" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,17" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,20" frame_count="7" input="false"></add_frame>
           </anim_image>
           <anim_image id="RGlow"  right="parent:right+150" input="false"  width="sprite:BottomBar_GLOW_RC:width" height="sprite:BottomBar_GLOW_RC:height" bottom="parent:bottom" >
-            <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
-            <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,17" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,20" frame_count="7" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,17" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,20" frame_count="7" input="false"></add_frame>
           </anim_image>
           <anim_image  left="LGlow:right" right="RGlow:left" input="false"  height="193" bottom="parent:bottom">
-            <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,20" frame_count="7" input="false"></add_frame>
-            <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,17" frame_count="15" input="false"></add_frame>
-            <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,20" frame_count="7" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,17" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,20" frame_count="7" input="false"></add_frame>
 
           </anim_image>
 
@@ -257,9 +257,9 @@
     </panel_template>
     <panel_template id="NotchPanel_scale">
       <panel  width="150" height="200" children_input="false" clipping="flase">
-        <var id="BG_color" value="13,64,76,185"></var>
-        <var id="OL_color" value="213,264,255,185"></var>
-        <var id="G_color" value="40,90,200,200"></var>
+        <var id="BG_color" value="18,24,33,215"></var>
+        <var id="OL_color" value="120,140,165,110"></var>
+        <var id="G_color" value="60,80,110,60"></var>
         <var id="Corner_Indent" value=""></var>
         <var id="Top_Shift" value=""></var>
         <var id="Bottom_Shift" value=""></var>
@@ -323,10 +323,10 @@
     <panel_template id="Frame_Left">
       <panel width="180" height="240" clipping="false" input="false">
         <panel shape="parent" input="false" children_input="false" clipping="false">
-          <var id="BG_color" value="56,130,165,189"></var>
-          <var id="OL_color" value="156,178,265,189"></var>
-          <var id="REF_color" value="50,255,255,125"></var>
-          <var id="G_color" value="60,180,200,255"></var>
+          <var id="BG_color" value="44,56,74,215"></var>
+          <var id="OL_color" value="130,150,180,140"></var>
+          <var id="REF_color" value="150,170,200,50"></var>
+          <var id="G_color" value="70,90,120,90"></var>
           <var id="Left_Tab" value="50"></var>
           <var id="Right_Tab" value="20"></var>
           <var id="BRC_Offset" value="35"></var>
@@ -349,10 +349,10 @@
     <panel_template id="Frame_Right">
       <panel width="180" height="240"  clipping="false" input="false">
         <panel shape="parent" input="false" children_input="false" clipping="false">
-          <var id="BG_color" value="56,130,165,189"></var>
-          <var id="OL_color" value="156,178,265,189"></var>
-          <var id="REF_color" value="50,255,255,125"></var>
-          <var id="G_color" value="60,180,200,255"></var>
+          <var id="BG_color" value="44,56,74,215"></var>
+          <var id="OL_color" value="130,150,180,140"></var>
+          <var id="REF_color" value="150,170,200,50"></var>
+          <var id="G_color" value="70,90,120,90"></var>
           <var id="Left_Tab" value="50"></var>
           <var id="Right_Tab" value="20"></var>
           <var id="BRC_Offset" value="135"></var>
@@ -377,14 +377,14 @@
       <panel id="on_idle" clipping="false" shape="parent" input="false">
         <var id="Left_Tab" value="0"></var>
         <var id="Right_Tab" value="20"></var>
-        <var id="BG_color" value="56,130,165,189"></var>
-        <var id="P_BG_color" value="56,130,165,230"></var>
-        <var id="OL_color" value="156,178,265,189"></var>
-        <var id="MO_OL_color" value="156,200,265,230"></var>
-        <var id="REF_color" value="50,255,255,125"></var>
-        <var id="MO_REF_color" value="50,255,255,180"></var>
-        <var id="P_REF_color" value="50,255,255,200"></var>
-        <var id="G_color" value="60,180,200,255"></var>
+        <var id="BG_color" value="44,56,74,215"></var>
+        <var id="P_BG_color" value="66,84,110,235"></var>
+        <var id="OL_color" value="130,150,180,140"></var>
+        <var id="MO_OL_color" value="165,185,215,220"></var>
+        <var id="REF_color" value="150,170,200,50"></var>
+        <var id="MO_REF_color" value="170,190,220,90"></var>
+        <var id="P_REF_color" value="190,210,240,120"></var>
+        <var id="G_color" value="70,90,120,90"></var>
         <var id="blank" value="0,0,0,0"></var>
         <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color" right="parent:right" flipx="true" top="parent:top" input="false"></image>
         <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" right="parent:left" flipx="true" top="parent:top" input="false"></image>
@@ -414,14 +414,14 @@
       <panel id="on_idle" clipping="false" shape="parent" input="false">
         <var id="Left_Tab" value="0"></var>
         <var id="Right_Tab" value="20"></var>
-        <var id="BG_color" value="56,130,165,189"></var>
-        <var id="P_BG_color" value="56,130,165,230"></var>
-        <var id="OL_color" value="156,178,265,189"></var>
-        <var id="MO_OL_color" value="156,200,265,230"></var>
-        <var id="REF_color" value="50,255,255,125"></var>
-        <var id="MO_REF_color" value="50,255,255,180"></var>
-        <var id="P_REF_color" value="50,255,255,200"></var>
-        <var id="G_color" value="60,180,200,255"></var>
+        <var id="BG_color" value="44,56,74,215"></var>
+        <var id="P_BG_color" value="66,84,110,235"></var>
+        <var id="OL_color" value="130,150,180,140"></var>
+        <var id="MO_OL_color" value="165,185,215,220"></var>
+        <var id="REF_color" value="150,170,200,50"></var>
+        <var id="MO_REF_color" value="170,190,220,90"></var>
+        <var id="P_REF_color" value="190,210,240,120"></var>
+        <var id="G_color" value="70,90,120,90"></var>
         <var id="blank" value="0,0,0,0"></var>
         <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color" left="parent:left" top="parent:top" input="false"></image>
         <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" left="parent:right" top="parent:top" input="false"></image>

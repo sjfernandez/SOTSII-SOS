@@ -323,7 +323,7 @@
 
 
       <panel id="researchingPanel" template="Chipped_Corner_GlossPanel" top="parent:top+60" height="70" width="480" hcenter="parent:hcenter" clipping="false">
-        <var id="BG_color" value="22,81,121,150"></var>
+        <var id="BG_color" value="34,44,60,200"></var>
         <var id="H_color" value="145,21,49,79"></var>
         <var id="R_color" value="0,0,0,0,"></var>  
           <panel id="researchingPanel"  top="parent:top+70" height="parent:height+14" width="parent:width-20" hcenter="parent:hcenter" >
@@ -379,7 +379,7 @@
       <fade_panel id="BoostResearchPanel" width="480" height="50" hcenter="parent:hcenter" top="researching_tech_icon:bottom + 6" fade_time="0.3" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
         <panel input="false" width="parent:width" height="parent:height">
           <panel template="Chipped_Corner_GlossPanel" width="parent:width" height="parent:height">
-            <var id="BG_color" value="22,81,121,150"></var>
+            <var id="BG_color" value="34,44,60,200"></var>
             <var id="H_color" value="145,21,49,79"></var>
             <var id="R_color" value="0,0,0,0,"></var>
           </panel>
@@ -478,7 +478,7 @@
 
 
       <panel id="researchingPanel" template="Chipped_Corner_GlossPanel" top="parent:top+60" height="70" width="480" hcenter="parent:hcenter" clipping="false">
-        <var id="BG_color" value="22,81,121,150"></var>
+        <var id="BG_color" value="34,44,60,200"></var>
         <var id="H_color" value="145,21,49,79"></var>
         <var id="R_color" value="0,0,0,0,"></var>
         <panel id="researchingPanel" top="parent:top-20" height="parent:height+14" width="parent:width-20" hcenter="parent:hcenter" >
@@ -623,7 +623,7 @@
       <var id="BG_color" value="0,0,0,180"></var>
     </panel>
     <panel template="Chipped_Corner_GlossPanel" bottom="parent:bottom-40" height="130" width="370" hcenter="parent:hcenter" clipping="false">
-      <var id="BG_color" value="22,81,121,150"></var>
+      <var id="BG_color" value="34,44,60,200"></var>
       <var id="H_color" value="145,21,49,79"></var>
       <var id="R_color" value="0,0,0,0,"></var>
       <label font="StandardHeaderBold" text="@UI_RESEARCH_RESEARCH_DISCIPLINE" color="160,200,255,125" hcenter="parent:hcenter" top="3"></label>

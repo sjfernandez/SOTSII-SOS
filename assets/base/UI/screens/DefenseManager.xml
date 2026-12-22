@@ -17,10 +17,10 @@
       <label id="command_capacity" left="50" top="4" width="200" text="CP /"></label>
 
       <panel shape="parent" input="false" children_input="false" clipping="false">
-        <var id="BG_color" value="56,130,165,189"></var>
-        <var id="OL_color" value="156,178,265,189"></var>
-        <var id="REF_color" value="50,255,255,125"></var>
-        <var id="G_color" value="60,180,200,255"></var>
+        <var id="BG_color" value="44,56,74,215"></var>
+        <var id="OL_color" value="130,150,180,140"></var>
+        <var id="REF_color" value="150,170,200,50"></var>
+        <var id="G_color" value="70,90,120,90"></var>
         <var id="Left_Tab" value="50"></var>
         <var id="Right_Tab" value="20"></var>
         <var id="BRC_Offset" value="35"></var>

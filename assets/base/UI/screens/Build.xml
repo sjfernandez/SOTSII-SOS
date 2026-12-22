@@ -305,11 +305,11 @@
       <image sprite="SolidWhite" color="0,0,0,160" shape="parent" layer="-50"></image>
 
       <panel  template="Chipped_Corner_Panel"  width="320" height="120" hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
-        <var id="BG_color" value="10,40,60,240"></var>
+        <var id="BG_color" value="20,27,37,240"></var>
         <label text="@UI_BUILD_ENTER_INVOICE" font="StandardHeaderBold" hcenter="parent:hcenter" justify="center"></label>
 
         <panel id="addToInvoiceFavorites" tooltip="@UI_TOOLTIP_FAVEINVOICE"  template="SML_togglebutton" left="10" top="62"></panel>
-        <label text="@UI_BUILD_ADD_INVOICE_FAVORITES" font="Standard_NO" left="35" right="parent:right-10" top="60" justify="left" color="50,150,196" input="false"></label>
+        <label text="@UI_BUILD_ADD_INVOICE_FAVORITES" font="Standard_NO" left="35" right="parent:right-10" top="60" justify="left" color="150,170,200" input="false"></label>
 
         <row id="buttons" center_items="true" hcenter="content:hcenter" bottom="content:bottom - 5">
           <panel id="submit_dialog_ok" enabled="false" template="ST_MiddleButton" bottom="content:bottom" hcenter="content:hcenter">
@@ -340,15 +340,15 @@
       <panel   width="520" height="150"  hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
         <panel template="Large_ChippedCorner_Panel" shape="parent">
           <var id="BG_color" value="0,0,0"></var>
-          <var id="OL_color" value="13,220,255,150"></var>
-          <var id="GL_color" value="50,212,255,200"></var>
+          <var id="OL_color" value="130,150,180,150"></var>
+          <var id="GL_color" value="150,175,210,110"></var>
           <var id="SH_color" value="0,0,0,100"></var>
-          <var id="R_color" value="100,200,255,50"></var>
-          <var id="RH_color" value="63,114,255,70"></var>
-          <var id="CG_color" value="63,220,255,60"></var>
-          <var id="WG_color" value="63,214,255,300"></var>
+          <var id="R_color" value="150,170,200,40"></var>
+          <var id="RH_color" value="90,115,160,50"></var>
+          <var id="CG_color" value="110,135,175,50"></var>
+          <var id="WG_color" value="130,155,195,160"></var>
         </panel>
-        <label text="LOA CUBE" font="StandardHeaderBold" color="13,220,255" hcenter="parent:hcenter" justify="center" top="parent:top + 10"></label>
+        <label text="LOA CUBE" font="StandardHeaderBold" color="190,205,225" hcenter="parent:hcenter" justify="center" top="parent:top + 10"></label>
 
         <panel id="LoaPointSlider" bottom="content:bottom - 75" width="350" hcenter="parent:hcenter" tooltip="@UI_LOA_CONSTRUCTION_POINTS_TO_BUILD" template="CubeSlider">
           <var id="label" value="@UI_CONSTRUCTION_POINTS"></var>
