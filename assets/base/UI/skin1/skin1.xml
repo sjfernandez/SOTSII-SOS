@@ -4046,6 +4046,68 @@
     </check_box>
   </panel_template>
 
+  <panel_template id="IconButton_Slate">
+    <button2 width="sprite:SquareIconButtonBGIdle:width" height="sprite:SquareIconButtonBGPressed:height">
+      <var id="icon" value=""></var>
+
+      <image id="idle" color="46,58,76" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+      <image id="mouse_over" color="78,98,128" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+      <image id="pressed" color="110,140,185" sprite="SquareIconButtonBGPressed" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+      <image id="disabled" color="24,29,37" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+
+      <image id="flash_state" color="255,255,255,80" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+      <panel  id="active" template="Active_State" height="60" width="200" left="-80" vcenter="parent:vcenter+2" hidden="true"/>
+      <anim_image id="warning" shape="parent" input="false" hidden="true">
+        <add_frame sprite="SquareIconButtonBGIdle" color="255,0,0,170" frame_count="5"/>
+        <add_frame sprite="SquareIconButtonBGIdle" color="255,0,0,0" frame_count="10"/>
+        <add_frame sprite="SquareIconButtonBGIdle" color="255,0,0,170" frame_count="3"/>
+      </anim_image>
+    </button2>
+  </panel_template>
+
+  <panel_template id="IconToggle_Slate">
+    <check_box width="sprite:SquareIconButtonBGIdle:width" height="sprite:SquareIconButtonBGPressed:height">
+      <var id="icon" value=""></var>
+
+      <image id="on_idle" color="46,58,76" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+      <image id="on_mouse_over" color="78,98,128" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+      <image id="on_pressed" color="110,140,185" sprite="SquareIconButtonBGPressed" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+      <image id="on_disabled" color="24,29,37" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon"></image>
+      </image>
+
+      <image id="off_idle" color="46,58,76" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon" color="255,0,0"></image>
+      </image>
+      <image id="off_mouse_over" color="78,98,128" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon" color="255,0,0"></image>
+      </image>
+      <image id="off_pressed" color="110,140,185" sprite="SquareIconButtonBGPressed" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon" color="255,0,0"></image>
+      </image>
+      <image id="off_disabled" color="24,29,37" sprite="SquareIconButtonBGIdle" input="false" shape="parent">
+        <image input="false" shape="parent" sprite="var:icon" color="255,0,0"></image>
+      </image>
+
+    </check_box>
+  </panel_template>
+
   <panel_template id="SotspediaCategoryButton">
     <!--TODO: Get rid of magic numbers. This is the max size of the race logos.-->
     <button2 width="121" height="86">
@@ -11736,8 +11798,8 @@
       
       
       <panel id="pnlPsiLevel" template="boxpanel_scale" left="602" top="4" height="37" width="106" hidden="false" input="false">
-        <var id="box_bgcolor" value="25,60,80"></var>
-        <var id="box_olcolor" value="120,200,240,120"></var>
+        <var id="box_bgcolor" value="28,36,48"></var>
+        <var id="box_olcolor" value="120,140,165,110"></var>
         <image sprite="PSI_Label" tooltip="@UI_STARMAP_PSIONIC_TOOLTIP"  left="4" top="2" width="38"/>
         <label id="lblPsiValue" text="00,000" font="Standard_NO" color="190,220,240" left="50" top="10" right="parent:right-5"/>
       </panel>
@@ -12175,14 +12237,14 @@
       </panel>
       <button2 id="gameEmpireSummaryButton" tooltip="@UI_TOOLTIP_EMPIRE_MANAGER" width="71" height="71" hcenter="parent:hcenter" vcenter="parent:vcenter">
         <panel id="idle" shape="parent" input="false">
-          <image sprite="Budget_ring" color="25,68,142" input="false"></image>
-          <image sprite="Budget_glow" color="25,68,142,180" top="1" left="1" input="false"></image>
+          <image sprite="Budget_ring" color="58,76,102" input="false"></image>
+          <image sprite="Budget_glow" color="58,76,102,180" top="1" left="1" input="false"></image>
           <image sprite="Budget_ref" color="255,255,255,100" top="1" hcenter="parent:hcenter" input="false"></image>
         </panel>
 
         <panel id="mouse_over" shape="parent" input="false">
-          <image sprite="Budget_ring" color="25,68,142" input="false"></image>
-          <image sprite="Budget_glow" color="125,168,242,160" top="1" left="1" input="false"></image>
+          <image sprite="Budget_ring" color="58,76,102" input="false"></image>
+          <image sprite="Budget_glow" color="130,155,190,140" top="1" left="1" input="false"></image>
           <image sprite="Budget_ref" color="255,255,255,100" top="1" hcenter="parent:hcenter" input="false"></image>
         </panel>
 
@@ -12194,7 +12256,7 @@
 
         <panel id="disabled" shape="parent" input="false">
           <image sprite="Budget_ring" color="125,68,42" input="false"></image>
-          <image sprite="Budget_glow" color="25,68,142,80" top="1" left="1" input="false"></image>
+          <image sprite="Budget_glow" color="58,76,102,80" top="1" left="1" input="false"></image>
           <image sprite="Budget_ref" color="255,160,100,60" top="1" hcenter="parent:hcenter" input="false"></image>
         </panel>
       </button2>

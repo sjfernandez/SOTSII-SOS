@@ -202,7 +202,9 @@
   
   <fade_panel id="topLeftWidget" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
     <panel template="NotchPanel" width="600" top="-77">
-      <var id="BG_color" value="13,64,76,200"></var>
+      <var id="BG_color" value="18,24,33,225"></var>
+      <var id="OL_color" value="120,140,165,110"></var>
+      <var id="G_color" value="60,80,110,60"></var>
     </panel>
 
     <panel id="gameEmpireBar" template="EmpireHeader">
@@ -216,8 +218,8 @@
 
 
     <panel id="gameGateInfo" template="boxpanel_scale" left="602" top="44" height="32" width="106" hidden="false" input="false">
-      <var id="box_bgcolor" value="25,60,80"></var>
-      <var id="box_olcolor" value="120,200,240,120"></var>
+      <var id="box_bgcolor" value="28,36,48"></var>
+      <var id="box_olcolor" value="120,140,165,110"></var>
       <image sprite="Hiver_Gate_Icon" left="6" top="1" width="30" height="30" tooltip="@UI_TOOLTIP_HIVER_GATE_NETWORK"  color="200,230,250"/>
       <label id="gateUsedPower" text="999" left="42" right="66" top ="parent:top" bottom="parent:bottom" justify="right,vcenter" font="Standard_NO" color="190,220,240" clipping="false"></label>
       <label id="gateTotalPower" text="999" left="74" right="parent:right" top ="parent:top" bottom="parent:bottom" justify="left,vcenter" font="Standard_NO"  color="190,220,240" clipping="false"></label>
@@ -225,44 +227,44 @@
     </panel>
 
     <panel id="gameNGPInfo" template="boxpanel_scale" left="602" top="10" height="32" width="106" hidden="false" input="false">
-      <var id="box_bgcolor" value="25,60,80"></var>
-      <var id="box_olcolor" value="120,200,240,120"></var>
+      <var id="box_bgcolor" value="28,36,48"></var>
+      <var id="box_olcolor" value="120,140,165,110"></var>
       <image sprite="Loa_Gate_Icon" left="6" top="4" width="27" height="25" tooltip="@UI_TOOLTIP_NGP_GATE_NETWORK"  color="200,230,250"/>
       <label id="gateCapacity" text="999" left="42" right="parent:right-5" top ="parent:top" bottom="parent:bottom" justify="left,vcenter" font="Standard_NO" color="190,220,240" clipping="false"></label>
     </panel>
 
     <row id="ScreenNavButtons" left="165" top="parent:top+85" item_spacing="5">
-      <panel id="gameResearchButton" template="IconButton" tooltip="@UI_TOOLTIP_RESEARCH" enable_rightclicks="true">
+      <panel id="gameResearchButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_RESEARCH" enable_rightclicks="true">
         <var id="icon" value="ResearchIcon" />
       </panel>
-      <panel id="gameDesignButton" template="IconButton" tooltip="@UI_TOOLTIP_DESIGN">
+      <panel id="gameDesignButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_DESIGN">
         <var id="icon" value="DesignIcon" />
       </panel>
-      <panel id="gameDiplomacyButton" template="IconButton" tooltip="@UI_TOOLTIP_DIPLOMACY">
+      <panel id="gameDiplomacyButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_DIPLOMACY">
         <var id="icon" value="DiplomacyManager" />
       </panel>
-      <panel id="gameStationManagerButton" template="IconButton" tooltip="@UI_TOOLTIP_STATION_MANAGER">
+      <panel id="gameStationManagerButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_STATION_MANAGER">
         <var id="icon" value="StationManager"></var>
         <label id="numStationsReady" font="Standard_NO" color="255,120,30" left="parent:right-18" right="parent:right" top="parent:bottom-18" justify="right" text=""></label>
       </panel>
-      <panel id="gamePlanetSummaryButton" template="IconButton" tooltip="@UI_TOOLTIP_PLANET_SUMMARY">
+      <panel id="gamePlanetSummaryButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_PLANET_SUMMARY">
         <var id="icon" value="Planet_Summary"></var>
       </panel>
-      <panel id="gamePopulationManagerButton" template="IconButton" tooltip="@UI_TOOLTIP_POPULATION_MANAGER">
+      <panel id="gamePopulationManagerButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_POPULATION_MANAGER">
         <var id="icon" value="PopManager" />
       </panel>
-      <panel id="gameFleetSummaryButton" template="IconButton" tooltip="@UI_TOOLTIP_FLEET_SUMMARY">
+      <panel id="gameFleetSummaryButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_FLEET_SUMMARY">
         <var id="icon" value="Fleet_Summary"></var>
       </panel>
-      <panel id="gameComparativeAnalysysButton" template="IconButton" tooltip="@UI_TOOLTIP_COMPARATIVE_ANALYSIS">
+      <panel id="gameComparativeAnalysysButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_COMPARATIVE_ANALYSIS">
         <var id="icon" value="CompAnylsis" />
       </panel>
       <panel width="15" height="2"/>
 
-      <panel id="gameProvinceModeButton" template="IconToggle" tooltip="@UI_TOOLTIP_TOGGLE_PROVINCE">
+      <panel id="gameProvinceModeButton" template="IconToggle_Slate" tooltip="@UI_TOOLTIP_TOGGLE_PROVINCE">
         <var id="icon" value="ProvinceMode" />
       </panel>
-      <panel id="gameSotspediaButton" template="IconButton" tooltip="@UI_TOOLTIP_ENCYCLOPEDIA">
+      <panel id="gameSotspediaButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_ENCYCLOPEDIA">
         <var id="icon" value="SotspediaIcon" />
       </panel>
 
