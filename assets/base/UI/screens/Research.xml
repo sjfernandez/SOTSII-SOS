@@ -358,18 +358,18 @@
           <image3 left="parent:left-8" top="1" right="parent:right+9"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC"  color="100,100,100"   input="false"></image3>
         </panel>
         <panel id="overlay_idle" left="" right="parent:right"  height="11" input="false">
-          <image3 left="parent:left-8" top="1" right="parent:right + 10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="200,120,50" input="false"></image3>
+          <image3 left="parent:left-8" top="1" right="parent:right + 10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="176,104,58" input="false"></image3>
         </panel>
 
         <anim_image hcenter="parent:hcenter" width="parent:width:110%" bottom="parent:bottom" height="sprite:GlossSlider_MGLOW:height" input="false">
-          <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="254,190,157,120" input="false"></add_frame>
-          <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="254,190,250,150" input="false"></add_frame>
-          <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="254,190,157,130" input="false"></add_frame>
+          <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
+          <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="150,170,200,70" input="false"></add_frame>
+          <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
         </anim_image>
         <anim_image hcenter="parent:hcenter" width="parent:width:105%" bottom="parent:bottom" height="sprite:GlossSlider_BGLOW:height" input="false">
-          <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
-          <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="254,190,250,140" input="false"></add_frame>
-          <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
+          <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
+          <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="150,170,200,70" input="false"></add_frame>
+          <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
         </anim_image>
         <image3  left="parent:left" right="parent:right"  left_cap="GlossSlider_REF_LC" center_fill="GlossSlider_REF_F" right_cap="GlossSlider_REF_RC" color="255,255,255,200" input="false"></image3>
 
@@ -385,7 +385,7 @@
           </panel>
           <label id="boost_title" text="@UI_RESEARCH_BOOST_RESEARCH" font="var:sub_label" left="parent:left+20" right="parent:right-20" top="2" color="255,255,255"></label>
           <label id="boost_value" text="value" font="var:sub_label" justify="right" left="parent:left+20" right="parent:right-20" top="2" color="255,255,255"></label>
-          <panel template="FillSlider"  left="parent:left+20" right="parent:right-20" top="25" clipping="false">
+          <panel template="FillSlider_Slate"  left="parent:left+20" right="parent:right-20" top="25" clipping="false">
             <var id="slider_id" value="boost_slider"/>
           </panel>
         </panel>
@@ -567,17 +567,17 @@
       <var id="sub_label" value="StandardMedTitle_Bold"></var>
       <var id="sub_label_color" value="125,125,160"></var>
       <label text="@UI_EMPIRESUMMARY_CURRENT_PROJECT" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
-      <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+      <panel template="FillSlider_Slate"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
         <var id="slider_id" value="currentProjectSliderR"/>
       </panel>
       <panel height="4" />
       <label text="@UI_EMPIRESUMMARY_SPECIAL_PROJECT" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
-      <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+      <panel template="FillSlider_Slate"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
         <var id="slider_id" value="specialProjectSliderR"/>
       </panel>
       <panel height="4" />
       <label text="@UI_EMPIRESUMMARY_SALVAGE_RESEARCH" font="var:sub_label" justify="right" color="var:sub_label_color"></label>
-      <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+      <panel template="FillSlider_Slate"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
         <var id="slider_id" value="salvageResearchSliderR"/>
       </panel>
       

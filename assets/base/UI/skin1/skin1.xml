@@ -17323,6 +17323,62 @@
 
     </panel>
   </panel_template>
+
+  <panel_template id="FillSlider_Slate">
+    <panel width="300" height="11" clipping="false">
+      <var id="value_width" value="70"/>
+
+
+
+      <slider id="var:slider_id" top="0" width="parent:width" height="11" range="0,100" clipping="false">
+        <image3  left="parent:left" right="parent:right" left_cap="GlossSlider_BG_LC" center_fill="GlossSlider_BG_F" right_cap="GlossSlider_BG_RC" input="false"></image3>
+
+        <panel id="track_idle" left="0" right="parent:right"  height="11" input="false">
+          <image3 left="parent:left" top="1" right="parent:right"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="0,0,0" input="false"></image3>
+        </panel>
+        <panel id="overlay_idle" left="" right="parent:right"  height="11" input="false">
+          <image3 left="parent:left-8" top="1" right="parent:right+10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="176,104,58"  input="false"></image3>
+        </panel>
+
+        <anim_image hcenter="parent:hcenter" width="parent:width:110%" bottom="parent:bottom" height="sprite:GlossSlider_MGLOW:height" input="false" clipping="false">
+          <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
+          <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="150,170,200,70" input="false"></add_frame>
+          <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
+        </anim_image>
+        <anim_image hcenter="parent:hcenter" width="parent:width:105%" bottom="parent:bottom" height="sprite:GlossSlider_BGLOW:height" input="false" clipping="false">
+          <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
+          <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="150,170,200,70" input="false"></add_frame>
+          <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
+        </anim_image>
+        <image3  left="parent:left" right="parent:right"  left_cap="GlossSlider_REF_LC" center_fill="GlossSlider_REF_F" right_cap="GlossSlider_REF_RC" color="255,255,255,200" input="false" clipping="false"></image3>
+        <panel id="thumb_idle" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+          <anim_image loop="1" input="false" vcenter="parent:vcenter" width="sprite:Slider_TrackBall:width" height="sprite:Slider_TrackBall:height" clipping="false">
+            <add_frame  sprite="Slider_TrackBall" frame_count="30" color="283,220,50,250" input="false"></add_frame>
+            <add_frame  sprite="Slider_TrackBall" frame_count="30" color="83,190,255,50" input="false"></add_frame>
+          </anim_image>
+          <image  input="false" sprite="Slider_Marker" color="283,160,30" clipping="false"></image>
+        </panel>
+        <panel id="thumb_mouseover" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+          <image  input="false" sprite="Slider_TrackBall" vcenter="parent:vcenter" color="283,220,50,250" clipping="false"></image>
+          <image  input="false" sprite="Slider_Marker" clipping="false" ></image>
+        </panel>
+        <panel id="thumb_pressed" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+          <image  input="false" sprite="Slider_TrackBall" vcenter="parent:vcenter" color="255,290,20,250" clipping="false"></image>
+          <image  input="false" sprite="Slider_Marker" clipping="false" ></image>
+        </panel>
+        <panel id="thumb_disabled" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+          <image  input="false" sprite="Slider_TrackBall" vcenter="parent:vcenter" color="20,20,20" clipping="false"></image>
+          <image  input="false" sprite="Slider_Marker" color="50,50,50" clipping="false" ></image>
+        </panel>
+
+      </slider>
+
+    </panel>
+  </panel_template>
   <panel_template id="PlayerSlotItem">
     <panel height="50" width="parent:width">
       <panel id="btnPlayer" tooltip="@UI_TOOLTIP_LOBBYPLAYERS" width="parent:width" template="menubutton" height="50" enable_rightclicks="true" enable_list_mode="true">
