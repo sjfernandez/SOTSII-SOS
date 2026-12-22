@@ -377,11 +377,11 @@
 		<PieChartColourCorruption>0,0,0</PieChartColourCorruption>
 	-->
 		<PieChartColourShipMaintenance>0,0.282353,0.411765</PieChartColourShipMaintenance>
-		<PieChartColourPlanetaryDevelopment>0.168627,0.682353,1</PieChartColourPlanetaryDevelopment>
-		<PieChartColourDebtInterest>1,0,0</PieChartColourDebtInterest>
+		<PieChartColourPlanetaryDevelopment>0.36,0.62,0.81</PieChartColourPlanetaryDevelopment>
+		<PieChartColourDebtInterest>0.78,0.36,0.33</PieChartColourDebtInterest>
 		<PieChartColourResearch>0.58,0.36,0.70</PieChartColourResearch> <!-- purple -->
 		<PieChartColourSecurity>0.494118,0.560784,0.525490</PieChartColourSecurity> <!-- grey -->
-		<PieChartColourStimulus>1,1,0</PieChartColourStimulus> <!-- was gold, now yellow -->
+		<PieChartColourStimulus>0.78,0.69,0.33</PieChartColourStimulus> <!-- muted yellow -->
 		<PieChartColourSavings>0.33,0.66,0.38</PieChartColourSavings> <!-- muted green -->
 		<PieChartColourCorruption>0,0,0</PieChartColourCorruption>
 		

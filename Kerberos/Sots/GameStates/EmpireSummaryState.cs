@@ -730,7 +730,7 @@ namespace Kerberos.Sots.GameStates
 								this.App.UI.AddItem(EmpireSummaryState.UIShipInvoicesList, "", buildOrderInfo.ID, "");
 								string itemGlobalId = this.App.UI.GetItemGlobalID(EmpireSummaryState.UIShipInvoicesList, "", buildOrderInfo.ID, "");
 								this.App.UI.SetText(this.App.UI.Path(itemGlobalId, "designName"), designInfo.Name + " - " + buildOrderInfo.ShipName);
-								this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 50f, 202f, 240f);
+								this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 130f, 182f, 214f);
 								this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_idle"), num19.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(num16).Name);
 								this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_sel"), num19.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(num16).Name);
 								this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), false);
@@ -752,7 +752,7 @@ namespace Kerberos.Sots.GameStates
 							this.App.UI.AddItem(EmpireSummaryState.UIShipInvoicesList, "", buildOrderInfo.ID, "");
 							string itemGlobalId = this.App.UI.GetItemGlobalID(EmpireSummaryState.UIShipInvoicesList, "", buildOrderInfo.ID, "");
 							this.App.UI.SetText(this.App.UI.Path(itemGlobalId, "designName"), designInfo.Name + " - " + buildOrderInfo.ShipName);
-							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 250f, 170f, 50f);
+							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 214f, 158f, 84f);
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_idle"), num16.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(systemId).Name);
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_sel"), num16.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(systemId).Name);
 							this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), false);
@@ -777,7 +777,7 @@ namespace Kerberos.Sots.GameStates
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_idle"), missionEstimate.ConstructionCost.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(missionInfo.TargetSystemID).Name);
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_sel"), missionEstimate.ConstructionCost.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(missionInfo.TargetSystemID).Name);
 							this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), false);
-							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 50f, 202f, 240f);
+							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 130f, 182f, 214f);
 						}
 					}
 				}
@@ -805,7 +805,7 @@ namespace Kerberos.Sots.GameStates
 								this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_idle"), stationDesignInfo.SavingsCost.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(missionInfo.TargetSystemID).Name);
 								this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_sel"), stationDesignInfo.SavingsCost.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(missionInfo.TargetSystemID).Name);
 								this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), false);
-								this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 50f, 202f, 240f);
+								this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 130f, 182f, 214f);
 							}
 						}
 					}
@@ -833,7 +833,7 @@ namespace Kerberos.Sots.GameStates
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_idle"), logicalModule.SavingsCost.ToString("N0"));
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_sel"), logicalModule.SavingsCost.ToString("N0"));
 							this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), false);
-							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 50f, 202f, 240f);
+							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 130f, 182f, 214f);
 						}
 					}
 				}
@@ -854,7 +854,7 @@ namespace Kerberos.Sots.GameStates
 						this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_idle"), missionEstimate.ConstructionCost.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(missionInfo.TargetSystemID).Name);
 						this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_sel"), missionEstimate.ConstructionCost.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(missionInfo.TargetSystemID).Name);
 						this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), false);
-						this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 250f, 170f, 50f);
+						this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 214f, 158f, 84f);
 					}
 				}
 				foreach (MissionInfo missionInfo in this.App.GameDatabase.GetMissionInfos().Where<MissionInfo>((Func<MissionInfo, bool>)(x =>
@@ -878,7 +878,7 @@ namespace Kerberos.Sots.GameStates
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_idle"), stationDesignInfo.SavingsCost.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(missionInfo.TargetSystemID).Name);
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_sel"), stationDesignInfo.SavingsCost.ToString("N0") + " | " + this.App.GameDatabase.GetStarSystemInfo(missionInfo.TargetSystemID).Name);
 							this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), false);
-							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 250f, 170f, 50f);
+							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 214f, 158f, 84f);
 						}
 					}
 				}
@@ -904,7 +904,7 @@ namespace Kerberos.Sots.GameStates
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_idle"), logicalModule.SavingsCost.ToString("N0"));
 							this.App.UI.SetTooltip(this.App.UI.Path(itemGlobalId, "header_sel"), logicalModule.SavingsCost.ToString("N0"));
 							this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), false);
-							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 250f, 170f, 50f);
+							this.App.UI.SetPropertyColor(this.App.UI.Path(itemGlobalId, "designName"), "color", 214f, 158f, 84f);
 						}
 					}
 				}
@@ -948,8 +948,8 @@ namespace Kerberos.Sots.GameStates
 				this.App.UI.SetText(this.App.UI.Path(this.App.UI.GetItemGlobalID(EmpireSummaryState.UIColonyIncomeList, "", colony.OrbitalObjectID, ""), "colonycostlbl"), Colony.GetTaxRevenue(this.App, playerInfo, colony).ToString("N0"));
 			EmpireHistoryData historyForPlayer = this.App.GameDatabase.GetLastEmpireHistoryForPlayer(this.App.LocalPlayer.ID);
 			Vector3 vector3_1 = new Vector3((float)byte.MaxValue, (float)byte.MaxValue, (float)byte.MaxValue);
-			Vector3 vector3_2 = new Vector3(0.0f, (float)byte.MaxValue, 0.0f);
-			Vector3 vector3_3 = new Vector3((float)byte.MaxValue, 0.0f, 0.0f);
+			Vector3 vector3_2 = new Vector3(112f, 186f, 122f);
+			Vector3 vector3_3 = new Vector3(214f, 104f, 96f);
 			if (historyForPlayer != null)
 			{
 				if (numColonies > historyForPlayer.colonies)
