@@ -11045,16 +11045,16 @@
     <panel template="Chipped_Corner_GlossPanel" id="ShipCost" height="155" width="240">
       <var id="BG_color" value="18,18,24,220"></var>
 
-      <label font="StandardHeaderBold" text="@UI_SHIPCOST_SHIP_COST" left="20" color="160,200,255,125" top="-2"></label>
+      <label font="StandardHeaderBold" text="@UI_SHIPCOST_SHIP_COST" left="20" color="165,182,208,215" top="-2"></label>
       <label id="gameProtoSavCost" font="StandardHeaderBold" text="999 ,999 ,999 ,999" width="190" top="18" left="10" color="255,255,255,255"></label>
-      <label font="TinyBold" text="@UI_SHIPCOST_PROTOTYPE" justify="right" bottom="gameProtoSavCost:bottom" right="parent:right-3" color="160,200,255,125" ></label>
+      <label font="TinyBold" text="@UI_SHIPCOST_PROTOTYPE" justify="right" bottom="gameProtoSavCost:bottom" right="parent:right-3" color="165,182,208,215" ></label>
 
       <label id="gameShipSavCost" font="SubTitleBold"  text="999 ,999 ,999 ,999" top="38" left="10" color="120,130,160,255"></label>
-      <label  font="TinyBold" text="@UI_SHIPCOST_PRODUCTION"  justify="right"  right="parent:right-3" bottom="gameShipSavCost:bottom-2" color="160,200,255,125"></label>
+      <label  font="TinyBold" text="@UI_SHIPCOST_PRODUCTION"  justify="right"  right="parent:right-3" bottom="gameShipSavCost:bottom-2" color="165,182,208,215"></label>
 
 
       <panel height="20" top="65" width="parent:width">
-        <label font="TinyBold" text="@UI_SHIPCOST_UPKEEP_COST"  justify="right" right="parent:right-2" left="10"  color="160,200,255,125"></label>
+        <label font="TinyBold" text="@UI_SHIPCOST_UPKEEP_COST"  justify="right" right="parent:right-2" left="10"  color="165,182,208,215"></label>
       </panel>
       <panel height="30" top="52" width="parent:width" clipping="false">
         <label id="gameShipUpkeepCost" input="true" tooltip="@UI_SHIPCOST_TOOLTIP_INSERVICE" font="StandardHeaderBold" text="999" justify="hcenter" left="0" top="0" right="parent:width:30%" color="255,255,255,255"></label>
@@ -11064,12 +11064,12 @@
       </panel>
 
 
-      <label font="StandardHeaderBold" text="@UI_SHIPCOST_CONSTRUCTION_COST" top="85" left="20" color="160,200,255,125"></label>
+      <label font="StandardHeaderBold" text="@UI_SHIPCOST_CONSTRUCTION_COST" top="85" left="20" color="165,182,208,215"></label>
       <label id="gameProtoConCost" font="StandardHeaderBold" text="999 ,999 Mhrs" top="103" left="10" color="255,255,255,255"></label>
-      <label font="TinyBold" text="@UI_SHIPCOST_PROTOTYPE" bottom="gameProtoConCost:bottom"  right="parent:right-3" color="160,200,255,125" ></label>
+      <label font="TinyBold" text="@UI_SHIPCOST_PROTOTYPE" bottom="gameProtoConCost:bottom"  right="parent:right-3" color="165,182,208,215" ></label>
 
       <label id="gameShipConCost" font="SubTitleBold"  text="999 ,999 Mhrs" top="gameProtoConCost:top+20" left="10" color="120,130,160,255"></label>
-      <label  font="TinyBold" text="@UI_SHIPCOST_PRODUCTION"  justify="right"  right="parent:right-3" bottom="gameShipConCost:bottom" color="160,200,255,125"></label>
+      <label  font="TinyBold" text="@UI_SHIPCOST_PRODUCTION"  justify="right"  right="parent:right-3" bottom="gameShipConCost:bottom" color="165,182,208,215"></label>
 
 
     </panel>
@@ -11081,18 +11081,18 @@
       <var id="BG_color" value="18,18,24,220"></var>
       <column width="parent:width" vcenter="parent:vcenter" clipping="false">
         <panel height="20">
-          <label font="StandardHeaderBold" text="@UI_SHIPCOST_SHIP_COST" justify="left" left="10" color="160,200,255,125" right="parent:right-20"></label>
+          <label font="StandardHeaderBold" text="@UI_SHIPCOST_SHIP_COST" justify="left" left="10" color="165,182,208,215" right="parent:right-20"></label>
           <label id="gameShipSavCost" font="StandardHeaderBold" text="999 ,999 ,999 ,999"   justify="right" left="10" right="parent:right-10" color="255,255,255,255"></label>
         </panel>
         <panel height="20">
-          <label font="StandardHeaderBold" text="@UI_SHIPCOST_CONSTRUCTION_COST"  justify="left" right="parent:right-20" left="10" color="160,200,255,125"></label>
+          <label font="StandardHeaderBold" text="@UI_SHIPCOST_CONSTRUCTION_COST"  justify="left" right="parent:right-20" left="10" color="165,182,208,215"></label>
           <label id="gameShipConCost" font="StandardHeaderBold" text="999 ,999 Mhrs" justify="right" right="parent:right-10"  left="10" color="255,255,255,255"></label>
         </panel>
         <panel height="7">
           <image sprite="SolidWhite" left="5" right="parent:right-5" height="1" top="5" />
         </panel>
         <panel height="20">
-          <label font="StandardHeaderBold" text="@UI_SHIPCOST_UPKEEP_COST"  justify="left" right="parent:right-20" left="10" color="160,200,255,125"></label>
+          <label font="StandardHeaderBold" text="@UI_SHIPCOST_UPKEEP_COST"  justify="left" right="parent:right-20" left="10" color="165,182,208,215"></label>
         </panel>
         <panel height="30" clipping="false">
           <label id="gameShipUpkeepCost" input="true" tooltip="@UI_SHIPCOST_TOOLTIP_INSERVICE" font="StandardHeaderBold" text="999 ,999 Mhrs" justify="hcenter" left="0" top="0" right="parent:width:50%" color="255,255,255,255"></label>
@@ -11104,7 +11104,7 @@
           <image sprite="SolidWhite" left="5" right="parent:right-5" height="1" top="5"/>
         </panel>
         <panel height="20">
-          <label id="gameDesignComissionHeader" font="StandardHeaderBold" text="Designed on turn 000" top="0" justify="left" right="parent:right-20" left="10" color="160,200,255,125"></label>
+          <label id="gameDesignComissionHeader" font="StandardHeaderBold" text="Designed on turn 000" top="0" justify="left" right="parent:right-20" left="10" color="165,182,208,215"></label>
         </panel>
         <panel height="30" clipping="false">
           <label id="gameShipsProduced" input="true"  font="StandardHeaderBold" text="000" justify="hcenter" left="0" top="0" right="parent:width:50%" color="255,255,255,255"></label>

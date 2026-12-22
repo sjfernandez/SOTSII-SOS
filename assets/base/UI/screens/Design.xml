@@ -114,38 +114,38 @@
       <var id="master_H_color" value="155,255,255,125"></var>
 
       <panel id="BankFilterHeader" left="200" bottom="parent:bottom-10" width="75" height="20">
-        <label id="bankFilterHeaderLabel" text="@UI_GENERAL_FILTERS" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+        <label id="bankFilterHeaderLabel" text="@UI_GENERAL_FILTERS" font="Standard_NO" justify="left" color="165,182,208" input="false"/>
         <panel id="expandFilters" checked="true" top="5" left="bankFilterHeaderLabel:right+5" template="expand_button" width="10" height="10"/>
       </panel>
       <panel id="BankFilter" left="DesignList:right+20" bottom="parent:bottom-10" width="600" height="20" hidden="false" input="false">
         <row item_spacing="5">
           <row item_spacing="5">
             <panel id="filterAll" template="SML_togglebutton"/>
-            <label text="@UI_GENERAL_ALL" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+            <label text="@UI_GENERAL_ALL" font="Standard_NO" justify="left" color="165,182,208" input="false"/>
           </row>
           <row item_spacing="5">
             <panel id="filterLight" template="SML_togglebutton"/>
-            <label text="@UI_GENERAL_LIGHT" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+            <label text="@UI_GENERAL_LIGHT" font="Standard_NO" justify="left" color="165,182,208" input="false"/>
           </row>
           <row item_spacing="5">
             <panel id="filterMedium" template="SML_togglebutton"/>
-            <label text="@UI_GENERAL_MEDIUM" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+            <label text="@UI_GENERAL_MEDIUM" font="Standard_NO" justify="left" color="165,182,208" input="false"/>
           </row>
           <row item_spacing="5">
             <panel id="filterHeavy" template="SML_togglebutton"/>
-            <label text="@UI_GENERAL_HEAVY" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+            <label text="@UI_GENERAL_HEAVY" font="Standard_NO" justify="left" color="165,182,208" input="false"/>
           </row>
           <row item_spacing="5">
             <panel id="filterVeryHeavy" template="SML_togglebutton"/>
-            <label text="@UI_GENERAL_VERY HEAVY" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+            <label text="@UI_GENERAL_VERY HEAVY" font="Standard_NO" justify="left" color="165,182,208" input="false"/>
           </row>
           <row item_spacing="5">
             <panel id="filterSuperHeavy" template="SML_togglebutton"/>
-            <label text="@UI_GENERAL_SUPER_HEAVY" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+            <label text="@UI_GENERAL_SUPER_HEAVY" font="Standard_NO" justify="left" color="165,182,208" input="false"/>
           </row>
           <row item_spacing="5">
             <panel id="filterModules" template="SML_togglebutton"/>
-            <label text="@UI_GENERAL_MODULES" font="Standard_NO" justify="left" color="50,150,196" input="false"/>
+            <label text="@UI_GENERAL_MODULES" font="Standard_NO" justify="left" color="165,182,208" input="false"/>
           </row>
         </row>
       </panel>
@@ -277,9 +277,9 @@
 
       
       <label id="designNameTag" font="StandardHeaderBold" left="parent:left+240" right="parent:right" justify="hcenter" top="parent:bottom-90" text="Design Name"/>
-      <!--<label id="attributeNameTag" color="120,170,200" font="Standard_NO" left="parent:left+240" right="parent:right" justify="hcenter" top="parent:bottom-67"  text="Attribute Ability" hidden="true"/>-->
+      <!--<label id="attributeNameTag" color="165,182,208" font="Standard_NO" left="parent:left+240" right="parent:right" justify="hcenter" top="parent:bottom-67"  text="Attribute Ability" hidden="true"/>-->
       <panel id="attributeNameTagPanel" tooltip="Test Test Test" left="parent:left+440" right="parent:right - 200" top="parent:bottom-67" height="20" debug ="false" hidden="true">
-        <label id="attributeNameTag" color="120,170,200" font="Standard_NO" justify="hcenter" width="parent:width" text="Attribute Ability"/>
+        <label id="attributeNameTag" color="165,182,208" font="Standard_NO" justify="hcenter" width="parent:width" text="Attribute Ability"/>
       </panel>
 
 
@@ -287,7 +287,7 @@
       <panel id="RetrofitCostPanel" template="boxpanel_scale" left="parent:right-214" top="parent:bottom-150" bottom="parent:bottom-67" right="parent:right - 10" hidden="true">
         <var id="box_bgcolor" value="25,40,50,200"></var>
         <var id="box_olcolor" value="220,150,20"></var>
-        <label color="120,170,200" font="StandardHeaderBold" justify="hcenter" width="parent:width" text="@UI_RETROFIT_COST_TITLE"/>
+        <label color="165,182,208" font="StandardHeaderBold" justify="hcenter" width="parent:width" text="@UI_RETROFIT_COST_TITLE"/>
         <label id="game_designretrofitcost" color="220,170,30" font="Standard_NO" top ="parent:top + 30" justify="hcenter" width="parent:width" text="1000000"/>
       </panel>
       <panel id="gameRetrofitButton" tooltip="@UI_RETROFIT_BUTTON_TOOLTIP" template="menubutton" bottom="parent:bottom-69" height="20" right="parent:right - 12" width="200" hidden="true">

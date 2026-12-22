@@ -1177,12 +1177,12 @@ namespace Kerberos.Sots.GameStates
 					if (!design.isPrototyped)
 					{
 						if (game.GameDatabase.GetDesignBuildOrders(design).ToList<BuildOrderInfo>().Count > 0)
-							game.UI.SetItemPropertyColor(designListId, string.Empty, design.ID, "designName", "color", new Vector3(0.0f, 80f, 104f));
+							game.UI.SetItemPropertyColor(designListId, string.Empty, design.ID, "designName", "color", new Vector3(104f, 132f, 160f));
 						else
-							game.UI.SetItemPropertyColor(designListId, string.Empty, design.ID, "designName", "color", new Vector3(147f, 64f, 147f));
+							game.UI.SetItemPropertyColor(designListId, string.Empty, design.ID, "designName", "color", new Vector3(182f, 136f, 210f));
 					}
 					else
-						game.UI.SetItemPropertyColor(designListId, string.Empty, design.ID, "designName", "color", new Vector3(11f, 157f, 194f));
+						game.UI.SetItemPropertyColor(designListId, string.Empty, design.ID, "designName", "color", new Vector3(175f, 195f, 225f));
 				}
 			}
 		}

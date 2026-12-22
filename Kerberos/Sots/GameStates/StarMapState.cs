@@ -313,7 +313,7 @@ namespace Kerberos.Sots.GameStates
 				this.App.UI.SetText(this.App.UI.Path(itemGlobalId, "designName"), freighterInfo.Design.Name);
 				this.App.UI.SetVisible(this.App.UI.Path(itemGlobalId, "designDeleteButton"), true);
 				this.App.UI.SetPropertyString(this.App.UI.Path(itemGlobalId, "designDeleteButton"), "id", "freighterdeletebtn|" + freighterInfo.ShipId.ToString());
-				this.App.UI.SetItemPropertyColor("freighterList", string.Empty, freighterInfo.ShipId, "designName", "color", new Vector3(11f, 157f, 194f));
+				this.App.UI.SetItemPropertyColor("freighterList", string.Empty, freighterInfo.ShipId, "designName", "color", new Vector3(175f, 195f, 225f));
 			}
 			int userItemId = 1000000;
 			foreach (BuildOrderInfo buildOrderInfo in list2)
