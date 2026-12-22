@@ -90,9 +90,9 @@
 
   <fade_panel id="leftSideWidget" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
     <fade_panel id="systemDetailsWidget" top="125"  left="0" width="funfun:width" height="funfun:height"  fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
-      <panel  id="funfun"       template="SystemDetailsWidget"          top="0"                               left="0"                             />
+      <panel  id="funfun"       template="SystemDetailsWidget_Slate"          top="0"                               left="0"                             />
     </fade_panel >
-    <panel id="planetDetailsWidget"         template="PlanetDetailsWidget"          top="systemDetailsWidget:top"           left="systemDetailsWidget:right + 10"/>
+    <panel id="planetDetailsWidget"         template="PlanetDetailsWidget_Slate"          top="systemDetailsWidget:top"           left="systemDetailsWidget:right + 10"/>
 
     <fade_panel id="colonyDetailsWidget" top="systemDetailsWidget:top" left="planetDetailsWidget:right + 10" width="funfun:width" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
       <panel id="colonyDetailsWidget"         template="ColonyDetailsWidget"          top="0"      hidden="false"     left="0"/>
@@ -100,10 +100,10 @@
   
     <fade_panel id="fleetAndPlanetDetailsWidget" top="systemDetailsWidget:bottom-8" left="systemDetailsWidget:left" bottom="parent:bottom-55" width="funfun:width" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
       <panel template="boxpanel_scale" top="27" left="8" right="210" bottom="parent:bottom-6">
-        <var id="box_olcolor" value="130,200,240,100"/>
-        <var id="box_bgcolor" value="0,10,20,190"/>
+        <var id="box_olcolor" value="120,140,165,110"/>
+        <var id="box_bgcolor" value="14,18,25,200"/>
       </panel>
-      <panel id="funfun" template="FleetAndPlanetDetailsWidget"  top="0"  width="280" left="0"  bottom="parent:bottom" />
+      <panel id="funfun" template="FleetAndPlanetDetailsWidget_Slate"  top="0"  width="280" left="0"  bottom="parent:bottom" />
     </fade_panel >
   
     <panel id="pnlProvinceEditWindow" template="ProvinceSelectDetails" left="10" top="130" clipping="false" hidden="true">
@@ -112,11 +112,11 @@
 
   <fade_panel id="bottomBarWidget" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
     <panel template="Chipped_Corner_Panel" bottom="parent:bottom-65" height="100" width="200" right="parent:right-5" >
-      <var id="BG_color" value="0,0,200,50"></var>
+      <var id="BG_color" value="18,24,33,140"></var>
     </panel>
     <panel id="pulselines" left="parent:left" right="parent:right" bottom="parent:bottom-45" top="parent:top" input="false" children_input="false">
 
-      <var id="BrightRedBorder" value="23,130,239"></var>
+      <var id="BrightRedBorder" value="96,116,146"></var>
       <var id="DarkRedBorder" value="23,30,39"></var>
       <var id="Blank" value="0,0,0,0"></var>
       <!--LeftLines-->
@@ -164,11 +164,11 @@
       </anim_image>
     </panel>
 
-    <panel id="gameTutorialButton" template="IconButton" tooltip="@UI_TOOLTIP_TUTORIAL" left="parent:right-162" top="parent:bottom-40">
+    <panel id="gameTutorialButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_TUTORIAL" left="parent:right-162" top="parent:bottom-40">
       <var id="icon" value="QuestionMark" />
     </panel>
 
-    <panel id ="gameScreenFrame" template="ScreenFrame_NT_Widget" shape="parent"  input="false">
+    <panel id ="gameScreenFrame" template="ScreenFrame_NT_Widget_Slate" shape="parent"  input="false">
       <var id="screen_title" value="@UI_STARMAP_STAR_MAP"></var>
       <var id="button_text" value="@UI_STARMAP_MENU"></var>
     </panel>
@@ -176,24 +176,24 @@
 
 
     <panel id="turnEventWidget" template="TurnEventWidget" input="false"  right="parent:right-5" bottom="parent:bottom-60" />
-    <panel id="gameEventHistoryButton" template="IconButton" tooltip="@UI_TOOLTIP_EVENT_HISTORY" left="turnEventWidget:left" bottom="parent:bottom-5">
+    <panel id="gameEventHistoryButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_EVENT_HISTORY" left="turnEventWidget:left" bottom="parent:bottom-5">
       <var id="icon" value="HistoryIcon" />
     </panel>
     
     <panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="390" left="parent:left-150" >
-      <var id="BG_color" value="0,0,20,140"></var>
+      <var id="BG_color" value="14,18,25,160"></var>
     </panel>
 
-    <panel id="gameEndTurnButton" template="EndTurnButton" bottom="parent:bottom-10" width="160" left="parent:left-30">
+    <panel id="gameEndTurnButton" template="EndTurnButton_Slate" bottom="parent:bottom-10" width="160" left="parent:left-30">
       <var id="label" value="@UI_STARMAP_END_TURN"></var>
     </panel>
-    <label id="turn_count" left="gameEndTurnButton:right" bottom="gameEndTurnButton:bottom" font="StandardHeaderBold" text="TURN 9999" width="200" color="12,145,189" draw_layer="1"></label>
-    <panel id="viewModeDropdown" template="starmapViewModeDropdown" left="parent:left+245" top="parent:bottom-40"/>
+    <label id="turn_count" left="gameEndTurnButton:right" bottom="gameEndTurnButton:bottom" font="StandardHeaderBold" text="TURN 9999" width="200" color="180,195,215" draw_layer="1"></label>
+    <panel id="viewModeDropdown" template="starmapViewModeDropdown_Slate" left="parent:left+245" top="parent:bottom-40"/>
 
 
     <panel id="eventTicker" template="boxpanel_scale" left="312" right="parent:right-230" bottom="parent:bottom-6" top="parent:bottom-45">
-      <var id="box_bgcolor" value="20,50,80,80"/>
-      <var id="box_olcolor" value="50,100,200,180"/>
+      <var id="box_bgcolor" value="28,36,48,120"/>
+      <var id="box_olcolor" value="120,140,165,90"/>
       <panel id="event_list" template="v3ListBox" orientation="horizontal" item_template="tickerEvent_Item" vscroll_enabled="false" hscroll_enabled="false" h_autoscrollspeed="0.077" clickdragscroll="true" left="0" right="parent:right-4" height="parent:height">
       </panel>
     </panel>
@@ -337,7 +337,7 @@
   </fade_panel>
 
 
-  <panel id="btnChat" template="IconButton" tooltip="@UI_OPENCHAT" left="280" top="parent:bottom-40">
+  <panel id="btnChat" template="IconButton_Slate" tooltip="@UI_OPENCHAT" left="280" top="parent:bottom-40">
     <var id="icon" value="" />
   </panel>
   <image sprite="chat_icon" left="285" top="parent:bottom-34" height="20" input="false"/>

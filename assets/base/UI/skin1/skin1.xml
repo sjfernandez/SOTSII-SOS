@@ -4283,6 +4283,50 @@
     </slider>
   </panel_template>
 
+  <panel_template id="ResearchSlider_Slate">
+    <slider id="slider"  width="300" height="11" range="0,100" clipping="false" >
+      <image3  left="parent:left" right="parent:right" left_cap="GlossSlider_BG_LC" center_fill="GlossSlider_BG_F" right_cap="GlossSlider_BG_RC" input="false"></image3>
+
+      <panel  id="track_idle" left="0" right="parent:right"  height="11" input="false">
+        <image3 left="parent:left-8" top="1" right="parent:right+9"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC"  color="70,140,82"   input="false"></image3>
+      </panel>
+      <panel id="overlay_idle" left="" right="parent:right"  height="11" input="false">
+        <image3 left="parent:left-8" top="1" right="parent:right + 10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="112,78,142" input="false"></image3>
+      </panel>
+      <panel id="thumb_idle" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+        <anim_image loop="1" input="false" vcenter="parent:vcenter" width="sprite:Slider_TrackBall:width" height="sprite:Slider_TrackBall:height" clipping="false">
+          <add_frame  sprite="Slider_TrackBall" frame_count="30" color="283,220,50,250" input="false"></add_frame>
+          <add_frame  sprite="Slider_TrackBall" frame_count="30" color="83,190,255,50" input="false"></add_frame>
+        </anim_image>
+        <image  input="false" sprite="Slider_Marker" color="283,160,30" clipping="false"></image>
+      </panel>
+      <panel id="thumb_mouseover" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+        <image  input="false" sprite="Slider_TrackBall" vcenter="parent:vcenter" color="283,220,50,250" clipping="false"></image>
+        <image  input="false" sprite="Slider_Marker" clipping="false" ></image>
+      </panel>
+      <panel id="thumb_pressed" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
+
+        <image  input="false" sprite="Slider_TrackBall" vcenter="parent:vcenter" color="255,290,20,250" clipping="false"></image>
+        <image  input="false" sprite="Slider_Marker" clipping="false" ></image>
+      </panel>
+      <anim_image hcenter="parent:hcenter" width="parent:width:110%" bottom="parent:bottom" height="sprite:GlossSlider_MGLOW:height" input="false">
+        <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
+        <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="150,170,200,70" input="false"></add_frame>
+        <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
+      </anim_image>
+      <anim_image hcenter="parent:hcenter" width="parent:width:105%" bottom="parent:bottom" height="sprite:GlossSlider_BGLOW:height" input="false">
+        <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
+        <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="150,170,200,70" input="false"></add_frame>
+        <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
+      </anim_image>
+      <image3  left="parent:left" right="parent:right"  left_cap="GlossSlider_REF_LC" center_fill="GlossSlider_REF_F" right_cap="GlossSlider_REF_RC" color="255,255,255,200" input="false"></image3>
+
+
+    </slider>
+  </panel_template>
+
   <panel_template id="OverharvestSlider">
     <slider width="left_label:native_width + 10 + right_label:native_width"
             height="track_idle:height + left_label:height">
@@ -5911,6 +5955,17 @@
                 ></system_map>
   </panel_template>
 
+  <panel_template id="SystemMiniMap_Slate">
+    <system_map selection_color="var:SliderOrange"
+                selection_sprite="sysmap_selectring"
+                idle_color="96, 116, 146"
+                mouseover_color="170, 200, 240"
+                pressed_color="255, 255, 255"
+                scale_icons="false"
+                draw_stations="false"
+                ></system_map>
+  </panel_template>
+
   <panel_template id="StarMapSystemTooltip">
     <panel width="160" height="140" input="false" template="BluePopupBorder" drawbehind3d="false">
       <var id="BG_color" value="0,20,40,120"></var>
@@ -6373,6 +6428,64 @@
     </panel>
   </panel_template>
 
+  <panel_template id="SystemDetailsWidget_Slate" hidden="true">
+    <panel id="SystemView" width="205" height="contents:native_height + 85" clipping="false" left="partPlanetsArea:right + 5" >
+      <panel id="SysBorder_Surveyed" template="SysBracket_Slate" hidden="true" width="parent:width" height="parent:height-13" ></panel>
+      <panel id="SysBorder_Unsurveyed" hidden="false" template="SysBracket_Slate" width="parent:width" height="parent:height-13" >
+        <var id="BG_color" value="80,80,80,189"></var>
+        <var id="OL_color" value="200,200,200,189"></var>
+        <var id="REF_color" value="180,180,180,125"></var>
+        <var id="G_color" value="150,150,150,255"></var>
+      </panel>
+      <var id="BRC_Offset" value="10" />
+      <panel id="Surveyed" template="NotchPanel_Slate" left="15" right="parent:right" bottom="parent:bottom-20" top="45" hidden="true"/>
+      <panel id="UnSurveyed" template="NotchPanel_Slate" left="15" right="parent:right" bottom="parent:bottom-20" top="45" hidden="true">
+        <var id="BG_color" value="25,25,25,185"></var>
+        <var id="OL_color" value="230,230,230,185"></var>
+        <var id="G_color" value="90,90,90,200"></var>
+      </panel>
+      <panel id="ClosedSystem" template="NotchPanel_Slate" left="15" right="parent:right" bottom="parent:bottom-20" top="45" hidden="true">
+        <var id="BG_color" value="50,15,15,185"></var>
+        <var id="OL_color" value="230,50,50,185"></var>
+        <var id="G_color" value="190,20,20,200"></var>
+      </panel>
+      <label id="title" draw_layer="2" font="StandardMedTitle_BoldDS" left="25" top="2" width="200" />
+      <column id="contents"  right="parent:right" left="13" top="26" clipping="false" >
+        <!--star details-->
+        <panel hspan="content" height="gameSystemButton:height" clipping="false">
+          <panel id="gameSystemButton" template="IconButton_Slate" tooltip="@UI_SYSTEMDETAILS_SYSTEMVIEW" left="content:left" top="content:top">
+            <var id="icon" value="SystemViewIcon" />
+          </panel>
+          <label id="labelStellarClass" text="@UI_SYSTEMDETAILSWIDGET_STELLAR_CLASS" left="gameSystemButton:right + 5" right="content:right" top="content:top" font="StandardSmallTitleBold" />
+          <label id="partStellarClass"  justify="right" shape="labelStellarClass" />
+
+          <row id="ScreenNavButtons" left="7" top="220" item_spacing="5" hidden="true">
+            <panel id="gameBuildButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_BUILD_SHIPS">
+              <var id="icon" value="BuildIcon"></var>
+              <label id="numTurns" font="Standard_NO" color="255,120,30" left="parent:right-18" right="parent:right" top="parent:bottom-18" justify="right" text=""></label>
+            </panel>
+            <panel id="gameRepairButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_REPAIR_MANAGER">
+              <var id="icon" value="RepairIcon"></var>
+            </panel>
+            <panel id="gameFleetManagerButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_FLEET_MANAGER">
+              <var id="icon" value="FleetManager"></var>
+            </panel>
+            <panel id="gameBattleRiderManagerButton" template="IconButton_Slate" tooltip="@UI_TOOLTIP_BATTLERIDERMANAGER">
+              <var id="icon" value="BRManager" />
+            </panel>
+          </row>
+
+        </panel>
+        <panel height="10"/>
+        <panel id="partMiniSystem" template="SystemMiniMap_Slate" hspan="content" height="177" />
+      </column>
+      <panel id="btnSystemOpen" template="clipButton_Slate" top="47" left="62" right="203">
+        <var id="on_label" value="OPEN SYSTEM"/>
+        <var id="off_label" value="CLOSED SYSTEM"/>
+      </panel>
+    </panel>
+  </panel_template>
+
   <panel_template id="ColonyDetailsWidget">
     <panel width="307" height="380" hidden="true" input="false" clipping="false">
       <panel id="colonyControl"   template="ColonyDetailsControl"  clipping="false" />
@@ -6400,6 +6513,27 @@
     </panel>
   </panel_template>
 
+  <panel_template id="PlanetDetailsWidget_Slate">
+    <panel width="230" height="295" clipping="false" input="false">
+      <fade_panel id="gameMoonDetails" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+        <panel     template="gameMoonDetails_Slate"    hidden="false"  clipping="false" />
+      </fade_panel >
+
+      <fade_panel id="gameGasGiantDetails" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+        <panel template="GasGiantDetails_Slate"    hidden="false"  clipping="false" />
+      </fade_panel >
+
+      <fade_panel id="gameStarDetails" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+        <panel   template="gameStarDetails_Slate"    hidden="false"  clipping="false" />
+      </fade_panel >
+
+      <fade_panel id="gamePlanetDetails" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
+        <panel   template="PlanetDetails_Slate"      hidden="false"  clipping="false" />
+        
+      </fade_panel >
+    </panel>
+  </panel_template>
+
   <panel_template id="PlanetListWidget">
     <panel width="230" height="200" clipping="false" input="true">
       <panel id="gamePlanetList" left="10" top="30" width="parent:width-10" height="parent:height-38" template="v3ListBox" item_template="PlanetItemTemplate" selection_template="" stretch_items="true" input="false" />
@@ -6416,6 +6550,15 @@
 
   <panel_template id="FleetAndPlanetDetailsWidget">
     <panel template="SysListFrame" width="210" input="true">
+      <panel left="10" top="parent:top+30" right="210" bottom="parent:bottom-10" input="true">
+        <panel id="partSystemFleets" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="false" left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom" hidden="true" input="false" />
+        <panel id="partSystemPlanets" template="v3ListBox" item_template="PlanetItemTemplate" selection_template="" stretch_items="true" left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom" hidden="false" />
+      </panel>
+    </panel>
+  </panel_template>
+
+  <panel_template id="FleetAndPlanetDetailsWidget_Slate">
+    <panel template="SysListFrame_Slate" width="210" input="true">
       <panel left="10" top="parent:top+30" right="210" bottom="parent:bottom-10" input="true">
         <panel id="partSystemFleets" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="false" left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom" hidden="true" input="false" />
         <panel id="partSystemPlanets" template="v3ListBox" item_template="PlanetItemTemplate" selection_template="" stretch_items="true" left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom" hidden="false" />
@@ -6445,6 +6588,48 @@
       <object_host id="Planet_panel" width="160" height="160" top="50" right="200">
       </object_host>
       <panel width="Planet_panel:width:110%" height="Planet_panel:width:110%" vcenter="Planet_panel:vcenter" hcenter="Planet_panel:hcenter" template="PlanetFrame"/>
+      <image width="Planet_panel:width:115%" height="Planet_panel:width:115%" vcenter="Planet_panel:vcenter" hcenter="Planet_panel:hcenter" sprite="SunGlow"/>
+      <panel left="15" right="226" bottom="content:bottom-15" height="PlanetInfo:native_height">
+        <!--Planet Info-->
+        <column id="PlanetInfo" width="parent:width" >
+
+          <panel id="partStellarClass" label="@UI_GAMESTARDETAILS_STELLAR_CLASS_COLON" value="99999" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partSolarActivity" label="@UI_GAMESTARDETAILS_SOLAR_ACTIVITY_COLON" value="9" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partPlanetCount" label="@UI_GAMESTARDETAILS_PLANETS_COLON" value="99" template="LabelValue" font="StandardMedTitle_BoldDS">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+
+        </column>
+      </panel>
+    </panel>
+  </panel_template>
+
+  <panel_template id="gameStarDetails_Slate">
+    <panel id="gameStarDetails"  width="224" height="280" clipping="false">
+      <label id="title" draw_layer="2" font="StandardMedTitle_BoldDS" left="25" top="2" width="200"></label>
+
+      <panel id="StarBorder_Surveyed" template="NotchPanel_Slate" left="10"  bottom="275" width="220" top="28" hidden="true"></panel>
+      <panel id="StarBorder_UnSurveyed" template="NotchPanel_Slate"  left="10"  bottom="275" width="220" top="28" hidden="false">
+        <var id="BG_color" value="25,25,25,185"></var>
+        <var id="OL_color" value="230,230,230,185"></var>
+        <var id="G_color" value="90,90,90,200"></var>
+      </panel>
+      <panel id="Star_Surveyed" template="COLBracket_Slate" width="230" height="282" children_input="false" input="false" hidden="true">
+      </panel>
+      <panel id="Star_Unsurveyed" template="COLBracket_Slate" width="230" height="282" children_input="false" input="false" hidden="false">
+        <var id="BG_color" value="80,80,80,189"></var>
+        <var id="OL_color" value="200,200,200,189"></var>
+        <var id="REF_color" value="180,180,180,125"></var>
+        <var id="G_color" value="150,150,150,255"></var>
+      </panel>
+
+      <object_host id="Planet_panel" width="160" height="160" top="50" right="200">
+      </object_host>
+      <panel width="Planet_panel:width:110%" height="Planet_panel:width:110%" vcenter="Planet_panel:vcenter" hcenter="Planet_panel:hcenter" template="PlanetFrame_Slate"/>
       <image width="Planet_panel:width:115%" height="Planet_panel:width:115%" vcenter="Planet_panel:vcenter" hcenter="Planet_panel:hcenter" sprite="SunGlow"/>
       <panel left="15" right="226" bottom="content:bottom-15" height="PlanetInfo:native_height">
         <!--Planet Info-->
@@ -6697,6 +6882,63 @@
     </panel>
   </panel_template>
 
+  <panel_template id="PlanetDetails_Slate">
+    <panel id="gamePlanetDetails" width="224" clipping="false" height="300"  >
+
+      <panel template="NotchPanel_Slate" left="10"  bottom="275" width="220" top="45"></panel>
+      <panel template="COLBracket_Slate" width="230" height="282" children_input="false" input="false"></panel>
+
+      <label id="title" draw_layer="2" font="StandardMedTitle_BoldDS" left="25" top="2" width="200"></label>
+
+
+      <panel id="partHazard" label="@UI_PLANETDETAILS_CLIMATE_HAZARD_COLON" value="9999" right="240" template="LabelValue" font="StandardMedTitle_BoldDS" left="18" top="20">
+        <var id="font" value="StandardSmallTitleBold"></var>
+      </panel>
+      <panel id="partClimateSlider" right="230" top="35" left="10"
+             horizontal="true" enabled="false" template="H_ClimateSlider">
+      </panel>
+      <label id="loaSuitability" right="230" top="26" left="10" font="Standard_NO"
+             horizontal="true" enabled="false" >
+      </label>
+
+      <object_host id="Planet_panel" width="120" height="120" top="50" right="200">
+      </object_host>
+      <panel id="rebellionActive" shape="Planet_panel" template="rebellionOverlay" hidden="true"/>
+      <panel width="Planet_panel:width:110%" height="Planet_panel:width:110%" vcenter="Planet_panel:vcenter" hcenter="Planet_panel:hcenter" template="PlanetFrame_Slate"/>
+      <panel left="15" right="226" top="155" height="PlanetInfo:native_height">
+        <!--Planet Info-->
+        <column id="PlanetInfo" width="parent:width" >
+          <panel id="partSize" label="@UI_PLANETDETAILS_SIZE_COLON" value="99" template="LabelValue" font="StandardMedTitle_BoldDS">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partType" label="@UI_PLANETDETAILS_TYPE_COLON" value="99" template="LabelValue" font="StandardMedTitle_BoldDS">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partResources" label="@UI_PLANETDETAILS_RESOURCES_COLON" value="99999" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partBiosphere" label="@UI_PLANETDETAILS_BIOSPHERE_COLON" value="99999" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partCivPop" label="@UI_PLANETDETAILS_CIVILIAN_POP_COLON" value="99,999,999,999" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partInfra" label="@UI_PLANETDETAILS_INFRASTRUCTURE_COLON_B" value="999" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partMoonCount" label="@UI_PLANETDETAILS_MOONS_COLON" value="9" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partDevCost" label="@UI_PLANETDETAILS_DEVELOPMENT_COST_COLON" value="999,999" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+        </column>
+      </panel>
+      <panel template="menubutton" top="47" left="20" width="20" height="20" hidden="true">
+      </panel>
+    </panel>
+  </panel_template>
+
   <panel_template id="GasGiantDetails">
 
     <panel id="gameGasGiantDetails"  width="224" height="300" clipping="false">
@@ -6733,6 +6975,42 @@
     </panel>
   </panel_template>
 
+  <panel_template id="GasGiantDetails_Slate">
+
+    <panel id="gameGasGiantDetails"  width="224" height="300" clipping="false">
+
+      <label id="title" draw_layer="2" font="StandardMedTitle_BoldDS" left="25" top="2" width="200"></label>
+
+      <panel template="NotchPanel_Slate" left="10"  bottom="275" width="220" top="28"></panel>
+      <panel template="COLBracket_Slate" width="230" height="282" children_input="false" input="false"></panel>
+
+
+
+
+      <object_host id="Planet_panel" width="160" height="160" top="50" right="200">
+      </object_host>
+      <panel width="Planet_panel:width:110%" height="Planet_panel:width:110%" vcenter="Planet_panel:vcenter" hcenter="Planet_panel:hcenter" template="PlanetFrame_Slate"/>
+      <panel left="15" right="226" bottom="content:bottom - 25" height="PlanetInfo:native_height">
+        <!--Planet Info-->
+        <column id="PlanetInfo" width="parent:width" >
+          <panel id="partSize" label="@UI_GASGIANTDETAILS_SIZE_COLON" value="99" template="LabelValue" font="StandardMedTitle_BoldDS">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partType" label="@UI_GASGIANTDETAILS_TYPE_COLON" value="99999" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partMoonCount" label="@UI_GASGIANTDETAILS_MOONS_COLON" value="9" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+
+
+        </column>
+
+      </panel>
+
+    </panel>
+  </panel_template>
+
   <panel_template id="gameMoonDetails" >
     <panel  width="224" height="180" clipping="false">
       <label id="title" draw_layer="2" font="StandardMedTitle_BoldDS" left="25" top="2" width="200"></label>
@@ -6745,6 +7023,37 @@
       <object_host id="Planet_panel" width="80" height="80" top="50" right="200">
       </object_host>
       <panel width="Planet_panel:width:110%" height="Planet_panel:width:110%" vcenter="Planet_panel:vcenter" hcenter="Planet_panel:hcenter" template="PlanetFrame"/>
+      <panel left="15" right="226" bottom="content:bottom+5" height="PlanetInfo:native_height">
+        <!--Planet Info-->
+        <column id="PlanetInfo" width="parent:width" >
+          <panel id="partSize" label="@UI_GAMEMOONDETAILS_SIZE_COLON" value="99" template="LabelValue" font="StandardMedTitle_BoldDS">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+          <panel id="partResources" label="@UI_GAMEMOONDETAILS_RESOURCES_COLON" value="99999" template="LabelValue">
+            <var id="font" value="StandardSmallTitleBold"></var>
+          </panel>
+
+
+        </column>
+
+      </panel>
+
+    </panel>
+
+  </panel_template>
+
+  <panel_template id="gameMoonDetails_Slate" >
+    <panel  width="224" height="180" clipping="false">
+      <label id="title" draw_layer="2" font="StandardMedTitle_BoldDS" left="25" top="2" width="200"></label>
+
+      <panel template="NotchPanel_Slate" left="10"  bottom="195" width="220" top="28"></panel>
+      <panel template="COLBracket_Slate" width="230" height="202" children_input="false" input="false"></panel>
+
+
+
+      <object_host id="Planet_panel" width="80" height="80" top="50" right="200">
+      </object_host>
+      <panel width="Planet_panel:width:110%" height="Planet_panel:width:110%" vcenter="Planet_panel:vcenter" hcenter="Planet_panel:hcenter" template="PlanetFrame_Slate"/>
       <panel left="15" right="226" bottom="content:bottom+5" height="PlanetInfo:native_height">
         <!--Planet Info-->
         <column id="PlanetInfo" width="parent:width" >
@@ -7146,6 +7455,95 @@
         <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pGW" ></image>
 
         <label id="text" font="Standard_NO" text="var:label" top="parent:top-8"  input="false" left="parent:left"  right="parent:right" justify="hcenter" bottom="27" color="19,110,150,250"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:pREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC" top="parent:top-8"  right="parent:right" input="false"  color="var:pREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:pREF"></image>
+      </panel>
+
+      <panel id="disabled" input="false" shape="parent">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8"  left="parent:left" input="false" color="50,0,0,125"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="50,0,0,125"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="50,0,0,125"></image>
+        <label id="text" font="Standard_NO" text="var:label" input="false" top="parent:top-8"  left="parent:left" right="parent:right" justify="hcenter" bottom="27" color="128,128,128"></label>
+
+      </panel>
+    </button2>
+  </panel_template>
+
+  <panel_template id="ST_MiddleButton_Slate" clipping="false">
+    <button2 height="sprite:CO_Rbutton_BG_LC:height-15" width="150" clipping="false" >
+      <var id="label" value="Submit"></var>
+
+      <var id="idleBG" value="46,58,76,200"></var>
+      <var id="idleGC" value="130,150,180,60"></var>
+      <var id="idleGW" value="255,255,255,100"></var>
+      <var id="idleREF" value="150,170,200,30"></var>
+
+      <var id="moBG" value="70,90,120,250"></var>
+      <var id="moGC" value="160,185,220,130"></var>
+      <var id="moGW" value="255,255,255,220"></var>
+      <var id="moREF" value="170,190,220,60"></var>
+
+      <var id="pBG" value="200,220,255,220"></var>
+      <var id="pGC" value="180,255,255,100"></var>
+      <var id="pGW" value="255,255,255,250"></var>
+      <var id="pREF" value="250,250,255,160"></var>
+
+      <panel id="idle" input="false" shape="parent"  clipping="false">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8" left="parent:left" input="false" color="var:idleBG"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleBG"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleBG"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC"  top="parent:top-8" right="parent:right" input="false" color="var:idleGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"   right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleGW" ></image>
+
+        <label id="text" font="Standard_NO" color="220,220,220,200" top="parent:top-8"  text="var:label" input="false" left="parent:left" right="parent:right" justify="hcenter" bottom="27"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:idleREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC"  top="parent:top-8" right="parent:right" input="false"  color="var:idleREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:idleREF"></image>
+      </panel>
+
+      <panel id="mouse_over" input="false" shape="parent">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moBG"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moBG"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moBG"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moGW" ></image>
+
+        <label id="text" font="Standard_NO"  color="255,180,150,200" top="parent:top-8"  text="var:label" input="false" left="parent:left"  right="parent:right" justify="hcenter" bottom="27"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:moREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC" top="parent:top-8"  right="parent:right" input="false"  color="var:moREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:moREF"></image>
+      </panel>
+
+      <panel id="pressed" input="false" shape="parent">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8"  left="parent:left" input="false" color="var:pBG"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:pBG"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pBG"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pGW" ></image>
+
+        <label id="text" font="Standard_NO" text="var:label" top="parent:top-8"  input="false" left="parent:left"  right="parent:right" justify="hcenter" bottom="27" color="70,90,120,250"></label>
 
         <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:pREF"></image>
         <image id="RC_RF" sprite="ST_Lbutton_REF_RC" top="parent:top-8"  right="parent:right" input="false"  color="var:pREF"></image>
@@ -8798,6 +9196,261 @@
       </panel>
       <var id="button_text" value="@UI_GENERAL_BACK"></var>
       <panel id="gameExitButton" template="ST_MiddleButton" bottom="parent:bottom-10" width="150" right="parent:right+40" hidden="var:exitbutton">
+        <var id="label" value="var:button_text"></var>
+      </panel>
+
+
+
+    </title_frame>
+  </panel_template>
+
+  <panel_template id="ScreenFrame_NT_Widget_Slate">
+    <title_frame shape="parent" input="false">
+      <panel id="Static" shape="parent" input="false" >
+        <var id="static" value="90,108,135,90"></var>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="20" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="40" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="120" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="220" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="320" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="420" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="250" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="520" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" top="620" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+
+
+
+
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="29" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="42" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="121" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="229" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="322" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="327" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="255" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="522" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+        <panel id="Frame_static" height="2" left="parent:left" right="parent:right" bottom="623" input="false">
+          <anim_image loop="1" shape="parent" input="false">
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="5,20" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="var:static" frame_count="15" input="false"></add_frame>
+            <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+          </anim_image>
+        </panel>
+
+
+
+
+      </panel>
+
+      <panel id="BG_Fade" shape="parent" input="false">
+        <anim_image loop="1" shape="parent" input="false">
+          <add_frame sprite="SolidWhite" color="0,0,0,255" frame_count="45" input="false" ></add_frame>
+          <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="65" input="false"></add_frame>
+
+
+        </anim_image>
+
+      </panel>
+      <panel id="Tint_Fade" shape="parent" input="false">
+        <anim_image loop="1" shape="parent" input="false">
+          <add_frame sprite="SolidWhite" color="240,255,255,240" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="65" input="false"></add_frame>
+
+
+        </anim_image>
+
+      </panel>
+
+      <panel id="BottomBar" bottom="parent:bottom" right="parent:right" left="parent:left" input="false" height="54" clipping="false">
+        <var id="LBG" value="62,78,104"></var>
+
+        <image id="C_BG_LC" sprite="BottomBar_CBG_LC" left="parent:left" input="false"  color="var:LBG"></image>
+        <image id="C_BG_RC" sprite="BottomBar_CBG_RC" right="parent:right" input="false"  color="var:LBG"></image>
+        <image id="C_BG_MF" sprite="BottomBar_CBG_MF" left="C_BG_LC:right" right="C_BG_RC:left" input="false"  color="var:LBG"></image>
+
+        <image id="C_BG_LC" sprite="BottomBar_CBG_LC" left="parent:left" input="false"  color="var:LBG"></image>
+        <image id="C_BG_RC" sprite="BottomBar_CBG_RC" right="parent:right" input="false"  color="var:LBG"></image>
+        <image id="C_BG_MF" sprite="BottomBar_CBG_MF" left="C_BG_LC:right" right="C_BG_RC:left" input="false"  color="var:LBG"></image>
+
+        <image id="C_BG_LC" sprite="BottomBar_CBG_LC" left="parent:left" input="false"  color="var:LBG"></image>
+        <image id="C_BG_RC" sprite="BottomBar_CBG_RC" right="parent:right" input="false"  color="var:LBG"></image>
+        <image id="C_BG_MF" sprite="BottomBar_CBG_MF" left="C_BG_LC:right" right="C_BG_RC:left" input="false"  color="var:LBG"></image>
+
+
+        <anim_image left="parent:left" top="C_BG_LC:top" input="false" width="sprite:TopBar_WL_LC:width" height="sprite:TopBar_WL_LC:height">
+          <add_frame sprite="BottomBar_WL_LC" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_LC" color="150,170,200,110" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_LC" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+        </anim_image>
+        <anim_image sprite="BottomBar_WL_RC" right="parent:right" top="C_BG_LC:top" input="false" width="sprite:TopBar_WL_RC:width" height="sprite:TopBar_WL_RC:height" >
+          <add_frame sprite="BottomBar_WL_RC" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_RC" color="150,170,200,110" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_RC" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+        </anim_image>
+        <anim_image left="C_BG_LC:right" right="C_BG_RC:left" top="C_BG_LC:top" input="false" height="sprite:BottomBar_WL_MF:height">
+          <add_frame sprite="BottomBar_WL_MF" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_MF" color="150,170,200,110" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_MF" color="150,170,200,70" frame_count="15" input="false"></add_frame>
+        </anim_image>
+
+        <anim_image left="parent:left" top="C_BG_LC:top" input="false" width="sprite:BottomBar_WL_LC:width" height="sprite:BottomBar_WL_LC:height">
+          <add_frame sprite="BottomBar_WL_LC" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_LC" color="150,170,200,110" frame_count="25" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_LC" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+        </anim_image>
+        <anim_image sprite="BottomBar_WL_RC" right="parent:right" top="C_BG_LC:top" input="false" width="sprite:BottomBar_WL_RC:width" height="sprite:BottomBar_WL_RC:height" >
+          <add_frame sprite="BottomBar_WL_RC" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_RC" color="150,170,200,110" frame_count="25" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_RC" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+        </anim_image>
+        <anim_image left="C_BG_LC:right" right="C_BG_RC:left" top="C_BG_LC:top" input="false" height="sprite:BottomBar_WL_MF:height">
+          <add_frame sprite="BottomBar_WL_MF" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_MF" color="150,170,200,110" frame_count="25" input="false"></add_frame>
+          <add_frame sprite="BottomBar_WL_MF" color="150,170,200,70" frame_count="25" input="false"></add_frame>
+        </anim_image>
+
+
+        <image sprite="BottomBar_REF_LC" color="255,255,255,60" left="parent:left" input="false" ></image>
+        <image sprite="BottomBar_REF_RC" color="255,255,255,60" right="parent:right" input="false" ></image>
+        <image sprite="BottomBar_REF_MF" color="255,255,255,60" left="C_BG_LC:right" right="C_BG_RC:left" input="false"  ></image>
+
+
+        <anim_image id="LGlow"  left="parent:left-200" input="false" width="sprite:BottomBar_GLOW_LC:width" height="sprite:BottomBar_GLOW_LC:height" bottom="parent:bottom">
+          <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,17" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+        </anim_image>
+        <anim_image id="RGlow"  right="parent:right+150" input="false"  width="sprite:BottomBar_GLOW_RC:width" height="sprite:BottomBar_GLOW_RC:height" bottom="parent:bottom" >
+          <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,17" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+        </anim_image>
+        <anim_image  left="LGlow:right" right="RGlow:left" input="false"  height="193" bottom="parent:bottom">
+          <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,17" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+
+        </anim_image>
+
+      </panel>
+      <panel id="Frame_Fade" shape="parent" input="false">
+        <anim_image loop="1" shape="parent" input="false">
+          <add_frame sprite="SolidWhite" color="0,0,0,255" frame_count="10" input="false"></add_frame>
+          <add_frame sprite="SolidWhite" color="0,0,0,00" frame_count="100" input="false"></add_frame>
+
+
+        </anim_image>
+
+      </panel>
+      <var id="exitbutton" value="true"></var>
+      <panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="150" right="parent:right+30" hidden="var:exitbutton">
+        <var id="BG_color" value="14,18,25,120"></var>
+
+      </panel>
+      <var id="button_text" value="@UI_GENERAL_BACK"></var>
+      <panel id="gameExitButton" template="ST_MiddleButton_Slate" bottom="parent:bottom-10" width="150" right="parent:right+40" hidden="var:exitbutton">
         <var id="label" value="var:button_text"></var>
       </panel>
 
@@ -10989,6 +11642,235 @@
     </check_box>
   </panel_template>
 
+  <panel_template id="SysTab_Slate">
+    <check_box width="80" height="26" automatic="false" clipping="false">
+      <var id="Left_Tab" value="0"></var>
+      <var id="Right_Tab" value="20"></var>
+      <var id="BG_color" value="44,56,74,215"></var>
+      <var id="P_BG_color" value="66,84,110,235"></var>
+      <var id="OL_color" value="130,150,180,140"></var>
+      <var id="MO_OL_color" value="165,185,215,220"></var>
+      <var id="REF_color" value="150,170,200,50"></var>
+      <var id="MO_REF_color" value="170,190,220,90"></var>
+      <var id="P_REF_color" value="190,210,240,120"></var>
+      <var id="G_color" value="70,90,120,90"></var>
+      <var id="blank" value="0,0,0,0"></var>
+      <var id="label" value=""></var>
+
+      <panel id="on_idle" clipping="false" shape="parent" input="false">
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:BG_color" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:BG_color" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:BG_color" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:BG_color" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:OL_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:OL_color" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:OL_color" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:OL_color" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:OL_color" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:OL_color" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:REF_color" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:REF_color" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:REF_color" input="false"></image>
+
+        <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-30"        bottom="TF:bottom+7"   top="TF:top"     color="var:G_color" input="false"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+50"         bottom="TF:bottom+7"  top="TF:top"   color="var:G_color" input="false"></image>
+        <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:G_color" input="false"></image>
+        <label left="parent:left+20" top="parent:top" right="parent:right+20" bottom="parent:bottom" id="text" text="var:label" font="Standard_NO" justify="center" color="255,255,255,100"/>
+      </panel>
+
+      <panel id="on_mouse_over" clipping="false" shape="parent" input="false">
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:BG_color" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:BG_color" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:BG_color" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:BG_color" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:MO_OL_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:MO_OL_color" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:MO_OL_color" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:MO_OL_color" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:MO_OL_color" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:MO_OL_color" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:MO_OL_color" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:MO_REF_color" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:MO_REF_color" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:MO_REF_color" input="false"></image>
+
+        <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-30"        bottom="TF:bottom+7"   top="TF:top"     color="var:MO_REF_color" input="false"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+50"         bottom="TF:bottom+7"  top="TF:top"   color="var:MO_REF_color" input="false"></image>
+        <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:MO_REF_color" input="false"></image>
+        <label left="parent:left+20" top="parent:top" right="parent:right+20" bottom="parent:bottom" id="text" text="var:label" font="Standard_NO" justify="center" color="255,255,255,150"/>
+      </panel>
+      <panel id="on_pressed" clipping="false" shape="parent" input="false">
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:P_BG_color" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:P_BG_color" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:P_BG_color" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:P_BG_color" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:P_BG_color" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:P_BG_color" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:MO_OL_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:MO_OL_color" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:MO_OL_color" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:MO_OL_color" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:MO_OL_color" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:MO_OL_color" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:MO_OL_color" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:P_REF_color" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:P_REF_color" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:P_REF_color" input="false"></image>
+
+        <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-30"        bottom="TF:bottom+7"   top="TF:top"     color="var:P_REF_color" input="false"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+50"         bottom="TF:bottom+7"  top="TF:top"   color="var:P_REF_color" input="false"></image>
+        <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:P_REF_color" input="false"></image>
+        <label left="parent:left+20" top="parent:top" right="parent:right+20" bottom="parent:bottom" id="text" text="var:label" font="Standard_NO" justify="center" color="255,255,255,200"/>
+      </panel>
+
+      <panel id="on_disabled" clipping="false" shape="parent" input="false">
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:blank" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:blank" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:blank" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:blank" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:blank" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:blank" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:blank" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:blank" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:blank" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:blank" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:blank" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:blank" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:blank" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:blank" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:blank" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:blank" input="false"></image>
+        <label left="parent:left+20" top="parent:top" right="parent:right+20" bottom="parent:bottom" id="text" text="var:label" font="Standard_NO" justify="center" color="var:blank"/>
+
+      </panel>
+
+      <panel id="off_idle" clipping="false" shape="parent" input="false">
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color:50%" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color:50%" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:BG_color:50%" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:BG_color:50%" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:BG_color:50%" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:BG_color:50%" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:OL_color:70%" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:OL_color:70%" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:OL_color:70%" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:OL_color:70%" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:OL_color:70%" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:OL_color:70%" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:OL_color:70%" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:REF_color:70%" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:REF_color:70%" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:REF_color:70%" input="false"></image>
+
+        <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-30"        bottom="TF:bottom+7"   top="TF:top"     color="var:G_color:30%" input="false"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+50"         bottom="TF:bottom+7"  top="TF:top"   color="var:G_color:30%" input="false"></image>
+        <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:G_color:30%" input="false"></image>
+        <label left="parent:left+20" top="parent:top" right="parent:right+20" bottom="parent:bottom" id="text" text="var:label" font="Standard_NO" justify="center" color="200,200,200,100"/>
+      </panel>
+
+      <panel id="off_mouse_over" clipping="false" shape="parent" input="false">
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:BG_color:50%" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color:50%" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:BG_color:50%" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:BG_color:50%" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:BG_color:50%" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:BG_color:50%" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:MO_OL_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:MO_OL_color" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:MO_OL_color" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:MO_OL_color" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:MO_OL_color" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:MO_OL_color" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:MO_OL_color" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:MO_REF_color:70%" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:MO_REF_color:70%" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:MO_REF_color:70%" input="false"></image>
+
+        <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-30"        bottom="TF:bottom+7"   top="TF:top"     color="var:MO_REF_color" input="false"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+50"         bottom="TF:bottom+7"  top="TF:top"   color="var:MO_REF_color" input="false"></image>
+        <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:MO_REF_color" input="false"></image>
+        <label left="parent:left+20" top="parent:top" right="parent:right+20" bottom="parent:bottom" id="text" text="var:label" font="Standard_NO" justify="center" color="255,255,255,150"/>
+      </panel>
+      <panel id="off_pressed" clipping="false" shape="parent" input="false">
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:P_BG_color" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:P_BG_color" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:P_BG_color" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:P_BG_color" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:P_BG_color" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:P_BG_color" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:MO_OL_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:MO_OL_color" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:MO_OL_color" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:MO_OL_color" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:MO_OL_color" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:MO_OL_color" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:MO_OL_color" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:P_REF_color" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:P_REF_color" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:P_REF_color" input="false"></image>
+
+        <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-30"        bottom="TF:bottom+7"   top="TF:top"     color="var:P_REF_color" input="false"></image>
+        <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+50"         bottom="TF:bottom+7"  top="TF:top"   color="var:P_REF_color" input="false"></image>
+        <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:P_REF_color" input="false"></image>
+        <label left="parent:left+20" top="parent:top" right="parent:right+20" bottom="parent:bottom" id="text" text="var:label" font="Standard_NO" justify="center" color="255,255,255,200"/>
+      </panel>
+
+      <panel id="off_disabled" clipping="false" shape="parent" input="false">
+        <image id="TLC" sprite="SysBracket_TLC_button" color="var:blank" left="parent:left" top="parent:top" input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:blank" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:blank" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:blank" left="var:Left_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:blank" left="parent:right-var:Right_Tab" top="TF:bottom" input="false"></image>
+        <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:blank" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom" input="false"></image>
+
+        <image  sprite="SysBracket_OL_TLC_button"       color="var:blank" left="parent:left" top="parent:top"  input="false"></image>
+        <image sprite="SysBracket_OL_TRC"       color="var:blank" left="parent:right" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_LC_button" color="var:blank" left="Insert_LC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_RC_button" color="var:blank" left="Insert_RC:left" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_button" color="var:blank" left="Insert_MF:left" right="Insert_MF:right" top="parent:top+2" input="false"></image>
+        <image sprite="SysBracket_OL_Insert_MF_topbutton" color="var:blank" left="TLC:right" right="Insert_MF:right+6" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:blank" left="Insert_RC:right" right="parent:right" top="parent:top" input="false"></image>
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:blank" input="false"></image>
+        <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:blank" input="false"></image>
+        <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:blank" input="false"></image>
+
+        <label left="parent:left+20" top="parent:top" right="parent:right+20" bottom="parent:bottom" id="text" text="var:label" font="Standard_NO" justify="center" color="var:blank"/>
+      </panel>
+
+
+
+
+    </check_box>
+  </panel_template>
+
   <panel_template id="SysTabWFlashCapability">
     <check_box width="80" height="26" automatic="false" clipping="false">
       <var id="Left_Tab" value="0"></var>
@@ -11306,6 +12188,54 @@
         <var id="OL_color" value="156,178,265,189"></var>
         <var id="REF_color" value="50,255,255,125"></var>
         <var id="G_color" value="60,180,200,255"></var>
+        <var id="Left_Tab" value="50"></var>
+        <var id="Right_Tab" value="20"></var>
+        <var id="BRC_Offset" value="35"></var>
+        <var id="blank" value="0,0,0,0"></var>
+
+        <image id="TLC" sprite="SysBracket_TLC_tab" color="var:BG_color" left="parent:left" top="parent:top"  input="false"></image>
+        <image id="TRC" sprite="SysBracket_TRC" color="var:blank" left="parent:right" top="parent:top" input="false"></image>
+        <image id="TF"  sprite="SysBracket_TF"  color="var:blank" left="TLC:right"  right="parent:right" top="parent:top" input="false"></image>
+        <image id="BLC" sprite="SysBracket_BLC" color="var:BG_color" left="parent:left" bottom="parent:bottom" input="false"></image>
+        <image id="BRC" hidden="true" sprite="SysBracket_BRC" color="var:BG_color" right="parent:right-var:BRC_Offset" top="BF:top" input="false"></image>
+        <image id="BF"  sprite="SysBracket_BF"  color="var:BG_color" left="BLC:right" right="BRC:left" bottom="parent:bottom" input="false"></image>
+        <image id="LF"  sprite="SysBracket_LF"  color="var:BG_color" left="parent:left" top="TLC:bottom" bottom="BLC:top" input="false"></image>
+
+
+
+        <image sprite="SysBracket_OL_TLC"       color="var:OL_color" left="parent:left" top="parent:top"  input="false"></image>
+
+        <image sprite="SysBracket_OL_TRC"       color="var:OL_color" left="TLC:right-23" top="parent:top" input="false"></image>
+        <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="TLC:right-26" width="3" top="parent:top" input="false"></image>
+
+
+        <image sprite="SysBracket_OL_LF"        color="var:OL_color" top="LF:top" bottom="LF:bottom"  input="false"></image>
+
+
+
+        <image id="REF_LC" sprite="SysBracket_REF_LC_single" left="parent:left" top="parent:top" color="var:REF_color" input="false"></image>
+
+
+      </panel>
+
+
+
+    </panel>
+  </panel_template>
+
+  <panel_template id="SysListFrame_Slate">
+    <panel   width="180" height="240"  clipping="false" input="false">
+      <panel id="planetsTab" template="SysTab_Slate" left="30" checked="true">
+        <var id="label" value="@UI_SYSLISTFRAME_PLANETS"></var>
+      </panel>
+      <panel id="fleetsTab" template="SysTab_Slate" left="115">
+        <var id="label" value="@UI_SYSLISTFRAME_FLEETS"></var>
+      </panel>
+      <panel shape="parent" input="false" children_input="false" clipping="false">
+        <var id="BG_color" value="44,56,74,215"></var>
+        <var id="OL_color" value="130,150,180,140"></var>
+        <var id="REF_color" value="150,170,200,50"></var>
+        <var id="G_color" value="70,90,120,90"></var>
         <var id="Left_Tab" value="50"></var>
         <var id="Right_Tab" value="20"></var>
         <var id="BRC_Offset" value="35"></var>
@@ -11659,12 +12589,102 @@
 
 
   </panel_template>
+
+  <panel_template id="SysBracket_Slate">
+
+    <panel width="180" height="240"  children_input="false" clipping="false">
+      <var id="BG_color" value="44,56,74,215"></var>
+      <var id="OL_color" value="130,150,180,140"></var>
+      <var id="REF_color" value="150,170,200,50"></var>
+      <var id="G_color" value="70,90,120,90"></var>
+      <var id="Left_Tab" value="70"></var>
+      <var id="Right_Tab" value="20"></var>
+      <var id="BRC_Offset" value="-50"></var>
+
+      <image id="TLC" sprite="SysBracket_TLC" color="var:BG_color" left="parent:left" top="parent:top"></image>
+      <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" left="parent:right" top="parent:top"></image>
+      <image id="TF"  sprite="SysBracket_TF"  color="var:BG_color" left="TLC:right"  right="parent:right" top="parent:top"></image>
+      <image id="BLC" sprite="SysBracket_BLC" color="var:BG_color" left="parent:left" bottom="parent:bottom"></image>
+      <image id="BRC" hidden="false" sprite="SysBracket_BRC" color="var:BG_color" right="parent:right-var:BRC_Offset" top="BLC:top+3"></image>
+      <image id="BF"  sprite="SysBracket_BF"  color="var:BG_color" left="BLC:right" right="BRC:left" bottom="parent:bottom"></image>
+      <image id="LF"  sprite="SysBracket_LF"  color="var:BG_color" left="parent:left" top="TLC:bottom" bottom="BLC:top"></image>
+
+      <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:BG_color" left="var:Left_Tab" top="TF:bottom"></image>
+      <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:BG_color" left="parent:right-var:Right_Tab" top="TF:bottom"></image>
+      <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:BG_color" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom"></image>
+
+      <image sprite="SysBracket_OL_TLC"       color="var:OL_color" left="parent:left" top="parent:top" ></image>
+      <image sprite="SysBracket_OL_TRC"       color="var:OL_color" left="parent:right" top="parent:top"></image>
+      <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="TLC:right" right="Insert_LC:left" top="parent:top"></image>
+      <image sprite="SysBracket_OL_Insert_LC" color="var:OL_color" left="Insert_LC:left" ></image>
+      <image sprite="SysBracket_OL_Insert_RC" color="var:OL_color" left="Insert_RC:left" ></image>
+      <image sprite="SysBracket_OL_Insert_MF" color="var:OL_color" left="Insert_MF:left" right="Insert_MF:right" top="parent:top"></image>
+      <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="Insert_RC:right" right="parent:right" top="parent:top"></image>
+      <image sprite="SysBracket_OL_LF"        color="var:OL_color" top="LF:top" bottom="LF:bottom" ></image>
+
+      <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-0"        bottom="TF:bottom+7"   top="TF:top"     color="var:G_color"></image>
+      <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+20"         bottom="TF:bottom+7"  top="TF:top"   color="var:G_color"></image>
+      <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:G_color"></image>
+
+      <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:REF_color"></image>
+      <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:REF_color"></image>
+      <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:REF_color"></image>
+
+    </panel>
+
+
+
+
+  </panel_template>
   <panel_template id="COLBracket">
     <panel   width="180" height="240" clipping="false" children_input="false">
       <var id="BG_color" value="56,130,165,189"></var>
       <var id="OL_color" value="156,178,265,189"></var>
       <var id="REF_color" value="50,255,255,125"></var>
       <var id="G_color" value="60,180,200,255"></var>
+      <var id="Left_Tab" value="115"></var>
+      <var id="Right_Tab" value="44"></var>
+      <var id="BRC_Offset" value="35"></var>
+
+
+      <image id="TLC" sprite="SysBracket_TLC" color="var:BG_color" left="parent:left" top="parent:top"></image>
+      <image id="TRC" sprite="SysBracket_TRC" color="var:BG_color" left="parent:right" top="parent:top"></image>
+      <image id="TF"  sprite="SysBracket_TF"  color="var:BG_color" left="TLC:right"  right="parent:right" top="parent:top"></image>
+      <image id="BLC" sprite="SysBracket_BLC" color="var:BG_color" left="parent:left" bottom="parent:bottom"></image>
+      <image id="BRC" hidden="true" sprite="SysBracket_BRC" color="var:BG_color" right="parent:right-var:BRC_Offset" top="BF:top"></image>
+      <image id="BF"  sprite="SysBracket_BF"  color="var:BG_color" left="BLC:right" right="BRC:left" bottom="parent:bottom"></image>
+      <image id="LF"  sprite="SysBracket_LF"  color="var:BG_color" left="parent:left" top="TLC:bottom" bottom="BLC:top"></image>
+
+      <image id="Insert_LC" sprite="SysBracket_Insert_LC"   color="var:BG_color" left="var:Left_Tab" top="TF:bottom"></image>
+      <image id="Insert_RC" sprite="SysBracket_Insert_RC"   color="var:BG_color" left="parent:right-var:Right_Tab" top="TF:bottom"></image>
+      <image id="Insert_MF" sprite="SysBracket_Insert_MF"   color="var:BG_color" left="Insert_LC:right" right="Insert_RC:left" top="TF:bottom"></image>
+
+      <image sprite="SysBracket_OL_TLC"       color="var:OL_color" left="parent:left" top="parent:top" ></image>
+      <image sprite="SysBracket_OL_TRC"       color="var:OL_color" left="parent:right" top="parent:top"></image>
+      <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="TLC:right" right="Insert_LC:left" top="parent:top"></image>
+      <image sprite="SysBracket_OL_Insert_LC" color="var:OL_color" left="Insert_LC:left" ></image>
+      <image sprite="SysBracket_OL_Insert_RC" color="var:OL_color" left="Insert_RC:left" ></image>
+      <image sprite="SysBracket_OL_Insert_MF" color="var:OL_color" left="Insert_MF:left" right="Insert_MF:right" top="parent:top"></image>
+      <image sprite="SysBracket_OL_TF"        color="var:OL_color" left="Insert_RC:right" right="parent:right" top="parent:top"></image>
+      <image sprite="SysBracket_OL_LF"        color="var:OL_color" top="LF:top" bottom="LF:bottom" ></image>
+
+      <image id="G_LC" sprite="NotchPanel_GL_LC" left="parent:left-0"        bottom="TF:bottom+7"   top="TF:top"     color="var:G_color"></image>
+      <image id="G_RC" sprite="NotchPanel_GL_RC" right="TRC:right+20"         bottom="TF:bottom+7"  top="TF:top"   color="var:G_color"></image>
+      <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" bottom="TF:bottom+7"  top="TF:top"  color="var:G_color"></image>
+
+      <image id="REF_LC" sprite="SysBracket_REF_LC" left="parent:left" top="parent:top" color="var:REF_color"></image>
+      <image id="REF_RC" sprite="SysBracket_REF_RC" right="TRC:right" top="parent:top" color="var:REF_color"></image>
+      <image sprite="SysBracket_REF_MF" left="REF_LC:right" right="REF_RC:left" top="parent:top" color="var:REF_color"></image>
+
+    </panel>
+  </panel_template>
+
+  <panel_template id="COLBracket_Slate">
+    <panel   width="180" height="240" clipping="false" children_input="false">
+      <var id="BG_color" value="44,56,74,215"></var>
+      <var id="OL_color" value="130,150,180,140"></var>
+      <var id="REF_color" value="150,170,200,50"></var>
+      <var id="G_color" value="70,90,120,90"></var>
       <var id="Left_Tab" value="115"></var>
       <var id="Right_Tab" value="44"></var>
       <var id="BRC_Offset" value="35"></var>
@@ -11760,6 +12780,63 @@
     </panel>
   </panel_template>
 
+  <panel_template id="NotchPanel_Slate">
+    <panel  width="150" height="200" children_input="false" clipping="flase">
+      <var id="BG_color" value="18,24,33,215"></var>
+      <var id="OL_color" value="120,140,165,110"></var>
+      <var id="G_color" value="60,80,110,60"></var>
+      <var id="Corner_Indent" value="40"></var>
+      <var id="Top_Shift" value="80"></var>
+      <var id="Bottom_Shift" value="50"></var>
+
+      <!--Background-->
+      <image id="TLC1" sprite="NotchPanel_TLC1" left="parent:left" top="23" color="var:BG_color"></image>
+      <image id="BLC" sprite="NotchPanel_TLC1" flipy="true" left="parent:left" bottom="parent:bottom" color="var:BG_color" ></image>
+      <image id="LSF" sprite="NotchPanel_LSF" top="TLC1:bottom" bottom="BLC:top" color="var:BG_color"></image>
+      <image id="BRC" sprite="NotchPanel_BRC"  right="parent:right" bottom="parent:bottom" color="var:BG_color"></image>
+      <image id="BF" sprite="NotchPanel_TLC1F" flipy="true" left="BLC:right" bottom="parent:bottom" right="BRC:left" color="var:BG_color"></image>
+      <image id="TLC2" sprite="NotchPanel_TLC2" left="var:Corner_Indent" top="parent:top" color="var:BG_color"></image>
+      <image id="TLC1F" sprite="NotchPanel_TLC1F" left="TLC1:right" top="TLC1:top" right="TLC2:left" color="var:BG_color"></image>
+
+
+      <image id="TRC" sprite="NotchPanel_TRC" right="parent:right" top="parent:top" color="var:BG_color"></image>
+      <image id="TLC2F" sprite="NotchPanel_TLC2F" left="TLC2:right" right="TRC:left" top="parent:top" color="var:BG_color"></image>
+
+
+      <image id="RTF" sprite="NotchPanel_RTF" right="parent:right" top="parent:top+var:Top_Shift" color="var:BG_color"></image>
+      <image id="RBF" sprite="NotchPanel_RBF" right="parent:right" top="parent:bottom-var:Bottom_Shift" color="var:BG_color"></image>
+      <image id="RMF" sprite="SolidWhite" right="parent:right-4" top="RTF:bottom" bottom="RBF:top" left="RBF:left" color="var:BG_color"></image>
+      <image id="RTG1" sprite="SolidWhite" right="parent:right" left="RBF:left" top="TLC2F:bottom" bottom="RTF:top" color="var:BG_color"></image>
+      <image id="RTG2" sprite="SolidWhite" right="parent:right" left="TLC2F:right" top="TRC:bottom" bottom="RTG1:top" color="var:BG_color"></image>
+      <image id="RBG" sprite="SolidWhite" right="parent:right-1" left="RBF:left" top="RBF:bottom" bottom="BRC:top" color="var:BG_color"></image>
+      <image id="RFG" sprite="SolidWhite" right="RTG1:left" left="BRC:left" top="TLC2F:bottom" bottom="BRC:top" color="var:BG_color"></image>
+      <image id="CF" sprite="SolidWhite" left="LSF:right" right="RFG:left" top="TLC1:bottom" bottom="BLC:top" color="var:BG_color"></image>
+
+      <!--Outline-->
+      <image  sprite="NotchPanel_OL_TLC1" left="parent:left" top="23" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_TLC1" flipy="true" left="parent:left" bottom="parent:bottom" color="var:OL_color" ></image>
+      <image  sprite="NotchPanel_OL_LSF" top="TLC1:bottom" bottom="BLC:top" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_BRC"  right="parent:right" bottom="parent:bottom" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_TLC1F" flipy="true" left="BLC:right" bottom="parent:bottom" right="BRC:left" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_TLC2" left="var:Corner_Indent" top="parent:top" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_TLC1F" left="TLC1:right" top="TLC1:top" right="TLC2:left" color="var:OL_color"></image>
+
+      <image  sprite="NotchPanel_OL_TRC" right="parent:right" top="parent:top" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_TLC2F" left="TLC2:right" right="TRC:left" top="parent:top" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_RTF" right="parent:right" top="parent:top+var:Top_Shift" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_RBF" right="parent:right" top="parent:bottom-var:Bottom_Shift" color="var:OL_color"></image>
+
+      <image  sprite="NotchPanel_OL_RSF" right="parent:right" top="TRC:bottom" bottom="RTF:top" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_RSF" right="parent:right-1" top="RBF:bottom" bottom="BRC:top" color="var:OL_color"></image>
+      <image  sprite="NotchPanel_OL_RSF" left="parent:right-5" top="RTF:bottom" bottom="RBF:top" color="var:OL_color"></image>
+
+      <!--Glow-->
+      <image id="G_LC" sprite="NotchPanel_GL_RC" left="parent:left-50"   flipx="true"    bottom="parent:bottom+23" top="parent:bottom-150"     color="var:G_color"></image>
+      <image id="G_RC" sprite="NotchPanel_GL_LC" right="parent:right+20"  flipx="true"   bottom="parent:bottom+23" top="parent:bottom-150"  color="var:G_color"></image>
+      <image sprite="NotchPanel_GL_FMF" left="G_LC:right" right="G_RC:left" flipx="true" bottom="parent:bottom+23" top="parent:bottom-150"    color="var:G_color"></image>
+    </panel>
+  </panel_template>
+
   <panel_template id="EmpireHeader">
     <empire_bar id="gameEmpireBar" shape="parent" input="false" clipping="false">
       <panel left="0" top="0" height="150" width="150" input="false" clipping="false">
@@ -11788,7 +12865,7 @@
 
       <panel id="Budget_Widget" width="340"  left="170" top="10" height="70" clipping="false" >
         <label id="treasury_label" font="StandardMedTitle_Bold" text="@UI_STARMAP_IMPERIAL_TREASURY" left="60" right="parent:right" bottom="parent:bottom-45"></label>
-        <panel id="gameEmpireResearchSlider" tooltip="@UI_TOOLTIP_INCOMESLIDER" template="ResearchSlider" left="70" width="250" top="treasury_label:bottom + 5"></panel>
+        <panel id="gameEmpireResearchSlider" tooltip="@UI_TOOLTIP_INCOMESLIDER" template="ResearchSlider_Slate" left="70" width="250" top="treasury_label:bottom + 5"></panel>
         <label id="gameEmpireSavings" font="StandardMedTitle_Bold" right="parent:right-20" justify="right" bottom="treasury_label:bottom" text="999 ,999 ,999 ,999" width="155"></label>
         <label  font="SubTitleBold"  text="@UI_STARMAP_GOVERNMENT"   left="70" top="gameEmpireResearchSlider:bottom"></label>
         <label  font="SubTitleBold" text="@UI_STARMAP_RESEARCH"  right="parent:right-20" justify="right" top="gameEmpireResearchSlider:bottom"></label>
@@ -15566,6 +16643,232 @@
     </check_box>
   </panel_template>
 
+  <panel_template id="clipButton_Slate">
+    <check_box children_input="false" height="22">
+      <var id="on_label" value="000 Test Text 000" />
+      <var id="off_label" value="000 Test Text 000" />
+      
+      <var id="idle_bgColor" value="90,108,135,80" />
+      <var id="idle_olColor" value="150,170,200,110" />
+      <var id="idle_text"    value="210,230,230,230" />
+
+      <var id="mo_bgColor" value="120,142,175,110" />
+      <var id="mo_olColor" value="180,200,230,220" />
+      <var id="mo_text"    value="200,230,250,255" />
+
+      <var id="p_bgColor" value="30,30,30,150" />
+      <var id="p_olColor" value="200,70,10,180" />
+      <var id="p_text"    value="200,70,10,180" />
+
+      <var id="d_bgColor" value="255,255,255,100" />
+      <var id="d_olColor" value="255,255,255,255" />
+      <var id="d_text"    value="255,255,255,100" />
+
+
+
+      <var id="off idle_bgColor" value="185,50,50,80" />
+      <var id="off idle_olColor" value="240,50,50,200" />
+      <var id="off idle_text"    value="210,150,50,230" />
+             
+      <var id="off mo_bgColor"   value="210,50,50,100" />
+      <var id="off mo_olColor"   value="250,100,100,255" />
+      <var id="off mo_text"      value="255,100,100,255" />
+                                
+      <var id="off p_bgColor"    value="130,30,30,150" />
+      <var id="off p_olColor"    value="200,70,10,180" />
+      <var id="off p_text"       value="200,70,10,180" />
+                                
+      <var id="off d_bgColor"    value="255,255,255,100" />
+      <var id="off d_olColor"    value="255,255,255,255" />
+      <var id="off d_text"       value="255,255,255,100" />
+      <panel id="on_idle" shape="parent">
+        <image id="leftcap" sprite="clipButton_LC_BG" left="parent:left" color="var:idle_bgColor"/>
+        <image  sprite="clipButton_LC_OL" left="parent:left" color="var:idle_olColor"/>
+
+        <image id="rightcap" sprite="clipButton_RC_BG" right="parent:right" color="var:idle_bgColor"/>
+        <image  sprite="clipButton_RC_OL" right="parent:right" color="var:idle_olColor"/>
+
+        <image id="leftnotch" sprite="clipButton_LNotch_BG" left="parent:width:35%" color="var:idle_bgColor"/>
+        <image sprite="clipButton_LNotch_OL" left="parent:width:35%" color="var:idle_olColor"/>
+
+        <image id="rightnotch" sprite="clipButton_RNotch_BG" left="parent:width:65%" color="var:idle_bgColor"/>
+        <image sprite="clipButton_RNotch_OL" left="parent:width:65%" color="var:idle_olColor"/>
+
+        <image  sprite="clipButton_Fill_BG" left="leftcap:right" right="leftnotch:left" color="var:idle_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="leftcap:right" right="leftnotch:left" color="var:idle_olColor"/>
+        <image  sprite="clipButton_Fill_BG" left="rightnotch:right" right="rightcap:left" color="var:idle_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="rightnotch:right" right="rightcap:left" color="var:idle_olColor"/>
+
+        <image  sprite="clipButton_NotchFill_BG" left="leftnotch:right" right="rightnotch:left" color="var:idle_bgColor"/>
+        <image  sprite="clipButton_NotchFill_OL" left="leftnotch:right" right="rightnotch:left" color="var:idle_olColor"/>
+
+        <label left="20" right="parent:right-5" bottom="parent:bottom-6" justify="hcenter" font="Tiny_NO" color="var:idle_text" text="var:on_label"/>
+      </panel>
+      <panel id="on_mouse_over" shape="parent">
+        <image id="leftcap" sprite="clipButton_LC_BG" left="parent:left" color="var:mo_bgColor"/>
+        <image  sprite="clipButton_LC_OL" left="parent:left" color="var:mo_olColor"/>
+
+        <image id="rightcap" sprite="clipButton_RC_BG" right="parent:right" color="var:mo_bgColor"/>
+        <image  sprite="clipButton_RC_OL" right="parent:right" color="var:mo_olColor"/>
+
+        <image id="leftnotch" sprite="clipButton_LNotch_BG" left="parent:width:35%" color="var:mo_bgColor"/>
+        <image sprite="clipButton_LNotch_OL" left="parent:width:35%" color="var:mo_olColor"/>
+
+        <image id="rightnotch" sprite="clipButton_RNotch_BG" left="parent:width:65%" color="var:mo_bgColor"/>
+        <image sprite="clipButton_RNotch_OL" left="parent:width:65%" color="var:mo_olColor"/>
+
+        <image  sprite="clipButton_Fill_BG" left="leftcap:right" right="leftnotch:left" color="var:mo_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="leftcap:right" right="leftnotch:left" color="var:mo_olColor"/>
+        <image  sprite="clipButton_Fill_BG" left="rightnotch:right" right="rightcap:left" color="var:mo_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="rightnotch:right" right="rightcap:left" color="var:mo_olColor"/>
+
+        <image  sprite="clipButton_NotchFill_BG" left="leftnotch:right" right="rightnotch:left" color="var:mo_bgColor"/>
+        <image  sprite="clipButton_NotchFill_OL" left="leftnotch:right" right="rightnotch:left" color="var:mo_olColor"/>
+
+        <label left="20" right="parent:right-5" bottom="parent:bottom-6" justify="hcenter" font="Tiny_NO" color="var:mo_text" text="var:on_label"/>
+      </panel>
+      <panel id="on_pressed" shape="parent">
+        <image id="leftcap" sprite="clipButton_LC_BG" left="parent:left" color="var:p_bgColor"/>
+        <image  sprite="clipButton_LC_OL" left="parent:left" color="var:p_olColor"/>
+
+        <image id="rightcap" sprite="clipButton_RC_BG" right="parent:right" color="var:p_bgColor"/>
+        <image  sprite="clipButton_RC_OL" right="parent:right" color="var:p_olColor"/>
+
+        <image id="leftnotch" sprite="clipButton_LNotch_BG" left="parent:width:35%" color="var:p_bgColor"/>
+        <image sprite="clipButton_LNotch_OL" left="parent:width:35%" color="var:p_olColor"/>
+
+        <image id="rightnotch" sprite="clipButton_RNotch_BG" left="parent:width:65%" color="var:p_bgColor"/>
+        <image sprite="clipButton_RNotch_OL" left="parent:width:65%" color="var:p_olColor"/>
+
+        <image  sprite="clipButton_Fill_BG" left="leftcap:right" right="leftnotch:left" color="var:p_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="leftcap:right" right="leftnotch:left" color="var:p_olColor"/>
+        <image  sprite="clipButton_Fill_BG" left="rightnotch:right" right="rightcap:left" color="var:p_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="rightnotch:right" right="rightcap:left" color="var:p_olColor"/>
+
+        <image  sprite="clipButton_NotchFill_BG" left="leftnotch:right" right="rightnotch:left" color="var:p_bgColor"/>
+        <image  sprite="clipButton_NotchFill_OL" left="leftnotch:right" right="rightnotch:left" color="var:p_olColor"/>
+
+        <label left="20" right="parent:right-5" bottom="parent:bottom-6" justify="hcenter" font="Tiny_NO" color="var:p_text" text="var:on_label"/>
+      </panel>
+      <panel id="on_disabled" shape="parent">
+        <image id="leftcap" sprite="clipButton_LC_BG" left="parent:left" color="var:d_bgColor"/>
+        <image  sprite="clipButton_LC_OL" left="parent:left" color="var:d_olColor"/>
+
+        <image id="rightcap" sprite="clipButton_RC_BG" right="parent:right" color="var:d_bgColor"/>
+        <image  sprite="clipButton_RC_OL" right="parent:right" color="var:d_olColor"/>
+
+        <image id="leftnotch" sprite="clipButton_LNotch_BG" left="parent:width:35%" color="var:d_bgColor"/>
+        <image sprite="clipButton_LNotch_OL" left="parent:width:35%" color="var:d_olColor"/>
+
+        <image id="rightnotch" sprite="clipButton_RNotch_BG" left="parent:width:65%" color="var:d_bgColor"/>
+        <image sprite="clipButton_RNotch_OL" left="parent:width:65%" color="var:d_olColor"/>
+
+        <image  sprite="clipButton_Fill_BG" left="leftcap:right" right="leftnotch:left" color="var:d_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="leftcap:right" right="leftnotch:left" color="var:d_olColor"/>
+        <image  sprite="clipButton_Fill_BG" left="rightnotch:right" right="rightcap:left" color="var:d_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="rightnotch:right" right="rightcap:left" color="var:d_olColor"/>
+
+        <image  sprite="clipButton_NotchFill_BG" left="leftnotch:right" right="rightnotch:left" color="var:d_bgColor"/>
+        <image  sprite="clipButton_NotchFill_OL" left="leftnotch:right" right="rightnotch:left" color="var:d_olColor"/>
+
+        <label left="20" right="parent:right-5" bottom="parent:bottom-6" justify="hcenter" font="Tiny_NO" color="var:d_text" text="var:on_label"/>
+      </panel>
+
+      <panel id="off_idle" shape="parent">
+        <image id="leftcap" sprite="clipButton_LC_BG" left="parent:left" color="var:off idle_bgColor"/>
+        <image  sprite="clipButton_LC_OL" left="parent:left" color="var:off idle_olColor"/>
+
+        <image id="rightcap" sprite="clipButton_RC_BG" right="parent:right" color="var:off idle_bgColor"/>
+        <image  sprite="clipButton_RC_OL" right="parent:right" color="var:off idle_olColor"/>
+
+        <image id="leftnotch" sprite="clipButton_LNotch_BG" left="parent:width:35%" color="var:off idle_bgColor"/>
+        <image sprite="clipButton_LNotch_OL" left="parent:width:35%" color="var:off idle_olColor"/>
+
+        <image id="rightnotch" sprite="clipButton_RNotch_BG" left="parent:width:65%" color="var:off idle_bgColor"/>
+        <image sprite="clipButton_RNotch_OL" left="parent:width:65%" color="var:off idle_olColor"/>
+
+        <image  sprite="clipButton_Fill_BG" left="leftcap:right" right="leftnotch:left" color="var:off idle_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="leftcap:right" right="leftnotch:left" color="var:off idle_olColor"/>
+        <image  sprite="clipButton_Fill_BG" left="rightnotch:right" right="rightcap:left" color="var:off idle_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="rightnotch:right" right="rightcap:left" color="var:off idle_olColor"/>
+
+        <image  sprite="clipButton_NotchFill_BG" left="leftnotch:right" right="rightnotch:left" color="var:off idle_bgColor"/>
+        <image  sprite="clipButton_NotchFill_OL" left="leftnotch:right" right="rightnotch:left" color="var:off idle_olColor"/>
+
+        <label left="20" right="parent:right-5" bottom="parent:bottom-6" justify="hcenter" font="Tiny_NO" color="var:off idle_text" text="var:off_label"/>
+      </panel>
+      <panel id="off_mouse_over" shape="parent">
+        <image id="leftcap" sprite="clipButton_LC_BG" left="parent:left" color="var:off mo_bgColor"/>
+        <image  sprite="clipButton_LC_OL" left="parent:left" color="var:off mo_olColor"/>
+
+        <image id="rightcap" sprite="clipButton_RC_BG" right="parent:right" color="var:off mo_bgColor"/>
+        <image  sprite="clipButton_RC_OL" right="parent:right" color="var:off mo_olColor"/>
+
+        <image id="leftnotch" sprite="clipButton_LNotch_BG" left="parent:width:35%" color="var:off mo_bgColor"/>
+        <image sprite="clipButton_LNotch_OL" left="parent:width:35%" color="var:off mo_olColor"/>
+
+        <image id="rightnotch" sprite="clipButton_RNotch_BG" left="parent:width:65%" color="var:off mo_bgColor"/>
+        <image sprite="clipButton_RNotch_OL" left="parent:width:65%" color="var:off mo_olColor"/>
+
+        <image  sprite="clipButton_Fill_BG" left="leftcap:right" right="leftnotch:left" color="var:off mo_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="leftcap:right" right="leftnotch:left" color="var:off mo_olColor"/>
+        <image  sprite="clipButton_Fill_BG" left="rightnotch:right" right="rightcap:left" color="var:off mo_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="rightnotch:right" right="rightcap:left" color="var:off mo_olColor"/>
+
+        <image  sprite="clipButton_NotchFill_BG" left="leftnotch:right" right="rightnotch:left" color="var:off mo_bgColor"/>
+        <image  sprite="clipButton_NotchFill_OL" left="leftnotch:right" right="rightnotch:left" color="var:off mo_olColor"/>
+
+        <label left="20" right="parent:right-5" bottom="parent:bottom-6" justify="hcenter" font="Tiny_NO" color="var:off mo_text" text="var:off_label"/>
+      </panel>
+      <panel id="off_pressed" shape="parent">
+        <image id="leftcap" sprite="clipButton_LC_BG" left="parent:left" color="var:off p_bgColor"/>
+        <image  sprite="clipButton_LC_OL" left="parent:left" color="var:off p_olColor"/>
+
+        <image id="rightcap" sprite="clipButton_RC_BG" right="parent:right" color="var:off p_bgColor"/>
+        <image  sprite="clipButton_RC_OL" right="parent:right" color="var:off p_olColor"/>
+
+        <image id="leftnotch" sprite="clipButton_LNotch_BG" left="parent:width:35%" color="var:off p_bgColor"/>
+        <image sprite="clipButton_LNotch_OL" left="parent:width:35%" color="var:off p_olColor"/>
+
+        <image id="rightnotch" sprite="clipButton_RNotch_BG" left="parent:width:65%" color="var:off p_bgColor"/>
+        <image sprite="clipButton_RNotch_OL" left="parent:width:65%" color="var:off p_olColor"/>
+
+        <image  sprite="clipButton_Fill_BG" left="leftcap:right" right="leftnotch:left" color="var:off p_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="leftcap:right" right="leftnotch:left" color="var:off p_olColor"/>
+        <image  sprite="clipButton_Fill_BG" left="rightnotch:right" right="rightcap:left" color="var:off p_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="rightnotch:right" right="rightcap:left" color="var:off p_olColor"/>
+
+        <image  sprite="clipButton_NotchFill_BG" left="leftnotch:right" right="rightnotch:left" color="var:off p_bgColor"/>
+        <image  sprite="clipButton_NotchFill_OL" left="leftnotch:right" right="rightnotch:left" color="var:off p_olColor"/>
+
+        <label left="20" right="parent:right-5" bottom="parent:bottom-6" justify="hcenter" font="Tiny_NO" color="var:p_text" text="var:off_label"/>
+      </panel>
+      <panel id="off_disabled" shape="parent">
+        <image id="leftcap" sprite="clipButton_LC_BG" left="parent:left" color="var:off d_bgColor"/>
+        <image  sprite="clipButton_LC_OL" left="parent:left" color="var:off d_olColor"/>
+
+        <image id="rightcap" sprite="clipButton_RC_BG" right="parent:right" color="var:off d_bgColor"/>
+        <image  sprite="clipButton_RC_OL" right="parent:right" color="var:off d_olColor"/>
+
+        <image id="leftnotch" sprite="clipButton_LNotch_BG" left="parent:width:35%" color="var:off d_bgColor"/>
+        <image sprite="clipButton_LNotch_OL" left="parent:width:35%" color="var:off d_olColor"/>
+
+        <image id="rightnotch" sprite="clipButton_RNotch_BG" left="parent:width:65%" color="var:off d_bgColor"/>
+        <image sprite="clipButton_RNotch_OL" left="parent:width:65%" color="var:off d_olColor"/>
+
+        <image  sprite="clipButton_Fill_BG" left="leftcap:right" right="leftnotch:left" color="var:off d_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="leftcap:right" right="leftnotch:left" color="var:off d_olColor"/>
+        <image  sprite="clipButton_Fill_BG" left="rightnotch:right" right="rightcap:left" color="var:off d_bgColor"/>
+        <image  sprite="clipButton_Fill_OL" left="rightnotch:right" right="rightcap:left" color="var:off d_olColor"/>
+
+        <image  sprite="clipButton_NotchFill_BG" left="leftnotch:right" right="rightnotch:left" color="var:off d_bgColor"/>
+        <image  sprite="clipButton_NotchFill_OL" left="leftnotch:right" right="rightnotch:left" color="var:off d_olColor"/>
+
+        <label left="20" right="parent:right-5" bottom="parent:bottom-6" justify="hcenter" font="Tiny_NO" color="var:d_text" text="var:off_label"/>
+      </panel>
+    </check_box>
+  </panel_template>
+
   <!-- ValueSpinner corresponds to class ValueBoundSpinner -->
   <panel_template id="ValueSpinner">
     <panel width="parent:width" height="20">
@@ -17960,6 +19263,96 @@
     </drop_down_list>
   </panel_template>
 
+  <panel_template id="starmapViewModeDropdown_Slate">
+    <drop_down_list left="0" top="0" height="24" width="150" clipping="false" item_panel_id="expand" reverse="true">
+
+      <panel id="list_shape" left="0" top="20" width="parent:width" clipping="true" input="false"></panel>
+
+      <list_box2 id="list" selection_template="StandardListBoxSelection" left="-15" width="parent:width+15" clipping="false" dynamic_size="true"  stretch_items="true" item_template="menubutton2">
+        <var id="color_idle"        value="46,58,76"></var>
+        <var id="color_mouse_over"  value="78,98,128"></var>
+        <var id="color_pressed"     value="110,140,185"></var>
+        <var id="color_disabled"    value="24,29,37"></var>
+        <var id="track_color"       value="18,24,33"></var>
+        <var id="selection_color"   value="var:SliderOrange"></var>
+
+        <panel id="viewport" input="false" left="0" right="parent:right" clipping="false"></panel>
+        <scrollbar id="hscroll" horizontal="true" left="9" right="parent:right" top="parent:bottom" height="8" clipping="false" children_input="false">
+          <panel id="track_idle" input="false" shape="parent" children_input="false" clipping="false">
+            <image id="lc" sprite="h_track_cap" flipx="true" left="parent:left" top="-1"></image>
+            <image id="rc" sprite="h_track_cap"  right="parent:right" top="-1"></image>
+            <image id="fill" sprite="h_track_fill" left="lc:right" right="rc:left" bottom="parent:bottom" top="-1"></image>
+          </panel>
+          <image id="thumb_idle" sprite="h_thumb_bg" top="parent:top" color="43,168,250,60" clipping="false">
+            <image  sprite="h_thumb_glow" color="0,114,230,100" vcenter="parent:vcenter" hcenter="parent:hcenter" ></image>
+            <image  sprite="h_thumb_inner" color="78,156,182,50" vcenter="parent:vcenter" hcenter="parent:hcenter"></image>
+            <image  sprite="h_thumb_ref" color="255,255,255,40" top="parent:top" right="parent:right"></image>
+          </image>
+          <image id="thumb_mouseover" sprite="h_thumb_bg" top="parent:top" color="43,168,180,60" clipping="false">
+            <image  sprite="h_thumb_glow" color="0,114,169,250" vcenter="parent:vcenter" hcenter="parent:hcenter" ></image>
+            <image  sprite="h_thumb_inner" color="78,156,182" vcenter="parent:vcenter" hcenter="parent:hcenter"></image>
+            <image  sprite="h_thumb_ref" color="255,255,255,60" top="parent:top" right="parent:right"></image>
+          </image>
+          <image id="thumb_pressed" sprite="h_thumb_bg" top="parent:top" color="43,168,180,260" clipping="false">
+            <image  sprite="h_thumb_glow" color="0,214,269,250" vcenter="parent:vcenter" hcenter="parent:hcenter" ></image>
+            <image  sprite="h_thumb_inner" color="78,156,182,50" vcenter="parent:vcenter" hcenter="parent:hcenter"></image>
+            <image  sprite="h_thumb_ref" color="255,255,255,60" top="parent:top" right="parent:right"></image>
+          </image>
+          <image id="thumb_disabled" input="false" sprite="horzslidenormal" color="var:color_disabled"></image>
+        </scrollbar>
+
+
+        <scrollbar id="vscroll" horizontal="false" left="parent:left" top="0" bottom="parent:bottom" width="8" clipping="false" children_input="false">
+          <panel id="track_idle" input="false" shape="parent" children_input="false" clipping="false">
+            <image id="tc" sprite="v_track_cap" top="parent:top"></image>
+            <image id="bc" sprite="v_track_cap" flipy="true" bottom="parent:bottom"></image>
+            <image id="fill" sprite="v_track_fill" top="tc:bottom" bottom="bc:top"></image>
+          </panel>
+
+          <image id="thumb_idle" sprite="v_thumb_bg" top="parent:top" color="43,168,250,60" clipping="false">
+            <image  sprite="v_thumb_glow" color="0,114,230,100" vcenter="parent:vcenter" hcenter="parent:hcenter" ></image>
+            <image  sprite="v_thumb_inner" color="78,156,182,50" vcenter="parent:vcenter" hcenter="parent:hcenter"></image>
+            <image  sprite="v_thumb_ref" color="255,255,255,40" top="parent:top"></image>
+          </image>
+
+          <image id="thumb_mouseover" sprite="v_thumb_bg" top="parent:top" color="43,168,180,60" clipping="false">
+            <image  sprite="v_thumb_glow" color="0,114,169,250" vcenter="parent:vcenter" hcenter="parent:hcenter" ></image>
+            <image  sprite="v_thumb_inner" color="78,156,182" vcenter="parent:vcenter" hcenter="parent:hcenter"></image>
+            <image  sprite="v_thumb_ref" color="255,255,255,60" top="parent:top"></image>
+          </image>
+
+          <image id="thumb_pressed" sprite="v_thumb_bg" top="parent:top" color="43,168,180,260" clipping="false">
+            <image  sprite="v_thumb_glow" color="0,214,269,250" vcenter="parent:vcenter" hcenter="parent:hcenter" ></image>
+            <image  sprite="v_thumb_inner" color="78,156,182,50" vcenter="parent:vcenter" hcenter="parent:hcenter"></image>
+            <image  sprite="v_thumb_ref" color="255,255,255,60" top="parent:top"></image>
+          </image>
+
+          <panel id="thumb_disabled" input="false" children_input="false" height="40">
+            <image id="ttc" sprite="v_thumb_bg" top="parent:top"></image>
+          </panel>
+
+        </scrollbar>
+
+        <!--Define viewports for when various scroll bars are visible.-->
+        <panel id="viewport_none"     hidden="true" input="false" left="5" top="0" right="parent:right" bottom="parent:bottom"></panel>
+        <panel id="viewport_hscroll"  hidden="true" input="false" left="5" top="0" right="parent:right" bottom="parent:bottom"></panel>
+        <panel id="viewport_vscroll"  hidden="true" input="false" left="5" top="0" right="parent:right" bottom="parent:bottom"></panel>
+        <panel id="viewport_both"     hidden="true" input="false" left="5" top="0" right="parent:right" bottom="parent:bottom"></panel>
+      </list_box2>
+
+      <button2 id="ClassAreaBG" width="parent:width" vcenter="parent:vcenter" height="60">
+        <panel id="idle" input="false"></panel>
+        <panel id="mouse_over" input="false"></panel>
+        <panel id="pressed" input="false"></panel>
+        <panel id="disabled" input="false"></panel>
+      </button2>
+
+      <panel id="expand" template="IconButton_Slate" height="32" tooltip="@UI_TOOLTIP_STARMAPVIEWMODE" top="0" width="32">
+        <var id="icon" value="viewModeIcon" />
+      </panel>
+    </drop_down_list>
+  </panel_template>
+
     <panel_template id="dialogColonySelfSufficientEvent">
     <panel shape="parent" input="false">
       <image sprite="SolidWhite" color="0,0,0,160" shape="parent" layer="-50" input="true"></image>
@@ -18646,6 +20039,158 @@
         <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pGW" ></image>
 
         <label id="text" font="Standard_NO" text="var:label" top="parent:top-8"  input="false" left="parent:left"  right="parent:right" justify="hcenter" bottom="27" color="19,110,150,250"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:pREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC" top="parent:top-8"  right="parent:right" input="false"  color="var:pREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:pREF"></image>
+      </panel>
+
+      <panel id="disabled" input="false" shape="parent">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8"  left="parent:left" input="false" color="50,0,0,125"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="50,0,0,125"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="50,0,0,125"></image>
+        <label id="text" font="Standard_NO" text="var:label" input="false" top="parent:top-8"  left="parent:left" right="parent:right" justify="hcenter" bottom="27" color="128,128,128"></label>
+
+      </panel>
+    </end_turn_button>
+  </panel_template>
+
+  <panel_template id="EndTurnButton_Slate" clipping="false">
+    <end_turn_button height="sprite:CO_Rbutton_BG_LC:height-15" width="150" clipping="false" >
+      <var id="label" value="Submit"></var>
+
+      <var id="idleBG" value="46,58,76,200"></var>
+      <var id="idleBGC" value="110,84,19,150"></var>
+      <var id="idleGC" value="130,150,180,60"></var>
+      <var id="idleGW" value="255,255,255,100"></var>
+      <var id="idleREF" value="150,170,200,30"></var>
+
+      <var id="moBG" value="70,90,120,250"></var>
+      <var id="moBGC" value="150,110,19,250"></var>
+      <var id="moGC" value="160,185,220,130"></var>
+      <var id="moGW" value="255,255,255,220"></var>
+      <var id="moREF" value="170,190,220,60"></var>
+
+      <var id="pBG" value="200,220,255,220"></var>
+      <var id="pBGC" value="255,220,200,220"></var>
+      <var id="pGC" value="180,255,255,100"></var>
+      <var id="pGW" value="255,255,255,250"></var>
+      <var id="pREF" value="250,250,255,160"></var>
+
+      <panel id="idle" input="false" shape="parent"  clipping="false">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8" left="parent:left" input="false" color="var:idleBG"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleBG"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleBG"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC"  top="parent:top-8" right="parent:right" input="false" color="var:idleGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"   right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleGW" ></image>
+
+        <label id="text" font="Standard_NO" color="220,220,220,200" top="parent:top-8"  text="var:label" input="false" left="parent:left" right="parent:right" justify="hcenter" bottom="27"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:idleREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC"  top="parent:top-8" right="parent:right" input="false"  color="var:idleREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:idleREF"></image>
+      </panel>
+
+      <panel id="mouse_over" input="false" shape="parent">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moBG"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moBG"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moBG"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moGW" ></image>
+
+        <label id="text" font="Standard_NO"  color="255,180,150,200" top="parent:top-8"  text="var:label" input="false" left="parent:left"  right="parent:right" justify="hcenter" bottom="27"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:moREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC" top="parent:top-8"  right="parent:right" input="false"  color="var:moREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:moREF"></image>
+      </panel>
+
+      <panel id="pressed" input="false" shape="parent">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8"  left="parent:left" input="false" color="var:pBG"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:pBG"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pBG"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pGW" ></image>
+
+        <label id="text" font="Standard_NO" text="var:label" top="parent:top-8"  input="false" left="parent:left"  right="parent:right" justify="hcenter" bottom="27" color="70,90,120,250"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:pREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC" top="parent:top-8"  right="parent:right" input="false"  color="var:pREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:pREF"></image>
+      </panel>
+
+      <panel id="count_idle" input="false" shape="parent"  clipping="false">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8" left="parent:left" input="false" color="var:idleBGC"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleBGC"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleBGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC"  top="parent:top-8" right="parent:right" input="false" color="var:idleGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"   right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:idleGW" ></image>
+
+        <label id="text" font="Standard_NO" color="220,220,220,200" top="parent:top-8"  text="var:label" input="false" left="parent:left" right="parent:right" justify="hcenter" bottom="27"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:idleREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC"  top="parent:top-8" right="parent:right" input="false"  color="var:idleREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:idleREF"></image>
+      </panel>
+
+      <panel id="count_mouse_over" input="false" shape="parent">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moBGC"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moBGC"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moBGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:moGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:moGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:moGW" ></image>
+
+        <label id="text" font="Standard_NO"  color="255,180,150,200" top="parent:top-8"  text="var:label" input="false" left="parent:left"  right="parent:right" justify="hcenter" bottom="27"></label>
+
+        <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:moREF"></image>
+        <image id="RC_RF" sprite="ST_Lbutton_REF_RC" top="parent:top-8"  right="parent:right" input="false"  color="var:moREF"></image>
+        <image id="MF_RF" sprite="ST_Rbutton_REF_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false"   color="var:moREF"></image>
+      </panel>
+
+      <panel id="count_pressed" input="false" shape="parent">
+        <image id="LC_BG" sprite="ST_Rbutton_BG_LC" top="parent:top-8"  left="parent:left" input="false" color="var:pBGC"></image>
+        <image id="RC_BG" sprite="ST_Lbutton_BG_RC" top="parent:top-8"  right="parent:right" input="false" color="var:pBGC"></image>
+        <image id="MF_BG" sprite="ST_Rbutton_BG_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pBGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCOLOR_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGC"></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCOLOR_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGC"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCOLOR_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pGC"></image>
+
+        <image id="LC_GC" sprite="ST_Rbutton_GCORE_LC" top="parent:top-8"  left="parent:left" input="false" color="var:idleGW" ></image>
+        <image id="RC_GC" sprite="ST_Lbutton_GCORE_RC" top="parent:top-8"  right="parent:right" input="false" color="var:idleGW"></image>
+        <image id="MF_GC" sprite="ST_Rbutton_GCORE_MF_single" top="parent:top-8"  right="RC_BG:left" left="LC_BG:right" input="false" color="var:pGW" ></image>
+
+        <label id="text" font="Standard_NO" text="var:label" top="parent:top-8"  input="false" left="parent:left"  right="parent:right" justify="hcenter" bottom="27" color="70,90,120,250"></label>
 
         <image id="LC_RF" sprite="ST_Rbutton_REF_LC" top="parent:top-8"  left="parent:left" input="false"  color="var:pREF"></image>
         <image id="RC_RF" sprite="ST_Lbutton_REF_RC" top="parent:top-8"  right="parent:right" input="false"  color="var:pREF"></image>
@@ -21442,6 +22987,74 @@
   <panel_template id="PlanetFrame">
     <panel width="128" height="128">
       <var id="widget_color" value="50,220,250,30"></var>
+      <anim_image shape="parent" loop="1" >
+        <add_frame shape="parent"   sprite="PlanetFrame_6" frame_count="20" color="var:widget_color:0%"></add_frame>
+        <add_frame shape="parent"   sprite="PlanetFrame_6" frame_count="1" color="var:widget_color"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_1" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_2" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_3" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_4" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_5" frame_count="2"></add_frame>
+        <add_frame shape="parent"  sprite="PlanetFrame_6" frame_count="2" color="0,0,0,0"></add_frame>
+      </anim_image>
+      <anim_image shape="parent" >
+        <add_frame shape="parent" sprite="PlanetFrame_7" color="0,0,0,0" frame_count="25"></add_frame>
+        <add_frame shape="parent"  sprite="PlanetFrame_7" color="0,0,0,0" frame_count="1"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_7" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_8" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_9" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_10" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_11" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_12" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_13" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_14" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_15" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_7"  frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_8"  frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_9"  frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_10" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_11" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_12" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_13" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_14" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_15" frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_7"  frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_8"  frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_9"  frame_count="2,5"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_10" frame_count="2,5"></add_frame>
+      </anim_image>
+      <anim_image shape="parent">
+        <add_frame shape="parent" sprite="PlanetFrame_7" color="0,0,0,0" frame_count="25"></add_frame>
+        <add_frame shape="parent"  sprite="PlanetFrame_7" color="0,0,0,0" frame_count="1"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_7" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_8" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_9" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_10" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_11" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_12" frame_count="2"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_13" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_14" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_15" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_7"  frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_8"  frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_9"  frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_10" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_11" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_12" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_13" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_14" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_15" frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_7"  frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_8"  frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_9"  frame_count="4,20"></add_frame>
+        <add_frame shape="parent"  color="var:widget_color" sprite="PlanetFrame_10" frame_count="4,20"></add_frame>
+      </anim_image>
+    </panel>
+  </panel_template>
+
+  <panel_template id="PlanetFrame_Slate">
+    <panel width="128" height="128">
+      <var id="widget_color" value="150,175,210,30"></var>
       <anim_image shape="parent" loop="1" >
         <add_frame shape="parent"   sprite="PlanetFrame_6" frame_count="20" color="var:widget_color:0%"></add_frame>
         <add_frame shape="parent"   sprite="PlanetFrame_6" frame_count="1" color="var:widget_color"></add_frame>
