@@ -33,7 +33,7 @@ namespace Kerberos.Sots.Data
 				ID = row[0].SQLiteValueToInteger(),
 				Name = row[1].ToString(),
 				FactionID = row[2].SQLiteValueToInteger(),
-				PrimaryColor = row[4].SQLiteValueToVector3(),
+				PrimaryColor = Player.ToCurrentPalette(row[4].SQLiteValueToVector3()),
 				SecondaryColor = row[5].SQLiteValueToVector3(),
 				BadgeAssetPath = row[6].ToString(),
 				Savings = row[7].SQLiteValueToDouble(),

@@ -23,19 +23,47 @@ namespace Kerberos.Sots.PlayerFramework
 		private static Vector3 _overrideSecondaryPlayerColor = Vector3.One;
 		public static List<Vector3> DefaultPrimaryPlayerColors = new List<Vector3>()
 	{
-	  new Vector3(1f, 0.0f, 0.0f),
-	  new Vector3(1f, 1f, 0.0f),
-	  new Vector3(0.0f, 0.0f, 1f),
-	  new Vector3(0.7098f, 0.0f, 1f),
-	  new Vector3(1f, 0.4902f, 0.0f),
-	  new Vector3(0.0f, 1f, 0.0f),
-	  new Vector3(0.0f, 1f, 1f),
-	  new Vector3(0.79607f, 0.56078f, 0.40784f),
-	  new Vector3(0.10196f, 0.52941f, 0.45098f),
-	  new Vector3(2.2222f, 0.1765f, 0.5098f)
+	  new Vector3(0.8784f, 0.3216f, 0.302f),
+	  new Vector3(0.8902f, 0.7255f, 0.3098f),
+	  new Vector3(0.3569f, 0.6078f, 0.9412f),
+	  new Vector3(0.651f, 0.4706f, 0.8863f),
+	  new Vector3(0.9098f, 0.5216f, 0.2275f),
+	  new Vector3(0.4235f, 0.749f, 0.3529f),
+	  new Vector3(0.3608f, 0.8118f, 0.8588f),
+	  new Vector3(0.7216f, 0.5725f, 0.4314f),
+	  new Vector3(0.1843f, 0.6196f, 0.5255f),
+	  new Vector3(0.898f, 0.451f, 0.6588f)
 	};
 		public static readonly List<Vector3> DefaultMPPrimaryPlayerColors = new List<Vector3>()
 	{
+	  new Vector3(0.8784f, 0.3216f, 0.302f),
+	  new Vector3(0.8902f, 0.7255f, 0.3098f),
+	  new Vector3(0.3569f, 0.6078f, 0.9412f),
+	  new Vector3(0.651f, 0.4706f, 0.8863f),
+	  new Vector3(0.9098f, 0.5216f, 0.2275f),
+	  new Vector3(0.4235f, 0.749f, 0.3529f),
+	  new Vector3(0.3608f, 0.8118f, 0.8588f),
+	  new Vector3(0.7216f, 0.5725f, 0.4314f),
+	  new Vector3(0.1843f, 0.6196f, 0.5255f),
+	  new Vector3(0.898f, 0.451f, 0.6588f)
+	};
+		public static readonly Vector3[] DefaultPrimaryTeamColors = new Vector3[9]
+		{
+	  new Vector3(0.8784f, 0.3216f, 0.302f),
+	  new Vector3(0.8902f, 0.7255f, 0.3098f),
+	  new Vector3(0.898f, 0.451f, 0.6588f),
+	  new Vector3(0.651f, 0.4706f, 0.8863f),
+	  new Vector3(0.9098f, 0.5216f, 0.2275f),
+	  new Vector3(0.4235f, 0.749f, 0.3529f),
+	  new Vector3(0.3608f, 0.8118f, 0.8588f),
+	  new Vector3(0.7216f, 0.5725f, 0.4314f),
+	  new Vector3(0.1843f, 0.6196f, 0.5255f)
+		};
+		// The original palette, in the same order as DefaultPrimaryPlayerColors. Saves
+		// store the color itself, so games started before the palette changed still
+		// have these.
+		private static readonly Vector3[] LegacyPrimaryPlayerColors = new Vector3[10]
+		{
 	  new Vector3(1f, 0.0f, 0.0f),
 	  new Vector3(1f, 1f, 0.0f),
 	  new Vector3(0.0f, 0.0f, 1f),
@@ -46,19 +74,18 @@ namespace Kerberos.Sots.PlayerFramework
 	  new Vector3(0.79607f, 0.56078f, 0.40784f),
 	  new Vector3(0.10196f, 0.52941f, 0.45098f),
 	  new Vector3(2.2222f, 0.1765f, 0.5098f)
-	};
-		public static readonly Vector3[] DefaultPrimaryTeamColors = new Vector3[9]
-		{
-	  new Vector3(1f, 0.0f, 0.0f),
-	  new Vector3(1f, 1f, 0.0f),
-	  new Vector3(2.2222f, 0.1765f, 0.5098f),
-	  new Vector3(0.7098f, 0.0f, 1f),
-	  new Vector3(1f, 0.4902f, 0.0f),
-	  new Vector3(0.0f, 1f, 0.0f),
-	  new Vector3(0.0f, 1f, 1f),
-	  new Vector3(0.79607f, 0.56078f, 0.40784f),
-	  new Vector3(0.10196f, 0.52941f, 0.45098f)
 		};
+
+		// Gives the current palette's version of an original palette color. Any other
+		// color comes back unchanged.
+		public static Vector3 ToCurrentPalette(Vector3 color)
+		{
+			int index = Array.IndexOf<Vector3>(Player.LegacyPrimaryPlayerColors, color);
+			if (index < 0 || index >= Player.DefaultPrimaryPlayerColors.Count)
+				return color;
+			return Player.DefaultPrimaryPlayerColors[index];
+		}
+
 		public const double DefaultSuitabilityTolerance = 6.0;
 		public const double MinIdealSuitability = 6.0;
 		public const double MaxIdealSuitability = 14.0;

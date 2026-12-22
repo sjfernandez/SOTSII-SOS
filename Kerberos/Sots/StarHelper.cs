@@ -15,13 +15,13 @@ namespace Kerberos.Sots
 	{
 		private static readonly KeyValuePair<StellarType, Vector4>[] IconColorTable = new KeyValuePair<StellarType, Vector4>[7]
 		{
-	  new KeyValuePair<StellarType, Vector4>(StellarType.O, new Vector4(0.0f, 0.75f, 1f, 1f)),
-	  new KeyValuePair<StellarType, Vector4>(StellarType.B, new Vector4(0.5f, 0.75f, 1f, 1f)),
-	  new KeyValuePair<StellarType, Vector4>(StellarType.A, new Vector4(1f, 1f, 1f, 1f)),
-	  new KeyValuePair<StellarType, Vector4>(StellarType.F, new Vector4(1f, 1f, 0.65f, 1f)),
-	  new KeyValuePair<StellarType, Vector4>(StellarType.G, new Vector4(1f, 1f, 0.0f, 1f)),
-	  new KeyValuePair<StellarType, Vector4>(StellarType.K, new Vector4(1f, 0.5f, 0.0f, 1f)),
-	  new KeyValuePair<StellarType, Vector4>(StellarType.M, new Vector4(0.9f, 0.0f, 0.0f, 1f))
+	  new KeyValuePair<StellarType, Vector4>(StellarType.O, new Vector4(0.45f, 0.7f, 1f, 1f)),
+	  new KeyValuePair<StellarType, Vector4>(StellarType.B, new Vector4(0.65f, 0.82f, 1f, 1f)),
+	  new KeyValuePair<StellarType, Vector4>(StellarType.A, new Vector4(0.95f, 0.96f, 1f, 1f)),
+	  new KeyValuePair<StellarType, Vector4>(StellarType.F, new Vector4(1f, 0.96f, 0.78f, 1f)),
+	  new KeyValuePair<StellarType, Vector4>(StellarType.G, new Vector4(1f, 0.86f, 0.45f, 1f)),
+	  new KeyValuePair<StellarType, Vector4>(StellarType.K, new Vector4(0.95f, 0.62f, 0.32f, 1f)),
+	  new KeyValuePair<StellarType, Vector4>(StellarType.M, new Vector4(0.85f, 0.36f, 0.28f, 1f))
 		};
 		private static readonly KeyValuePair<StellarType, Vector4>[] ModelColorTable = new KeyValuePair<StellarType, Vector4>[7]
 		{
