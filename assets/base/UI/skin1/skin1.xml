@@ -6492,6 +6492,12 @@
     </panel>
   </panel_template>
 
+  <panel_template id="ColonyDetailsWidget_Slate">
+    <panel width="307" height="380" hidden="true" input="false" clipping="false">
+      <panel id="colonyControl"   template="ColonyDetailsControl_Slate"  clipping="false" />
+    </panel>
+  </panel_template>
+
   <panel_template id="PlanetDetailsWidget">
     <panel width="230" height="295" clipping="false" input="false">
       <fade_panel id="gameMoonDetails" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
@@ -6561,7 +6567,7 @@
     <panel template="SysListFrame_Slate" width="210" input="true">
       <panel left="10" top="parent:top+30" right="210" bottom="parent:bottom-10" input="true">
         <panel id="partSystemFleets" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="false" left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom" hidden="true" input="false" />
-        <panel id="partSystemPlanets" template="v3ListBox" item_template="PlanetItemTemplate" selection_template="" stretch_items="true" left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom" hidden="false" />
+        <panel id="partSystemPlanets" template="v3ListBox" item_template="PlanetItemTemplate_Slate" selection_template="" stretch_items="true" left="parent:left" right="parent:right" top="parent:top" bottom="parent:bottom" hidden="false" />
       </panel>
     </panel>
   </panel_template>
@@ -6792,6 +6798,181 @@
           <var id="BG_color" value="62,64,65,235"></var>
           <panel template="Chipped_Corner_Panel" shape="parent" input="false">
             <var id="BG_color" value="0,0,0,160"></var>
+          </panel>
+          <column id="ColonyModifiers" left="17" draw_layer="2"  width="275"  top="7" clipping="false" ignore_hidden="true">
+
+            <panel id="partOverDevelopment" template="PlanetarySlider">
+              <var id="label" value="@UI_GAMECOLONYDETAILS_OVERDEVELOPMENT"></var>
+              <var id="label2" value="999"></var>
+              <var id="labelfont" value="StandardSmallTitleBold"></var>
+            </panel>
+
+            <panel id="partTerraSlider" tooltip="@UI_TOOLTIP_SLIDER_TERRAFORMING" template="PlanetarySlider">
+              <var id="label" value="@UI_GAMECOLONYDETAILS_TERRAFORMING"></var>
+              <var id="label2" value="999"></var>
+              <var id="labelfont" value="StandardSmallTitleBold"></var>
+            </panel>
+
+            <panel id="partInfraSlider" tooltip="@UI_TOOLTIP_SLIDER_INFRASTRUCTURE" template="PlanetarySlider">
+              <var id="label" value="@UI_GAMECOLONYDETAILS_INFRASTRUCTURE"></var>
+              <var id="label2" value="999"></var>
+              <var id="labelfont" value="StandardSmallTitleBold"></var>
+            </panel>
+
+            <panel id="partShipConSlider" tooltip="@UI_TOOLTIP_SLIDER_CONSTRUCTION" template="PlanetarySlider" >
+              <var id="label" value="@UI_GAMECOLONYDETAILS_SHIP_CONSTRUCTION"></var>
+              <var id="label2" value="99,999"></var>
+              <var id="labelfont" value="StandardSmallTitleBold"></var>
+            </panel>
+          </column>
+        </panel>
+      </panel>
+      <panel id="expand_button" template="menubutton" height="18" width="18" hidden="true"></panel>
+    </fleet_item>
+  </panel_template>
+
+  <panel_template id="ColonyDetailsControl_Slate">
+    <fleet_item width="307" expanded_height="50" collapsed_height="8"  input="false" expand_duration="0.01" expanded="false" >
+
+      <panel id="expanded" width="307" clipping="true" height="600" input="false">
+
+        <panel id="pnlColonyStats" template="Chipped_Corner_Panel" top="4" height="clmColonyStats:height+20" width="307">
+          <var id="BG_color" value="62,64,65,235"></var>
+          <panel template="Chipped_Corner_Panel" shape="parent" input="false">
+            <var id="BG_color" value="18,24,33,225"></var>
+          </panel>
+          <column id="clmColonyStats" left="15" draw_layer="2"  width="275" top="content:top+10" clipping="false">
+            <panel width="parent:width" height="20">
+              <label id="partStage" width="parent:width" font="StandardSmallTitleBold" />
+              <label id="lblHardenedStructure" tooltip="@UI_GAMECOLONYDETAILS_HARDENED_STRUCTURES_TOOLTIP" text="@UI_GAMECOLONYDETAILS_HARDENED_STRUCTURES" font="Standard_NO" right="parent:right-10" justify="right" color="50,150,196" input="true"/>
+              <panel id="partHardenedStructure" tooltip="@UI_GAMECOLONYDETAILS_HARDENED_STRUCTURES_TOOLTIP" template="SML_togglebutton" right="lblHardenedStructure:left-5" />
+            </panel>
+
+            <panel id="partIncome" label="@UI_GAMECOLONYDETAILS_INCOME_COLON" value="99,999,999" template="LabelValue">
+              <var id="font" value="StandardSmallTitleBold"></var>
+            </panel>
+            <panel id="partEconRating" label="@UI_GAMECOLONYDETAILS_ECONOMIC_RATING_COLON" value="999" template="LabelValue">
+              <var id="font" value="StandardSmallTitleBold"></var>
+            </panel>
+            <panel id="partLifeSupCost" label="@UI_GAMECOLONYDETAILS_LIFE_SUPPORT_COST_COLON" value="999,999" template="LabelValue">
+              <var id="font" value="StandardSmallTitleBold"></var>
+            </panel>
+            <panel id="partIndustrial" label="@UI_GAMECOLONYDETAILS_INDUSTRIAL_OUTPUT_COLON" value="9,999,999" template="LabelValue">
+              <var id="font" value="StandardSmallTitleBold"></var>
+            </panel>
+
+            <panel height="5"></panel>
+
+            <panel id="partTradeSlider" tooltip="@UI_TOOLTIP_SLIDER_CONSTRUCTION_TRADE" template="PlanetarySlider" >
+              <var id="label" value="@UI_GAMECOLONYDETAILS_CONSTRUCTION"></var>
+              <var id="label2" value="@UI_GAMECOLONYDETAILS_TRADE"></var>
+            </panel>
+
+            <panel height="5"></panel>
+
+            <panel id="partOverharvestSlider" tooltip="@UI_TOOLTIP_SLIDER_OVERHARVEST" template="OverharvestSlider">
+              <var id="label" value="@UI_GAMECOLONYDETAILS_OVERHARVEST"></var>
+              <var id="label2" value="999,999,999"></var>
+              <var id="labelfont" value="StandardSmallTitleBold"></var>
+            </panel>
+
+            <button2 id="btnAbandon" tooltip="@UI_TOOLTIP_ABANDON_COLONY" hcenter="parent:hcenter" clipping="false">
+              <image id="idle"        shape="parent" input="false" sprite="SolidWhite" color="96,96,96"></image>
+              <image id="mouse_over"  shape="parent" input="false" sprite="SolidWhite" color="128,128,128"></image>
+              <image id="pressed"     shape="parent" input="false" sprite="SolidWhite" color="255,255,255"></image>
+              <image id="disabled"    shape="parent" input="false" sprite="SolidWhite" color="64,64,64"></image>
+
+              <image id="border" left="parent:left" top="parent:top" right="parent:right" bottom="parent:bottom" sprite="SolidWhite" color="0,0,0,125" margins="5" input="false">
+                <image sprite="SolidWhite" top="parent:top" left="parent:left" bottom="parent:bottom" width="2" color="0,0,0"></image>
+                <image sprite="SolidWhite" top="parent:top" right="parent:right" bottom="parent:bottom" width="2" color="0,0,0"></image>
+                <image sprite="SolidWhite" top="parent:top" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+                <image sprite="SolidWhite" bottom="parent:bottom" left="parent:left" right="parent:right" height="2" color="0,0,0"></image>
+              </image>
+              <label id="lblAbandonLabel" vcenter="parent:vcenter" hcenter="parent:hcenter" text="@UI_GAMECOLONYDETAILS_ABANDON_COLONY" input="false" />
+            </button2>
+
+          </column>
+        </panel>
+
+        <panel id="pnlMoraleStats" template="Chipped_Corner_Panel" top="pnlColonyStats:bottom+5" height="clmMorale:height+20" width="307" ignore_hidden="true">
+          <var id="BG_color" value="62,64,65,235"></var>
+          <panel template="Chipped_Corner_Panel" shape="parent" input="false">
+            <var id="BG_color" value="18,24,33,225"></var>
+          </panel>
+          <column id="clmMorale" left="15" draw_layer="2" width="275" top="content:top+10" clipping="false" ignore_hidden="true">
+            <panel height="70" clipping="false">
+              <panel id="pnlSlaves" height="70" clipping="false">
+                <column id="clmMorale" draw_layer="2"  width="275" top="content:top+10" clipping="false">
+                  <panel height="20" width="100" >
+                    <label id="lblSlaveWorkRateTitle" text="@UI_GAMECOLONYDETAILS_SLAVE_WORK_RATE"  top="parent:top" hcenter="parent:hcenter" justify="center" font="StandardSmallTitleBold"></label>
+                  </panel>
+                  <panel id="partWorkRate" tooltip="@UI_TOOLTIP_WORK_RATE" template="PlanetarySlider">
+                    <var id="label" value="@UI_GAMECOLONYDETAILS_WORKRATE"></var>
+                    <var id="label2" value="999"></var>
+                    <var id="labelfont" value="StandardSmallTitleBold"></var>
+                  </panel>
+                </column>
+              </panel>
+              <panel id="pnlMorale" height="70" clipping="false">
+                <column id="clmMorale" draw_layer="2"  height="70" width="275" top="content:top+10" clipping="false">
+                  <panel id="moraleeventtooltipover" height="20" width="100">
+                    <label id="MoraleLabel" text="@UI_GAMECOLONYDETAILS_MORALE"  top="parent:top" hcenter="parent:hcenter" justify="center" font="StandardSmallTitleBold"></label>
+                  </panel>
+                  <panel id="MoraleBar" height="MoraleRow:native_height"  width="parent:width" >
+                    <!--Morale-->
+                    <row id="MoraleRow" item_spacing="even" clipping="false" width="parent:width" >
+
+                      <panel template="MoraleIcon" id="gameMorale_human" >
+                        <var id="sprite" value="logo_human"></var>
+                      </panel>
+                      <panel template="MoraleIcon" id="gameMorale_hiver" >
+                        <var id="sprite" value="logo_hiver"></var>
+                      </panel>
+                      <panel template="MoraleIcon" id="gameMorale_tarkas" >
+                        <var id="sprite" value="logo_tarkas"></var>
+                      </panel>
+                      <panel template="MoraleIcon" id="gameMorale_liir_zuul" >
+                        <var id="sprite" value="logo_liir_zuul"></var>
+                      </panel>
+                      <panel template="MoraleIcon" id="gameMorale_morrigi" >
+                        <var id="sprite" value="logo_morrigi"></var>
+                      </panel>
+                      <panel template="MoraleIcon" id="gameMorale_zuul" >
+                        <var id="sprite" value="logo_zuul"></var>
+                      </panel>
+                      <panel template="MoraleIcon" id="gameMorale_loa" >
+                        <var id="sprite" value="logo_loa"></var>
+                      </panel>
+                    </row>
+                  </panel>
+                </column>
+              </panel>
+            </panel>
+            <panel height="5"></panel>
+            <panel id="partImpPop" label="@UI_GAMECOLONYDETAILS_IMPERIAL_POPULATION_COLON" value="99,999,999,999" template="LabelValue">
+              <var id="font" value="StandardSmallTitleBold"></var>
+            </panel>
+            <panel id="partCivPop" label="@UI_GAMECOLONYDETAILS_CIVILIAN_POPULATION_COLON" value="99,999,999,999" template="LabelValue">
+              <var id="font" value="StandardSmallTitleBold"></var>
+            </panel>
+            <panel id="partSlavePop" label="@UI_GAMECOLONYDETAILS_SLAVE_POPULATION_COLON" value="99,999,999,999" template="LabelValue">
+              <var id="font" value="StandardSmallTitleBold"></var>
+            </panel>
+            <panel height="4"></panel>
+            <panel id="partCivSlider" tooltip="@UI_TOOLTIP_SLIDER_CIVILIAN_POP" template="PlanetarySlider">
+              <var id="label" value="@UI_GAMECOLONYDETAILS_MAX_CIVILIAN_POP"></var>
+            </panel>
+          </column>
+        </panel>
+
+        <label id="title" draw_layer="2" font="StandardMedTitle_BoldDS" left="25" top="2" width="200"></label>
+        <panel id="ColonyFinances" width="500"   left="0" height="parent:height" draw_layer="-2"  >
+        </panel>
+
+        <panel id="partConstructionSliders" clipping="false" template="Chipped_Corner_Panel" top="pnlMoraleStats:bottom+5" height="ColonyModifiers:height+20" width="307">
+          <var id="BG_color" value="62,64,65,235"></var>
+          <panel template="Chipped_Corner_Panel" shape="parent" input="false">
+            <var id="BG_color" value="18,24,33,225"></var>
           </panel>
           <column id="ColonyModifiers" left="17" draw_layer="2"  width="275"  top="7" clipping="false" ignore_hidden="true">
 
@@ -9418,19 +9599,19 @@
 
 
         <anim_image id="LGlow"  left="parent:left-200" input="false" width="sprite:BottomBar_GLOW_LC:width" height="sprite:BottomBar_GLOW_LC:height" bottom="parent:bottom">
-          <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
-          <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,17" frame_count="15" input="false"></add_frame>
-          <add_frame sprite="BottomBar_GLOW_LC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,17" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_LC" color="255,115,150,20" frame_count="7" input="false"></add_frame>
         </anim_image>
         <anim_image id="RGlow"  right="parent:right+150" input="false"  width="sprite:BottomBar_GLOW_RC:width" height="sprite:BottomBar_GLOW_RC:height" bottom="parent:bottom" >
-          <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
-          <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,17" frame_count="15" input="false"></add_frame>
-          <add_frame sprite="BottomBar_GLOW_RC" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,17" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_RC" color="255,115,150,20" frame_count="7" input="false"></add_frame>
         </anim_image>
         <anim_image  left="LGlow:right" right="RGlow:left" input="false"  height="193" bottom="parent:bottom">
-          <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,20" frame_count="7" input="false"></add_frame>
-          <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,17" frame_count="15" input="false"></add_frame>
-          <add_frame sprite="BottomBar_GLOW_MF" color="255,255,255,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,20" frame_count="7" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,17" frame_count="15" input="false"></add_frame>
+          <add_frame sprite="BottomBar_GLOW_MF" color="255,115,150,20" frame_count="7" input="false"></add_frame>
 
         </anim_image>
 
@@ -15381,6 +15562,153 @@
     </fleet_item>
   </panel_template>
 
+  <panel_template id="PlanetItemTemplate_Slate">
+    <fleet_item expanded="false" expand_duration="0.2"  input="true"
+                expanded_height="expanded:height" collapsed_height="32" width="parent:width">
+      <var id="badge" value="LV_CMD"></var>
+      <var id="Player" value="70,270,170"></var>
+      <var id="BG" value="70,70,70"></var>
+      <var id="Planet" value="110,135,170"></var>
+
+      <panel id="expanded" input="false" height="contents:native_height" top="35" left="20" right="parent:right">
+        <panel template="boxpanel_scale"  top="parent:top" width="parent:width" height="moonList:height" input="false">
+          <var id="BG_color" value="10,10,10,150"></var>
+          <var id="OL_color" value="213,264,255,150"></var>
+        </panel>
+        <panel id="moonList" top="5" template="v3ListBox" item_template="PlanetItemTemplate_Slate" width="parent:width" vscroll_enabled="false" stretch_items="true" selection_template="" input="false">
+        </panel>
+      </panel>
+
+      <button2 id="header_idle" clipping="false" left="parent:left-10" width="parent:width" height="28" enable_list_mode="true">
+        <panel id="idle" input="false" shape="parent">
+          <panel id="list_item" left="20" height="17" vcenter="14" right="parent:right" input="false">
+            <image id="bgLC" sprite="MainItem_LC_BG" left="parent:left" input="false" color="0,0,0"></image>
+            <image id="bgRC" sprite="MainItem_RC_BG" right="parent:right" input="false" color="0,0,0"></image>
+            <image  sprite="MainItem_Fill_BG" left="bgLC:right" right="bgRC:left" input="false" color="0,0,0"></image>
+
+            <image id="LC" sprite="MainItem_LC_BG" left="parent:left" input="false" color="var:BG"></image>
+            <image id="RC" sprite="MainItem_RC_BG" right="parent:right" input="false" color="var:BG"></image>
+            <image id="BG" sprite="MainItem_Fill_BG" left="LC:right" right="RC:left" input="false" color="var:BG"></image>
+
+            <panel id="colony_insert" shape="parent" input="false" hidden="false">
+
+              <image id="LC" sprite="Insert_LC" left="parent:left+10" input="false" color="var:Player"></image>
+              <image id="RC" sprite="Insert_RC" right="parent:right" input="false" color="var:Player"></image>
+              <image id="BG" sprite="Insert_Fill" left="LC:right" right="RC:left" input="false" color="var:Player"></image>
+
+              <image id="LCO" sprite="MainItem_LC_O" left="parent:left" input="false" color="255,255,255,120"></image>
+              <image id="RCO" sprite="MainItem_RC_O" right="parent:right" input="false" color="255,255,255,120"></image>
+              <image  sprite="MainItem_Fill_O" left="LCO:right" right="RCO:left" input="false" color="255,255,255,120"></image>
+            </panel>
+            <panel id="h_good" template="hazard_good" shape="parent" hidden="false"></panel>
+            <panel id="h_bad" template="hazard_bad" shape="parent" hidden="true"></panel>
+
+            <label id="listitem_name" font="SubTitleBold" text="Unknown Planet" right="parent:right-40" left="12" color="255,255,255,255" input="false"></label>
+          </panel>
+        </panel>
+        <panel id="mouse_over" input="false" shape="parent">
+          <panel id="list_item" left="20" height="17" vcenter="14" right="parent:right" input="false">
+            <image id="bgLC" sprite="MainItem_LC_BG" left="parent:left" input="false" color="0,0,0"></image>
+            <image id="bgRC" sprite="MainItem_RC_BG" right="parent:right" input="false" color="0,0,0"></image>
+            <image  sprite="MainItem_Fill_BG" left="LC:right" right="RC:left" input="false" color="0,0,0"></image>
+
+            <image id="LC" sprite="MainItem_LC_BG" left="parent:left" input="false" color="255,255,255,80"></image>
+            <image id="RC" sprite="MainItem_RC_BG" right="parent:right" input="false" color="255,255,255,80"></image>
+            <image id="BG" sprite="MainItem_Fill_BG" left="LC:right" right="RC:left" input="false" color="255,255,255,80"></image>
+
+            <panel id="colony_insert" shape="parent" input="false" hidden="false">
+
+              <image id="LC" sprite="Insert_LC" left="parent:left+10" input="false" color="var:Player"></image>
+              <image id="RC" sprite="Insert_RC" right="parent:right" input="false" color="var:Player"></image>
+              <image id="BG" sprite="Insert_Fill" left="LC:right" right="RC:left" input="false" color="var:Player"></image>
+            </panel>
+
+            <image id="LCO" sprite="MainItem_LC_O" left="parent:left" input="false" color="255,200,180"></image>
+            <image id="RCO" sprite="MainItem_RC_O" right="parent:right" input="false" color="255,200,180"></image>
+            <image  sprite="MainItem_Fill_O" left="LCO:right" right="RCO:left" input="false" color="255,200,180"></image>
+
+            <panel id="h_good" template="hazard_good" shape="parent" hidden="false"></panel>
+            <panel id="h_bad" template="hazard_bad" shape="parent" hidden="true"></panel>
+            <label id="listitem_name" font="SubTitleBold" text="Unknown Planet" right="parent:right-40" left="12" color="255,255,255,255" input="false"></label>
+          </panel>
+
+
+        </panel>
+        <panel id="planet_badge" height="13" width="13" vcenter="8" hcenter="20" input="false" hidden="false">
+          <image sprite="Planet_BG" color="var:Planet" input="false"></image>
+          <image sprite="Planet_R" color="255,255,255,185" input="false"></image>
+        </panel>
+      </button2>
+      <button2 id="header_sel" clipping="false" width="parent:width" left="parent:left-10" height="28" enable_list_mode="true">
+        <panel id="idle" input="false" shape="parent">
+          <panel id="list_item" left="20" height="17" vcenter="14" right="parent:right" input="false">
+            <image id="bgLC" sprite="MainItem_LC_BG" left="parent:left" input="false" color="0,0,0"></image>
+            <image id="bgRC" sprite="MainItem_RC_BG" right="parent:right" input="false" color="0,0,0"></image>
+            <image  sprite="MainItem_Fill_BG" left="LC:right" right="RC:left" input="false" color="0,0,0"></image>
+
+            <image id="LC" sprite="MainItem_LC_BG" left="parent:left" input="false" color="var:Player:50%"></image>
+            <image id="RC" sprite="MainItem_RC_BG" right="parent:right" input="false" color="var:Player:50%"></image>
+            <image id="BG" sprite="MainItem_Fill_BG" left="LC:right" right="RC:left" input="false" color="var:Player:50%"></image>
+
+            <panel id="colony_insert" shape="parent" input="false" hidden="false">
+
+              <image id="LC" sprite="Insert_LC" left="parent:left+10" input="false" color="var:Player"></image>
+              <image id="RC" sprite="Insert_RC" right="parent:right" input="false" color="var:Player"></image>
+              <image id="BG" sprite="Insert_Fill" left="LC:right" right="RC:left" input="false" color="var:Player"></image>
+
+              <image id="LCO" sprite="MainItem_LC_O" left="parent:left" input="false" color="255,255,255,120"></image>
+              <image id="RCO" sprite="MainItem_RC_O" right="parent:right" input="false" color="255,255,255,120"></image>
+              <image  sprite="MainItem_Fill_O" left="LCO:right" right="RCO:left" input="false" color="255,255,255,120"></image>
+            </panel>
+            <panel id="h_good" template="hazard_good" shape="parent" hidden="false"></panel>
+            <panel id="h_bad" template="hazard_bad" shape="parent" hidden="true"></panel>
+            <label id="listitem_name" font="SubTitleBold" text="Unknown Planet" right="parent:right-40" left="12" color="255,255,255,255" input="false"></label>
+          </panel>
+
+
+        </panel>
+        <panel id="mouse_over" input="false" shape="parent" >
+          <panel id="list_item" left="20" height="17" vcenter="14" right="parent:right" input="false">
+            <image id="bgLC" sprite="MainItem_LC_BG" left="parent:left" input="false" color="0,0,0"></image>
+            <image id="bgRC" sprite="MainItem_RC_BG" right="parent:right" input="false" color="0,0,0"></image>
+            <image  sprite="MainItem_Fill_BG" left="LC:right" right="RC:left" input="false" color="0,0,0"></image>
+
+            <image id="LC" sprite="MainItem_LC_BG" left="parent:left" input="false" color="255,255,255,160"></image>
+            <image id="RC" sprite="MainItem_RC_BG" right="parent:right" input="false" color="255,255,255,160"></image>
+            <image id="BG" sprite="MainItem_Fill_BG" left="LC:right" right="RC:left" input="false" color="255,255,255,160"></image>
+
+            <panel id="colony_insert" shape="parent" input="false" hidden="false">
+
+              <image id="LC" sprite="Insert_LC" left="parent:left+10" input="false" color="var:Player"></image>
+              <image id="RC" sprite="Insert_RC" right="parent:right" input="false" color="var:Player"></image>
+              <image id="BG" sprite="Insert_Fill" left="LC:right" right="RC:left" input="false" color="var:Player"></image>
+
+              <image id="LCO" sprite="MainItem_LC_O" left="parent:left" input="false" color="255,100,30"></image>
+              <image id="RCO" sprite="MainItem_RC_O" right="parent:right" input="false" color="255,100,30"></image>
+              <image  sprite="MainItem_Fill_O" left="LCO:right" right="RCO:left" input="false" color="255,100,30"></image>
+            </panel>
+            <panel id="h_good" template="hazard_good" shape="parent" hidden="false"></panel>
+            <panel id="h_bad" template="hazard_bad" shape="parent" hidden="true"></panel>
+            <label id="listitem_name" font="SubTitleBold" text="Unknown Planet" right="parent:right-40" left="12" color="255,255,255,255" input="false"></label>
+          </panel>
+
+
+        </panel>
+        <panel template="Header_Selected" left="23" right="parent:right" top="7" never_clip="true" ></panel>
+        <panel id="planet_badge" height="13" width="13" vcenter="8" hcenter="20" input="false" hidden="false">
+          <image sprite="Planet_BG" color="var:Planet" input="false"></image>
+          <image sprite="Planet_R" color="255,255,255,185" input="false"></image>
+        </panel>
+      </button2>
+      <panel  id="trapped" shape="parent" input="false" hidden="true">
+          <image sprite="Trap_Badge" right="parent:right-10" top="4" color="0,0,0" input="false"/>
+          <image sprite="Trap_Badge" right="parent:right-10" color="220,0,0" input="false"/>
+      </panel>
+      <panel id="expand_button" template="expand_button" vcenter="14" hidden="true"></panel>
+      <label id="planetItemPlanetType" left="27" top="20" text="" font="Tiny_NO" width="parent:width" hidden="false" input="false"></label>
+    </fleet_item>
+  </panel_template>
+
   <panel_template id="StationDetailsWidget">
     <panel width="parent:width-10"   height="500">
       <panel template="Chipped_Corner_GlossPanel" width="parent:width" height="250" top="250"></panel>
@@ -19526,6 +19854,46 @@
           <panel template="boxpanel_scale" input="false">
             <var id="box_bgcolor" value="20,20,60,200"></var>
             <var id="box_olcolor" value="120,120,120,200"></var>
+          </panel>
+          <label id="menulabel" text="var:menuLabel" left="parent:left" right="parent:right" vcenter="parent:vcenter" font="Standard_NO" justify="hcenter" color="200,70,10,180"></label>
+        </panel>
+      </button2>
+
+      <button2 id="header_sel" clipping="false" width="parent:width-20" height="28" enable_list_mode="true" >
+        <panel id="list_item" shape="parent" input="false">
+          <panel template="boxpanel_scale" input="false">
+            <var id="box_bgcolor" value="0,0,0"></var>
+            <var id="box_olcolor" value="255,100,30,200"></var>
+          </panel>
+          <label id="menulabel" text="var:menuLabel" left="parent:left" right="parent:right" vcenter="parent:vcenter" font="Standard_NO" justify="hcenter" color="200,70,10,180"></label>
+        </panel>
+      </button2>
+
+      <label id="playersRemaining" left="parent:left+20" right="parent:right-5" top="parent:top+5" text="7 Players Remaining"/>
+      <label id="timeRemaining" left="parent:left+150" top="parent:top+5" right="parent:right-100" justify="right" text="3:10"/>
+
+      <panel id="expand_button" template="expand_button" vcenter="14" ></panel>
+
+    </fleet_item>
+  </panel_template>
+
+  <panel_template id="playersDropdown_Slate">
+    <fleet_item expanded="false" expand_duration="0.01"  input="false"
+              expanded_height="expanded:height+30" collapsed_height="28" width="400">
+
+      <panel id="expanded" input="false" top="28" left="0" right="parent:right-20" height="playerList:height">
+        <panel id="boxpanel" template="boxpanel_scale"  top="parent:top" width="parent:width" bottom="parent:bottom-10" input="false">
+          <var id="box_bgcolor" value="18,24,33,230"/>
+          <var id="box_olcolor" value="120,140,165,110"/>
+        </panel>
+        <panel id="playerList" template="v3ListBox" item_template="GamePlayerListItem" dynamic_size="true" vscroll_enabled="false" left="parent:left-10" top="parent:top+5" right="parent:right-5"/>
+      </panel>
+
+      <button2 id="header_idle" clipping="false" width="parent:width-20" height="28" enable_list_mode="true">
+        <panel id="list_item" shape="parent" input="false">
+          <panel template="boxpanel_scale" input="false">
+            <var id="box_bgcolor" value="28,36,48,220"></var>
+            <var id="box_olcolor" value="120,140,165,110"></var>
           </panel>
           <label id="menulabel" text="var:menuLabel" left="parent:left" right="parent:right" vcenter="parent:vcenter" font="Standard_NO" justify="hcenter" color="200,70,10,180"></label>
         </panel>

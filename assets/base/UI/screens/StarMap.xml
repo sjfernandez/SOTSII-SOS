@@ -95,7 +95,7 @@
     <panel id="planetDetailsWidget"         template="PlanetDetailsWidget_Slate"          top="systemDetailsWidget:top"           left="systemDetailsWidget:right + 10"/>
 
     <fade_panel id="colonyDetailsWidget" top="systemDetailsWidget:top" left="planetDetailsWidget:right + 10" width="funfun:width" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
-      <panel id="colonyDetailsWidget"         template="ColonyDetailsWidget"          top="0"      hidden="false"     left="0"/>
+      <panel id="colonyDetailsWidget"         template="ColonyDetailsWidget_Slate"          top="0"      hidden="false"     left="0"/>
     </fade_panel >
   
     <fade_panel id="fleetAndPlanetDetailsWidget" top="systemDetailsWidget:bottom-8" left="systemDetailsWidget:left" bottom="parent:bottom-55" width="funfun:width" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false" clipping="false">
@@ -274,7 +274,7 @@
       </panel>-->
     </row>
 
-    <panel id="playerDropdown" template="playersDropdown" left="parent:right-310" top="parent:top"/>
+    <panel id="playerDropdown" template="playersDropdown_Slate" left="parent:right-310" top="parent:top"/>
   </fade_panel>
   
   <panel id="fleetRightClickMenu" hidden="true" width="220">
