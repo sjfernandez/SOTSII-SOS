@@ -40,6 +40,24 @@ void __cdecl Main(void)
 	t.Width = t.Height = 1024; ID3D10Device_CreateTexture2D(d, &t, 0, &sm); ID3D10Texture2D_GetDesc(sm, &q); Check("small image untouched", q.Width, q.Height, 1024, 1024); ID3D10Device_CreateRenderTargetView(d, (ID3D10Resource *)sm, 0, &vs);
 	t.Width = 1920; t.Height = 1080; t.BindFlags = 0; t.Usage = D3D10_USAGE_STAGING; t.CPUAccessFlags = D3D10_CPU_ACCESS_READ; ID3D10Device_CreateTexture2D(d, &t, 0, &st);
 	{ D3D10_MAPPED_TEXTURE2D m; ID3D10Texture2D_Map(st, 0, D3D10_MAP_READ, 0, &m); Check("real width is full resolution", m.RowPitch >= 2560 * 4, 0, 1, 0); ID3D10Texture2D_Unmap(st, 0); }
+	{ // the graphics library may swap its own functions around at these moments
+		void **t0 = (void **)d->lpVtbl; void *f0 = (void *)d->lpVtbl->OMSetRenderTargets, *f1 = (void *)d->lpVtbl->RSSetViewports; ID3D10Multithread *mt = 0;
+#define SEE(w) Say("     after %s: table %s, targets %s, areas %s", w, (void **)d->lpVtbl == t0 ? "same" : "MOVED", (void *)d->lpVtbl->OMSetRenderTargets == f0 ? "same" : "CHANGED", (void *)d->lpVtbl->RSSetViewports == f1 ? "same" : "CHANGED")
+		ID3D10Device_ClearState(d); SEE("clear state");
+		ID3D10Device_QueryInterface(d, &IID_ID3D10Multithread, (void **)&mt); SEE("multithread query");
+		if (mt) { ID3D10Multithread_SetMultithreadProtected(mt, 0); SEE("protection off"); ID3D10Multithread_SetMultithreadProtected(mt, 1); SEE("protection on"); ID3D10Multithread_Release(mt); }
+		IDXGISwapChain_Present(sc, 0, 0); SEE("present");
+		ID3D10Device_Flush(d); SEE("flush");
+	}
+	{ // the engine's helper library has to accept the device too
+		HMODULE x = LoadLibraryW(L"d3dx10_42.dll"); void **sp = 0, *ft = 0; ID3D10Device *same = 0;
+		HRESULT (WINAPI *cs)(ID3D10Device *, UINT, void ***) = (void *)GetProcAddress(x, "D3DX10CreateSprite");
+		HRESULT (WINAPI *cf)(ID3D10Device *, INT, UINT, UINT, UINT, BOOL, UINT, UINT, UINT, UINT, LPCWSTR, void **) = (void *)GetProcAddress(x, "D3DX10CreateFontW");
+		hr = cs(d, 0, &sp); Check("helper library sprite", hr, 0, 0, 0);
+		hr = cf(d, 20, 0, 400, 1, 0, 1, 0, 0, 0, L"Arial", &ft); Check("helper library font", hr, 0, 0, 0);
+		if (sp) { void **vt = *(void ***)sp; hr = ((HRESULT (WINAPI *)(void *, UINT))vt[3])(sp, 2); Check("sprite begin", hr, 0, 0, 0); hr = ((HRESULT (WINAPI *)(void *))vt[7])(sp); Check("sprite end", hr, 0, 0, 0); }
+		ID3D10Device_QueryInterface(d, &IID_ID3D10Device, (void **)&same); Check("device asked for again", same == d, 0, 1, 0); if (same) ID3D10Device_Release(same);
+	}
 	b = Comp(src, "V", "vs_4_0"); ID3D10Device_CreateVertexShader(d, ID3D10Blob_GetBufferPointer(b), ID3D10Blob_GetBufferSize(b), &vx);
 	b = Comp(src, "F", "ps_4_0"); ID3D10Device_CreatePixelShader(d, ID3D10Blob_GetBufferPointer(b), ID3D10Blob_GetBufferSize(b), &px);
 	memset(&rd, 0, sizeof rd); rd.FillMode = D3D10_FILL_SOLID; rd.CullMode = D3D10_CULL_NONE; rd.ScissorEnable = 1; rd.DepthClipEnable = 1; ID3D10Device_CreateRasterizerState(d, &rd, &rs);

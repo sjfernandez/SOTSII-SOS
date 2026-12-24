@@ -21,6 +21,7 @@ static wchar_t g_dir[MAX_PATH];
 
 void *memset(void *d, int c, size_t n) { unsigned char *p = d; while (n--) *p++ = (unsigned char)c; return d; }
 void *memcpy(void *d, const void *s, size_t n) { unsigned char *p = d; const unsigned char *q = s; while (n--) *p++ = *q++; return d; }
+int memcmp(const void *a, const void *b, size_t n) { const unsigned char *p = a, *q = b; for (; n; n--, p++, q++) if (*p != *q) return *p - *q; return 0; }
 int _fltused = 0;
 
 static void Log(const char *f, ...)
@@ -101,10 +102,34 @@ static BOOL WINAPI h_ScreenToClient(HWND h, POINT *p)
 }
 
 // ---- drawing ----
-static ID3D10DeviceVtbl o_dev;
-static IDXGISwapChainVtbl o_sc;
+// The engine gets stand-ins for the device and swap chain. Patching the real ones doesn't last:
+// Windows rewrites the device's function table when multithread protection is switched off.
+#define SLOTS 128
+typedef struct { void **vtbl; void *real; void *table[SLOTS]; } StandIn;
+static StandIn g_dev, g_chain;
+#define DEV(d) ((ID3D10Device *)((StandIn *)(d))->real)
+#define CHAIN(s) ((IDXGISwapChain *)((StandIn *)(s))->real)
 static ID3D10Texture2DVtbl o_tex;
-static BOOL g_devDone, g_texDone;
+static BOOL g_texDone;
+static BYTE *g_code; // one small jump per function: swap in the real object, call its function
+
+static BOOL MakeStandIn(StandIn *s, void *real, int slots, BYTE *code)
+{
+	int i;
+	for (i = 0; i < slots; i++, code += 32)
+	{
+		BYTE *p = code;
+		*p++ = 0x8B; *p++ = 0x44; *p++ = 0x24; *p++ = 0x04;            // mov eax, [esp+4]
+		*p++ = 0x8B; *p++ = 0x40; *p++ = 0x04;                         // mov eax, [eax+4]
+		*p++ = 0x89; *p++ = 0x44; *p++ = 0x24; *p++ = 0x04;            // mov [esp+4], eax
+		*p++ = 0x8B; *p++ = 0x00;                                      // mov eax, [eax]
+		*p++ = 0xFF; *p++ = 0xA0; *(DWORD *)p = (DWORD)i * 4;          // jmp [eax+slot*4]
+		s->table[i] = code;
+	}
+	s->real = real; s->vtbl = s->table;
+	return TRUE;
+}
+#define SLOT(T, F) (FIELD_OFFSET(T, F) / sizeof(void *))
 
 static BOOL g_big; // the current target is one we enlarged
 static UINT g_nvp, g_nsc;
@@ -125,10 +150,24 @@ static BOOL TargetLike(const D3D10_TEXTURE2D_DESC *d)
 	return (d->BindFlags & (D3D10_BIND_RENDER_TARGET | D3D10_BIND_DEPTH_STENCIL)) || d->Usage == D3D10_USAGE_STAGING;
 }
 
+static BYTE *g_mod[2]; static DWORD g_modSize[2];
+static BOOL FromEngine(void *caller)
+{
+	int i;
+	for (i = 0; i < 2; i++) if (g_mod[i] && (DWORD)((BYTE *)caller - g_mod[i]) < g_modSize[i]) return TRUE;
+	return FALSE;
+}
+static void FindEngine(void)
+{
+	int i;
+	g_mod[0] = (BYTE *)GetModuleHandleW(0); g_mod[1] = (BYTE *)GetModuleHandleW(L"d3dx10_42.dll");
+	for (i = 0; i < 2; i++) if (g_mod[i]) g_modSize[i] = ((IMAGE_NT_HEADERS *)(g_mod[i] + ((IMAGE_DOS_HEADER *)g_mod[i])->e_lfanew))->OptionalHeader.SizeOfImage;
+}
+
 static void STDMETHODCALLTYPE h_TexGetDesc(ID3D10Texture2D *t, D3D10_TEXTURE2D_DESC *d)
 {
 	o_tex.GetDesc(t, d);
-	if (Scaling() && (int)d->Width == g_rw && (int)d->Height == g_rh && TargetLike(d)) { d->Width = g_vw; d->Height = g_vh; }
+	if (FromEngine(__builtin_return_address(0)) && Scaling() && (int)d->Width == g_rw && (int)d->Height == g_rh && TargetLike(d)) { d->Width = g_vw; d->Height = g_vh; }
 }
 
 static void HookTexture(ID3D10Texture2D *t)
@@ -167,7 +206,7 @@ static void ApplyViewports(ID3D10Device *d)
 			v[i].TopLeftX = l; v[i].TopLeftY = t;
 		}
 	}
-	o_dev.RSSetViewports(d, g_nvp, g_nvp ? v : 0);
+	ID3D10Device_RSSetViewports(DEV(d), g_nvp, g_nvp ? v : 0);
 }
 
 static void ApplyScissors(ID3D10Device *d)
@@ -178,18 +217,19 @@ static void ApplyScissors(ID3D10Device *d)
 		r[i] = g_sc[i];
 		if (g_big) { r[i].left = UpX(r[i].left); r[i].top = UpY(r[i].top); r[i].right = UpX(r[i].right); r[i].bottom = UpY(r[i].bottom); }
 	}
-	o_dev.RSSetScissorRects(d, g_nsc, g_nsc ? r : 0);
+	ID3D10Device_RSSetScissorRects(DEV(d), g_nsc, g_nsc ? r : 0);
 }
 
 static void STDMETHODCALLTYPE h_OMSetRenderTargets(ID3D10Device *d, UINT n, ID3D10RenderTargetView *const *rt, ID3D10DepthStencilView *ds)
 {
 	ID3D10Resource *r = 0; BOOL big;
-	o_dev.OMSetRenderTargets(d, n, rt, ds);
+	ID3D10Device_OMSetRenderTargets(DEV(d), n, rt, ds);
 	if (n && rt && rt[0]) ID3D10RenderTargetView_GetResource(rt[0], &r);
 	else if (ds) ID3D10DepthStencilView_GetResource(ds, &r);
 	if (!r) return;
 	big = IsBig(r);
 	ID3D10Resource_Release(r);
+	if (big && !g_big) { static int k; if (k++ < 5) Log("drawing to an enlarged target, area %d,%d %ux%u", g_nvp ? g_vp[0].TopLeftX : 0, g_nvp ? g_vp[0].TopLeftY : 0, g_nvp ? g_vp[0].Width : 0, g_nvp ? g_vp[0].Height : 0); }
 	if (big != g_big) { g_big = big; ApplyViewports(d); ApplyScissors(d); }
 }
 
@@ -225,17 +265,17 @@ static void STDMETHODCALLTYPE h_RSGetScissorRects(ID3D10Device *d, UINT *n, D3D1
 static void STDMETHODCALLTYPE h_ClearState(ID3D10Device *d)
 {
 	g_nvp = g_nsc = 0; g_big = FALSE;
-	o_dev.ClearState(d);
+	ID3D10Device_ClearState(DEV(d));
 }
 
 static HRESULT STDMETHODCALLTYPE h_CreateTexture2D(ID3D10Device *d, const D3D10_TEXTURE2D_DESC *c, const D3D10_SUBRESOURCE_DATA *init, ID3D10Texture2D **out)
 {
 	D3D10_TEXTURE2D_DESC n; HRESULT hr; BOOL big;
-	if (!c) return o_dev.CreateTexture2D(d, c, init, out);
+	if (!c) return ID3D10Device_CreateTexture2D(DEV(d), c, init, out);
 	n = *c;
 	big = Scaling() && !init && (int)c->Width == g_vw && (int)c->Height == g_vh && TargetLike(c);
 	if (big) { n.Width = g_rw; n.Height = g_rh; }
-	hr = o_dev.CreateTexture2D(d, &n, init, out);
+	hr = ID3D10Device_CreateTexture2D(DEV(d), &n, init, out);
 	if (TargetLike(c)) Log("target %ux%u format %u bind %x usage %u samples %u mips %u%s hr %x", c->Width, c->Height, c->Format, c->BindFlags, c->Usage, c->SampleDesc.Count, c->MipLevels, big ? " ENLARGED" : "", hr);
 	if (SUCCEEDED(hr) && out) HookTexture(*out);
 	return hr;
@@ -244,7 +284,7 @@ static HRESULT STDMETHODCALLTYPE h_CreateTexture2D(ID3D10Device *d, const D3D10_
 static HRESULT STDMETHODCALLTYPE h_CreateSamplerState(ID3D10Device *d, const D3D10_SAMPLER_DESC *s, ID3D10SamplerState **out)
 {
 	if (s) Log("sampler filter %x address %u", s->Filter, s->AddressU);
-	return o_dev.CreateSamplerState(d, s, out);
+	return ID3D10Device_CreateSamplerState(DEV(d), s, out);
 }
 
 static void STDMETHODCALLTYPE h_CopySubresourceRegion(ID3D10Device *d, ID3D10Resource *dst, UINT ds, UINT x, UINT y, UINT z, ID3D10Resource *src, UINT ss, const D3D10_BOX *b)
@@ -258,12 +298,12 @@ static void STDMETHODCALLTYPE h_CopySubresourceRegion(ID3D10Device *d, ID3D10Res
 		n.bottom = db ? (UINT)UpY(b->bottom) : n.top + (b->bottom - b->top);
 		b = &n;
 	}
-	o_dev.CopySubresourceRegion(d, dst, ds, x, y, z, src, ss, b);
+	ID3D10Device_CopySubresourceRegion(DEV(d), dst, ds, x, y, z, src, ss, b);
 }
 
 static HRESULT STDMETHODCALLTYPE h_ScGetDesc(IDXGISwapChain *s, DXGI_SWAP_CHAIN_DESC *d)
 {
-	HRESULT hr = o_sc.GetDesc(s, d);
+	HRESULT hr = IDXGISwapChain_GetDesc(CHAIN(s), d);
 	if (SUCCEEDED(hr) && Scaling() && (int)d->BufferDesc.Width == g_rw && (int)d->BufferDesc.Height == g_rh) { d->BufferDesc.Width = g_vw; d->BufferDesc.Height = g_vh; }
 	return hr;
 }
@@ -271,38 +311,58 @@ static HRESULT STDMETHODCALLTYPE h_ResizeBuffers(IDXGISwapChain *s, UINT n, UINT
 {
 	HRESULT hr; UINT rw = w, rh = h;
 	if (Scaling() && (int)w == g_vw && (int)h == g_vh) { rw = g_rw; rh = g_rh; }
-	hr = o_sc.ResizeBuffers(s, n, rw, rh, f, fl);
+	hr = IDXGISwapChain_ResizeBuffers(CHAIN(s), n, rw, rh, f, fl);
 	Log("screen buffer asked %ux%u, made %ux%u, hr %x", w, h, rw, rh, hr);
 	return hr;
 }
 static HRESULT STDMETHODCALLTYPE h_ResizeTarget(IDXGISwapChain *s, const DXGI_MODE_DESC *m)
 {
 	DXGI_MODE_DESC n;
-	if (!m) return o_sc.ResizeTarget(s, m);
+	if (!m) return IDXGISwapChain_ResizeTarget(CHAIN(s), m);
 	n = *m;
 	if (Scaling() && (int)n.Width == g_vw && (int)n.Height == g_vh) { n.Width = g_rw; n.Height = g_rh; }
-	return o_sc.ResizeTarget(s, &n);
+	return IDXGISwapChain_ResizeTarget(CHAIN(s), &n);
+}
+
+// Asking the stand-in for the device again must give the stand-in, not the real one.
+static HRESULT STDMETHODCALLTYPE h_DevQuery(ID3D10Device *d, REFIID id, void **out)
+{
+	if (out && (IsEqualGUID(id, &IID_ID3D10Device) || IsEqualGUID(id, &IID_IUnknown))) { ID3D10Device_AddRef(DEV(d)); *out = d; return S_OK; }
+	return ID3D10Device_QueryInterface(DEV(d), id, out);
+}
+static HRESULT STDMETHODCALLTYPE h_ScQuery(IDXGISwapChain *s, REFIID id, void **out)
+{
+	if (out && (IsEqualGUID(id, &IID_IDXGISwapChain) || IsEqualGUID(id, &IID_IUnknown))) { IDXGISwapChain_AddRef(CHAIN(s)); *out = s; return S_OK; }
+	return IDXGISwapChain_QueryInterface(CHAIN(s), id, out);
 }
 
 typedef HRESULT (WINAPI *CreateFn)(IDXGIAdapter *, D3D10_DRIVER_TYPE, HMODULE, UINT, UINT, DXGI_SWAP_CHAIN_DESC *, IDXGISwapChain **, ID3D10Device **);
 static CreateFn o_Create;
 static HRESULT WINAPI h_Create(IDXGIAdapter *a, D3D10_DRIVER_TYPE t, HMODULE sw, UINT fl, UINT ver, DXGI_SWAP_CHAIN_DESC *d, IDXGISwapChain **sc, ID3D10Device **dev)
 {
-	DXGI_SWAP_CHAIN_DESC n; HRESULT hr; ID3D10DeviceVtbl *v; IDXGISwapChainVtbl *c; BOOL ok = TRUE;
-	if (!d || !sc || !dev || !Scaling()) { Log("nothing to scale"); return o_Create(a, t, sw, fl, ver, d, sc, dev); }
+	enum { DEVSLOTS = sizeof(ID3D10DeviceVtbl) / sizeof(void *), SCSLOTS = sizeof(IDXGISwapChainVtbl) / sizeof(void *) };
+	DXGI_SWAP_CHAIN_DESC n; HRESULT hr; DWORD old;
+	if (!d || !sc || !dev || !Scaling() || g_dev.real) { Log("nothing to scale"); return o_Create(a, t, sw, fl, ver, d, sc, dev); }
+	if (!g_code) g_code = VirtualAlloc(0, (DEVSLOTS + SCSLOTS) * 32, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+	if (!g_code) { Log("NO MEMORY"); return E_OUTOFMEMORY; }
 	n = *d;
 	if ((int)n.BufferDesc.Width == g_vw && (int)n.BufferDesc.Height == g_vh) { n.BufferDesc.Width = g_rw; n.BufferDesc.Height = g_rh; }
 	hr = o_Create(a, t, sw, fl, ver, &n, sc, dev);
 	Log("device driver %u windowed %u samples %u made %ux%u hr %x", t, n.Windowed, n.SampleDesc.Count, n.BufferDesc.Width, n.BufferDesc.Height, hr);
-	if (FAILED(hr) || !*dev || !*sc || g_devDone) return hr;
-	g_devDone = TRUE;
-	v = (*dev)->lpVtbl; c = (*sc)->lpVtbl; o_dev = *v; o_sc = *c;
-#define H(T, F, N) ok &= Patch((void **)&T->F, N)
-	H(v, OMSetRenderTargets, h_OMSetRenderTargets); H(v, RSSetViewports, h_RSSetViewports); H(v, RSSetScissorRects, h_RSSetScissorRects);
-	H(v, RSGetViewports, h_RSGetViewports); H(v, RSGetScissorRects, h_RSGetScissorRects); H(v, ClearState, h_ClearState);
-	H(v, CreateTexture2D, h_CreateTexture2D); H(v, CopySubresourceRegion, h_CopySubresourceRegion); H(v, CreateSamplerState, h_CreateSamplerState);
-	H(c, GetDesc, h_ScGetDesc); H(c, ResizeBuffers, h_ResizeBuffers); H(c, ResizeTarget, h_ResizeTarget);
-	Log(ok ? "drawing hooks on" : "SOME DRAWING HOOKS FAILED");
+	if (FAILED(hr) || !*dev || !*sc) return hr;
+	FindEngine();
+	MakeStandIn(&g_dev, *dev, DEVSLOTS, g_code);
+	MakeStandIn(&g_chain, *sc, SCSLOTS, g_code + DEVSLOTS * 32);
+	if (!VirtualProtect(g_code, (DEVSLOTS + SCSLOTS) * 32, PAGE_EXECUTE_READ, &old)) Log("COULD NOT START THE STAND-INS");
+	FlushInstructionCache(GetCurrentProcess(), g_code, (DEVSLOTS + SCSLOTS) * 32);
+#define D(F) g_dev.table[SLOT(ID3D10DeviceVtbl, F)] = (void *)h_##F
+#define S(F, N) g_chain.table[SLOT(IDXGISwapChainVtbl, F)] = (void *)N
+	D(OMSetRenderTargets); D(RSSetViewports); D(RSSetScissorRects); D(RSGetViewports); D(RSGetScissorRects);
+	D(ClearState); D(CreateTexture2D); D(CopySubresourceRegion); D(CreateSamplerState);
+	g_dev.table[0] = (void *)h_DevQuery;
+	S(QueryInterface, h_ScQuery); S(GetDesc, h_ScGetDesc); S(ResizeBuffers, h_ResizeBuffers); S(ResizeTarget, h_ResizeTarget);
+	*dev = (ID3D10Device *)&g_dev; *sc = (IDXGISwapChain *)&g_chain;
+	Log("stand-ins ready, %d and %d functions", DEVSLOTS, SCSLOTS);
 	return hr;
 }
 
