@@ -229,6 +229,7 @@ namespace Kerberos.Sots.GameStates
 					}
 				}
 			}
+			this.App.UI.SetText("battleAt", this._systemId > 0 ? "Battle at" : "Battle in");
 			if (this._systemId > 0)
 				this.App.UI.SetPropertyString("systemName", "text", this.App.GameDatabase.GetStarSystemInfo(this._systemId).Name);
 			else

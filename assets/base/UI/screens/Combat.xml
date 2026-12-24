@@ -1,5 +1,10 @@
 <gui>
   <skin>
+    <sprite id="Battle_BadgeDisc" texture="ui/skin1/CombatTime.tga" x="0" y="160" w="62" h="62"></sprite>
+    <sprite id="Battle_BadgeRing" texture="ui/skin1/CombatTime.tga" x="64" y="160" w="62" h="62"></sprite>
+    <sprite id="Battle_Star" texture="ui/skin1/CombatTime.tga" x="128" y="160" w="40" h="40"></sprite>
+    <sprite id="Battle_PlateCap" texture="ui/skin1/CombatTime.tga" x="170" y="160" w="23" h="46"></sprite>
+    <sprite id="Battle_PlateCapRing" texture="ui/skin1/CombatTime.tga" x="195" y="160" w="23" h="46"></sprite>
     <sprite id="TimeDial_Disc" texture="ui/skin1/CombatTime.tga" x="0" y="0" w="100" h="100"></sprite>
     <sprite id="TimeDial_Ring" texture="ui/skin1/CombatTime.tga" x="102" y="0" w="100" h="100"></sprite>
     <sprite id="TimeDial_ButtonDisc" texture="ui/skin1/CombatTime.tga" x="204" y="0" w="40" h="40"></sprite>
@@ -1009,7 +1014,7 @@
 
 
     <status_list
-      id="repairables_list" right="parent:right-4" bottom="parent:bottom-10" width="250" height="150"
+      id="repairables_list" right="parent:right-4" bottom="parent:bottom-78" width="250" height="150"
       item_template="CriticalHitItem" clipping="false" input="false" debug="false"/>
 
     <!--<combat_weapons id="gameWeaponsPanel" left="gameTimer:left" top="gameTimer:bottom+10" width="300" bottom="hold_fire_button:top-4" input="false" debug="false">
@@ -1690,8 +1695,7 @@
 		<label id="sensor_desc" text="ACCELERATED TIME INITIATING IN:" font="StandardHeaderBold" justify="hcenter" hcenter="parent:hcenter" bottom="parent:vcenter+18" width="500" color="var:AlertColor" input="false"/>
     </panel>
 
-    <label id="systemName" width="parent:width" top="4" justify="hcenter" font="Standard_NO" text="Large System Name"/>
-    <row id="planetrow1" top="160" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
+    <row id="planetrow1" top="142" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
       <panel id="1" template="colonyLifeItem" hidden="true"/>
       <panel id="2" template="colonyLifeItem" hidden="true"/>
       <panel id="3" template="colonyLifeItem" hidden="true"/>
@@ -1700,7 +1704,7 @@
       <panel id="6" template="colonyLifeItem" hidden="true"/>
       <panel id="7" template="colonyLifeItem" hidden="true"/>
     </row>
-    <row id="planetrow2" top="230" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
+    <row id="planetrow2" top="212" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
       <panel id="8" template="colonyLifeItem"  hidden="true" />
       <panel id="9" template="colonyLifeItem"  hidden="true" />
       <panel id="10" template="colonyLifeItem" hidden="true" />
@@ -1734,9 +1738,9 @@
 
     <!-- Battle clock and speed. The engine looks for gameTimer and timeScale by name. The
          script writes the speed in timeSpeed, as the engine leaves timeScale blank at times. -->
-    <label id="gameTimer" text="00:00" font="StandardMediumTitleBold" color="255,255,255" hcenter="parent:hcenter" top="22" width="120" justify="hcenter" input="false"/>
-    <label id="timeScale" text="" font="Standard_NO" hcenter="parent:hcenter" top="22" width="48" input="false" hidden="true"/>
-    <panel id="timeButtons" hcenter="parent:hcenter" top="52" width="400" height="100" input="false">
+    <label id="gameTimer" text="00:00" font="StandardMediumTitleBold" color="255,255,255" hcenter="parent:hcenter" top="4" width="120" justify="hcenter" input="false"/>
+    <label id="timeScale" text="" font="Standard_NO" hcenter="parent:hcenter" top="4" width="48" input="false" hidden="true"/>
+    <panel id="timeButtons" hcenter="parent:hcenter" top="34" width="400" height="100" input="false">
       <image sprite="TimeDial_Disc" left="parent:left+150" top="parent:top+0" width="100" height="100" color="18,24,33,240" input="false"/>
       <image sprite="TimeDial_Ring" left="parent:left+150" top="parent:top+0" width="100" height="100" color="120,140,165,140" input="false"/>
       <image sprite="TimeDial_Tick0" left="parent:left+149" top="parent:top+53" width="24" height="24" color="52,65,79" input="false"/>
@@ -1781,6 +1785,21 @@
         <var id="caption" value="Max"/>
       </panel>
       <label id="timeSpeed" text="1x" font="StandardHeaderBold" color="240,168,72" hcenter="parent:hcenter" top="parent:top+55" width="70" justify="hcenter" input="false"/>
+    </panel>
+    <!-- Where the battle is. The plate widens to the left for longer names. -->
+    <panel id="systemPlate" right="parent:right-38" bottom="parent:bottom-16" height="46" width="battleAt:native_width + systemName:native_width + 78" input="false">
+      <image sprite="Battle_PlateCap" left="parent:left" top="parent:top" width="23" height="46" color="18,24,33,240" input="false"/>
+      <image sprite="SolidWhite" left="parent:left+23" right="parent:right" top="parent:top" bottom="parent:bottom" color="18,24,33,240" input="false"/>
+      <image sprite="Battle_PlateCapRing" left="parent:left" top="parent:top" width="23" height="46" color="120,140,165,140" input="false"/>
+      <image sprite="SolidWhite" left="parent:left+23" right="parent:right" top="parent:top" height="1" color="120,140,165,140" input="false"/>
+      <image sprite="SolidWhite" left="parent:left+23" right="parent:right" bottom="parent:bottom" height="1" color="120,140,165,140" input="false"/>
+      <label id="battleAt" text="Battle at" font="Standard_NO" color="147,163,184" left="parent:left+24" vcenter="parent:vcenter" input="false"/>
+      <label id="systemName" text="Large System Name" font="StandardMediumTitleBold" color="255,255,255" left="battleAt:right+8" right="parent:right-44" vcenter="parent:vcenter" justify="right" input="false"/>
+    </panel>
+    <panel id="systemBadge" right="parent:right-8" bottom="parent:bottom-8" width="62" height="62" input="false">
+      <image sprite="Battle_BadgeDisc" width="62" height="62" color="18,24,33" input="false"/>
+      <image sprite="Battle_BadgeRing" width="62" height="62" color="120,140,165,160" input="false"/>
+      <image sprite="Battle_Star" left="11" top="11" width="40" height="40" color="240,168,72" input="false"/>
     </panel>
   </panel>
 </gui>
