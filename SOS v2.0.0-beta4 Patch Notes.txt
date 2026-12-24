@@ -1,0 +1,118 @@
+Save Our SOTS2 v2.0.0-beta4
+===========================
+
+Community patch for Sword of the Stars II. Builds on WILLDIEH's original SOS,
+Rossinna's updates, and zerk-js's v2.0.0-beta0.
+
+Changes since v2.0.0-beta3. The big two are an interface you can read on a
+1440p or 4K screen, and speed controls you can click in battle.
+
+
+Install
+-------
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of the
+   Stars II install folder.
+2. Extract this archive into the Sword of the Stars II folder (the one that has
+   bin and assets in it) and overwrite when asked.
+3. Optional: run the 4 GB patch. See below.
+
+Saves from the earlier betas load fine. The save format hasn't changed.
+
+
+Interface size
+--------------
+
+The game draws its interface at a fixed size, so everything shrinks on a big
+screen. On anything taller than 1080 pixels, the interface is now the size it
+would be at 1080p. The 3D still runs at your full resolution. At 1080p and
+below, nothing changes.
+
+To change the size, open bin\x86\uiscale.ini in Notepad, edit Height, and
+restart the game. 1200 is a bit smaller, 900 is a bit bigger, 0 turns it off.
+
+Text is slightly softer, because the game's fonts are pictures that now get
+enlarged.
+
+About the new DLL
+  This works through a small file, bin\x86\X3DAudio1_7.dll. It borrows the name
+  of a sound library the game already loads, and passes the sound calls on to
+  the real one. Your mars.exe isn't touched. Antivirus programs can be wary of
+  files that work this way. The source is in tools\uiscale on GitHub if you want
+  to check it, and deleting the DLL removes the feature.
+
+
+Battles
+-------
+
+Speed controls
+  There's now a dial at the top of the screen, under the battle clock. The
+  middle pauses and plays, and shows the current speed even while paused. The
+  arrows change the speed by 1x or 4x, "1x" goes back to normal and "Max" goes
+  to 100x. The keyboard keys still work, and each button's tooltip names its
+  key. The dial is hidden when the game doesn't allow speed changes, such as in
+  multiplayer.
+
+System name
+  "Battle at" and the system's name are now in the bottom right, in bigger text.
+
+The colony health bars and the damaged parts list moved to make room.
+
+
+Softer colors
+-------------
+
+- Research: the slider, the project sliders and the green glow are calmer.
+- Empire: the colored sections are slate with a quiet outline each.
+- Ship design: the bright blue text is easier to read on black.
+- Planet and colony bars are quieter. Green and red mean what they did before.
+
+
+Back again
+----------
+
+The Summary box on the empire screen, which SOS had removed, is back.
+
+
+4 GB patch
+----------
+
+The game is 32-bit, so Windows caps it at 2 GB of memory. Long games can run
+into that. The "SOS 4GB Patch" folder has a small script that raises the cap to
+4 GB on 64-bit Windows.
+
+Close the game and double-click "SOS 4GB Patch.bat". It backs up your mars.exe
+first, and "SOS 4GB Patch - Undo.bat" puts it back. The README in that folder
+has the details.
+
+
+Testing
+-------
+
+Interface scaling was played at 1440p in a borderless window: the main menu,
+star map, fleet manager, build, diplomacy, research, ship design and a short
+battle. After that, one small fix went in for windows that get resized. That
+fix has only been through its own test program.
+
+Nobody has tried scaling on a 4K screen or in real fullscreen yet. If you do,
+tell me how it goes.
+
+
+Known issues
+------------
+
+- Independent races are still off (EE_INDEPENDENT is 0 in
+  assets\base\commonassets.xml) because of a random crash from Rossinna's era.
+  The cause is still unknown.
+- Morrigi colony traps may still desync multiplayer games.
+- Still a beta. Keep a backup of any save you care about.
+
+Found a crash? Open an issue on GitHub and attach your log from
+"[USER]\AppData\Local\Sword of the Stars II\log\" plus the save file. If the
+picture looks wrong, attach bin\x86\uiscale.log too.
+
+
+Thanks
+------
+
+WILLDIEH for SOS, Rossinna for keeping it alive, and zerk-js for beta0.

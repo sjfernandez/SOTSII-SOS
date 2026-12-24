@@ -342,11 +342,12 @@ static HRESULT WINAPI h_Create(IDXGIAdapter *a, D3D10_DRIVER_TYPE t, HMODULE sw,
 {
 	enum { DEVSLOTS = sizeof(ID3D10DeviceVtbl) / sizeof(void *), SCSLOTS = sizeof(IDXGISwapChainVtbl) / sizeof(void *) };
 	DXGI_SWAP_CHAIN_DESC n; HRESULT hr; DWORD old;
-	if (!d || !sc || !dev || !Scaling() || g_dev.real) { Log("nothing to scale"); return o_Create(a, t, sw, fl, ver, d, sc, dev); }
+	// Set up even when there's nothing to scale yet, as a small window can be made bigger later.
+	if (!d || !sc || !dev || g_dev.real) { Log("left alone"); return o_Create(a, t, sw, fl, ver, d, sc, dev); }
 	if (!g_code) g_code = VirtualAlloc(0, (DEVSLOTS + SCSLOTS) * 32, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
 	if (!g_code) { Log("NO MEMORY"); return E_OUTOFMEMORY; }
 	n = *d;
-	if ((int)n.BufferDesc.Width == g_vw && (int)n.BufferDesc.Height == g_vh) { n.BufferDesc.Width = g_rw; n.BufferDesc.Height = g_rh; }
+	if (Scaling() && (int)n.BufferDesc.Width == g_vw && (int)n.BufferDesc.Height == g_vh) { n.BufferDesc.Width = g_rw; n.BufferDesc.Height = g_rh; }
 	hr = o_Create(a, t, sw, fl, ver, &n, sc, dev);
 	Log("device driver %u windowed %u samples %u made %ux%u hr %x", t, n.Windowed, n.SampleDesc.Count, n.BufferDesc.Width, n.BufferDesc.Height, hr);
 	if (FAILED(hr) || !*dev || !*sc) return hr;
@@ -413,7 +414,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 	g_target = (int)GetPrivateProfileIntW(L"UI", L"Height", 1080, p);
 	lstrcpyW(p, g_dir); lstrcatW(p, L"uiscale.log");
 	g_log = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
-	Log("UI scaling test, target height %d", g_target);
+	Log("SOS UI scaling, target height %d", g_target);
 	if (g_target <= 0) return TRUE;
 	ok = HookImport("USER32.dll", "RegisterClassExW", h_RegisterClassExW, (void **)&o_RegisterClassExW)
 		&& HookImport("USER32.dll", "GetClientRect", h_GetClientRect, (void **)&o_GetClientRect)

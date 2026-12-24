@@ -17,20 +17,25 @@ static DWORD Px(ID3D10Texture2D *t, int x, int y) { D3D10_MAPPED_TEXTURE2D m; DW
 static ID3D10Blob *Comp(const char *s, const char *e, const char *p) { ID3D10Blob *b = 0, *er = 0; D3D10CompileShader(s, lstrlenA(s), 0, 0, 0, e, p, 0, &b, &er); return b; }
 void __cdecl Main(void)
 {
+	int grow = GetCommandLineA()[lstrlenA(GetCommandLineA()) - 1] == 'w'; // "grow": start small, enlarge later
 	WNDCLASSEXW c = { sizeof c }; HWND h; RECT r; POINT p; DXGI_SWAP_CHAIN_DESC s, g; IDXGISwapChain *sc; ID3D10Texture2D *bb, *a, *sm; D3D10_TEXTURE2D_DESC t, q; ID3D10RenderTargetView *va, *vb, *vs; HRESULT hr; UINT n; BYTE hd[20];
 	float k[4] = { 0, 0, 0, 1 }; D3D10_VIEWPORT v = { 960, 540, 960, 540, 0, 1 }, w[16]; D3D10_RECT z = { 960, 540, 1440, 1080 }; ID3D10VertexShader *vx; ID3D10PixelShader *px; ID3D10Blob *b; D3D10_RASTERIZER_DESC rd; ID3D10RasterizerState *rs;
 	const char *src = "float4 V(uint i:SV_VertexID):SV_Position{return float4(i==1?3:-1,i==2?-3:1,0,1);} float4 F(float4 p:SV_Position):SV_Target{return float4(1,0,0,1);}";
 	memset(hd, 0, 20); X3DAudioInitialize(3, 343.5f, hd); Say("%s sound library passes through", hd[0] | hd[1] | hd[4] | hd[8] | hd[12] | hd[16] ? "ok  " : (bad++, "FAIL"));
 	c.lpfnWndProc = P; c.hInstance = GetModuleHandleW(0); c.lpszClassName = L"uiscaletest"; RegisterClassExW(&c);
-	h = CreateWindowExW(0, L"uiscaletest", L"", WS_POPUP, 0, 0, 2560, 1440, 0, 0, c.hInstance, 0);
+	h = CreateWindowExW(0, L"uiscaletest", L"", WS_POPUP, 0, 0, grow ? 1280 : 2560, grow ? 720 : 1440, 0, 0, c.hInstance, 0);
+	if (grow) { GetClientRect(h, &r); Check("small window left alone", r.right, r.bottom, 1280, 720); }
+	else {
 	SendMessageW(h, WM_SIZE, 0, MAKELPARAM(2560, 1440)); Check("size message", sx, sy, 1920, 1080);
 	GetClientRect(h, &r); Check("client rect", r.right, r.bottom, 1920, 1080);
 	p.x = 2559; p.y = 1439; ScreenToClient(h, &p); Check("mouse bottom right", p.x, p.y, 1919, 1079);
 	p.x = 0; p.y = 0; ScreenToClient(h, &p); Check("mouse top left", p.x, p.y, 0, 0);
 	p.x = -4; p.y = 720; ScreenToClient(h, &p); Check("mouse off the left edge", p.x, p.y, -3, 540);
 	SendMessageW(h, WM_MOUSEMOVE, 0, MAKELPARAM(1280, 720)); Check("mouse message", mx, my, 960, 540);
+	}
 	memset(&s, 0, sizeof s); s.BufferDesc.Width = r.right; s.BufferDesc.Height = r.bottom; s.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM; s.SampleDesc.Count = 1; s.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT; s.BufferCount = 1; s.OutputWindow = h; s.Windowed = 1; s.Flags = 2;
 	hr = D3D10CreateDeviceAndSwapChain(0, D3D10_DRIVER_TYPE_HARDWARE, 0, 0, D3D10_SDK_VERSION, &s, &sc, &d); if (FAILED(hr)) { Say("FAIL device %x", hr); ExitProcess(9); }
+	if (grow) { SetWindowPos(h, 0, 0, 0, 2560, 1440, SWP_NOZORDER | SWP_NOACTIVATE); Check("size after enlarging", sx, sy, 1920, 1080); GetClientRect(h, &r); Check("client rect after enlarging", r.right, r.bottom, 1920, 1080); }
 	hr = IDXGISwapChain_ResizeBuffers(sc, 1, 1920, 1080, DXGI_FORMAT_R8G8B8A8_UNORM, 0); Check("resize", hr, 0, 0, 0);
 	IDXGISwapChain_GetDesc(sc, &g); Check("swap chain says", g.BufferDesc.Width, g.BufferDesc.Height, 1920, 1080);
 	IDXGISwapChain_GetBuffer(sc, 0, &IID_ID3D10Texture2D, (void **)&bb); ID3D10Device_CreateRenderTargetView(d, (ID3D10Resource *)bb, 0, &vb);

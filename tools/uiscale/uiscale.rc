@@ -1,0 +1,20 @@
+1 VERSIONINFO
+FILEVERSION 2,0,0,4
+PRODUCTVERSION 2,0,0,4
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "Save Our SOTS2 UI scaling helper"
+      VALUE "ProductName", "Save Our SOTS2"
+      VALUE "FileVersion", "2.0.0-beta4"
+      VALUE "OriginalFilename", "X3DAudio1_7.dll"
+      VALUE "Comments", "Passes sound calls on to the real X3DAudio1_7.dll. Source: tools/uiscale"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
