@@ -1782,14 +1782,16 @@
       </panel>
       <label id="timeSpeed" text="1x" font="StandardHeaderBold" color="240,168,72" hcenter="parent:hcenter" top="parent:top+55" width="70" justify="hcenter" input="false"/>
     </panel>
-    <!-- Where the battle is. The strip widens to the left for longer names. -->
-    <panel id="systemStrip" right="parent:right" bottom="parent:bottom" height="43" width="battleAt:native_width + systemName:native_width + 230" input="false">
+    <!-- Where the battle is. The engine measures text once, before the
+         real name is set, so nothing here depends on its width: battleAt holds the whole line and
+         systemName draws the name again in white over the end of it. -->
+    <panel id="systemStrip" right="parent:right" bottom="parent:bottom" height="43" width="460" input="false">
       <image sprite="Battle_Fade" left="parent:left" top="parent:top+1" width="207" height="42" color="18,24,33,240" input="false"/>
       <image sprite="SolidWhite" left="parent:left+207" right="parent:right" top="parent:top+1" height="42" color="18,24,33,240" input="false"/>
       <image sprite="Battle_Fade" left="parent:left" top="parent:top" width="207" height="1" color="150,172,200,150" input="false"/>
       <image sprite="SolidWhite" left="parent:left+207" right="parent:right" top="parent:top" height="1" color="150,172,200,150" input="false"/>
-      <label id="battleAt" text="Battle at" font="StandardMediumTitleBold" color="147,163,184" left="parent:left+207" vcenter="parent:vcenter" input="false"/>
-      <label id="systemName" text="Large System Name" font="StandardMediumTitleBold" color="255,255,255" left="battleAt:right+7" right="parent:right-16" vcenter="parent:vcenter" justify="right" input="false"/>
+      <label id="battleAt" text="" font="StandardMediumTitleBold" color="147,163,184" left="parent:left" right="parent:right-16" vcenter="parent:vcenter" justify="right" input="false"/>
+      <label id="systemName" text="" font="StandardMediumTitleBold" color="255,255,255" left="parent:left" right="parent:right-16" vcenter="parent:vcenter" justify="right" input="false"/>
     </panel>
   </panel>
 </gui>

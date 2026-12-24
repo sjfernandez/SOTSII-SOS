@@ -229,11 +229,10 @@ namespace Kerberos.Sots.GameStates
 					}
 				}
 			}
-			this.App.UI.SetText("battleAt", this._systemId > 0 ? "Battle at" : "Battle in");
-			if (this._systemId > 0)
-				this.App.UI.SetPropertyString("systemName", "text", this.App.GameDatabase.GetStarSystemInfo(this._systemId).Name);
-			else
-				this.App.UI.SetPropertyString("systemName", "text", App.Localize("@ADMIRAL_LOCATION_DEEP_SPACE"));
+			string systemName = this._systemId > 0 ? this.App.GameDatabase.GetStarSystemInfo(this._systemId).Name : App.Localize("@ADMIRAL_LOCATION_DEEP_SPACE");
+			// systemName is drawn over the end of battleAt, so both need the same name.
+			this.App.UI.SetText("battleAt", (this._systemId > 0 ? "Battle at " : "Battle in ") + systemName);
+			this.App.UI.SetText("systemName", systemName);
 			foreach (Player player in playerList1)
 			{
 				if (player.ID != this.App.LocalPlayer.ID)
