@@ -9,15 +9,30 @@ using Kerberos.Sots.Engine;
 using Kerberos.Sots.Framework;
 using Kerberos.Sots.PlayerFramework;
 using Kerberos.Sots.Strategy;
+using System;
 using System.Collections.Generic;
 using System.IO;
 
 namespace Kerberos.Sots.GameStates
 {
-	internal class CombatState : CommonCombatState
+	internal class CombatState : CommonCombatState, IKeyBindListener
 	{
 		private static readonly string UIExitButton = "gameExitButton";
-		private static readonly string UIFasterButton = "gameFasterButton";
+		private const string UITimeButtons = "timeButtons";
+		private const string UIPauseButton = "gamePauseButton";
+		private const string UIPlayButton = "gamePlayButton";
+		private const string UISpeedNormalButton = "gameSpeedNormalButton";
+		private const string UISpeedDown4Button = "gameSpeedDown4Button";
+		private const string UISpeedDown1Button = "gameSpeedDown1Button";
+		private const string UISpeedUp1Button = "gameSpeedUp1Button";
+		private const string UISpeedUp4Button = "gameSpeedUp4Button";
+		private const string UISpeedMaxButton = "gameSpeedMaxButton";
+		private const string UINormalSpeedLabel = "timeScaleNormal";
+		private const int MaxSpeed = 100; // the engine's own limit
+
+		// The engine doesn't report the battle speed, so follow the key presses it reports.
+		private int _speed = 1;
+		private bool _paused;
 
 		public CombatState(App game)
 		  : base(game)
@@ -34,12 +49,8 @@ namespace Kerberos.Sots.GameStates
 		  string msgType,
 		  string[] msgParams)
 		{
-			if (msgType == "button_clicked" && panelName == CombatState.UIFasterButton)
-			{
-				bool pressed = this.App.HotKeyManager.PressKey(HotKeyManager.HotKeyActions.Combat_AccelTime);
-				App.Log.Trace("Faster button: " + (pressed ? "pressed the speed up key" : "no key pressed"), "combat");
+			if (msgType == "button_clicked" && this.OnTimeButtonClicked(panelName))
 				return;
-			}
 			if (!(msgType == "button_clicked") || !(panelName == CombatState.UIExitButton) || !this.EndCombat())
 				return;
 			this.App.UI.SetEnabled(CombatState.UIExitButton, false);
@@ -62,11 +73,111 @@ namespace Kerberos.Sots.GameStates
 			base.OnEnter();
 			this.App.UI.SetScreen("Combat");
 			this.App.UI.SetEnabled(CombatState.UIExitButton, true);
-			// The engine only allows speed changes with one human in the battle.
-			this.App.UI.SetVisible(CombatState.UIFasterButton, !this.App.GameSetup.IsMultiplayer);
+			this.App.HotKeyManager.AddListener((IKeyBindListener)this);
+			this.SetUpTimeButtons();
 			this.App.UI.SetPropertyInt("gameWeaponsPanel", "combat_input", this.Input.ObjectID);
 			this.App.PostEngineMessage((object)InteropMessageID.IMID_ENGINE_COMBAT_CONNECT_UI, (object)this.Combat.ObjectID, (object)"Combat");
 			this.SyncPlayerList();
+		}
+
+		private bool OnTimeButtonClicked(string panelName)
+		{
+			HotKeyManager.HotKeyActions action;
+			int times = 1;
+			switch (panelName)
+			{
+				case UIPauseButton:
+				case UIPlayButton:
+					action = HotKeyManager.HotKeyActions.Combat_Pause;
+					break;
+				case UISpeedNormalButton:
+					action = HotKeyManager.HotKeyActions.Combat_ExitAccelTime;
+					break;
+				case UISpeedDown1Button:
+					action = HotKeyManager.HotKeyActions.Combat_DecelTime;
+					break;
+				case UISpeedDown4Button:
+					action = HotKeyManager.HotKeyActions.Combat_DecelTime;
+					times = 4;
+					break;
+				case UISpeedUp1Button:
+					action = HotKeyManager.HotKeyActions.Combat_AccelTime;
+					break;
+				case UISpeedUp4Button:
+					action = HotKeyManager.HotKeyActions.Combat_AccelTime;
+					times = 4;
+					break;
+				case UISpeedMaxButton:
+					action = HotKeyManager.HotKeyActions.Combat_AccelTime;
+					times = CombatState.MaxSpeed - this._speed;
+					break;
+				default:
+					return false;
+			}
+			bool pressed = this.App.HotKeyManager.PressKey(action, times);
+			App.Log.Trace(string.Format("Time button {0} at {1}x: {2}", (object)panelName, (object)this._speed, pressed ? (object)(action.ToString() + " x" + times.ToString()) : (object)"no key pressed"), "combat");
+			return true;
+		}
+
+		private void SetUpTimeButtons()
+		{
+			this._speed = 1;
+			this._paused = false;
+			// The engine only allows speed changes with one human in the battle.
+			this.App.UI.SetVisible(CombatState.UITimeButtons, this.Input.EnableTimeScale);
+			this.SetUpTimeButton(CombatState.UIPauseButton, "Pause", HotKeyManager.HotKeyActions.Combat_Pause);
+			this.SetUpTimeButton(CombatState.UIPlayButton, "Resume", HotKeyManager.HotKeyActions.Combat_Pause);
+			this.SetUpTimeButton(CombatState.UISpeedNormalButton, "Back to normal speed", HotKeyManager.HotKeyActions.Combat_ExitAccelTime);
+			this.SetUpTimeButton(CombatState.UISpeedDown4Button, "Slow down by 4x", HotKeyManager.HotKeyActions.Combat_DecelTime);
+			this.SetUpTimeButton(CombatState.UISpeedDown1Button, "Slow down by 1x", HotKeyManager.HotKeyActions.Combat_DecelTime);
+			this.SetUpTimeButton(CombatState.UISpeedUp1Button, "Speed up by 1x", HotKeyManager.HotKeyActions.Combat_AccelTime);
+			this.SetUpTimeButton(CombatState.UISpeedUp4Button, "Speed up by 4x", HotKeyManager.HotKeyActions.Combat_AccelTime);
+			this.SetUpTimeButton(CombatState.UISpeedMaxButton, "Fastest speed, " + CombatState.MaxSpeed.ToString() + "x", HotKeyManager.HotKeyActions.Combat_AccelTime);
+			this.SyncTimeButtons();
+		}
+
+		// The buttons work by pressing the player's own keys, so one with no key bound can't work.
+		private void SetUpTimeButton(string button, string tooltip, HotKeyManager.HotKeyActions action)
+		{
+			string key = this.App.HotKeyManager.GetHotKeyText(action);
+			this.App.UI.SetEnabled(button, key != null);
+			this.App.UI.SetTooltip(button, tooltip + (key != null ? " (key: " + key + ")" : " (no key set)"));
+		}
+
+		private void SyncTimeButtons()
+		{
+			this.App.UI.SetVisible(CombatState.UIPauseButton, !this._paused);
+			this.App.UI.SetVisible(CombatState.UIPlayButton, this._paused);
+			// The engine writes the speed itself, but leaves it blank at normal speed.
+			this.App.UI.SetVisible(CombatState.UINormalSpeedLabel, this._speed == 1 && !this._paused);
+		}
+
+		protected override void OnPauseChanged(bool paused)
+		{
+			this._paused = paused;
+			this.SyncTimeButtons();
+		}
+
+		public bool OnKeyBindPressed(HotKeyManager.HotKeyActions action, string gamestates)
+		{
+			if (!this.Input.EnableTimeScale)
+				return false;
+			switch (action)
+			{
+				case HotKeyManager.HotKeyActions.Combat_AccelTime:
+					this._speed = Math.Min(this._speed + 1, CombatState.MaxSpeed);
+					break;
+				case HotKeyManager.HotKeyActions.Combat_DecelTime:
+					this._speed = Math.Max(this._speed - 1, 1);
+					break;
+				case HotKeyManager.HotKeyActions.Combat_ExitAccelTime:
+					this._speed = 1;
+					break;
+				default:
+					return false;
+			}
+			this.SyncTimeButtons();
+			return false;
 		}
 
 		protected override void SyncPlayerList()
@@ -176,6 +287,7 @@ namespace Kerberos.Sots.GameStates
 
 		protected override void OnExit(GameState prev, ExitReason reason)
 		{
+			this.App.HotKeyManager.RemoveListener((IKeyBindListener)this);
 			base.OnExit(prev, reason);
 		}
 

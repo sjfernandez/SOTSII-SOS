@@ -4716,6 +4716,11 @@ namespace Kerberos.Sots.GameStates
 		private void OnEngineMessage_InteropMessageID_IMID_SCRIPT_SET_PAUSE_STATE(ScriptMessageReader mr)
 		{
 			this._isPaused = mr.ReadInteger() == 1;
+			this.OnPauseChanged(this._isPaused);
+		}
+
+		protected virtual void OnPauseChanged(bool paused)
+		{
 		}
 
 		private void OnEngineMessage_InteropMessageID_IMID_SCRIPT_SET_COMBAT_ACTIVE(

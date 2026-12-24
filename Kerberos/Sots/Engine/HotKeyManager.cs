@@ -129,33 +129,50 @@ namespace Kerberos.Sots.Engine
 
 		// Presses the key bound to an action, as the player would. The engine handles the
 		// combat speed keys itself and gives the script no other way to change the speed.
-		public bool PressKey(HotKeyManager.HotKeyActions action)
+		public bool PressKey(HotKeyManager.HotKeyActions action, int times = 1)
 		{
 			HotKeyManager.KeyCombo combo = this.GetHotKeyCombo(action);
-			if (combo == null || combo.key == Keys.None)
+			if (combo == null || combo.key == Keys.None || times < 1)
 				return false;
 			uint owner;
 			HotKeyManager.GetWindowThreadProcessId(HotKeyManager.GetForegroundWindow(), out owner);
 			if ((long)owner != (long)Process.GetCurrentProcess().Id)
 				return false; // never type into another program
-			List<byte> keys = new List<byte>();
+			List<byte> held = new List<byte>();
 			if (combo.control)
-				keys.Add((byte)Keys.ControlKey);
+				held.Add((byte)Keys.ControlKey);
 			if (combo.shift)
-				keys.Add((byte)Keys.ShiftKey);
+				held.Add((byte)Keys.ShiftKey);
 			if (combo.alt)
-				keys.Add((byte)Keys.Menu);
-			keys.Add((byte)(combo.key & Keys.KeyCode));
-			foreach (byte key in keys)
+				held.Add((byte)Keys.Menu);
+			foreach (byte modifier in held)
+				HotKeyManager.SendKey(modifier, 0U);
+			byte key = (byte)(combo.key & Keys.KeyCode);
+			for (int index = 1; index < times; ++index)
+			{
 				HotKeyManager.SendKey(key, 0U);
-			// The engine may only look at the keyboard once a frame, so hold the key briefly.
+				HotKeyManager.SendKey(key, 2U); // 2 = key up
+			}
+			HotKeyManager.SendKey(key, 0U);
+			held.Add(key);
+			// The engine checks Shift, Ctrl and Alt when it gets round to the key press, so
+			// let go a little later.
 			ThreadPool.QueueUserWorkItem((WaitCallback)(state =>
 			{
 				Thread.Sleep(60);
-				for (int index = keys.Count - 1; index >= 0; --index)
-					HotKeyManager.SendKey(keys[index], 2U); // 2 = key up
+				for (int index = held.Count - 1; index >= 0; --index)
+					HotKeyManager.SendKey(held[index], 2U);
 			}));
 			return true;
+		}
+
+		// The key bound to an action as the player would read it, or null if there isn't one.
+		public string GetHotKeyText(HotKeyManager.HotKeyActions action)
+		{
+			HotKeyManager.KeyCombo combo = this.GetHotKeyCombo(action);
+			if (combo == null || combo.key == Keys.None)
+				return null;
+			return (combo.control ? "Ctrl " : "") + (combo.shift ? "Shift " : "") + (combo.alt ? "Alt " : "") + this.GetStringforKey(combo.key);
 		}
 
 		private static void SendKey(byte key, uint flags)
@@ -230,8 +247,6 @@ namespace Kerberos.Sots.Engine
 					if (!this._enabled)
 						return true;
 					HotKeyManager.HotKeyActions index = (HotKeyManager.HotKeyActions)message.ReadInteger();
-					if (index >= HotKeyManager.HotKeyActions.Combat_Pause && index <= HotKeyManager.HotKeyActions.Combat_ExitAccelTime)
-						App.Log.Trace("Hotkey from engine: " + index.ToString(), "combat");
 					if (this.HotKeys.ContainsKey(index))
 					{
 						foreach (IKeyBindListener listener in this._listeners)

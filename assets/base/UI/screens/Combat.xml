@@ -864,6 +864,40 @@
       </check_box>
     </panel_template>
 
+    <panel_template id="timeButton">
+      <button2 children_input="false">
+        <var id="caption" value=""/>
+        <panel id="idle" shape="parent">
+          <panel template="boxpanel_scale" shape="parent">
+            <var id="box_bgcolor" value="20,26,32"/>
+            <var id="box_olcolor" value="130,155,175,110"/>
+          </panel>
+          <label text="var:caption" font="Standard_NO" color="200,120,30" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+        </panel>
+        <panel id="mouse_over" shape="parent">
+          <panel template="boxpanel_scale" shape="parent">
+            <var id="box_bgcolor" value="20,26,32"/>
+            <var id="box_olcolor" value="130,155,175,110"/>
+          </panel>
+          <label text="var:caption" font="Standard_NO" color="255,255,0" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+        </panel>
+        <panel id="pressed" shape="parent">
+          <panel template="boxpanel_scale" shape="parent">
+            <var id="box_bgcolor" value="20,26,32"/>
+            <var id="box_olcolor" value="130,155,175,110"/>
+          </panel>
+          <label text="var:caption" font="Standard_NO" color="255,255,255" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+        </panel>
+        <panel id="disabled" shape="parent">
+          <panel template="boxpanel_scale" shape="parent">
+            <var id="box_bgcolor" value="20,26,32"/>
+            <var id="box_olcolor" value="130,155,175,110"/>
+          </panel>
+          <label text="var:caption" font="Standard_NO" color="90,90,90" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+        </panel>
+      </button2>
+    </panel_template>
+
     <panel_template id="colonyLifeBarTitle">
       <button2 children_input="false" clipping="false">
           <panel id="idle" shape="parent" clipping="false"/>
@@ -1602,7 +1636,7 @@
     </panel>
 
     <label id="systemName" width="parent:width" top="4" justify="hcenter" font="Standard_NO" text="Large System Name"/>
-    <row id="planetrow1" top="30" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
+    <row id="planetrow1" top="50" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
       <panel id="1" template="colonyLifeItem" hidden="true"/>
       <panel id="2" template="colonyLifeItem" hidden="true"/>
       <panel id="3" template="colonyLifeItem" hidden="true"/>
@@ -1611,7 +1645,7 @@
       <panel id="6" template="colonyLifeItem" hidden="true"/>
       <panel id="7" template="colonyLifeItem" hidden="true"/>
     </row>
-    <row id="planetrow2" top="100" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
+    <row id="planetrow2" top="120" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
       <panel id="8" template="colonyLifeItem"  hidden="true" />
       <panel id="9" template="colonyLifeItem"  hidden="true" />
       <panel id="10" template="colonyLifeItem" hidden="true" />
@@ -1643,26 +1677,43 @@
       </add_item>-->
     </panel>
 
-    <label id="gameTimer" text="00:00" font="Standard_NO" color="200,120,30" top="parent:top+82" right="parent:right-5" width="65" justify="hcenter" input="false"/>
-    <panel  id="box" template="boxpanel_scale" shape="gameTimer"  draw_layer="-4" input="false"/>
-    <label id="timeScale" text="1x" font="Standard_NO" color="255,255,0" top="parent:top+82" left="box:left-25" width="25" justify="right" input="false"/>
-    <button2 id="gameFasterButton" tooltip="Speed up time (=)" top="parent:top+81" right="timeScale:left-6" width="36" height="20" children_input="false">
-      <panel id="idle" shape="parent">
-        <panel template="boxpanel_scale" shape="parent"/>
-        <label text="&gt;&gt;" font="Standard_NO" color="200,120,30" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+    <!-- Battle clock and speed. The engine looks for gameTimer and timeScale by name. -->
+    <panel id="timeButtons" hcenter="parent:hcenter" top="24" width="364" height="20" input="false">
+      <panel id="gamePauseButton" template="timeButton" left="parent:left+0" top="parent:top" width="28" height="20">
+        <var id="caption" value="||"/>
       </panel>
-      <panel id="mouse_over" shape="parent">
-        <panel template="boxpanel_scale" shape="parent"/>
-        <label text="&gt;&gt;" font="Standard_NO" color="255,255,0" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+      <panel id="gamePlayButton" template="timeButton" left="parent:left+0" top="parent:top" width="28" height="20" hidden="true">
+        <var id="caption" value="&gt;"/>
       </panel>
-      <panel id="pressed" shape="parent">
-        <panel template="boxpanel_scale" shape="parent"/>
-        <label text="&gt;&gt;" font="Standard_NO" color="255,255,255" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+      <panel id="gameSpeedNormalButton" template="timeButton" left="parent:left+36" top="parent:top" width="32" height="20">
+        <var id="caption" value="1x"/>
       </panel>
-      <panel id="disabled" shape="parent">
-        <panel template="boxpanel_scale" shape="parent"/>
-        <label text="&gt;&gt;" font="Standard_NO" color="90,90,90" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+      <panel id="gameSpeedDown4Button" template="timeButton" left="parent:left+70" top="parent:top" width="32" height="20">
+        <var id="caption" value="-4"/>
       </panel>
-    </button2>
+      <panel id="gameSpeedDown1Button" template="timeButton" left="parent:left+104" top="parent:top" width="32" height="20">
+        <var id="caption" value="-1"/>
+      </panel>
+      <panel id="gameSpeedUp1Button" template="timeButton" left="parent:left+192" top="parent:top" width="32" height="20">
+        <var id="caption" value="+1"/>
+      </panel>
+      <panel id="gameSpeedUp4Button" template="timeButton" left="parent:left+226" top="parent:top" width="32" height="20">
+        <var id="caption" value="+4"/>
+      </panel>
+      <panel id="gameSpeedMaxButton" template="timeButton" left="parent:left+260" top="parent:top" width="40" height="20">
+        <var id="caption" value="Max"/>
+      </panel>
+    </panel>
+    <panel id="timeScaleBox" template="boxpanel_scale" hcenter="parent:hcenter-18" top="24" width="48" height="20" draw_layer="-4" input="false">
+      <var id="box_bgcolor" value="20,26,32"/>
+      <var id="box_olcolor" value="130,155,175,110"/>
+    </panel>
+    <label id="timeScale" text="" font="Standard_NO" color="255,255,0" hcenter="parent:hcenter-18" top="25" width="48" justify="hcenter" input="false"/>
+    <label id="timeScaleNormal" text="1x" font="Standard_NO" color="200,200,200" hcenter="parent:hcenter-18" top="25" width="48" justify="hcenter" input="false" hidden="true"/>
+    <panel id="box" template="boxpanel_scale" hcenter="parent:hcenter+154" top="24" width="56" height="20" draw_layer="-4" input="false">
+      <var id="box_bgcolor" value="20,26,32"/>
+      <var id="box_olcolor" value="130,155,175,110"/>
+    </panel>
+    <label id="gameTimer" text="00:00" font="Standard_NO" color="200,120,30" hcenter="parent:hcenter+154" top="25" width="56" justify="hcenter" input="false"/>
   </panel>
 </gui>
