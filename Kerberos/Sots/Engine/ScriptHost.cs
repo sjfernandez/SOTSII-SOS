@@ -19,6 +19,7 @@ namespace Kerberos.Sots.Engine
 		private static readonly ManualResetEvent _readyForNextUpdate = new ManualResetEvent(true);
 		private static Log _log;
 		private static bool _allowConsole;
+		private static bool _engineAllowsConsole;
 		private static bool _quit;
 
 		private static void ConditionThread(Thread value)
@@ -59,6 +60,15 @@ namespace Kerberos.Sots.Engine
 			get
 			{
 				return ScriptHost._allowConsole;
+			}
+		}
+
+		// What the engine itself was told. Use this for anything passed back to the engine.
+		public static bool EngineAllowsConsole
+		{
+			get
+			{
+				return ScriptHost._engineAllowsConsole;
 			}
 		}
 
@@ -104,7 +114,9 @@ namespace Kerberos.Sots.Engine
 		public static void Load(ScriptHostParams p)
 		{
 			ScriptHost._log = new Log(p.LogHost);
-			ScriptHost._allowConsole = p.AllowConsole;
+			ScriptHost._engineAllowsConsole = p.AllowConsole;
+			// mars.exe ignores +console when it's also given +deployed, and the launcher always passes +deployed.
+			ScriptHost._allowConsole = p.AllowConsole || Array.IndexOf<string>(Environment.GetCommandLineArgs(), "+console") >= 0;
 			if (ScriptHost._thread.IsAlive)
 				throw new InvalidOperationException("Previous thread is still alive.");
 			ScriptHost._thread.Start((object)p);

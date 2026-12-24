@@ -82,7 +82,7 @@ namespace Kerberos.Sots.GameObjects
 			objectList.Add((object)description.WeaponModels.SecondaryWeaponModelPath.DefaultModelPath);
 			objectList.Add((object)description.WeaponModels.SecondarySubWeaponModelPath.ModelPath);
 			objectList.Add((object)description.WeaponModels.SecondarySubWeaponModelPath.DefaultModelPath);
-			objectList.Add((object)ScriptHost.AllowConsole);
+			objectList.Add((object)ScriptHost.EngineAllowsConsole);
 			objectList.Add((object)(description.TurretBase != null ? description.TurretBase.ObjectID : 0));
 			objectList.Add((object)description.CollisionShapeRadius);
 			objectList.Add((object)(description.TurretCollisionShape != null ? description.TurretCollisionShape.ObjectID : 0));

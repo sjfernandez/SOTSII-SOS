@@ -2463,7 +2463,7 @@ namespace Kerberos.Sots.GameObjects
 			if (moduleInstanceInfo != null)
 				structure = (float)moduleInstanceInfo.Structure;
 			List<object> objectList = new List<object>();
-			objectList.Add((object)ScriptHost.AllowConsole);
+			objectList.Add((object)ScriptHost.EngineAllowsConsole);
 			objectList.Add((object)ship.ObjectID);
 			objectList.Add((object)section.ObjectID);
 			objectList.Add((object)Ship.FixAssetNameForDLC(logModule.ModelPath, preferredMount));

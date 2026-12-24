@@ -2839,7 +2839,8 @@ namespace Kerberos.Sots.Strategy
 			{
 				if (!playerInfo.isDefeated)
 				{
-					GameSession.SimAITurns = 0;
+					if (playerInfo.ID == this.LocalPlayer.ID)
+						GameSession.SimAITurns = 0;
 					this._db.SetPlayerDefeated(this, playerInfo.ID);
 					this.App.GameSetup.Players[playerInfo.ID - 1].Status = NPlayerStatus.PS_DEFEATED;
 				}
@@ -6012,7 +6013,7 @@ namespace Kerberos.Sots.Strategy
 				if (this._app.GameSetup.IsMultiplayer && !this._app.Network.IsHosting)
 					return;
 				ReactionInfo reactionForPlayer = this.GetNextReactionForPlayer(this._app.LocalPlayer.ID);
-				if (reactionForPlayer != null)
+				if (reactionForPlayer != null && !this.IsLocalPlayerSimulated())
 				{
 					this._app.GetGameState<StarMapState>().ShowReactionOverlay(reactionForPlayer.fleet.SystemID);
 				}
@@ -6027,6 +6028,12 @@ namespace Kerberos.Sots.Strategy
 					App.Log.Trace("  End Reaction Combat: " + (object)stopwatch.ElapsedMilliseconds + "ms", "ai");
 				}
 			}
+		}
+
+		// The simturns console command hands the local player's empire to the AI, so nobody is there to answer prompts.
+		private bool IsLocalPlayerSimulated()
+		{
+			return !this.App.GameSetup.IsMultiplayer && this.LocalPlayer.IsAI();
 		}
 
 		public void Phase4_Combat()
@@ -6574,7 +6581,7 @@ namespace Kerberos.Sots.Strategy
 						this.App.Network.SendCombatResponses((IEnumerable<PendingCombat>)this.m_Combats, player.ID);
 				}
 			}
-			if (this.m_Combats.Any<PendingCombat>((Func<PendingCombat, bool>)(x =>
+			if (!this.IsLocalPlayerSimulated() && this.m_Combats.Any<PendingCombat>((Func<PendingCombat, bool>)(x =>
 		   {
 			   if (x.CombatResults == null)
 				   return x.PlayersInCombat.Contains(this.LocalPlayer.ID);
@@ -9914,7 +9921,6 @@ namespace Kerberos.Sots.Strategy
 							TurnNumber = this.App.GameDatabase.GetTurnCount()
 						});
 						this._db.UpdatePlayerBankruptcyTurns(playerInfo1.ID, playerBankruptcyTurns + 1);
-						GameSession.SimAITurns = 0;
 					}
 					else if (playerBankruptcyTurns != 0)
 					{
