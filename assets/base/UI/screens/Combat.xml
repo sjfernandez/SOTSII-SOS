@@ -1646,5 +1646,23 @@
     <label id="gameTimer" text="00:00" font="Standard_NO" color="200,120,30" top="parent:top+82" right="parent:right-5" width="65" justify="hcenter" input="false"/>
     <panel  id="box" template="boxpanel_scale" shape="gameTimer"  draw_layer="-4" input="false"/>
     <label id="timeScale" text="1x" font="Standard_NO" color="255,255,0" top="parent:top+82" left="box:left-25" width="25" justify="right" input="false"/>
+    <button2 id="gameFasterButton" tooltip="Speed up time (=)" top="parent:top+81" right="timeScale:left-6" width="36" height="20" children_input="false">
+      <panel id="idle" shape="parent">
+        <panel template="boxpanel_scale" shape="parent"/>
+        <label text="&gt;&gt;" font="Standard_NO" color="200,120,30" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+      </panel>
+      <panel id="mouse_over" shape="parent">
+        <panel template="boxpanel_scale" shape="parent"/>
+        <label text="&gt;&gt;" font="Standard_NO" color="255,255,0" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+      </panel>
+      <panel id="pressed" shape="parent">
+        <panel template="boxpanel_scale" shape="parent"/>
+        <label text="&gt;&gt;" font="Standard_NO" color="255,255,255" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+      </panel>
+      <panel id="disabled" shape="parent">
+        <panel template="boxpanel_scale" shape="parent"/>
+        <label text="&gt;&gt;" font="Standard_NO" color="90,90,90" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+      </panel>
+    </button2>
   </panel>
 </gui>

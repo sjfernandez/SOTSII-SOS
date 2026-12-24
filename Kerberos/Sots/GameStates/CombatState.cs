@@ -17,6 +17,7 @@ namespace Kerberos.Sots.GameStates
 	internal class CombatState : CommonCombatState
 	{
 		private static readonly string UIExitButton = "gameExitButton";
+		private static readonly string UIFasterButton = "gameFasterButton";
 
 		public CombatState(App game)
 		  : base(game)
@@ -33,6 +34,12 @@ namespace Kerberos.Sots.GameStates
 		  string msgType,
 		  string[] msgParams)
 		{
+			if (msgType == "button_clicked" && panelName == CombatState.UIFasterButton)
+			{
+				bool pressed = this.App.HotKeyManager.PressKey(HotKeyManager.HotKeyActions.Combat_AccelTime);
+				App.Log.Trace("Faster button: " + (pressed ? "pressed the speed up key" : "no key pressed"), "combat");
+				return;
+			}
 			if (!(msgType == "button_clicked") || !(panelName == CombatState.UIExitButton) || !this.EndCombat())
 				return;
 			this.App.UI.SetEnabled(CombatState.UIExitButton, false);
@@ -55,6 +62,8 @@ namespace Kerberos.Sots.GameStates
 			base.OnEnter();
 			this.App.UI.SetScreen("Combat");
 			this.App.UI.SetEnabled(CombatState.UIExitButton, true);
+			// The engine only allows speed changes with one human in the battle.
+			this.App.UI.SetVisible(CombatState.UIFasterButton, !this.App.GameSetup.IsMultiplayer);
 			this.App.UI.SetPropertyInt("gameWeaponsPanel", "combat_input", this.Input.ObjectID);
 			this.App.PostEngineMessage((object)InteropMessageID.IMID_ENGINE_COMBAT_CONNECT_UI, (object)this.Combat.ObjectID, (object)"Combat");
 			this.SyncPlayerList();

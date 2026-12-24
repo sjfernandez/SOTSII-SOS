@@ -7,8 +7,11 @@
 using Kerberos.Sots.Data.Xml;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
@@ -112,6 +115,54 @@ namespace Kerberos.Sots.Engine
 			return (HotKeyManager.KeyCombo)null;
 		}
 
+		[DllImport("user32.dll")]
+		private static extern void keybd_event(byte virtualKey, byte scanCode, uint flags, IntPtr extraInfo);
+
+		[DllImport("user32.dll")]
+		private static extern uint MapVirtualKey(uint code, uint mapType);
+
+		[DllImport("user32.dll")]
+		private static extern IntPtr GetForegroundWindow();
+
+		[DllImport("user32.dll")]
+		private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+
+		// Presses the key bound to an action, as the player would. The engine handles the
+		// combat speed keys itself and gives the script no other way to change the speed.
+		public bool PressKey(HotKeyManager.HotKeyActions action)
+		{
+			HotKeyManager.KeyCombo combo = this.GetHotKeyCombo(action);
+			if (combo == null || combo.key == Keys.None)
+				return false;
+			uint owner;
+			HotKeyManager.GetWindowThreadProcessId(HotKeyManager.GetForegroundWindow(), out owner);
+			if ((long)owner != (long)Process.GetCurrentProcess().Id)
+				return false; // never type into another program
+			List<byte> keys = new List<byte>();
+			if (combo.control)
+				keys.Add((byte)Keys.ControlKey);
+			if (combo.shift)
+				keys.Add((byte)Keys.ShiftKey);
+			if (combo.alt)
+				keys.Add((byte)Keys.Menu);
+			keys.Add((byte)(combo.key & Keys.KeyCode));
+			foreach (byte key in keys)
+				HotKeyManager.SendKey(key, 0U);
+			// The engine may only look at the keyboard once a frame, so hold the key briefly.
+			ThreadPool.QueueUserWorkItem((WaitCallback)(state =>
+			{
+				Thread.Sleep(60);
+				for (int index = keys.Count - 1; index >= 0; --index)
+					HotKeyManager.SendKey(keys[index], 2U); // 2 = key up
+			}));
+			return true;
+		}
+
+		private static void SendKey(byte key, uint flags)
+		{
+			HotKeyManager.keybd_event(key, (byte)HotKeyManager.MapVirtualKey((uint)key, 0U), flags, IntPtr.Zero);
+		}
+
 		public List<HotKeyManager.HotKeyActions> SetHotKeyCombo(
 		  HotKeyManager.HotKeyActions action,
 		  HotKeyManager.KeyCombo combo)
@@ -179,6 +230,8 @@ namespace Kerberos.Sots.Engine
 					if (!this._enabled)
 						return true;
 					HotKeyManager.HotKeyActions index = (HotKeyManager.HotKeyActions)message.ReadInteger();
+					if (index >= HotKeyManager.HotKeyActions.Combat_Pause && index <= HotKeyManager.HotKeyActions.Combat_ExitAccelTime)
+						App.Log.Trace("Hotkey from engine: " + index.ToString(), "combat");
 					if (this.HotKeys.ContainsKey(index))
 					{
 						foreach (IKeyBindListener listener in this._listeners)
