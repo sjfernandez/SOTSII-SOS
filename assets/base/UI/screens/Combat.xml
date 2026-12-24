@@ -1,0 +1,1650 @@
+<gui>
+  <skin>
+    <sprite id="Alert_Blinker1_3" texture="ui/skin1/Alert.tga" x="180" y="0" w="71" h="36"></sprite>
+    <sprite id="Alert_Blinker2" texture="ui/skin1/Alert.tga" x="180" y="38" w="71" h="36"></sprite>
+    <sprite id="Alert_CenterBRC" texture="ui/skin1/Alert.tga" x="0" y="209" w="156" h="11"></sprite>
+    <sprite id="Alert_CenterTLC" texture="ui/skin1/Alert.tga" x="0" y="192" w="141" h="17"></sprite>
+    <sprite id="Alert_BRC" texture="ui/skin1/Alert.tga" x="0" y="155" w="210" h="37"></sprite>
+    <sprite id="Alert_TRC" texture="ui/skin1/Alert.tga" x="0" y="130" w="163" h="25"></sprite>
+    <sprite id="Alert_CenterTRC" texture="ui/skin1/Alert.tga" x="0" y="83" w="203" h="47"></sprite>
+    <sprite id="Alert_TLC" texture="ui/skin1/Alert.tga" x="0" y="70" w="127" h="13"></sprite>
+    <sprite id="Alert_BLC" texture="ui/skin1/Alert.tga" x="0" y="51" w="153" h="19"></sprite>
+    <sprite id="Alert_CenterBLC" texture="ui/skin1/Alert.tga" x="0" y="0" w="174" h="51"></sprite>
+
+    <sprite id="Sensor_BG" texture="ui/skin1/Sensor_Icon.tga" x="0" y="0" w="30" h="29"></sprite>
+    <sprite id="Sensor_O" texture="ui/skin1/Sensor_Icon.tga" x="32" y="0" w="30" h="29"></sprite>
+
+    <sprite id="HoldFire_BG" texture="ui/skin1/HoldFire_Elements.tga" x="0" y="0" w="30" h="31"></sprite>
+    <sprite id="HoldFire_Cross" texture="ui/skin1/HoldFire_Elements.tga" x="32" y="5" w="21" h="22"></sprite>
+    <sprite id="WraithLaunch_Icon" texture="ui/skin1/WraithLaunch_Icon.tga" ></sprite>
+    
+    <panel_template id="cloakButton">
+      <check_box children_input="false" width="27" height="27" >
+        <panel id="off_idle" shape="parent">
+          <image sprite="Round_BG" color="20,40,30,100"></image>
+          <image sprite="Cloak_Icon" color="255,255,255,100"></image>
+          <image sprite="Round_OL" color="20,40,30,100"></image>
+          <image sprite="Round_REF" color="255,255,255,76"></image>
+        </panel>
+        <panel id="off_mouse_over" shape="parent">
+          <image sprite="Round_BG" color="20,130,220,150"></image>
+          <image sprite="Cloak_Icon" color="255,255,255,200"></image>
+          <image sprite="Round_OL" color="20,40,30,100"></image>
+          <image sprite="Round_REF" color="255,255,255,76"></image>
+        </panel>
+        <panel id="off_pressed" shape="parent">
+          <image sprite="Round_BG" color="60,130,230,100"></image>
+          <image sprite="Cloak_Icon" color="120,230,150"></image>
+          <image sprite="Round_OL" color="60,110,220,250"></image>
+          <image sprite="Round_REF" color="50,155,255,150"></image>
+        </panel>
+        <panel id="off_disabled" shape="parent">
+          <image sprite="Round_BG"></image>
+        </panel>
+
+        <panel id="on_idle" shape="parent">
+          <image sprite="Round_BG" color="200,150,30,70"></image>
+          <image sprite="Cloak_Icon" color="255,200,100"></image>
+          <image sprite="Round_OL" color="240,110,40,180"></image>
+          <image sprite="Round_REF" color="250,155,100,150"></image>
+        </panel>
+        <panel id="on_mouse_over" shape="parent">
+          <image sprite="Round_BG" color="200,150,30,100"></image>
+          <image sprite="Cloak_Icon" color="255,200,100"></image>
+          <image sprite="Round_OL" color="240,110,40,200"></image>
+          <image sprite="Round_REF" color="250,155,100,150"></image>
+        </panel>
+        <panel id="on_pressed" shape="parent">
+          <image sprite="Round_BG" color="60,130,230,100"></image>
+          <image sprite="Cloak_Icon" color="120,230,150"></image>
+          <image sprite="Round_OL" color="60,110,220,250"></image>
+          <image sprite="Round_REF" color="250,155,100,150"></image>
+        </panel>
+        <panel id="on_disabled" shape="parent">
+          <image sprite="Round_BG"></image>
+        </panel>
+
+      </check_box>
+    </panel_template>
+
+    <panel_template id="launchriderbutton">
+      <button2 width="35" height="33" children_input="false">
+        <panel id="idle" shape="parent">
+          <image sprite="LaunchBG" shape="parent" color="255,255,255,120"/>
+          <image sprite="BRManager" color="255,220,120,200" hcenter="parent:hcenter" bottom="parent:bottom-2"/>
+        </panel>
+        <panel id="mouse_over" shape="parent">
+          <image sprite="LaunchBG" shape="parent" color="255,255,255,120"/>
+          <image sprite="BRManager" hcenter="parent:hcenter" bottom="parent:bottom-2" color="255,255,255,200"/>
+        </panel>
+        <panel id="pressed" shape="parent">
+          <image sprite="LaunchBG" shape="parent" color="255,200,120,200"/>
+          <image sprite="BRManager" hcenter="parent:hcenter" bottom="parent:bottom-2" color="255,150,30"/>
+        </panel>
+        <panel id="disabled" shape="parent">
+          <image sprite="LaunchBG" shape="parent" color="255,255,255,120"/>
+          <image sprite="BRManager" hcenter="parent:hcenter" bottom="parent:bottom-2" color="128,128,128,30"/>
+        </panel>
+      </button2>
+    </panel_template>
+    <panel_template id="launchwraithbutton">
+      <button2 width="35" height="33" children_input="false">
+        <panel id="idle" shape="parent">
+          <image sprite="LaunchBG" shape="parent" color="255,255,255,200"/>
+          <image sprite="WraithLaunch_Icon" color="255,220,120,200" hcenter="parent:hcenter" bottom="parent:bottom-2"/>
+        </panel>
+        <panel id="mouse_over" shape="parent">
+          <image sprite="LaunchBG" shape="parent" color="255,255,255,255"/>
+          <image sprite="WraithLaunch_Icon" hcenter="parent:hcenter" bottom="parent:bottom-2" color="255,255,255,200"/>
+        </panel>
+        <panel id="pressed" shape="parent">
+          <image sprite="LaunchBG" shape="parent" color="255,200,120,200"/>
+          <image sprite="WraithLaunch_Icon" hcenter="parent:hcenter" bottom="parent:bottom-2" color="255,150,30"/>
+        </panel>
+        <panel id="disabled" shape="parent">
+          <image sprite="LaunchBG" shape="parent" color="255,255,255,120"/>
+          <image sprite="WraithLaunch_Icon" hcenter="parent:hcenter" bottom="parent:bottom-2" color="128,128,128,30"/>
+        </panel>
+      </button2>
+    </panel_template>
+    <panel_template id="WarpPulsebutton">
+      <button2 width="35" height="33" children_input="false">
+        <panel id="idle" shape="parent">
+          <image sprite="WarpPulse_btn" color="220,220,220" hcenter="parent:hcenter" bottom="parent:bottom-2"/>
+        </panel>
+        <panel id="mouse_over" shape="parent">
+          <image sprite="WarpPulse_btn" hcenter="parent:hcenter" bottom="parent:bottom-2" color="255,255,255"/>
+        </panel>
+        <panel id="pressed" shape="parent">
+          <image sprite="WarpPulse_btn" hcenter="parent:hcenter" bottom="parent:bottom-2" color="150,250,130"/>
+        </panel>
+        <panel id="disabled" shape="parent">
+          <image sprite="WarpPulse_btn" hcenter="parent:hcenter" bottom="parent:bottom-2" color="128,128,128,30"/>
+        </panel>
+      </button2>
+    </panel_template>
+
+    <panel_template id="sensorbutton">
+      <check_box children_input="false" width="30" height="29">
+        <panel id="off_idle" shape="parent">
+          <image sprite="Sensor_BG"/>
+        </panel>
+        <panel id="off_mouse_over" shape="parent">
+          <image sprite="Sensor_BG"/>
+          <image sprite="Sensor_O" color="60,150,160,150"/>
+        </panel>
+        <panel id="off_pressed" shape="parent">
+          <image sprite="Sensor_BG"/>
+          <image sprite="Sensor_O" color="30,150,200,170"/>
+        </panel>
+        <panel id="off_disabled" shape="parent">
+          <image sprite="Sensor_BG"/>
+          <image sprite="Sensor_O" color="100,100,100,150"/>
+        </panel>
+      
+        <panel id="on_idle" shape="parent">
+          <image sprite="Sensor_BG"/>
+        </panel>
+        <panel id="on_mouse_over" shape="parent">
+          <image sprite="Sensor_BG"/>
+          <image sprite="Sensor_O" color="60,150,160,150"/>
+        </panel>
+        <panel id="on_pressed" shape="parent">
+          <image sprite="Sensor_BG"/>
+          <image sprite="Sensor_O" color="30,150,200,170"/>
+        </panel>
+        <panel id="on_disabled" shape="parent">
+          <image sprite="Sensor_BG"/>
+          <image sprite="Sensor_O" color="100,100,100,150"/>
+        </panel>
+      </check_box>
+    </panel_template>
+
+    <panel_template id="holdfirebutton">
+      <check_box width="30" height="31" children_input="false">
+        <panel id="off_idle" shape="parent">
+          <image sprite="HoldFire_BG" color="180,5,5,60"/>
+          <image sprite="HoldFire_Cross" vcenter="parent:vcenter+1" hcenter="parent:hcenter" color="0,170,9"/>
+        </panel>
+        <panel id="off_mouse_over" shape="parent">
+          <image sprite="HoldFire_BG" color="100,5,5,200"/>
+          <image sprite="HoldFire_Cross" vcenter="parent:vcenter+1" hcenter="parent:hcenter" color="0,170,9"/>
+        </panel>
+        <panel id="off_pressed" shape="parent">
+          <image sprite="HoldFire_BG" color="200,80,25,250"/>
+          <image sprite="HoldFire_Cross" vcenter="parent:vcenter+1" hcenter="parent:hcenter" color="20,20,20"/>
+        </panel>
+        <panel id="off_disabled" shape="parent">
+          <image sprite="HoldFire_BG" color="100,5,5,100"/>
+          <image sprite="HoldFire_Cross" vcenter="parent:vcenter+1" hcenter="parent:hcenter" color="0,170,9"/>
+        </panel>
+
+        <panel id="on_idle" shape="parent">
+          <image sprite="HoldFire_BG" color="190,5,5"/>
+          <image sprite="HoldFire_Cross" vcenter="parent:vcenter+1" hcenter="parent:hcenter" color="0,0,0"/>
+        </panel>
+        <panel id="on_mouse_over" shape="parent">
+          <image sprite="HoldFire_BG" color="200,25,25"/>
+          <image sprite="HoldFire_Cross" vcenter="parent:vcenter+1" hcenter="parent:hcenter" color="0,170,9"/>
+        </panel>
+        <panel id="on_pressed" shape="parent">
+          <image sprite="HoldFire_BG" color="255,55,5"/>
+          <image sprite="HoldFire_Cross" vcenter="parent:vcenter+1" hcenter="parent:hcenter" color="250,220,9"/>
+        </panel>
+        <panel id="on_disabled" shape="parent">
+          <image sprite="HoldFire_BG" color="100,5,5,100"/>
+          <image sprite="HoldFire_Cross" vcenter="parent:vcenter+1" hcenter="parent:hcenter" color="0,170,9"/>
+        </panel>
+      </check_box>
+    </panel_template>
+    
+    <panel_template id="stancebutton">
+      <check_box children_input="false" width="31" height="24">
+        <var id="icon" value="Standoff_Icon"/>
+        <var id="off_idlebg" value="17,46,51,100"/>
+        <var id="off_idleol" value="160,230,220,50"/>
+        <var id="off_idleref" value="255,255,255,30"/>
+        <var id="off_idleicon" value="100,150,160"/>
+        <var id="off_mousebg" value="17,46,51,160"/>
+        <var id="off_mouseol" value="160,230,220,50"/>
+        <var id="off_mouseref" value="255,255,255,30"/>
+        <var id="off_mouseicon" value="255,255,255,200"/>
+        <var id="off_pressbg" value="17,46,51"/>
+        <var id="off_pressol" value="50,120,250,128"/>
+        <var id="off_pressref" value="80,170,250,50"/>
+        <var id="off_pressicon" value="100,240,255,180"/>
+
+        <var id="on_idlebg" value="100,46,20,100"/>
+        <var id="on_idleol" value="240,230,100,50"/>
+        <var id="on_idleref" value="200,160,20,40"/>
+        <var id="on_idleicon" value="255,255,255,255"/>
+        <var id="on_mousebg" value="100,46,20,150" />
+        <var id="on_mouseol" value="240,150,80,170"/>
+        <var id="on_mouseref" value="200,160,30,60"/>
+        <var id="on_mouseicon" value="220,190,30,220"/>
+        <var id="on_pressbg" value="17,46,51"/>
+        <var id="on_pressol" value="255,255,255,128"/>
+        <var id="on_pressref" value="255,255,255,128"/>
+        <var id="on_pressicon" value="255,255,255"/>
+        
+        <panel id="off_idle" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_idleref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_idleref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_idleref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_idleicon"/>
+        </panel>
+        <panel id="off_mouse_over" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_mousebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_mousebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_mousebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_mousebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_mouseol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_mouseol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_mouseol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_mouseol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_mouseol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_mouseol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_mouseol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_mouseol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_mouseref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_mouseref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_mouseref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_mouseicon"/>
+        </panel>
+        <panel id="off_pressed" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_pressref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_pressref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_pressref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_pressicon"/>
+        </panel>
+        <panel id="off_disabled" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="55,37,10,200"/>
+        </panel>
+
+        <panel id="on_idle" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:on_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:on_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:on_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:on_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:on_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:on_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:on_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:on_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:on_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:on_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:on_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:on_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:on_idleref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:on_idleref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:on_idleref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:on_idleicon"/>
+        </panel>
+        <panel id="on_mouse_over" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:on_mousebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:on_mousebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:on_mousebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:on_mousebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:on_mouseol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:on_mouseol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:on_mouseol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:on_mouseol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:on_mouseol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:on_mouseol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:on_mouseol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:on_mouseol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:on_mouseref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:on_mouseref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:on_mouseref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:on_mouseicon"/>
+        </panel>
+        <panel id="on_pressed" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_pressref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_pressref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_pressref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_pressicon"/>
+        </panel>
+        <panel id="on_disabled" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="55,37,10,200"/>
+        </panel>
+      </check_box>
+    </panel_template>
+
+    <panel_template id="stancebutton Legacy">
+      <check_box children_input="false" width="31" height="24">
+        <var id="icon" value="Standoff_Icon"/>
+        <var id="off_idlebg" value="17,46,51,100"/>
+        <var id="off_idleol" value="160,230,220,50"/>
+        <var id="off_idleref" value="255,255,255,30"/>
+        <var id="off_idleicon" value="100,150,160,128"/>
+        <var id="off_mousebg" value="17,46,51,160"/>
+        <var id="off_mouseol" value="160,230,220,50"/>
+        <var id="off_mouseref" value="255,255,255,30"/>
+        <var id="off_mouseicon" value="60,150,255,220"/>
+        <var id="off_pressbg" value="17,46,51"/>
+        <var id="off_pressol" value="50,120,250,128"/>
+        <var id="off_pressref" value="80,170,250,50"/>
+        <var id="off_pressicon" value="100,240,255,180"/>
+
+        <var id="on_idlebg" value="100,46,20,100"/>
+        <var id="on_idleol" value="240,230,100,50"/>
+        <var id="on_idleref" value="200,160,20,40"/>
+        <var id="on_idleicon" value="220,150,30,180"/>
+        <var id="on_mousebg" value="100,46,20,150" />
+        <var id="on_mouseol" value="240,150,80,170"/>
+        <var id="on_mouseref" value="200,160,30,60"/>
+        <var id="on_mouseicon" value="220,190,30,220"/>
+        <var id="on_pressbg" value="17,46,51"/>
+        <var id="on_pressol" value="255,255,255,128"/>
+        <var id="on_pressref" value="255,255,255,128"/>
+        <var id="on_pressicon" value="255,255,255,128"/>
+
+        <panel id="off_idle" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_idleref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_idleref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_idleref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_idleicon"/>
+        </panel>
+        <panel id="off_mouse_over" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_mousebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_mousebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_mousebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_mousebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_mouseol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_mouseol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_mouseol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_mouseol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_mouseol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_mouseol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_mouseol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_mouseol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_mouseref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_mouseref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_mouseref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_mouseicon"/>
+        </panel>
+        <panel id="off_pressed" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_pressref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_pressref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_pressref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_pressicon"/>
+        </panel>
+        <panel id="off_disabled" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="55,37,10,200"/>
+        </panel>
+
+        <panel id="on_idle" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:on_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:on_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:on_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:on_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:on_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:on_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:on_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:on_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:on_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:on_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:on_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:on_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:on_idleref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:on_idleref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:on_idleref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:on_idleicon"/>
+        </panel>
+        <panel id="on_mouse_over" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:on_mousebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:on_mousebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:on_mousebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:on_mousebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:on_mouseol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:on_mouseol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:on_mouseol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:on_mouseol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:on_mouseol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:on_mouseol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:on_mouseol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:on_mouseol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:on_mouseref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:on_mouseref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:on_mouseref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:on_mouseicon"/>
+        </panel>
+        <panel id="on_pressed" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_pressref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_pressref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_pressref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_pressicon"/>
+        </panel>
+        <panel id="on_disabled" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="55,37,10,200"/>
+        </panel>
+      </check_box>
+    </panel_template>
+
+    <panel_template id="facingbutton">
+      <check_box children_input="false" width="31" height="24">
+        <var id="icon" value="ShipFacing_Icon"/>
+        <var id="icon_detail" value="Broadside_Icon"/>
+        <var id="off_idlebg" value="17,46,51,100"/>
+        <var id="off_idleol" value="160,230,220,50"/>
+        <var id="off_idleref" value="255,255,255,30"/>
+        <var id="off_idleicon" value="100,150,160,128"/>
+        <var id="off_mousebg" value="17,46,51,160"/>
+        <var id="off_mouseol" value="160,230,220,50"/>
+        <var id="off_mouseref" value="255,255,255,30"/>
+        <var id="off_mouseicon" value="60,150,255,220"/>
+        <var id="off_pressbg" value="17,46,51"/>
+        <var id="off_pressol" value="50,120,250,128"/>
+        <var id="off_pressref" value="80,170,250,50"/>
+        <var id="off_pressicon" value="100,240,255,180"/>
+
+        <var id="on_idlebg" value="100,46,20,100"/>
+        <var id="on_idleol" value="240,230,100,50"/>
+        <var id="on_idleref" value="200,160,20,40"/>
+        <var id="on_idleicon" value="220,150,30,180"/>
+        <var id="on_mousebg" value="100,46,20,150" />
+        <var id="on_mouseol" value="240,150,80,170"/>
+        <var id="on_mouseref" value="200,160,30,60"/>
+        <var id="on_mouseicon" value="220,190,30,220"/>
+        <var id="on_pressbg" value="17,46,51"/>
+        <var id="on_pressol" value="255,255,255,128"/>
+        <var id="on_pressref" value="255,255,255,128"/>
+        <var id="on_pressicon" value="255,255,255,128"/>
+
+        <panel id="off_idle" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_idleref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_idleref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_idleref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_idleicon"/>
+          <image sprite="var:icon_detail" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_idleicon"/>
+        </panel>
+        <panel id="off_mouse_over" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_mousebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_mousebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_mousebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_mousebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_mousebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_mouseol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_mouseol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_mouseol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_mouseol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_mouseol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_mouseol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_mouseol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_mouseol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_mouseref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_mouseref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_mouseref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_mouseicon"/>
+          <image sprite="var:icon_detail" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_mouseicon"/>
+        </panel>
+        <panel id="off_pressed" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_pressref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_pressref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_pressref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_pressicon"/>
+          <image sprite="var:icon_detail" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_pressicon"/>
+        </panel>
+        <panel id="off_disabled" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="55,37,10,200"/>
+          <image sprite="var:icon_detail" hcenter="parent:hcenter" vcenter="parent:vcenter" color="55,37,10,200"/>
+        </panel>
+
+        <panel id="on_idle" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:on_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:on_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:on_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:on_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:on_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:on_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:on_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:on_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:on_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:on_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:on_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:on_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:on_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:on_idleref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:on_idleref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:on_idleref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:on_idleicon"/>
+          <image sprite="var:icon_detail" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:on_idleicon"/>
+        </panel>
+        <panel id="on_mouse_over" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:on_mousebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:on_mousebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:on_mousebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:on_mousebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:on_mousebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:on_mouseol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:on_mouseol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:on_mouseol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:on_mouseol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:on_mouseol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:on_mouseol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:on_mouseol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:on_mouseol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:on_mouseref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:on_mouseref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:on_mouseref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:on_mouseicon"/>
+          <image sprite="var:icon_detail" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:on_mouseicon"/>
+        </panel>
+        <panel id="on_pressed" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_pressbg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_pressbg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_pressbg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_pressol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_pressol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_pressol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_pressol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+          <image id="ref1" sprite="B_Corner_Ref" color="var:off_pressref" left="parent:left" top="parent:top"/>
+          <image id="ref2" sprite="B_Corner_Ref" color="var:off_pressref" right="parent:right" top="parent:top" flipx="true"/>
+          <image sprite="B_Hfill_Ref" color="var:off_pressref" left="ref1:right" right="ref2:left"/>
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_pressicon"/>
+          <image sprite="var:icon_detail" hcenter="parent:hcenter" vcenter="parent:vcenter" color="var:off_pressicon"/>
+        </panel>
+        <panel id="on_disabled" shape="parent">
+          <image id="bg1" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" top="parent:top"/>
+          <image id="bg2" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="bg3" sprite="B_Corner_BG" color="var:off_idlebg" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="bg4" sprite="B_Corner_BG" color="var:off_idlebg" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg1:right" right="bg2:left" top="parent:top" bottom="bg1:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" left="bg3:right" right="bg4:left" top="bg3:top" bottom="parent:bottom"/>
+          <image sprite="SolidWhite" color="var:off_idlebg" top="bg1:bottom" bottom="bg3:top" left="parent:left" right="parent:right"/>
+
+          <image id="ol1" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" top="parent:top"/>
+          <image id="ol2" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" top="parent:top" flipx="true"/>
+          <image id="ol3" sprite="B_Corner_OL" color="var:off_idleol" left="parent:left" bottom="parent:bottom" flipy="true"/>
+          <image id="ol4" sprite="B_Corner_OL" color="var:off_idleol" right="parent:right" bottom="parent:bottom" flipx="true" flipy="true"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol1:right" right="ol2:left" top="parent:top"/>
+          <image sprite="B_Hfill_OL" color="var:off_idleol" left="ol3:right" right="ol4:left" bottom="parent:bottom" flipy="true"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" left="parent:left" top="ol1:bottom" bottom="ol3:top"/>
+          <image sprite="B_Vfill_OL" color="var:off_idleol" right="parent:right" top="ol2:bottom" bottom="ol4:top" flipx="true"/>
+
+
+          <image sprite="var:icon" hcenter="parent:hcenter" vcenter="parent:vcenter" color="55,37,10,200"/>
+          <image sprite="var:icon_detail" hcenter="parent:hcenter" vcenter="parent:vcenter" color="55,37,10,200"/>
+        </panel>
+      </check_box>
+    </panel_template>
+
+    <panel_template id="colonyLifeBarTitle">
+      <button2 children_input="false" clipping="false">
+          <panel id="idle" shape="parent" clipping="false"/>
+          <panel id="mouse_over" shape="parent" clipping="false">
+            <label id="colonyName" text="Large Colony Name" font="Standard_NO" hcenter="parent:hcenter" justify="hcenter" bottom="10" color="200,200,200" clipping="false"/>
+          </panel>
+          <panel id="pressed" shape="parent" clipping="false">
+            <label id="colonyName" text="Large Colony Name" font="Standard_NO" hcenter="parent:hcenter" justify="hcenter" bottom="10" clipping="false"/>
+          </panel>
+          <panel id="disabled" shape="parent"/>
+      </button2>
+    </panel_template>
+    <panel_template id="colonyLifeItem">
+      <panel width="64" height="65"  clipping="false" input="false">
+        <panel id="colonyTitle" template="colonyLifeBarTitle" shape="parent"/>
+        <image id="system_home" sprite="System_Home" hcenter="parent:hcenter" width="45" height="45" top="13" color="255,0,0" hidden="true" input="false"/>
+        <image id="system_playerownership" sprite="System_PlayerOwnership" hcenter="parent:hcenter" width="40" height="40" top="16" color="255,0,0" hidden="false" input="false"/>
+        <image id="system_capital" sprite="System_Capital" hcenter="parent:hcenter" width="45" height="47" top="12" color="255,0,0" hidden="true" input="false"/>
+        <panel id="populationAmount" bottom="sprite:LifeBar:height+10" height="sprite:LifeBar:height:100%" width="sprite:LifeBar:width"  right="parent:hcenter" input="false">
+          <image id="life_bar" sprite="LifeBar" bottom="parent:bottom" color="255,0,0" input="false"/>
+        </panel>
+        <panel id="infrastructureAmount" bottom="sprite:LifeBar:height+10" height="sprite:LifeBar:height:100%" width="sprite:LifeBar:width"  left="parent:hcenter" input="false">
+		  <image id="life_bar" sprite="LifeBar" bottom="parent:bottom" flipx="true" color="130,160,170" input="false"/>
+        </panel>
+      </panel>
+    </panel_template>
+
+    
+  </skin>
+
+  <panel id="Combat" shape="parent" input="false">
+
+    <panel id="CombatShipList" template="v4ListBox" width="150" height="400"  right="parent:right-5" top="parent:top+142" item_template="CombatShipListItem" input="false" >
+    </panel>
+
+
+    <label id="sensor_timer" text="5" font="StandardLargeTitle" hcenter="parent:hcenter" vcenter="parent:vcenter+40" height="100" input="false" hidden="true"></label>
+    
+
+
+
+
+
+    
+    <!--<label text="@UI_COMBAT_WEAPONS" font="Standard_NO" bottom="parent:bottom-2" left="parent:left+6"></label>-->
+
+    
+    <panel id="toggle_sensors_button" tooltip="@UI_TOOLTIP_SENSORS" template="sensorbutton" bottom="parent:bottom-5"  left="parent:left+4">
+      <var id="buttonlabel" value="@UI_COMBAT_COMBAT_SENSORS"></var>
+    </panel>
+
+
+
+
+
+    <status_list
+      id="repairables_list" right="parent:right-4" bottom="parent:bottom-10" width="250" height="150"
+      item_template="CriticalHitItem" clipping="false" input="false" debug="false"/>
+
+    <!--<combat_weapons id="gameWeaponsPanel" left="gameTimer:left" top="gameTimer:bottom+10" width="300" bottom="hold_fire_button:top-4" input="false" debug="false">
+      <panel id="weapon_list" shape="parent" input="false" template="StandardListBox" item_template="CombatWeaponItem" reverse="true"></panel>
+    </combat_weapons>-->
+
+    <panel id="gameWeaponsPanel2" template="WeaponPanel" shape="parent" input="false" debug="false" clipping="false">
+    </panel>
+
+    <panel id="ship_hud" shape="parent" input ="false" >
+
+      <var id="frame" value="33,117,129,100"></var>
+      <var id="BarBG_color" value="230,10,10"></var>
+
+      <var id="BarFILL_color" value="20,120,10"></var>
+      <image sprite="Side Frame" bottom="parent:bottom-4" left="parent:hcenter+80" color="var:frame"></image>
+      <image sprite="Side Frame" bottom="parent:bottom-4" right="parent:hcenter-80" flipx="true" color="var:frame"></image>
+
+      <panel id="hold_fire_button" tooltip="@UI_TOOLTIP_HOLDFIRE" template="holdfirebutton" bottom="parent:bottom-5"  left="40">
+      </panel>
+
+      <panel id="br_launch" tooltip="@UI_TOOLTIP_LAUNCH" template="launchriderbutton" right="parent:right-10" bottom="parent:top+140">
+      </panel>
+
+      <panel id="wraith_launch"  template="launchwraithbutton" right="parent:right-60" bottom="parent:top+140">
+        <var id="icon" value="WraithLaunch_Icon"/>
+      </panel>
+
+      <panel id="warp_pulse"  template="WarpPulsebutton" right="parent:right-60" bottom="parent:top+145">
+      </panel>
+
+
+      <panel id="enableCloak" template="cloakButton" bottom="parent:bottom-5"  left="77" clipping="false">
+        <label id="enableCloakLabel" font="Standard_NO" color="255,255,255,255" vcenter="parent:vcenter" hcenter="parent:hcenter" justify="hcenter,vcenter" text=""></label>
+      </panel>
+      
+
+      <row item_spacing="4" right="parent:hcenter-230" bottom="parent:bottom-15">
+        <panel template="stancebutton" id="retreatStance" tooltip="Retreat">
+          <var id="icon" value="Retreat_Icon"/>
+        </panel>
+        <panel template="stancebutton" id="standoffStance" tooltip="Stand Off">
+          <var id="icon" value="Standoff_Icon"/>
+        </panel>
+        <panel template="stancebutton" id="pursuitStance" tooltip="Pursuit">
+          <var id="icon" value="Pursuit_Icon"/>
+        </panel>
+		  <!-- just fill out and uncomment the line below when the button is ready and all should work -->
+      <panel template="stancebutton" id="closeToAttackStance" tooltip="Close To Attack">
+			  <var id="icon" value="CTA_Icon"/>
+	  	</panel>
+        <panel template="stancebutton" id="neutralStance" tooltip="Neutral">
+          <var id="icon" value="Neutral_Icon"/>
+        </panel>
+      </row>
+      <row item_spacing="4" right="parent:hcenter-230" bottom="parent:bottom-45">
+        <panel template="facingbutton" id="facingBroadside" tooltip="Broadside">
+          <var id="icon_detail" value="Broadside_Icon"/>
+        </panel>
+        <panel template="facingbutton" id="facingFacing" tooltip="Facing">
+          <var id="icon_detail" value="Facing_Icon"/>
+        </panel>
+        <panel template="facingbutton" id="facingDirect" tooltip="Direct">
+          <var id="icon_detail" value="ShipDirection_Icon"/>
+        </panel>
+      </row>
+      <panel id="shield_widget" shape="parent" input="false">
+        <image sprite="StanceBG" color="220,220,220" bottom="parent:bottom-50" left="parent:hcenter+90" input="false">
+        </image>
+        <image sprite="ShieldCore" color="120,20,20" bottom="parent:bottom-45" left="parent:hcenter+85" input="false">
+        </image>
+        <panel id ="shield_bar" width="sprite:ShieldCore:width" height="sprite:ShieldCore:height" left="parent:hcenter+85"  bottom="parent:bottom-45" children_input="false" input="false">
+          <image sprite="ShieldCore" color="20,200,100">
+          </image>
+        </panel>
+        <label text="@UI_COMBAT_SHIELDS" font="Tiny_NO" bottom="parent:bottom-47" left="parent:hcenter+94" color="0,0,0"></label>
+        <label id="shield_label" text="100%" font="TinyBold" justift="right" bottom="parent:bottom-47" right="parent:hcenter+255" color="255,255,255"></label>
+      </panel>
+      <panel id="ENG_section" tooltip="@UI_TOOLTIP_SHIP_STATUS_INFO" template="section_structurebar" bottom="parent:bottom-19" right="parent:hcenter-110">
+        <var id="title" value="@COMBAT_ENG"></var>
+      </panel>
+      <panel id="MIS_section" tooltip="@UI_TOOLTIP_SHIP_STATUS_INFO" template="section_structurebar" bottom="parent:bottom-19" right="parent:hcenter-143">
+        <var id="title" value="@COMBAT_MIS"></var>
+      </panel>
+      <panel id="CMD_section" tooltip="@UI_TOOLTIP_SHIP_STATUS_INFO" template="section_structurebar" bottom="parent:bottom-19" right="parent:hcenter-176">
+        <var id="title" value="@COMBAT_CMD"></var>
+      </panel>
+
+      <panel  id="supply" width="26" height="25" bottom="parent:bottom-19" left="parent:hcenter+110" clipping="false">
+        <image sprite="SupplyIcon" width="26" height="25" color="var:BarBG_color" ></image>
+        <panel id="supply_amount" width="26" bottom="parent:bottom" height="parent:height">
+          <image  sprite="SupplyIcon" bottom="parent:bottom" width="26" height="25" color="var:BarFILL_color" ></image>
+        </panel>
+        <image sprite="Bar_REF" color="255,255,255,60" ></image>
+        <image sprite="Bar_HI" color="255,255,255,120" ></image>
+        <image sprite="Bar_GLOW" color="151,254,121,120" bottom="parent:bottom+3" hcenter="parent:hcenter"></image>
+        <image sprite="Bar_GLOW" color="238,253,178,160" bottom="parent:bottom+8"  hcenter="parent:hcenter" hieght="4"></image>
+        <label id="sectiontitle" text="var:title" font="TinyBold" vcenter="parent:vcenter" hcenter="parent:hcenter" color="255,255,255,80"></label>
+        <label id="sectionlabel" text="50%" font="TinyBold" bottom="parent:bottom+18" hcenter="parent:hcenter"></label>
+      </panel>
+      <panel  id="power" width="26" height="25" bottom="parent:bottom-19" left="parent:hcenter+143" clipping="false">
+        <image sprite="PowerIcon" width="26" height="25" color="var:BarBG_color" ></image>
+        <panel  id="power_amount" width="26" bottom="parent:bottom" height="parent:height">
+          <image sprite="PowerIcon" bottom="parent:bottom" width="26" height="25" color="var:BarFILL_color" ></image>
+        </panel>
+        <image sprite="Bar_REF" color="255,255,255,60" ></image>
+        <image sprite="Bar_HI" color="255,255,255,120" ></image>
+        <image sprite="Bar_GLOW" color="151,254,121,120" bottom="parent:bottom+3" hcenter="parent:hcenter"></image>
+        <image sprite="Bar_GLOW" color="238,253,178,160" bottom="parent:bottom+8"  hcenter="parent:hcenter" hieght="4"></image>
+        <label id="sectiontitle" text="var:title" font="TinyBold" vcenter="parent:vcenter" hcenter="parent:hcenter" color="255,255,255,80"></label>
+        <label id="sectionlabel" text="50%" font="TinyBold" bottom="parent:bottom+18" hcenter="parent:hcenter"></label>
+      </panel>
+      <panel  id="crew" width="26" height="25" bottom="parent:bottom-19" left="parent:hcenter+176" clipping="false">
+        <image sprite="CrewIcon" width="26" height="25" color="var:BarBG_color" ></image>
+        <panel  id="crew_amount" width="26" bottom="parent:bottom" height="parent:height">
+          <image sprite="CrewIcon" bottom="parent:bottom" width="26" height="25" color="var:BarFILL_color" ></image>
+        </panel>
+        <image sprite="Bar_REF" color="255,255,255,60" ></image>
+        <image sprite="Bar_HI" color="255,255,255,120" ></image>
+        <image sprite="Bar_GLOW" color="151,254,121,120" bottom="parent:bottom+3" hcenter="parent:hcenter"></image>
+        <image sprite="Bar_GLOW" color="238,253,178,160" bottom="parent:bottom+8"  hcenter="parent:hcenter" hieght="4"></image>
+        <label id="sectiontitle" text="var:title" font="TinyBold" vcenter="parent:vcenter" hcenter="parent:hcenter" color="255,255,255,80"></label>
+        <label id="sectionlabel" text="50%" font="TinyBold" bottom="parent:bottom+18" hcenter="parent:hcenter"></label>
+      </panel>
+
+      <!--armor display + ship controls-->
+      <panel bottom="parent:bottom-7" hcenter="parent:hcenter" height="72" clipping="false" >
+        <button2 id ="stop_button" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%" bottom="parent:bottom+7" hcenter="parent:hcenter" children_input="false" >
+          <image id="idle" sprite="Lower Frame" color="255,80,20,20" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%">
+            <label text="@UI_COMBAT_FULL_STOP" font="TinyBold" justify="hcenter" color="220,55,55,200" bottom="parent:bottom-6" hcenter="parent:hcenter"></label>
+          </image>
+          <image id="mouse_over" sprite="Lower Frame"  color="255,20,20,150" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%">
+            <label text="@UI_COMBAT_FULL_STOP" font="TinyBold"  justify="hcenter" color="250,5,5,200" bottom="parent:bottom-6" hcenter="parent:hcenter"></label>
+          </image>
+          <image id="pressed" sprite="Lower Frame"  color="255,80,20,250" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%">
+            <label text="@UI_COMBAT_FULL_STOP" font="TinyBold"  justify="hcenter" color="200,155,25,200" bottom="parent:bottom-6" hcenter="parent:hcenter"></label>
+          </image>
+          <image id="disabled" sprite="Lower Frame"  color="255,80,20,50" hcenter="parent:hcenter" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%"></image>
+        </button2>
+        <button2 id ="barrel_roll_button" tooltip="@UI_TOOLTIP_BARREL_ROLL" width="sprite:Lower Frame:width:80%" height="sprite:Lower Frame:height:150%" top="parent:top-48" right="parent:hcenter-1" children_input="false" >
+          <image id="idle" sprite="Lower Frame" flipy="true" color="150,182,255,80" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%">
+            <label right="parent:width:46%" justify="right" text="@UI_COMBAT_ROLL" font="Tiny_NO" width="200" color="180,150,255" top="2"></label>
+          </image>
+          <image id="mouse_over" sprite="Lower Frame"  flipy="true" color="255,20,20,150" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%">
+            <label right="parent:width:46%" justify="right" text="@UI_COMBAT_ROLL" font="Tiny_NO" width="200"  top="2"></label>
+          </image>
+          <image id="pressed" sprite="Lower Frame"   flipy="true" color="255,80,20,250" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%">
+            <label right="parent:width:46%" justify="right" text="@UI_COMBAT_ROLL" font="Tiny_NO" width="200" color="220,150,30" top="2"></label>
+          </image>
+
+          <image id="disabled" sprite="Lower Frame"  flipy="true" color="255,80,20,50" hcenter="parent:hcenter" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%"></image>
+
+        </button2>
+        <button2 id ="spin_button" tooltip="@UI_TOOLTIP_SPIN" width="sprite:Lower Frame:width:80%" height="sprite:Lower Frame:height:150%" top="parent:top-48" left="parent:hcenter+1" children_input="false" >
+          <image id="idle" sprite="Lower Frame" flipy="true" color="150,182,255,80" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%" right="parent:right">
+            <label left="parent:width:56%" justify="left" text="@UI_COMBAT_SPIN" font="Tiny_NO" width="200" color="180,150,255" top="2"></label>
+          </image>
+          <image id="mouse_over" sprite="Lower Frame"  flipy="true" color="255,20,20,150" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%" right="parent:right">
+            <label left="parent:width:56%" justify="left" text="@UI_COMBAT_SPIN" font="Tiny_NO" width="200" top="2"></label>
+          </image>
+          <image id="pressed" sprite="Lower Frame"   flipy="true" color="255,80,20,250" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%" right="parent:right">
+            <label left="parent:width:56%" justify="left" text="@UI_COMBAT_SPIN" font="Tiny_NO" width="200" color="220,150,30" top="2"></label>
+          </image>
+          <image id="disabled" sprite="Lower Frame"  flipy="true" color="255,80,20,50" hcenter="parent:hcenter" width="sprite:Lower Frame:width:150%" height="sprite:Lower Frame:height:150%" right="parent:right"></image>
+        </button2>
+        <image sprite="Right Frame" bottom="parent:bottom-12" hcenter="parent:hcenter-50" flipx="true" color="255,80,20,50"   width="sprite:Right Frame:width:150%" height="sprite:Right Frame:height:150%"></image>
+
+        <image sprite="Right Frame" bottom="parent:bottom-12" hcenter="parent:hcenter+50" color="20,150,200,120"  width="sprite:Right Frame:width:150%" height="sprite:Right Frame:height:150%"></image>
+
+
+        <check_box id="alt_1" tooltip="@UI_TOOLTIP_FIST_LEVEL" children_input="false" width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%" clipping="false" bottom="parent:bottom-7" right="parent:right+23" >
+          <var id="offset" value="-2"></var>
+          <panel id="off_idle" clipping="false" shape="parent">
+            <image sprite="Stage1_right" color="80,20,5,30" width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage1_right" color="181,79,0" width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%"></image>
+            <image sprite="AltGlow_1"  color="250,220,5,130" left="var:offset" top="var:offset"  width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%"></image>
+          </panel>
+          <panel id="off_pressed" clipping="false" shape="parent">
+            <image sprite="Stage1_right" color="180,120,5,130" width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%"></image>
+            <image sprite="AltGlow_1" color="240,210,195,130" left="var:offset" top="var:offset" width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%"></image>
+          </panel>
+          <panel id="off_disabled" clipping="false" shape="parent">
+            <image sprite="Stage1_right" color="80,20,5,130" left="var:offset" top="var:offset" width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%"></image>
+          </panel>
+
+
+          <panel id="on_idle" clipping="false" shape="parent">
+            <image sprite="Stage1_right" color="194,82,12" width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%"></image>
+            <image sprite="AltGlow_1" color="211,202,79" left="var:offset" top="var:offset"  width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%"></image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage1_right" color="214,122,42" width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%"></image>
+            <image sprite="AltGlow_1" color="240,233,128" left="var:offset" top="var:offset"  width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%"></image>
+          </panel>
+          <panel id="on_pressed" clipping="false" shape="parent">
+            <image sprite="Stage1_right" color="80,20,5,130" width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%"></image>
+            <image sprite="AltGlow_1" color="240,210,195,130" left="var:offset" top="var:offset"  width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%"></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="Stage1_right" color="80,20,5,130"  width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%"></image>
+            <image sprite="AltGlow_1" left="var:offset" top="var:offset"  width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%"></image>
+          </panel>
+        </check_box>  
+        <check_box id="alt_2" tooltip="@UI_TOOLTIP_MIDDLE_LEVEL" children_input="false" width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%" clipping="false" vcenter="parent:bottom-56" right="parent:right+34" >
+          <panel id="off_idle" shape="parent">
+            <image sprite="Stage2_right" color="80,20,5,30" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage2_right" color="181,79,0" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%"></image>
+            <image sprite="AltGlow_2"  color="250,220,5,130" left="-2" top="-3"  width="sprite:AltGlow_2:width:150%" height="sprite:AltGlow_2:height:150%"></image>
+          </panel>
+          <panel id="off_pressed" clipping="false" shape="parent">
+            <image sprite="Stage2_right" color="180,120,5,130" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%"></image>
+            <image sprite="AltGlow_2" color="240,210,195,130" left="-2" top="-3" width="sprite:AltGlow_2:width:150%" height="sprite:AltGlow_2:height:150%" ></image>
+          </panel>
+          <panel id="off_disabled" clipping="false" shape="parent">
+            <image sprite="Stage2_right" color="80,20,5,130" left="-2" top="-3" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%" ></image>
+          </panel>
+
+
+          <panel id="on_idle" clipping="false" shape="parent">
+            <image sprite="Stage2_right" color="194,82,12" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%"></image>
+            <image sprite="AltGlow_2" color="211,202,79" left="-2" top="-3" width="sprite:AltGlow_2:width:150%" height="sprite:AltGlow_2:height:150%"></image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false"  shape="parent">
+            <image sprite="Stage2_right" color="214,122,42" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%"></image>
+            <image sprite="AltGlow_2" color="240,233,128" left="-2" top="-3" width="sprite:AltGlow_2:width:150%" height="sprite:AltGlow_2:height:150%"></image>
+          </panel>
+          <panel id="on_pressed"  shape="parent">
+            <image sprite="Stage2_right" color="80,20,5,130" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%"></image>
+            <image sprite="AltGlow_2" color="240,210,195,130" left="-2" top="-3" width="sprite:AltGlow_2:width:150%" height="sprite:AltGlow_2:height:150%"></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="Stage2_right" color="80,20,5,130" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%"></image>
+            <image sprite="AltGlow_2" left="-2" top="-3" width="sprite:AltGlow_2:width:150%" height="sprite:AltGlow_2:height:150%"></image>
+          </panel>
+        </check_box>
+        <check_box id="alt_3" tooltip="@UI_TOOLTIP_THIRD_LEVEL" children_input="false" width="sprite:AltGlow_1:width:150%" height="sprite:AltGlow_1:height:150%" clipping="false" top="parent:top-30" right="parent:right+23" >
+          <panel id="off_idle" shape="parent">
+            <image sprite="Stage3_right" color="80,20,5,30" width="sprite:Stage3_right:width:150%" height="sprite:Stage3_right:height:150%"></image>
+          </panel>
+          <panel id="off_mouse_over" shape="parent">
+            <image sprite="Stage3_right" color="181,79,0" width="sprite:Stage3_right:width:150%" height="sprite:Stage3_right:height:150%"></image>
+            <image sprite="AltGlow_3"  color="250,220,5,130" left="-3" top="-4" width="sprite:AltGlow_3:width:150%" height="sprite:AltGlow_3:height:150%"></image>
+          </panel>
+          <panel id="off_pressed" shape="parent">
+            <image sprite="Stage3_right" color="180,120,5,130" width="sprite:Stage3_right:width:150%" height="sprite:Stage3_right:height:150%"></image>
+            <image sprite="AltGlow_3" color="240,210,195,130" left="-3" top="-4" width="sprite:AltGlow_3:width:150%" height="sprite:AltGlow_3:height:150%"></image>
+          </panel>
+          <panel id="off_disabled" shape="parent">
+            <image sprite="Stage3_right" color="80,20,5,130" left="-3" top="-4" width="sprite:AltGlow_3:width:150%" height="sprite:AltGlow_3:height:150%"></image>
+          </panel>
+
+
+          <panel id="on_idle" shape="parent">
+            <image sprite="Stage3_right" color="194,82,12" width="sprite:Stage3_right:width:150%" height="sprite:Stage3_right:height:150%"></image>
+            <image sprite="AltGlow_3" color="211,202,79" left="-3" top="-4" width="sprite:AltGlow_3:width:150%" height="sprite:AltGlow_3:height:150%"></image>
+          </panel>
+          <panel id="on_mouse_over" shape="parent">
+            <image sprite="Stage3_right" color="214,122,42" width="sprite:Stage3_right:width:150%" height="sprite:Stage3_right:height:150%"></image>
+            <image sprite="AltGlow_3" color="240,233,128" left="-3" top="-4" width="sprite:AltGlow_3:width:150%" height="sprite:AltGlow_3:height:150%"></image>
+          </panel>
+          <panel id="on_pressed" shape="parent">
+            <image sprite="Stage3_right" color="80,20,5,130" width="sprite:Stage3_right:width:150%" height="sprite:Stage3_right:height:150%"></image>
+            <image sprite="AltGlow_3" color="240,210,195,130" left="-3" top="-4" width="sprite:AltGlow_3:width:150%" height="sprite:AltGlow_3:height:150%"></image>
+          </panel>
+          <panel id="on_disabled"  shape="parent">
+            <image sprite="Stage3_right" color="80,20,5,130" width="sprite:Stage3_right:width:150%" height="sprite:Stage3_right:height:150%" ></image>
+            <image sprite="AltGlow_3" left="-3" top="-4" width="sprite:AltGlow_3:width:150%" height="sprite:AltGlow_3:height:150%"></image>
+          </panel>
+        </check_box>
+
+        <check_box id="speed_1" tooltip="@UI_TOOLTIP_SPEED_1" children_input="false" width="sprite:Stage1_right:width:150%" height="sprite:Stage1_right:height:150%" clipping="false" bottom="parent:bottom-12" left="parent:left-13" >
+          <panel id="off_idle" clipping="false" shape="parent">
+            <image sprite="Stage1_right"  flipx="true" color="80,20,5,30" shape="parent"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage1_right" flipx="true"  color="181,79,0" shape="parent"></image>
+          </panel>
+          <panel id="off_pressed" clipping="false"  shape="parent">
+            <image sprite="Stage1_right" flipx="true"  color="180,120,5,130=" shape="parent"></image>
+          </panel>
+          <panel id="off_disabled" clipping="false" shape="parent">
+            <image sprite="Stage1_right" flipx="true"  color="20,20,20" shape="parent"></image>
+          </panel>
+
+
+          <panel id="on_idle" clipping="false" shape="parent">
+            <image sprite="Stage1_right" flipx="true"  color="194,82,12,120" shape="parent"></image>
+            <anim_image width="sprite:Speedo_1:width"  height="sprite:Speedo_1:height" left="4" top="-10">
+              <add_frame sprite="Speedo_1" frame_count="60" color="255,255,255,150"></add_frame>
+              <add_frame sprite="Speedo_1" frame_count="120" color="255,255,255,255"></add_frame>
+              <add_frame sprite="Speedo_1" frame_count="60" color="255,255,255,150"></add_frame>
+            </anim_image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage1_right" flipx="true" color="214,122,42,120" shape="parent"></image>
+            <anim_image loop="1" width="sprite:Speedo_1:width"  height="sprite:Speedo_1:height"  left="4" top="-10">
+              <add_frame sprite="Speedo_1" frame_count="20" color="255,255,255,100"></add_frame>
+              <add_frame sprite="Speedo_1" frame_count="20" color="255,255,255,255"></add_frame>
+            </anim_image>
+          </panel>
+          <panel id="on_pressed" clipping="false" shape="parent">
+            <image sprite="Stage1_right" flipx="true" color="80,20,5,130" shape="parent"></image>
+            <image sprite="Speedo_1" color="240,210,195,130" left="4" top="-10" ></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="Stage1_right" flipx="true" color="80,20,5,130" shape="parent"></image>
+            <image sprite="Speedo_1" left="4" top="-10"></image>
+          </panel>
+        </check_box>
+        <check_box id="speed_2" tooltip="@UI_TOOLTIP_SPEED_2" children_input="false" width="sprite:Stage2_right:width:150%" height="sprite:Stage2_right:height:150%" clipping="false" bottom="parent:bottom-40" left="parent:left-14" >
+          <panel id="off_idle" clipping="false" shape="parent">
+            <image sprite="Stage2_right" flipx="true" color="80,20,5,30"  shape="parent"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage2_right" flipx="true" color="181,79,0" shape="parent"></image>
+          </panel>
+          <panel id="off_pressed" clipping="false" shape="parent">
+            <image sprite="Stage2_right" flipx="true"  color="180,120,5,130" shape="parent"></image>
+          </panel>
+          <panel id="off_disabled" clipping="false" shape="parent">
+            <image sprite="Stage2_right" flipx="true" color="80,20,5,130" left="-2" top="-3" shape="parent"></image>
+          </panel>
+
+
+          <panel id="on_idle" clipping="false" shape="parent">
+            <image sprite="Stage2_right" flipx="true" color="194,82,12,120" shape="parent"></image>
+            <anim_image width="sprite:Speedo_2:width"  height="sprite:Speedo_2:height" left="-2" top="5">
+              <add_frame sprite="Speedo_2" frame_count="60" color="255,255,255,150"></add_frame>
+              <add_frame sprite="Speedo_2" frame_count="120" color="255,255,255,255"></add_frame>
+              <add_frame sprite="Speedo_2" frame_count="60" color="255,255,255,150"></add_frame>
+            </anim_image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage2_right" flipx="true" color="214,122,42,120" shape="parent"></image>
+            <anim_image loop="1" width="sprite:Speedo_2:width"  height="sprite:Speedo_2:height" left="-2" top="5">
+              <add_frame sprite="Speedo_2" frame_count="20" color="255,255,255,100"></add_frame>
+              <add_frame sprite="Speedo_2" frame_count="20" color="255,255,255,255"></add_frame>
+            </anim_image>
+          </panel>
+          <panel id="on_pressed" clipping="false" shape="parent">
+            <image sprite="Stage2_right" flipx="true"  color="80,20,5,130"></image>
+            <image sprite="Speedo_2" color="240,210,195,130" left="-2" top="-5" shape="parent"></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="Stage2_right" flipx="true" color="80,20,5,130" shape="parent" ></image>
+            <image sprite="Speedo_2" left="-2" top="5"></image>
+          </panel>
+        </check_box>
+        <check_box id="speed_3" tooltip="@UI_TOOLTIP_SPEED_3" children_input="false" width="sprite:Stage3_right:width:150%" height="sprite:Stage3_right:height:150%" clipping="false" top="parent:top-31" left="parent:left-12">
+          <panel id="off_idle" clipping="false" shape="parent">
+            <image sprite="Stage3_right"  flipx="true" color="80,20,5,30" shape="parent"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage3_right" flipx="true" color="181,79,0" shape="parent"></image>
+          </panel>
+          <panel id="off_pressed" clipping="false" shape="parent">
+            <image sprite="Stage3_right" flipx="true" color="180,120,5,130" shape="parent"></image>
+          </panel>
+          <panel id="off_disabled" clipping="false" shape="parent">
+          </panel>
+
+
+          <panel id="on_idle" clipping="false" shape="parent">
+            <image sprite="Stage3_right" flipx="true" color="194,82,12,120" shape="parent"></image>
+            <anim_image width="sprite:Speedo_3:width"  height="sprite:Speedo_3:height" left="3" top="6">
+              <add_frame sprite="Speedo_3" frame_count="60" color="255,255,255,150"></add_frame>
+              <add_frame sprite="Speedo_3" frame_count="120" color="255,255,255,255"></add_frame>
+              <add_frame sprite="Speedo_3" frame_count="60" color="255,255,255,150"></add_frame>
+            </anim_image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false" shape="parent">
+            <image sprite="Stage3_right" flipx="true" color="214,122,42,120" shape="parent"></image>
+            <anim_image loop="1" width="sprite:Speedo_3:width"  height="sprite:Speedo_3:height" left="3" top="6">
+              <add_frame sprite="Speedo_3" frame_count="20" color="255,255,255,100"></add_frame>
+              <add_frame sprite="Speedo_3" frame_count="20" color="255,255,255,255"></add_frame>
+            </anim_image>
+          </panel>
+          <panel id="on_pressed" clipping="false" shape="parent">
+            <image sprite="Stage3_right" flipx="true" color="80,20,5,130" shape="parent"></image>
+            <image sprite="Speedo_3"  left="3" top="6" ></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="Stage3_right" flipx="true" color="80,20,5,130"  shape="parent"></image>
+            <image sprite="Speedo_3" left="3" top="6" ></image>
+          </panel>
+        </check_box>
+
+        <panel id="spedometer" hcenter="parent:hcenter" bottom="parent:bottom" height="106" width="145" clipping="false" children_input="false" input="false">
+          <panel id="maxSpeed" bottom="95" height="sprite:SpeedMark:height:100%">
+             <image sprite="SpeedMark" color="255,255,255,120" height="95" bottom="parent:bottom" />
+          </panel>
+          <panel id="minSpeed" bottom="95" height="sprite:SpeedMark:height:66%">
+            <image sprite="SpeedMark" color="255,255,255,255" height="95" bottom="parent:bottom"/>
+          </panel>
+          <panel id="toggleOverthrust" shape="parent" clipping="false" hidden="true">
+              <anim_image  width="sprite:OT_RedLight:width" height="sprite:OT_RedLight:height" left="-11" top="-15">
+                <add_frame sprite="OT_RedLight" color="255,255,255,255" frame_count="20"/>
+                <add_frame sprite="OT_RedLight" color="255,255,255,100" frame_count="20"/>
+                <add_frame sprite="OT_RedLight" color="255,255,255,255" frame_count="20"/>
+              </anim_image>
+              <anim_image  width="sprite:OT_RedGlow:width" height="sprite:OT_RedGlow:height" left="-21" top="-15">
+                <add_frame sprite="OT_RedGlow" color="255,255,255,255" frame_count="20"/>
+                <add_frame sprite="OT_RedGlow" color="255,255,255,100" frame_count="20"/>
+                <add_frame sprite="OT_RedGlow" color="255,255,255,255" frame_count="20"/>
+              </anim_image>
+          </panel>
+
+          <panel id="toggleOverthrust_average" shape="parent" clipping="false" hidden="false">
+            <anim_image  width="sprite:OT_GreyGlow:width" height="sprite:OT_GreyGlow:height" left="-21" top="-15">
+              <add_frame sprite="OT_GreyGlow" color="255,140,120,130" frame_count="20"/>
+              <add_frame sprite="OT_GreyGlow" color="255,255,255,80" frame_count="20"/>
+              <add_frame sprite="OT_GreyGlow" color="255,140,120,130" frame_count="20"/>
+            </anim_image>
+          </panel>
+        </panel>
+        <image sprite="Speedo_Border" bottom="parent:bottom-9" hcenter="parent:hcenter-50" input="false"   width="sprite:Speedo_Border:width:150%" height="sprite:Speedo_Border:height:150%" ></image>
+        <image sprite="Divisions" bottom="parent:bottom-11" hcenter="parent:hcenter" input="false" color="0,0,0,150" width="sprite:Divisions:width:160%" height="sprite:Divisions:height:150%" ></image>
+
+        <image sprite="ArmorFrame" vcenter="parent:bottom-56"  hcenter="parent:hcenter" color="0,0,0" width="sprite:ArmorFrame:width:150%+8"  height="sprite:ArmorFrame:height:150%+8"></image>
+        <image sprite="ArmorFrame" vcenter="parent:bottom-56"  hcenter="parent:hcenter" width="sprite:ArmorFrame:width:150%"  height="sprite:ArmorFrame:height:150%"></image>
+        <image sprite="ArmorBG" vcenter="parent:bottom-56"  hcenter="parent:hcenter" color="255,0,0" width="sprite:ArmorBG:width:150%"  height="sprite:ArmorBG:height:150%"></image>
+
+        <panel id="top_armor" width="sprite:ArmorTop:width:150%" height="sprite:ArmorTop:height:150%" hcenter="parent:hcenter"  bottom="parent:bottom-57" children_input="false" input="false">
+          <image sprite="ArmorTop" color="20,200,100" bottom="parent:bottom"  width="sprite:ArmorTop:width:150%" height="sprite:ArmorTop:height:150%" >
+          </image>
+        </panel>
+        <panel  id="bottom_armor" width="sprite:ArmorTop:width:150%" height="sprite:ArmorTop:height:150%" hcenter="parent:hcenter"  top="parent:bottom-56" children_input="false" input="false">
+          <image sprite="ArmorTop" flipy="true" color="20,200,100" top="parent:top" width="sprite:ArmorTop:width:150%" height="sprite:ArmorTop:height:150%"></image>
+        </panel>
+
+        <panel  id="left_armor" width="sprite:ArmorSide:width:150%" height="sprite:ArmorSide:height:150%" right="parent:hcenter"  vcenter="parent:bottom-57"  children_input="false" input="false">
+          <image sprite="ArmorSide"  color="20,200,100" right="parent:right" width="sprite:ArmorSide:width:150%" height="sprite:ArmorSide:height:150%" >
+          </image>
+        </panel>
+
+        <panel  id="right_armor" width="sprite:ArmorSide:width:150%" height="sprite:ArmorSide:height:150%" left="parent:hcenter"  vcenter="parent:bottom-57"  children_input="false" input="false">
+          <image sprite="ArmorSide"  flipx="true" color="20,200,100" left="parent:left" width="sprite:ArmorSide:width:150%" height="sprite:ArmorSide:height:150%" l="">
+          </image>
+        </panel>
+        <image sprite="ArmorCross" hcenter="parent:hcenter" vcenter="parent:bottom-57" color="60,60,60,180"  width="sprite:ArmorCross:width:150%" height="sprite:ArmorCross:height:150%"></image>
+
+
+        <image sprite="ArmorRef" bottom="parent:bottom-57" hcenter="parent:hcenter"  width="sprite:ArmorRef:width:150%" height="sprite:ArmorRef:height:150%" ></image>
+
+        <check_box id="up_roll" tooltip="@UI_TOOLTIP_ROLL_UP" children_input="false" width="sprite:UpRoll:width:150%" height="sprite:UpRoll:height:150%" clipping="false" top="-25" hcenter="parent:hcenter">
+          <panel id="off_idle" clipping="false" shape="parent">
+            <image sprite="UpRoll" color="150,182,255,180"  shape="parent"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false"  shape="parent">
+            <image sprite="UpRoll" color="150,230,255,250" shape="parent" ></image>
+          </panel>
+          <panel id="off_pressed" clipping="false"  shape="parent">
+            <image sprite="UpRoll" color="180,212,255,210"  shape="parent"></image>
+          </panel>
+          <panel id="off_disabled" clipping="false" shape="parent">
+          </panel>
+
+
+          <panel id="on_idle" clipping="false"  shape="parent">
+            <image sprite="UpRoll" color="181,79,0"  shape="parent"></image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false"  shape="parent">
+            <image sprite="UpRoll"  color="250,200,30,220" shape="parent"></image>
+          </panel>
+          <panel id="on_pressed" clipping="false" shape="parent">
+            <image sprite="UpRoll" color="250,220,30,250" shape="parent"></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="UpRoll"  color="80,20,5,130"  shape="parent"></image>
+          </panel>
+        </check_box>
+        <check_box id="down_roll" tooltip="@UI_TOOLTIP_ROLL_DOWN" children_input="false" width="sprite:UpRoll:width:150%" height="sprite:UpRoll:height:150%" clipping="false" bottom="parent:bottom-16" hcenter="parent:hcenter">
+          <panel id="off_idle" clipping="false"  shape="parent">
+            <image sprite="UpRoll" flipy="true" color="150,182,255,180" shape="parent"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false" shape="parent">
+            <image sprite="UpRoll" flipy="true" color="150,230,255,250" shape="parent" ></image>
+          </panel>
+          <panel id="off_pressed" clipping="false" shape="parent">
+            <image sprite="UpRoll" flipy="true" color="180,212,255,210" shape="parent"></image>
+          </panel>
+          <panel id="off_disabled" clipping="false" shape="parent">
+          </panel>
+
+
+          <panel id="on_idle" clipping="false" shape="parent">
+            <image sprite="UpRoll" flipy="true" color="181,79,0" shape="parent"></image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false" shape="parent">
+            <image sprite="UpRoll"  flipy="true" color="250,200,30,220" shape="parent"></image>
+          </panel>
+          <panel id="on_pressed" clipping="false" shape="parent">
+            <image sprite="UpRoll" flipy="true" color="250,220,30,250" shape="parent"></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="UpRoll" flipy="true"  color="80,20,5,130" shape="parent" ></image>
+          </panel>
+        </check_box>
+       <check_box id="left_roll" tooltip="@UI_TOOLTIP_ROLL_LEFT" children_input="false" width="sprite:RightRoll:width:150%" height="sprite:RightRoll:height:150%" clipping="false" vcenter="parent:bottom-57" hcenter="parent:hcenter-36">
+          <panel id="off_idle" clipping="false" shape="parent">
+            <image sprite="RightRoll" flipx="true" color="150,182,255,180" shape="parent"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false" shape="parent">
+            <image sprite="RightRoll" flipx="true" color="150,230,255,250"  shape="parent"></image>
+          </panel>
+          <panel id="off_pressed" clipping="false" shape="parent">
+            <image sprite="RightRoll" flipx="true" color="180,212,255,210" shape="parent"></image>
+          </panel>
+          <panel id="off_disabled" clipping="false" shape="parent">
+          </panel>
+
+
+          <panel id="on_idle" clipping="false" shape="parent">
+            <image sprite="RightRoll" flipx="true" color="181,79,0" shape="parent"></image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false" shape="parent">
+            <image sprite="RightRoll"  flipx="true" color="250,200,30,220" shape="parent"></image>
+          </panel>
+          <panel id="on_pressed" clipping="false" shape="parent">
+            <image sprite="RightRoll" flipx="true" color="250,220,30,250" shape="parent"></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="RightRoll" flipx="true"  color="80,20,5,130" shape="parent"></image>
+          </panel>
+        </check_box>
+        <check_box id="right_roll" tooltip="@UI_TOOLTIP_ROLL_RIGHT" children_input="false" width="sprite:RightRoll:width:150%" height="sprite:RightRoll:height:150%" clipping="false" vcenter="parent:bottom-57" hcenter="parent:hcenter+36">
+          <panel id="off_idle" clipping="false" shape="parent">
+            <image sprite="RightRoll" color="150,182,255,180" shape="parent"></image>
+          </panel>
+          <panel id="off_mouse_over" clipping="false" shape="parent">
+            <image sprite="RightRoll"  color="150,230,255,250" shape="parent"></image>
+          </panel>
+          <panel id="off_pressed" clipping="false" shape="parent">
+            <image sprite="RightRoll"  color="180,212,255,210" shape="parent"></image>
+          </panel>
+          <panel id="off_disabled" clipping="false">
+          </panel>
+
+
+          <panel id="on_idle" clipping="false" shape="parent">
+            <image sprite="RightRoll"  color="181,79,0" shape="parent"></image>
+          </panel>
+          <panel id="on_mouse_over" clipping="false" shape="parent">
+            <image sprite="RightRoll"  color="250,200,30,220" shape="parent"></image>
+          </panel>
+          <panel id="on_pressed" clipping="false" shape="parent">
+            <image sprite="RightRoll"  color="250,220,30,250" shape="parent"></image>
+          </panel>
+          <panel id="on_disabled" clipping="false" shape="parent">
+            <image sprite="RightRoll"   color="80,20,5,130" shape="parent" ></image>
+          </panel>
+        </check_box>
+
+
+        <label id="selection_title" text="@UI_COMBAT_TACTICAL_STRIKER" hcenter="parent:hcenter" justify="hcenter" font="Standard_NO" bottom="parent:top-55" clipping="false" color="255,255,255,100"></label>
+      </panel>
+    </panel>
+    <panel id="acceleratedtimePrompt" shape="parent" input="false" hidden="true">
+        <var id="AlertColor" value="255,0,0"/>
+        <var id="CenterWidth" value="30"/>
+
+        <panel width="334" right="parent:hcenter-var:CenterWidth" top="parent:vcenter-50" height="86" input="false" clipping="false">
+          <!--left Blinkers-->
+          <anim_image width="sprite:Alert_Blinker1_3:width" height="sprite:Alert_Blinker1_3:height">
+            <add_frame sprite="Alert_Blinker1_3" frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="30" color="var:AlertColor"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="60" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="40" color="var:AlertColor:30%"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+          <anim_image left="52" width="sprite:Alert_Blinker2:width" height="sprite:Alert_Blinker2:height">
+            <add_frame sprite="Alert_Blinker2"   frame_count="20" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_Blinker2"   frame_count="20" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_Blinker2"   frame_count="20" color="var:AlertColor"/>
+            <add_frame sprite="Alert_Blinker2"   frame_count="40" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_Blinker2"   frame_count="60" color="var:AlertColor:50%"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+          <anim_image left="107" width="sprite:Alert_Blinker1_3:width" height="sprite:Alert_Blinker1_3:height">
+            <add_frame sprite="Alert_Blinker1_3" frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="25" color="var:AlertColor"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="75" color="var:AlertColor"/>
+            <add_frame sprite="Alert_Blinker1_3" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+
+          <anim_image left="163" width="sprite:Alert_CenterBLC:width" height="sprite:Alert_CenterBLC:height">
+            <add_frame sprite="Alert_CenterBLC" frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_CenterBLC" frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_CenterBLC" frame_count="50" color="var:AlertColor"/>
+            <add_frame sprite="Alert_CenterBLC" frame_count="50" color="var:AlertColor"/>
+            <add_frame sprite="Alert_CenterBLC" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+
+          <anim_image left="33" top="30" width="sprite:Alert_BLC:width" height="sprite:Alert_BLC:height">
+            <add_frame sprite="Alert_BLC" frame_count="20" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_BLC" frame_count="70" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_BLC" frame_count="30" color="var:AlertColor:80%"/>
+            <add_frame sprite="Alert_BLC" frame_count="30" color="var:AlertColor:50%"/>
+            <add_frame sprite="Alert_BLC" frame_count="20" color="var:AlertColor:0%"/>
+          </anim_image>
+
+          <anim_image left="30" top="-12" width="sprite:Alert_TLC:width" height="sprite:Alert_TLC:height">
+            <add_frame sprite="Alert_TLC" frame_count="70" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_TLC" frame_count="20" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_TLC" frame_count="35" color="var:AlertColor:40%"/>
+            <add_frame sprite="Alert_TLC" frame_count="40" color="var:AlertColor:70%"/>
+            <add_frame sprite="Alert_TLC" frame_count="5" color="var:AlertColor:0%"/>
+          </anim_image>
+          <anim_image left="190" top="-12" width="sprite:Alert_CenterTLC:width" height="sprite:Alert_CenterTLC:height">
+            <add_frame sprite="Alert_CenterTLC" frame_count="60" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_CenterTLC" frame_count="50" color="var:AlertColor"/>
+            <add_frame sprite="Alert_CenterTLC" frame_count="50" color="var:AlertColor:70%"/>
+            <add_frame sprite="Alert_CenterTLC" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+        </panel>
+
+        <panel width="334" left="parent:hcenter+var:CenterWidth" top="parent:vcenter-50" height="86" input="false" clipping="false">
+          <!--Right Blinkers-->
+          <anim_image right="parent:right" width="sprite:Alert_Blinker1_3:width" height="sprite:Alert_Blinker1_3:height">
+            <add_frame flipy="true"  flipx="true" sprite="Alert_Blinker1_3" frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame flipy="true"  flipx="true" sprite="Alert_Blinker1_3" frame_count="30" color="var:AlertColor"/>
+            <add_frame flipy="true"  flipx="true" sprite="Alert_Blinker1_3" frame_count="60" color="var:AlertColor:0%"/>
+            <add_frame flipy="true"  flipx="true" sprite="Alert_Blinker1_3" frame_count="40" color="var:AlertColor:30%"/>
+            <add_frame flipy="true"  flipx="true" sprite="Alert_Blinker1_3" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+          <anim_image right="parent:right-52" width="sprite:Alert_Blinker2:width" height="sprite:Alert_Blinker2:height">
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker2" frame_count="20" color="var:AlertColor:0%"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker2" frame_count="20" color="var:AlertColor:0%"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker2" frame_count="20" color="var:AlertColor"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker2" frame_count="40" color="var:AlertColor:0%"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker2" frame_count="60" color="var:AlertColor:50%"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker2" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+          <anim_image right="parent:right-107" width="sprite:Alert_Blinker1_3:width" height="sprite:Alert_Blinker1_3:height">
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker1_3" frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker1_3" frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker1_3" frame_count="25" color="var:AlertColor"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker1_3" frame_count="75" color="var:AlertColor"/>
+            <add_frame flipy="true" flipx="true" sprite="Alert_Blinker1_3" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+
+          <anim_image right="parent:right-167" top="-32" width="sprite:Alert_CenterTRC:width" height="sprite:Alert_CenterTRC:height">
+            <add_frame sprite="Alert_CenterTRC"  frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_CenterTRC"  frame_count="30" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_CenterTRC"  frame_count="50" color="var:AlertColor"/>
+            <add_frame sprite="Alert_CenterTRC"  frame_count="50" color="var:AlertColor"/>
+            <add_frame sprite="Alert_CenterTRC"  frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+
+          <anim_image right="parent:right-35" top="-20" width="sprite:Alert_TRC:width" height="sprite:Alert_TRC:height">
+            <add_frame sprite="Alert_TRC" frame_count="20" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_TRC" frame_count="70" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_TRC" frame_count="30" color="var:AlertColor:80%"/>
+            <add_frame sprite="Alert_TRC" frame_count="30" color="var:AlertColor:50%"/>
+            <add_frame sprite="Alert_TRC" frame_count="20" color="var:AlertColor:0%"/>
+          </anim_image>
+
+          <anim_image right="parent:right+15" top="10" width="sprite:Alert_BRC:width" height="sprite:Alert_BRC:height">
+            <add_frame sprite="Alert_BRC" frame_count="70" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_BRC" frame_count="20" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_BRC" frame_count="35" color="var:AlertColor:40%"/>
+            <add_frame sprite="Alert_BRC" frame_count="40" color="var:AlertColor:70%"/>
+            <add_frame sprite="Alert_BRC" frame_count="5" color="var:AlertColor:0%"/>
+          </anim_image>
+          <anim_image left="-25" top="20" width="sprite:Alert_CenterBRC:width" height="sprite:Alert_CenterBRC:height">
+            <add_frame sprite="Alert_CenterBRC" frame_count="60" color="var:AlertColor:0%"/>
+            <add_frame sprite="Alert_CenterBRC" frame_count="50" color="var:AlertColor"/>
+            <add_frame sprite="Alert_CenterBRC" frame_count="50" color="var:AlertColor:70%"/>
+            <add_frame sprite="Alert_CenterBRC" frame_count="10" color="var:AlertColor:0%"/>
+          </anim_image>
+        </panel>
+        <label id="enemies_near" text="NO ENEMIES IN PROXIMITY" font="StandardMediumTitleBold" justify="hcenter" hcenter="parent:hcenter" bottom="parent:vcenter-25" width="500" color="var:AlertColor" input="false"/>
+		<label id="sensor_desc" text="ACCELERATED TIME INITIATING IN:" font="StandardHeaderBold" justify="hcenter" hcenter="parent:hcenter" bottom="parent:vcenter+18" width="500" color="var:AlertColor" input="false"/>
+    </panel>
+
+    <label id="systemName" width="parent:width" top="4" justify="hcenter" font="Standard_NO" text="Large System Name"/>
+    <row id="planetrow1" top="30" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
+      <panel id="1" template="colonyLifeItem" hidden="true"/>
+      <panel id="2" template="colonyLifeItem" hidden="true"/>
+      <panel id="3" template="colonyLifeItem" hidden="true"/>
+      <panel id="4" template="colonyLifeItem" hidden="true"/>
+      <panel id="5" template="colonyLifeItem" hidden="true"/>
+      <panel id="6" template="colonyLifeItem" hidden="true"/>
+      <panel id="7" template="colonyLifeItem" hidden="true"/>
+    </row>
+    <row id="planetrow2" top="100" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
+      <panel id="8" template="colonyLifeItem"  hidden="true" />
+      <panel id="9" template="colonyLifeItem"  hidden="true" />
+      <panel id="10" template="colonyLifeItem" hidden="true" />
+      <panel id="11" template="colonyLifeItem" hidden="true" />
+      <panel id="12" template="colonyLifeItem" hidden="true" />
+      <panel id="13" template="colonyLifeItem" hidden="true" />
+      <panel id="14" template="colonyLifeItem" hidden="true" />
+    </row>
+    <panel id="combatPlayers" template="v3ListBox" orientation="horizontal" hscroll="disabled" reverse="true" top="parent:top+4" height="36" right="parent:right-4" left="parent:right-250" input="false">
+      <!--<add_item id="1">
+        <panel template="smallPlayerCard"/>
+      </add_item>
+      <add_item id="2">
+        <panel template="smallPlayerCard"/>
+      </add_item>
+      <add_item id="3">
+        <panel template="smallPlayerCard"/>
+      </add_item>-->
+    </panel>
+    <panel id="remainingPlayers" template="v3ListBox" orientation="horizontal" hscroll="disabled" reverse="true" top="44" height="36" right="parent:right-4" left="parent:right-250" input="false">
+      <!--<add_item id="1">
+        <panel template="smallPlayerCard"/>
+      </add_item>
+      <add_item id="2">
+        <panel template="smallPlayerCard"/>
+      </add_item>
+      <add_item id="3">
+        <panel template="smallPlayerCard"/>
+      </add_item>-->
+    </panel>
+
+    <label id="gameTimer" text="00:00" font="Standard_NO" color="200,120,30" top="parent:top+82" right="parent:right-5" width="65" justify="hcenter" input="false"/>
+    <panel  id="box" template="boxpanel_scale" shape="gameTimer"  draw_layer="-4" input="false"/>
+    <label id="timeScale" text="1x" font="Standard_NO" color="255,255,0" top="parent:top+82" left="box:left-25" width="25" justify="right" input="false"/>
+  </panel>
+</gui>
