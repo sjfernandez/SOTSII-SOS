@@ -1,5 +1,23 @@
 <gui>
   <skin>
+    <sprite id="TimeDial_Disc" texture="ui/skin1/CombatTime.tga" x="0" y="0" w="100" h="100"></sprite>
+    <sprite id="TimeDial_Ring" texture="ui/skin1/CombatTime.tga" x="102" y="0" w="100" h="100"></sprite>
+    <sprite id="TimeDial_ButtonDisc" texture="ui/skin1/CombatTime.tga" x="204" y="0" w="40" h="40"></sprite>
+    <sprite id="TimeDial_ButtonRing" texture="ui/skin1/CombatTime.tga" x="204" y="42" w="40" h="40"></sprite>
+    <sprite id="TimeDial_Tick0" texture="ui/skin1/CombatTime.tga" x="0" y="102" w="24" h="24"></sprite>
+    <sprite id="TimeDial_Tick1" texture="ui/skin1/CombatTime.tga" x="26" y="102" w="24" h="24"></sprite>
+    <sprite id="TimeDial_Tick2" texture="ui/skin1/CombatTime.tga" x="52" y="102" w="24" h="24"></sprite>
+    <sprite id="TimeDial_Tick3" texture="ui/skin1/CombatTime.tga" x="78" y="102" w="24" h="24"></sprite>
+    <sprite id="TimeDial_Tick4" texture="ui/skin1/CombatTime.tga" x="104" y="102" w="24" h="24"></sprite>
+    <sprite id="TimeDial_Tick5" texture="ui/skin1/CombatTime.tga" x="130" y="102" w="24" h="24"></sprite>
+    <sprite id="TimeDial_Tick6" texture="ui/skin1/CombatTime.tga" x="156" y="102" w="24" h="24"></sprite>
+    <sprite id="TimeDial_Tick7" texture="ui/skin1/CombatTime.tga" x="182" y="102" w="24" h="24"></sprite>
+    <sprite id="TimeDial_Pause" texture="ui/skin1/CombatTime.tga" x="0" y="130" w="28" h="28"></sprite>
+    <sprite id="TimeDial_Play" texture="ui/skin1/CombatTime.tga" x="30" y="130" w="28" h="28"></sprite>
+    <sprite id="TimeDial_Down4" texture="ui/skin1/CombatTime.tga" x="60" y="130" w="22" h="22"></sprite>
+    <sprite id="TimeDial_Down1" texture="ui/skin1/CombatTime.tga" x="84" y="130" w="22" h="22"></sprite>
+    <sprite id="TimeDial_Up1" texture="ui/skin1/CombatTime.tga" x="108" y="130" w="22" h="22"></sprite>
+    <sprite id="TimeDial_Up4" texture="ui/skin1/CombatTime.tga" x="132" y="130" w="22" h="22"></sprite>
     <sprite id="Alert_Blinker1_3" texture="ui/skin1/Alert.tga" x="180" y="0" w="71" h="36"></sprite>
     <sprite id="Alert_Blinker2" texture="ui/skin1/Alert.tga" x="180" y="38" w="71" h="36"></sprite>
     <sprite id="Alert_CenterBRC" texture="ui/skin1/Alert.tga" x="0" y="209" w="156" h="11"></sprite>
@@ -865,35 +883,72 @@
     </panel_template>
 
     <panel_template id="timeButton">
-      <button2 children_input="false">
+      <button2 width="40" height="40" children_input="false">
         <var id="caption" value=""/>
         <panel id="idle" shape="parent">
-          <panel template="boxpanel_scale" shape="parent">
-            <var id="box_bgcolor" value="20,26,32"/>
-            <var id="box_olcolor" value="130,155,175,110"/>
-          </panel>
-          <label text="var:caption" font="Standard_NO" color="200,120,30" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+          <image sprite="TimeDial_ButtonDisc" width="40" height="40" color="18,24,33,240"/>
+          <image sprite="TimeDial_ButtonRing" width="40" height="40" color="120,140,165,140"/>
+          <label text="var:caption" font="Standard_NO" color="211,220,232" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
         </panel>
         <panel id="mouse_over" shape="parent">
-          <panel template="boxpanel_scale" shape="parent">
-            <var id="box_bgcolor" value="20,26,32"/>
-            <var id="box_olcolor" value="130,155,175,110"/>
-          </panel>
-          <label text="var:caption" font="Standard_NO" color="255,255,0" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
-        </panel>
-        <panel id="pressed" shape="parent">
-          <panel template="boxpanel_scale" shape="parent">
-            <var id="box_bgcolor" value="20,26,32"/>
-            <var id="box_olcolor" value="130,155,175,110"/>
-          </panel>
+          <image sprite="TimeDial_ButtonDisc" width="40" height="40" color="52,68,90,245"/>
+          <image sprite="TimeDial_ButtonRing" width="40" height="40" color="170,190,215,220"/>
           <label text="var:caption" font="Standard_NO" color="255,255,255" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
         </panel>
+        <panel id="pressed" shape="parent">
+          <image sprite="TimeDial_ButtonDisc" width="40" height="40" color="240,168,72"/>
+          <image sprite="TimeDial_ButtonRing" width="40" height="40" color="240,168,72"/>
+          <label text="var:caption" font="Standard_NO" color="20,26,34" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+        </panel>
         <panel id="disabled" shape="parent">
-          <panel template="boxpanel_scale" shape="parent">
-            <var id="box_bgcolor" value="20,26,32"/>
-            <var id="box_olcolor" value="130,155,175,110"/>
-          </panel>
-          <label text="var:caption" font="Standard_NO" color="90,90,90" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+          <image sprite="TimeDial_ButtonDisc" width="40" height="40" color="18,24,33,240"/>
+          <image sprite="TimeDial_ButtonRing" width="40" height="40" color="120,140,165,70"/>
+          <label text="var:caption" font="Standard_NO" color="90,100,112" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter"/>
+        </panel>
+      </button2>
+    </panel_template>
+
+    <panel_template id="timeArrowButton">
+      <button2 width="40" height="40" children_input="false">
+        <var id="arrow" value="TimeDial_Up1"/>
+        <panel id="idle" shape="parent">
+          <image sprite="TimeDial_ButtonDisc" width="40" height="40" color="18,24,33,240"/>
+          <image sprite="TimeDial_ButtonRing" width="40" height="40" color="120,140,165,140"/>
+          <image sprite="var:arrow" left="9" top="9" width="22" height="22" color="211,220,232"/>
+        </panel>
+        <panel id="mouse_over" shape="parent">
+          <image sprite="TimeDial_ButtonDisc" width="40" height="40" color="52,68,90,245"/>
+          <image sprite="TimeDial_ButtonRing" width="40" height="40" color="170,190,215,220"/>
+          <image sprite="var:arrow" left="9" top="9" width="22" height="22" color="255,255,255"/>
+        </panel>
+        <panel id="pressed" shape="parent">
+          <image sprite="TimeDial_ButtonDisc" width="40" height="40" color="240,168,72"/>
+          <image sprite="TimeDial_ButtonRing" width="40" height="40" color="240,168,72"/>
+          <image sprite="var:arrow" left="9" top="9" width="22" height="22" color="20,26,34"/>
+        </panel>
+        <panel id="disabled" shape="parent">
+          <image sprite="TimeDial_ButtonDisc" width="40" height="40" color="18,24,33,240"/>
+          <image sprite="TimeDial_ButtonRing" width="40" height="40" color="120,140,165,70"/>
+          <image sprite="var:arrow" left="9" top="9" width="22" height="22" color="90,100,112"/>
+        </panel>
+      </button2>
+    </panel_template>
+
+    <panel_template id="timePlayButton">
+      <button2 width="70" height="70" children_input="false">
+        <var id="icon" value="TimeDial_Pause"/>
+        <var id="icon_color" value="255,255,255"/>
+        <panel id="idle" shape="parent">
+          <image sprite="var:icon" left="21" top="10" width="28" height="28" color="var:icon_color"/>
+        </panel>
+        <panel id="mouse_over" shape="parent">
+          <image sprite="var:icon" left="21" top="10" width="28" height="28" color="255,205,130"/>
+        </panel>
+        <panel id="pressed" shape="parent">
+          <image sprite="var:icon" left="21" top="10" width="28" height="28" color="240,168,72"/>
+        </panel>
+        <panel id="disabled" shape="parent">
+          <image sprite="var:icon" left="21" top="10" width="28" height="28" color="90,100,112"/>
         </panel>
       </button2>
     </panel_template>
@@ -1636,7 +1691,7 @@
     </panel>
 
     <label id="systemName" width="parent:width" top="4" justify="hcenter" font="Standard_NO" text="Large System Name"/>
-    <row id="planetrow1" top="50" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
+    <row id="planetrow1" top="160" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
       <panel id="1" template="colonyLifeItem" hidden="true"/>
       <panel id="2" template="colonyLifeItem" hidden="true"/>
       <panel id="3" template="colonyLifeItem" hidden="true"/>
@@ -1645,7 +1700,7 @@
       <panel id="6" template="colonyLifeItem" hidden="true"/>
       <panel id="7" template="colonyLifeItem" hidden="true"/>
     </row>
-    <row id="planetrow2" top="120" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
+    <row id="planetrow2" top="230" left="250" right="parent:right-250"  clipping="false" item_spacing="even" input="false">
       <panel id="8" template="colonyLifeItem"  hidden="true" />
       <panel id="9" template="colonyLifeItem"  hidden="true" />
       <panel id="10" template="colonyLifeItem" hidden="true" />
@@ -1677,43 +1732,55 @@
       </add_item>-->
     </panel>
 
-    <!-- Battle clock and speed. The engine looks for gameTimer and timeScale by name. -->
-    <panel id="timeButtons" hcenter="parent:hcenter" top="24" width="364" height="20" input="false">
-      <panel id="gamePauseButton" template="timeButton" left="parent:left+0" top="parent:top" width="28" height="20">
-        <var id="caption" value="||"/>
-      </panel>
-      <panel id="gamePlayButton" template="timeButton" left="parent:left+0" top="parent:top" width="28" height="20" hidden="true">
-        <var id="caption" value="&gt;"/>
-      </panel>
-      <panel id="gameSpeedNormalButton" template="timeButton" left="parent:left+36" top="parent:top" width="32" height="20">
+    <!-- Battle clock and speed. The engine looks for gameTimer and timeScale by name. The
+         script writes the speed in timeSpeed, as the engine leaves timeScale blank at times. -->
+    <label id="gameTimer" text="00:00" font="StandardMediumTitleBold" color="255,255,255" hcenter="parent:hcenter" top="22" width="120" justify="hcenter" input="false"/>
+    <label id="timeScale" text="" font="Standard_NO" hcenter="parent:hcenter" top="22" width="48" input="false" hidden="true"/>
+    <panel id="timeButtons" hcenter="parent:hcenter" top="52" width="400" height="100" input="false">
+      <image sprite="TimeDial_Disc" left="parent:left+150" top="parent:top+0" width="100" height="100" color="18,24,33,240" input="false"/>
+      <image sprite="TimeDial_Ring" left="parent:left+150" top="parent:top+0" width="100" height="100" color="120,140,165,140" input="false"/>
+      <image sprite="TimeDial_Tick0" left="parent:left+149" top="parent:top+53" width="24" height="24" color="52,65,79" input="false"/>
+      <image sprite="TimeDial_Tick1" left="parent:left+146" top="parent:top+30" width="24" height="24" color="52,65,79" input="false"/>
+      <image sprite="TimeDial_Tick2" left="parent:left+156" top="parent:top+9" width="24" height="24" color="52,65,79" input="false"/>
+      <image sprite="TimeDial_Tick3" left="parent:left+176" top="parent:top+-3" width="24" height="24" color="52,65,79" input="false"/>
+      <image sprite="TimeDial_Tick4" left="parent:left+199" top="parent:top+-3" width="24" height="24" color="52,65,79" input="false"/>
+      <image sprite="TimeDial_Tick5" left="parent:left+219" top="parent:top+9" width="24" height="24" color="52,65,79" input="false"/>
+      <image sprite="TimeDial_Tick6" left="parent:left+229" top="parent:top+30" width="24" height="24" color="52,65,79" input="false"/>
+      <image sprite="TimeDial_Tick7" left="parent:left+226" top="parent:top+53" width="24" height="24" color="52,65,79" input="false"/>
+      <image id="timeTick0" sprite="TimeDial_Tick0" left="parent:left+149" top="parent:top+53" width="24" height="24" color="240,168,72" input="false"/>
+      <image id="timeTick1" sprite="TimeDial_Tick1" left="parent:left+146" top="parent:top+30" width="24" height="24" color="240,168,72" input="false"/>
+      <image id="timeTick2" sprite="TimeDial_Tick2" left="parent:left+156" top="parent:top+9" width="24" height="24" color="240,168,72" input="false"/>
+      <image id="timeTick3" sprite="TimeDial_Tick3" left="parent:left+176" top="parent:top+-3" width="24" height="24" color="240,168,72" input="false"/>
+      <image id="timeTick4" sprite="TimeDial_Tick4" left="parent:left+199" top="parent:top+-3" width="24" height="24" color="240,168,72" input="false"/>
+      <image id="timeTick5" sprite="TimeDial_Tick5" left="parent:left+219" top="parent:top+9" width="24" height="24" color="240,168,72" input="false"/>
+      <image id="timeTick6" sprite="TimeDial_Tick6" left="parent:left+229" top="parent:top+30" width="24" height="24" color="240,168,72" input="false"/>
+      <image id="timeTick7" sprite="TimeDial_Tick7" left="parent:left+226" top="parent:top+53" width="24" height="24" color="240,168,72" input="false"/>
+      <panel id="gameSpeedNormalButton" template="timeButton" left="parent:left+8" top="parent:top+30">
         <var id="caption" value="1x"/>
       </panel>
-      <panel id="gameSpeedDown4Button" template="timeButton" left="parent:left+70" top="parent:top" width="32" height="20">
-        <var id="caption" value="-4"/>
+      <panel id="gameSpeedDown4Button" template="timeArrowButton" left="parent:left+54" top="parent:top+30">
+        <var id="arrow" value="TimeDial_Down4"/>
       </panel>
-      <panel id="gameSpeedDown1Button" template="timeButton" left="parent:left+104" top="parent:top" width="32" height="20">
-        <var id="caption" value="-1"/>
+      <panel id="gameSpeedDown1Button" template="timeArrowButton" left="parent:left+100" top="parent:top+30">
+        <var id="arrow" value="TimeDial_Down1"/>
       </panel>
-      <panel id="gameSpeedUp1Button" template="timeButton" left="parent:left+192" top="parent:top" width="32" height="20">
-        <var id="caption" value="+1"/>
+      <panel id="gamePauseButton" template="timePlayButton" left="parent:left+165" top="parent:top+15">
+        <var id="icon" value="TimeDial_Pause"/>
       </panel>
-      <panel id="gameSpeedUp4Button" template="timeButton" left="parent:left+226" top="parent:top" width="32" height="20">
-        <var id="caption" value="+4"/>
+      <panel id="gamePlayButton" template="timePlayButton" left="parent:left+165" top="parent:top+15" hidden="true">
+        <var id="icon" value="TimeDial_Play"/>
+        <var id="icon_color" value="240,168,72"/>
       </panel>
-      <panel id="gameSpeedMaxButton" template="timeButton" left="parent:left+260" top="parent:top" width="40" height="20">
+      <panel id="gameSpeedUp1Button" template="timeArrowButton" left="parent:left+260" top="parent:top+30">
+        <var id="arrow" value="TimeDial_Up1"/>
+      </panel>
+      <panel id="gameSpeedUp4Button" template="timeArrowButton" left="parent:left+306" top="parent:top+30">
+        <var id="arrow" value="TimeDial_Up4"/>
+      </panel>
+      <panel id="gameSpeedMaxButton" template="timeButton" left="parent:left+352" top="parent:top+30">
         <var id="caption" value="Max"/>
       </panel>
+      <label id="timeSpeed" text="1x" font="StandardHeaderBold" color="240,168,72" hcenter="parent:hcenter" top="parent:top+55" width="70" justify="hcenter" input="false"/>
     </panel>
-    <panel id="timeScaleBox" template="boxpanel_scale" hcenter="parent:hcenter-18" top="24" width="48" height="20" draw_layer="-4" input="false">
-      <var id="box_bgcolor" value="20,26,32"/>
-      <var id="box_olcolor" value="130,155,175,110"/>
-    </panel>
-    <label id="timeScale" text="" font="Standard_NO" color="255,255,0" hcenter="parent:hcenter-18" top="25" width="48" justify="hcenter" input="false"/>
-    <label id="timeScaleNormal" text="1x" font="Standard_NO" color="200,200,200" hcenter="parent:hcenter-18" top="25" width="48" justify="hcenter" input="false" hidden="true"/>
-    <panel id="box" template="boxpanel_scale" hcenter="parent:hcenter+154" top="24" width="56" height="20" draw_layer="-4" input="false">
-      <var id="box_bgcolor" value="20,26,32"/>
-      <var id="box_olcolor" value="130,155,175,110"/>
-    </panel>
-    <label id="gameTimer" text="00:00" font="Standard_NO" color="200,120,30" hcenter="parent:hcenter+154" top="25" width="56" justify="hcenter" input="false"/>
   </panel>
 </gui>

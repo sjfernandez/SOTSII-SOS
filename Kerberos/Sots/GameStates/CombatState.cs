@@ -27,12 +27,15 @@ namespace Kerberos.Sots.GameStates
 		private const string UISpeedUp1Button = "gameSpeedUp1Button";
 		private const string UISpeedUp4Button = "gameSpeedUp4Button";
 		private const string UISpeedMaxButton = "gameSpeedMaxButton";
-		private const string UINormalSpeedLabel = "timeScaleNormal";
+		private const string UISpeedLabel = "timeSpeed";
+		private const string UISpeedTick = "timeTick";
 		private const int MaxSpeed = 100; // the engine's own limit
 
 		// The engine doesn't report the battle speed, so follow the key presses it reports.
 		private int _speed = 1;
 		private bool _paused;
+		private bool _timeButtonsChanged;
+		private static readonly int[] SpeedTicks = new int[] { 1, 2, 4, 8, 16, 32, 64, 100 }; // speeds that light the dial
 
 		public CombatState(App game)
 		  : base(game)
@@ -148,14 +151,26 @@ namespace Kerberos.Sots.GameStates
 		{
 			this.App.UI.SetVisible(CombatState.UIPauseButton, !this._paused);
 			this.App.UI.SetVisible(CombatState.UIPlayButton, this._paused);
-			// The engine writes the speed itself, but leaves it blank at normal speed.
-			this.App.UI.SetVisible(CombatState.UINormalSpeedLabel, this._speed == 1 && !this._paused);
+			this.App.UI.SetText(CombatState.UISpeedLabel, this._speed.ToString() + "x");
+			for (int index = 0; index < CombatState.SpeedTicks.Length; ++index)
+				this.App.UI.SetVisible(CombatState.UISpeedTick + index.ToString(), this._speed >= CombatState.SpeedTicks[index]);
+		}
+
+		// Max sends up to 99 key presses at once, so redraw once a frame at most.
+		protected override void OnUpdate()
+		{
+			if (this._timeButtonsChanged)
+			{
+				this._timeButtonsChanged = false;
+				this.SyncTimeButtons();
+			}
+			base.OnUpdate();
 		}
 
 		protected override void OnPauseChanged(bool paused)
 		{
 			this._paused = paused;
-			this.SyncTimeButtons();
+			this._timeButtonsChanged = true;
 		}
 
 		public bool OnKeyBindPressed(HotKeyManager.HotKeyActions action, string gamestates)
@@ -176,7 +191,7 @@ namespace Kerberos.Sots.GameStates
 				default:
 					return false;
 			}
-			this.SyncTimeButtons();
+			this._timeButtonsChanged = true;
 			return false;
 		}
 
