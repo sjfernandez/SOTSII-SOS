@@ -1,0 +1,9 @@
+#!/bin/sh
+# Builds the helper and its test with LLVM and the Windows SDK. Usage: build.sh <output folder>
+set -e
+export MSYS2_ARG_CONV_EXCL='*'
+L="/c/Program Files/LLVM/bin"; cd "$(dirname "$0")"; V=10.0.26100.0; K="C:/Program Files (x86)/Windows Kits/10"; O="$1"
+CF="--target=i686-pc-windows-msvc -O2 -std=c11 -fno-builtin -fasm-blocks -fms-extensions -Wall -Wno-builtin-requires-header -Wno-incompatible-library-redeclaration -Wno-pragma-pack -Wno-unknown-pragmas -Wno-ignored-attributes"
+for f in uiscale test; do "$L/clang" $CF -isystem stubs -isystem "$K/Include/$V/shared" -isystem "$K/Include/$V/um" -c $f.c -o "$O/$f.obj"; done
+"$L/lld-link" /nologo /dll /entry:DllMain /machine:x86 /nodefaultlib /safeseh:no /def:X3DAudio1_7.def "/libpath:$K/Lib/$V/um/x86" "/out:$O/X3DAudio1_7.dll" "/implib:$O/x3d.lib" "$O/uiscale.obj" kernel32.lib user32.lib dxguid.lib
+"$L/lld-link" /nologo /entry:Main /subsystem:console /machine:x86 /nodefaultlib /safeseh:no "/libpath:$K/Lib/$V/um/x86" "/out:$O/uiscaletest.exe" "$O/test.obj" "$O/x3d.lib" kernel32.lib user32.lib d3d10.lib dxguid.lib
