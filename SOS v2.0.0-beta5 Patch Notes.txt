@@ -42,8 +42,7 @@ PC. Your times will be different. Loa empires gained the most.
 
 What was slow
   For every colony fleet and every planet it considered, the AI simulated up to
-  500 turns of colony growth. Then it threw the answer away. Only the mission
-  screens use that number, so the AI now skips it.
+  500 turns of colony growth. Then it threw the answer away. Now it skips that.
 
   The game also kept asking its database for things it already knew, such as
   where each fleet was going. It now remembers them until they change.

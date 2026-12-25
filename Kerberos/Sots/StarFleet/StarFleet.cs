@@ -1981,8 +1981,8 @@ namespace Kerberos.Sots.StarFleet
 					PlanetInfo planetInfo = sim.GameDatabase.GetPlanetInfo(colony.OrbitalObjectID);
 					planetInfo.Infrastructure = (float)(colSpace * 0.0001);
 					num7 = Colony.SupportTripsTillSelfSufficient(sim, colony, planetInfo, colSpace, terSpace, fleetInfo);
-					// Only the mission screens show this. It simulates the colony for up to 500 turns, and the AI
-					// asks for an estimate for every fleet and planet it considers.
+					// Only the mission screens read this, never the AI. It simulates the colony for up to 500 turns,
+					// and the AI asks for an estimate for every fleet and planet it considers.
 					if (!sim.GetPlayerObject(fleetInfo.PlayerID).IsAI())
 						num8 = Colony.PredictTurnsToPhase1Completion(sim, colony, planetInfo);
 					if (num8 > -1)
