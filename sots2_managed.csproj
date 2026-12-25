@@ -833,6 +833,7 @@
     <Compile Include="Kerberos\Sots\PlayerFramework\ShipSpeedModifiers.cs" />
     <Compile Include="Kerberos\Sots\PlayerFramework\Player.cs" />
     <Compile Include="Kerberos\Sots\Console\CommandHistory.cs" />
+    <Compile Include="Kerberos\Sots\Console\Profiler.cs" />
     <Compile Include="Kerberos\Sots\Console\ConsoleCommandParse.cs" />
     <Compile Include="Kerberos\Sots\Console\Console.cs">
       <SubType>Form</SubType>

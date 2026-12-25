@@ -1745,7 +1745,7 @@ namespace Kerberos.Sots.Strategy
 				if (!aiFleet.InvoiceID.HasValue && !aiFleet.FleetID.HasValue)
 				{
 					FleetTemplate fleetTemplate = this._db.AssetDatabase.FleetTemplates.First<FleetTemplate>((Func<FleetTemplate, bool>)(x => x.Name == aiFleet.FleetTemplate));
-					aiFleet.FleetID = new int?(this._db.InsertFleet(this._player.ID, aiFleet.AdmiralID.Value, aiFleet.SystemID, aiFleet.SystemID, fleetTemplate.Name, FleetType.FL_NORMAL));
+					aiFleet.FleetID = new int?(this._db.InsertFleet(this._player.ID, aiFleet.AdmiralID.Value, aiFleet.SystemID, aiFleet.SystemID, fleetTemplate.FleetName, FleetType.FL_NORMAL));
 					aiFleet.InvoiceID = new int?();
 					this._db.UpdateAIFleetInfo(aiFleet);
 					foreach (ShipInfo shipInfo in this._db.GetShipInfoByFleetID(this._db.InsertOrGetReserveFleetInfo(aiFleet.SystemID, this._player.ID).ID, false).Where<ShipInfo>((Func<ShipInfo, bool>)(x =>

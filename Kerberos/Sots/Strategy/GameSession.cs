@@ -966,6 +966,8 @@ namespace Kerberos.Sots.Strategy
 				GameSession.UpdatePlayerFleets(this.GameDatabase, this);
 				this.UpdateFleetSupply();
 			}
+			if ((flags & GameSession.Flags.ResumingGame) != (GameSession.Flags)0 && (!this.App.GameSetup.IsMultiplayer || this.App.Network.IsHosting))
+				this.RenameFleetsNamedAfterTemplates();
 			this.UpdateProfileTechs();
 			this.UpdatePlayerViews();
 			if (this.App.Network != null && this.App.Network.IsHosting)
@@ -977,6 +979,19 @@ namespace Kerberos.Sots.Strategy
 			if ((flags & GameSession.Flags.NoDefaultFleets) == (GameSession.Flags)0)
 				this.SetRequiredDefaultDesigns();
 			Kerberos.Sots.StarSystemPathing.StarSystemPathing.LoadAllNodes(this, this._db);
+		}
+
+		// The AI used to name its fleets after the template's internal name, such as DEFAULT_INVASION. Fix those in older saves.
+		private void RenameFleetsNamedAfterTemplates()
+		{
+			foreach (FleetInfo fleetInfo in this._db.GetFleetInfos(FleetType.FL_NORMAL).ToList<FleetInfo>())
+			{
+				FleetTemplate fleetTemplate = this.AssetDatabase.FleetTemplates.FirstOrDefault<FleetTemplate>((Func<FleetTemplate, bool>)(x => x.Name == fleetInfo.Name));
+				if (fleetTemplate == null || string.IsNullOrEmpty(fleetTemplate.FleetName))
+					continue;
+				fleetInfo.Name = fleetTemplate.FleetName;
+				this._db.UpdateFleetInfo(fleetInfo);
+			}
 		}
 
 		public void UpdateProfileTechs()
@@ -12150,9 +12165,6 @@ namespace Kerberos.Sots.Strategy
 					this.GameDatabase.LayoutFleet(fleetFromTemplate1);
 					if (player.Faction.Name == "loa")
 					{
-						FleetInfo fleetInfo = this.GameDatabase.GetFleetInfo(fleetFromTemplate1);
-						fleetInfo.Name = "DEFAULT_SURVEY";
-						this.GameDatabase.UpdateFleetInfo(fleetInfo);
 						this.GameDatabase.GetShipInfoByFleetID(fleetFromTemplate1, false).ToList<ShipInfo>();
 						this.GameDatabase.UpdateShipLoaCubes(Kerberos.Sots.StarFleet.StarFleet.ConvertFleetIntoLoaCubes(this, fleetFromTemplate1), 70000);
 						this.GameDatabase.UpdateFleetCompositionID(fleetFromTemplate1, new int?(this._db.GetLoaFleetCompositions().FirstOrDefault<LoaFleetComposition>((Func<LoaFleetComposition, bool>)(x =>
@@ -12174,9 +12186,6 @@ namespace Kerberos.Sots.Strategy
 					this.GameDatabase.LayoutFleet(fleetFromTemplate2);
 					if (player.Faction.Name == "loa")
 					{
-						FleetInfo fleetInfo = this.GameDatabase.GetFleetInfo(fleetFromTemplate2);
-						fleetInfo.Name = "DEFAULT_SURVEY";
-						this.GameDatabase.UpdateFleetInfo(fleetInfo);
 						this.GameDatabase.UpdateShipLoaCubes(Kerberos.Sots.StarFleet.StarFleet.ConvertFleetIntoLoaCubes(this, fleetFromTemplate2), 70000);
 						this.GameDatabase.UpdateFleetCompositionID(fleetFromTemplate2, new int?(this._db.GetLoaFleetCompositions().FirstOrDefault<LoaFleetComposition>((Func<LoaFleetComposition, bool>)(x =>
 					   {
@@ -12209,9 +12218,6 @@ namespace Kerberos.Sots.Strategy
 				this.GameDatabase.LayoutFleet(fleetFromTemplate3);
 				if (player.Faction.Name == "loa")
 				{
-					FleetInfo fleetInfo = this.GameDatabase.GetFleetInfo(fleetFromTemplate3);
-					fleetInfo.Name = "DEFAULT_CONSTRUCTION";
-					this.GameDatabase.UpdateFleetInfo(fleetInfo);
 					this.GameDatabase.GetShipInfoByFleetID(fleetFromTemplate3, false).ToList<ShipInfo>();
 					this.GameDatabase.UpdateShipLoaCubes(Kerberos.Sots.StarFleet.StarFleet.ConvertFleetIntoLoaCubes(this, fleetFromTemplate3), 70000);
 					this.GameDatabase.UpdateFleetCompositionID(fleetFromTemplate3, new int?(this._db.GetLoaFleetCompositions().FirstOrDefault<LoaFleetComposition>((Func<LoaFleetComposition, bool>)(x =>
@@ -12233,9 +12239,6 @@ namespace Kerberos.Sots.Strategy
 				this.GameDatabase.LayoutFleet(fleetFromTemplate4);
 				if (player.Faction.Name == "loa")
 				{
-					FleetInfo fleetInfo = this.GameDatabase.GetFleetInfo(fleetFromTemplate4);
-					fleetInfo.Name = "DEFAULT_COLONIZATION";
-					this.GameDatabase.UpdateFleetInfo(fleetInfo);
 					this.GameDatabase.GetShipInfoByFleetID(fleetFromTemplate4, false).ToList<ShipInfo>();
 					this.GameDatabase.UpdateShipLoaCubes(Kerberos.Sots.StarFleet.StarFleet.ConvertFleetIntoLoaCubes(this, fleetFromTemplate4), 70000);
 					this.GameDatabase.UpdateFleetCompositionID(fleetFromTemplate4, new int?(this._db.GetLoaFleetCompositions().FirstOrDefault<LoaFleetComposition>((Func<LoaFleetComposition, bool>)(x =>

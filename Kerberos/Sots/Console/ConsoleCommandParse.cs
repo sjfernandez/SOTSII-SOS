@@ -16,6 +16,7 @@ using Kerberos.Sots.Strategy;
 using Kerberos.Sots.UI;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Xml;
@@ -24,7 +25,8 @@ namespace Kerberos.Sots.Console
 {
 	internal static class ConsoleCommandParse
 	{
-		private static readonly ConsoleCommandParse.CommandInfo[] _commandInfos = new ConsoleCommandParse.CommandInfo[69]
+		private static Profiler _profiler;
+		private static readonly ConsoleCommandParse.CommandInfo[] _commandInfos = new ConsoleCommandParse.CommandInfo[70]
 		{
 	  new ConsoleCommandParse.CommandInfo()
 	  {
@@ -1122,6 +1124,28 @@ namespace Kerberos.Sots.Console
 		Description = "stops simturns",
 		ParameterCount = 0,
 		Action = (Action<App, IEnumerable<string>>) ((Game, parms) => GameSession.SimAITurns = 0)
+	  },
+	  new ConsoleCommandParse.CommandInfo()
+	  {
+		Aliases = new string[1]{ "profile" },
+		Description = "records what the game spends its time on, to profile.txt beside the log. Repeat to stop.",
+		ParameterCount = 0,
+		Action = (Action<App, IEnumerable<string>>) ((Game, parms) =>
+		{
+		  if (ConsoleCommandParse._profiler != null)
+		  {
+			ConsoleCommandParse._profiler.Stop();
+			ConsoleCommandParse._profiler = (Profiler) null;
+			ConsoleCommandParse.Trace("Profiling stopped.");
+		  }
+		  else
+		  {
+			string filename = Path.Combine(Path.GetDirectoryName(App.Log.FilePath), "profile.txt");
+			ConsoleCommandParse._profiler = new Profiler(System.Threading.Thread.CurrentThread, filename);
+			ConsoleCommandParse._profiler.Start();
+			ConsoleCommandParse.Trace("Profiling to " + filename);
+		  }
+		})
 	  }
 		};
 
