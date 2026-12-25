@@ -63,7 +63,8 @@ Testing
 
 The new turn code has been through 2 automatic turns with the AI running every
 empire, then a few normal turns with a battle, all from the same turn 200 save.
-The logs had no errors and the saves passed an integrity check.
+After that came the first 6 turns of a new game, with a colony mission. The logs
+had no errors and the saves passed an integrity check.
 
 It hasn't been tried in multiplayer yet.
 
