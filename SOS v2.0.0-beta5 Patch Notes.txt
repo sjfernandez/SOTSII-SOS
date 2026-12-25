@@ -1,0 +1,90 @@
+Save Our SOTS2 v2.0.0-beta5
+===========================
+
+Community patch for Sword of the Stars II. Builds on WILLDIEH's original SOS,
+Rossinna's updates, and zerk-js's v2.0.0-beta0.
+
+Changes since v2.0.0-beta4. Late-game turns are about 3 times faster.
+
+
+Install
+-------
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of the
+   Stars II install folder.
+2. Extract this archive into the Sword of the Stars II folder (the one that has
+   bin and assets in it) and overwrite when asked.
+3. Optional: run the 4 GB patch. The README in "SOS 4GB Patch" has the details.
+
+Saves from the earlier betas load fine. The save format hasn't changed.
+
+
+Faster late-game turns
+----------------------
+
+By turn 200 a big game could take over 2 minutes to end a turn. Here's the same
+save before and after, in seconds per turn:
+
+  Whole turn           before  ######################################  134 s
+                       after   ############                             41 s
+
+  AI planning          before  ###########################              93 s
+                       after   #######                                  24 s
+
+  Battles, end of turn before  #########                                30 s
+                       after   ###                                      11 s
+
+  Fleet movement       before  ###                                      11 s
+                       after   ##                                        6 s
+
+That's 8 AI empires (3 of them Loa) at turn 200, averaged over 2 turns on one
+PC. Your times will be different. Loa empires gained the most.
+
+What was slow
+  For every colony fleet and every planet it considered, the AI simulated up to
+  500 turns of colony growth. Then it threw the answer away. Only the mission
+  screens use that number, so the AI now skips it.
+
+  The game also kept asking its database for things it already knew, such as
+  where each fleet was going. It now remembers them until they change.
+
+Route planning is faster too. The routes themselves are the same as before.
+
+
+Fleet names
+-----------
+
+AI fleets used to show up under internal names like DEFAULT_INVASION. They're
+now called Invasion Fleet, Survey Fleet and so on. Older saves get fixed when
+you load them. Messages already in your event history may keep the old names.
+
+
+Testing
+-------
+
+The new turn code has been through 2 automatic turns with the AI running every
+empire, then a few normal turns with a battle, all from the same turn 200 save.
+The logs had no errors and the saves passed an integrity check.
+
+It hasn't been tried in multiplayer yet.
+
+
+Known issues
+------------
+
+- Independent races are still off (EE_INDEPENDENT is 0 in
+  assets\base\commonassets.xml) because of a random crash from Rossinna's era.
+  The cause is still unknown.
+- Morrigi colony traps may still desync multiplayer games.
+- Interface scaling is still untested on a 4K screen and in real fullscreen.
+- Still a beta. Keep a backup of any save you care about.
+
+Found a crash? Open an issue on GitHub and attach your log from
+"[USER]\AppData\Local\Sword of the Stars II\log\" plus the save file. If the
+picture looks wrong, attach bin\x86\uiscale.log too.
+
+
+Thanks
+------
+
+WILLDIEH for SOS, Rossinna for keeping it alive, and zerk-js for beta0.
