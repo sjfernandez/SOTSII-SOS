@@ -761,6 +761,15 @@ namespace Kerberos.Sots.UI
 			return designs;
 		}
 
+		// The planet the time estimate is for. Screens with their own planet list keep the choice in their own field.
+		protected virtual int EstimatePlanet
+		{
+			get
+			{
+				return this.SelectedPlanet;
+			}
+		}
+
 		protected virtual void RefreshMissionDetails(StationType type = StationType.INVALID_TYPE, int stationLevel = 1)
 		{
 			if (this.ChasesFleet)
@@ -785,7 +794,10 @@ namespace Kerberos.Sots.UI
 			{
 				if (this.MissionType != MissionType.REACTION)
 					OverlayMission.RefreshFleetAdmiralDetails(this.App, this.ID, this.SelectedFleet, "admiralDetails");
-				this._missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(this.App.Game, this._missionType, type, this.SelectedFleet, this.TargetSystem, this.SelectedPlanet, this.GetDesignsToBuild(), stationLevel, this.ReBaseToggle, new float?(), new float?());
+				System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
+				this._missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(this.App.Game, this._missionType, type, this.SelectedFleet, this.TargetSystem, this.EstimatePlanet, this.GetDesignsToBuild(), stationLevel, this.ReBaseToggle, new float?(), new float?());
+				if (timer.ElapsedMilliseconds >= 50L)
+					App.Log.Trace(string.Format("{0} estimate took {1} ms", (object)this._missionType, (object)timer.ElapsedMilliseconds), "game");
 				missionDetailsTitle += OverlayMission.GetArrivalText(this._missionEstimate.TurnsToArrival);
 				this.OnRefreshMissionDetails(this._missionEstimate);
 			}

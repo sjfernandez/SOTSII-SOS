@@ -135,12 +135,23 @@ namespace Kerberos.Sots.UI
 			this.UpdateCanConfirmMission();
 		}
 
+		protected override int EstimatePlanet
+		{
+			get
+			{
+				return this._selectedPlanetForColonize;
+			}
+		}
+
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
 			// Both are 0 when the fleet has nothing to colonize with, and below 0 when the game gives up on the forecast.
+			// Below 0 also marks the total as a minimum.
+			if (estimate.TripsTillSelfSufficeincy == 0 && estimate.TurnsTillPhase1Completion == 0)
+				estimate.TripsTillSelfSufficeincy = -1;
 			int trips = estimate.TripsTillSelfSufficeincy;
 			int developed = estimate.TurnsTillPhase1Completion;
-			MissionRow support = trips < 0 || trips == 0 && developed == 0
+			MissionRow support = trips < 0
 				? MissionRow.Unknown("@UI_MISSIONLIST_SUPPORT", "@UI_MISSIONLIST_HINT_UNKNOWN")
 				: MissionRow.Turns("@UI_MISSIONLIST_SUPPORT", estimate.TurnsColonySupport, "@COLONIZEMISSION_HINT");
 			MissionRow completion = trips < 0 || developed <= 0

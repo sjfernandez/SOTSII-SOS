@@ -131,9 +131,21 @@ namespace Kerberos.Sots.UI
 			this.UpdateCanConfirmMission();
 		}
 
+		protected override int EstimatePlanet
+		{
+			get
+			{
+				return this._selectedPlanetToEvacuate;
+			}
+		}
+
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			this.ShowMissionLists(estimate, "@UI_MISSIONLIST_COLONY", MissionRow.Turns("@UI_MISSIONLIST_EVACUATION", estimate.TurnsColonySupport, "@EVACUATEMISSION_HINT"));
+			// TurnsTillPhase1Completion stays 0 when the fleet has nothing to carry people in. The first trip isn't in TurnsColonySupport.
+			MissionRow evacuation = estimate.TurnsTillPhase1Completion == 0
+				? MissionRow.Unknown("@UI_MISSIONLIST_EVACUATION", "@UI_MISSIONLIST_HINT_UNKNOWN")
+				: MissionRow.Turns("@UI_MISSIONLIST_EVACUATION", estimate.TurnsToTarget + estimate.TurnsToReturn + estimate.TurnsColonySupport, "@EVACUATEMISSION_HINT");
+			this.ShowMissionLists(estimate, "@UI_MISSIONLIST_COLONY", evacuation);
 			FleetUI.SyncPlanetListControl(this.App.Game, this.App.UI.Path(this.ID, "overlayPlanetList"), this.GetMissionTargetPlanets());
 		}
 

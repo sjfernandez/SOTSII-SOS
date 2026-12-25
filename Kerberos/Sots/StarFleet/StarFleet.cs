@@ -1999,8 +1999,10 @@ namespace Kerberos.Sots.StarFleet
 				if (num3 > 0)
 				{
 					double num4 = (double)num3 * (double)sim.AssetDatabase.EvacCivPerCol;
-					num7 = (int)Math.Ceiling(civilianPopulation / num4);
-					num8 += (num7 + num5) * 2;
+					int trips = Math.Max((int)Math.Ceiling(civilianPopulation / num4), 1);
+					num8 += (trips + num5) * 2;
+					// The first trip is already in the travel time.
+					num7 = trips - 1;
 				}
 			}
 			else if (type == MissionType.SURVEY && systemID != 0)
