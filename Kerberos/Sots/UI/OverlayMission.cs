@@ -546,16 +546,16 @@ namespace Kerberos.Sots.UI
 			public string Hint;
 			public bool Dim;
 
-			public MissionRow(string label, string value, string hint = null, bool dim = false)
+			public MissionRow(string label, string value, string hint, bool dim = false)
 			{
 				this.Label = App.Localize(label);
 				this.Value = value;
-				this.Hint = hint == null ? string.Empty : App.Localize(hint);
+				this.Hint = App.Localize(hint);
 				this.Dim = dim;
 			}
 
 			// None for a real 0.
-			public static MissionRow Turns(string label, int turns, string hint = null)
+			public static MissionRow Turns(string label, int turns, string hint)
 			{
 				if (turns <= 0)
 					return new MissionRow(label, App.Localize("@UI_MISSIONLIST_NONE"), hint, true);
@@ -563,14 +563,14 @@ namespace Kerberos.Sots.UI
 			}
 
 			// A dash for a number the game can't work out.
-			public static MissionRow Unknown(string label, string hint = null)
+			public static MissionRow Unknown(string label, string hint)
 			{
 				return new MissionRow(label, "-", hint, true);
 			}
 
-			public static MissionRow Credits(string label, float credits)
+			public static MissionRow Credits(string label, float credits, string hint)
 			{
-				return new MissionRow(label, credits.ToString("N0") + " " + App.Localize("@UI_MISSIONLIST_CREDITS"));
+				return new MissionRow(label, credits.ToString("N0") + " " + App.Localize("@UI_MISSIONLIST_CREDITS"), hint);
 			}
 
 			public static string TurnText(int turns, string suffix)
@@ -584,7 +584,7 @@ namespace Kerberos.Sots.UI
 
 		protected static MissionRow TravelRow(MissionEstimate estimate)
 		{
-			return MissionRow.Turns("@UI_MISSIONLIST_TRAVEL", estimate.TotalTravelTurns, "@SURVEYMISSION_HINT");
+			return MissionRow.Turns("@UI_MISSIONLIST_TRAVEL", estimate.TotalTravelTurns, estimate.TurnsToReturn > 0 ? "@UI_MISSIONLIST_HINT_TRAVEL" : "@SURVEYMISSION_HINT");
 		}
 
 		// Fills the lists: the mission itself, then whatever this kind of mission adds, then the ships it still needs.
@@ -597,10 +597,10 @@ namespace Kerberos.Sots.UI
 		{
 			List<KeyValuePair<string, MissionRow[]>> lists = new List<KeyValuePair<string, MissionRow[]>>();
 			// The support trips are part of the total, so without them the total is only a minimum.
-			string suffix = estimate.TripsTillSelfSufficeincy < 0 ? "+" : string.Empty;
+			bool minimum = estimate.TripsTillSelfSufficeincy < 0;
 			lists.Add(new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_MISSION", new MissionRow[2]
 			{
-				new MissionRow("@UI_MISSIONLIST_TOTAL", MissionRow.TurnText(estimate.TotalTurns, suffix)),
+				new MissionRow("@UI_MISSIONLIST_TOTAL", MissionRow.TurnText(estimate.TotalTurns, minimum ? "+" : string.Empty), minimum ? "@UI_MISSIONLIST_HINT_MINIMUM" : "@UI_MISSIONLIST_HINT_TOTAL"),
 				travel
 			}));
 			if (rows.Length > 0)
@@ -609,12 +609,12 @@ namespace Kerberos.Sots.UI
 			if (estimate.TurnsForConstruction > 0 || (double)shipCost > 0.0)
 			{
 				MissionRow build = estimate.TurnsForConstruction > 0
-					? MissionRow.Turns("@UI_MISSIONLIST_BUILD", estimate.TurnsForConstruction)
-					: MissionRow.Unknown("@UI_MISSIONLIST_BUILD");
+					? MissionRow.Turns("@UI_MISSIONLIST_BUILD", estimate.TurnsForConstruction, "@UI_MISSIONLIST_HINT_BUILD")
+					: MissionRow.Unknown("@UI_MISSIONLIST_BUILD", "@UI_MISSIONLIST_HINT_NO_BUILD");
 				lists.Add(new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_NEW_SHIPS", new MissionRow[2]
 				{
 					build,
-					MissionRow.Credits("@UI_MISSIONLIST_COST", shipCost)
+					MissionRow.Credits("@UI_MISSIONLIST_COST", shipCost, "@UI_MISSIONLIST_HINT_SHIP_COST")
 				}));
 			}
 			this.PlaceMissionLists(lists);
@@ -664,7 +664,7 @@ namespace Kerberos.Sots.UI
 				? MissionRow.Turns(timeLabel, estimate.TurnsAtTarget, timeHint)
 				: MissionRow.Unknown(timeLabel, timeHint);
 			if ((double)estimate.StationCost > 0.0)
-				this.ShowMissionLists(estimate, "@UI_MISSIONLIST_STATION", time, MissionRow.Credits("@UI_MISSIONLIST_COST", estimate.StationCost));
+				this.ShowMissionLists(estimate, "@UI_MISSIONLIST_STATION", time, MissionRow.Credits("@UI_MISSIONLIST_COST", estimate.StationCost, "@UI_MISSIONLIST_HINT_STATION_COST"));
 			else
 				this.ShowMissionLists(estimate, "@UI_MISSIONLIST_STATION", time);
 		}
@@ -681,10 +681,7 @@ namespace Kerberos.Sots.UI
 				this.App.UI.SetPropertyColor(value, "color", 122f, 116f, 104f);
 			else
 				this.App.UI.SetPropertyColor(value, "color", 236f, 236f, 232f);
-			string hint = this.App.UI.Path(panel, "missionRowHint");
-			this.App.UI.SetVisible(hint, row.Hint.Length > 0);
-			if (row.Hint.Length > 0)
-				this.App.UI.SetPropertyString(hint, "text", row.Hint);
+			this.App.UI.SetTooltip(this.App.UI.Path(panel, "missionRowHover"), row.Hint);
 		}
 
 		private void HideMissionLists()
