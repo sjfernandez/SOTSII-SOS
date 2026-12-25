@@ -74,24 +74,9 @@ namespace Kerberos.Sots.UI
 			this.App.GetGameState<StarMapState>().RefreshMission();
 		}
 
-		public static void RefreshMissionUI(App game, int selectedPlanet, int targetSystem)
-		{
-			game.UI.SetText("gameMissionTitle", App.Localize("@MISSIONTITLE_CONSTRUCTION_MISSION"));
-			game.UI.ClearItems("gameMissionTimes");
-			game.UI.ClearItems("gameMissionNotes");
-		}
-
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			OverlayUpgradeMission.ReRefreshMissionDetails(this.App, estimate);
-		}
-
-		public static void ReRefreshMissionDetails(App game, MissionEstimate estimate)
-		{
-			OverlayMission.AddCommonMissionTimes(game, estimate);
-			string hint = App.Localize("@MISSIONWIDGET_TOOLTIP_UPGRADE_TIME");
-			OverlayMission.AddMissionTime(game, 2, App.Localize("@MISSIONWIDGET_CONSTRUCTION_TIME"), estimate.TurnsAtTarget, hint);
-			OverlayMission.AddMissionCost(game, estimate);
+			this.ShowStationLists(estimate, "@UI_MISSIONLIST_UPGRADE", "@MISSIONWIDGET_TOOLTIP_UPGRADE_TIME");
 		}
 
 		protected override IEnumerable<int> GetMissionTargetPlanets()

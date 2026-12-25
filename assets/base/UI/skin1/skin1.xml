@@ -109,6 +109,9 @@
 
   <font id="Super_F_U_N_LABEL_FONT" asset="fonts/Myriad_Pro_36px_bold.fnt" height="18" drop_shadow="false" />
 
+  <font id="MissionListHeading" asset="fonts/Myriad_Pro_36px_bold.fnt" height="16" drop_shadow="false" />
+  <font id="MissionListText" asset="fonts/Myriad_Pro_36px_bold.fnt" height="18" drop_shadow="false" />
+
   <font id="SotspediaTitle" asset="fonts/Myriad_Pro_36px.fnt" height="36" />
   <font id="SotspediaHeader" asset="fonts/Myriad_Pro_36px_bold.fnt" height="24" />
   <font id="SotspediaText" asset="fonts/Myriad_Pro_18px.fnt" height="18"/>
@@ -7336,6 +7339,32 @@
       <label left="label:right-30" height="parent:height" width="100" justify="right" id="value" template="MissionListItem" />
       <label left="value:right" height="parent:height" width="60" justify="left" id="units" template="MissionListItem" />
       <hint right="parent:right" width="10" hidden="true" id="hint" template="StandardHint" />
+    </panel>
+  </panel_template>
+
+  <!-- The lists at the top right of the mission screens. OverlayMission fills them; slot 0 is the rightmost. -->
+  <panel_template id="MissionLists">
+    <panel right="parent:right-20" top="0" width="938" height="90" input="false">
+      <panel id="missionList0" template="MissionList" left="648" hidden="true"/>
+      <panel id="missionList1" template="MissionList" left="324" hidden="true"/>
+      <panel id="missionList2" template="MissionList" left="0" hidden="true"/>
+    </panel>
+  </panel_template>
+
+  <panel_template id="MissionList">
+    <panel width="290" height="90" input="false">
+      <label id="missionListHeading" font="MissionListHeading" color="238,144,33" left="0" right="parent:right" top="8" justify="left" input="false"/>
+      <image sprite="SolidWhite" color="120,76,22" left="0" right="parent:right" top="31" height="1" input="false"/>
+      <panel id="missionRow0" template="MissionListRow" top="36"/>
+      <panel id="missionRow1" template="MissionListRow" top="60"/>
+    </panel>
+  </panel_template>
+
+  <panel_template id="MissionListRow">
+    <panel width="290" height="24" input="false">
+      <label id="missionRowLabel" font="MissionListText" color="186,178,160" left="0" width="170" vcenter="parent:vcenter" justify="left" input="false"/>
+      <label id="missionRowValue" font="MissionListText" color="236,236,232" left="110" right="parent:right-24" vcenter="parent:vcenter" justify="right" input="false"/>
+      <hint id="missionRowHint" template="StandardHint" right="parent:right" top="2" hidden="true"/>
     </panel>
   </panel_template>
 
@@ -25086,9 +25115,7 @@
         </panel>
         <!--<panel id="gameMissionDetails" template="MissionDetails" height="83" top="5" right="parent:right-5" width="300" ></panel>-->
 
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
 
 
 
@@ -25242,9 +25269,7 @@
         </panel>
         <!--<panel id="gameMissionDetails" template="MissionDetails" height="83" top="5" right="parent:right-5" width="300" ></panel>-->
 
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
 
 
 
@@ -25418,9 +25443,7 @@
         </panel>
         <!--<panel id="gameMissionDetails" template="MissionDetails" height="83" top="5" right="parent:right-5" width="300" ></panel>-->
 
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
 
 
 
@@ -25548,9 +25571,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
 
@@ -25692,9 +25713,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
       <!--<panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="340" right="parent:right+30" hidden="var:exitbutton">
@@ -25823,9 +25842,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
       <!--<panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="340" right="parent:right+30" hidden="var:exitbutton">
@@ -25947,9 +25964,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-75" right="parent:right" left="parent:right-300">
@@ -26104,9 +26119,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
 
@@ -26274,9 +26287,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
 
@@ -26382,9 +26393,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-50" right="parent:right" left="parent:right-300">

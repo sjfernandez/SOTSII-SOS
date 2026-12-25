@@ -119,8 +119,7 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			this.AddCommonMissionTimes(estimate);
-			this.AddMissionCost(estimate);
+			this.ShowMissionLists(estimate, "@UI_MISSION_INVASION", MissionRow.Turns("@UI_MISSIONLIST_INVASION", estimate.TurnsAtTarget, "@UI_MISSIONLIST_HINT_SUPPLIES"));
 			FleetUI.SyncPlanetListControl(this.App.Game, this.App.UI.Path(this.ID, "overlayPlanetList"), this.GetMissionTargetPlanets());
 		}
 

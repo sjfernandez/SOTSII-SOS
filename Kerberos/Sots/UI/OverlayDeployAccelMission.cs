@@ -141,10 +141,7 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			this.AddCommonMissionTimes(estimate);
-			string hint = "NPG MISSION";
-			this.AddMissionTime(2, App.Localize("DEPLOY NPG MISSION"), estimate.TurnsAtTarget, hint);
-			this.AddMissionCost(estimate);
+			this.ShowMissionLists(estimate);
 			this.UpdateCanConfirmMission();
 		}
 

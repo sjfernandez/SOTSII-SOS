@@ -169,9 +169,8 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			string empty = string.Empty;
-			string hint = this.CanConfirm ? App.Localize("@RELOCATIONMISSION_HINT") : App.Localize("@UI_RELOCATION_INSUFFICIENT_SUPPORT");
-			this.AddMissionTime(2, App.Localize("@MISSIONWIDGET_RELOCATION_TIME"), estimate.TurnsToTarget, hint);
+			string hint = this.CanConfirm ? "@RELOCATIONMISSION_HINT" : "@UI_RELOCATION_INSUFFICIENT_SUPPORT";
+			this.ShowMissionLists(estimate, MissionRow.Turns("@UI_MISSIONLIST_RELOCATION", estimate.TurnsToTarget, hint), null);
 		}
 
 		protected override IEnumerable<int> GetMissionTargetPlanets()

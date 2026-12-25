@@ -54,10 +54,7 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			this.AddCommonMissionTimes(estimate);
-			string hint = App.Localize("@UI_SURVEY_OVERLAY_MISSION_HINT");
-			this.AddMissionTime(2, App.Localize("@UI_SURVEY_OVERLAY_MISSION_HINT"), estimate.TurnsAtTarget, hint);
-			this.AddMissionCost(estimate);
+			this.ShowMissionLists(estimate, "@UI_MISSION_SURVEY", MissionRow.Turns("@UI_MISSIONLIST_SURVEY", estimate.TurnsAtTarget, "@UI_SURVEY_OVERLAY_MISSION_HINT"));
 			this.UpdateCanConfirmMission();
 		}
 

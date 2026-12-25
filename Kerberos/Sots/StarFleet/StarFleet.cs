@@ -1957,6 +1957,7 @@ namespace Kerberos.Sots.StarFleet
 			int num6 = 0;
 			int num7 = 0;
 			int num8 = 0;
+			double stationCost = 0.0;
 			if (type == MissionType.COLONIZATION && planetID != 0)
 			{
 				double colSpace = Kerberos.Sots.StarFleet.StarFleet.GetColonizationSpace(sim, (IEnumerable<ShipInfo>)list, faction.Name);
@@ -2015,7 +2016,8 @@ namespace Kerberos.Sots.StarFleet
 				{
 					string factionName = sim.GameDatabase.GetFactionName(sim.GameDatabase.GetFleetFaction(fleetID));
 					num6 = (Kerberos.Sots.StarFleet.StarFleet.GetStationConstructionCost(sim, stationType, factionName, stationLevel) + (num3 - 1)) / num3;
-					num2 += (double)Kerberos.Sots.StarFleet.StarFleet.GetStationSavingsCost(sim, stationType, factionName, stationLevel);
+					stationCost = (double)Kerberos.Sots.StarFleet.StarFleet.GetStationSavingsCost(sim, stationType, factionName, stationLevel);
+					num2 += stationCost;
 				}
 				else
 					num6 = 0;
@@ -2029,6 +2031,7 @@ namespace Kerberos.Sots.StarFleet
 				TurnsAtTarget = num6,
 				TurnsForConstruction = num1,
 				ConstructionCost = (float)num2,
+				StationCost = (float)stationCost,
 				TripsTillSelfSufficeincy = num7,
 				TurnsTillPhase1Completion = num8
 			};
