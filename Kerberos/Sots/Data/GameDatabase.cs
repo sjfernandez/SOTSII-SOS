@@ -1857,7 +1857,7 @@ namespace Kerberos.Sots.Data
 			float num1 = 0.0f;
 			float num2 = 0.01f;
 			this.db.ExecuteNonQuery(string.Format(Queries.InsertPlayerTech, (object)playerId.ToSQLiteValue(), (object)techId.ToSQLiteValue(), (object)((int)state).ToSQLiteValue(), (object)progress.ToSQLiteValue(), (object)totalCost.ToSQLiteValue(), (object)num1.ToSQLiteValue(), (object)num2.ToSQLiteValue(), (object)turnResearched.ToNullableSQLiteValue()), false, true);
-			this._dom.player_techs.Clear();
+			this.ClearCachedPlayerTechs();
 		}
 
 		public void InsertPlayerTechBranch(
@@ -2016,6 +2016,7 @@ namespace Kerberos.Sots.Data
 		  int toSystemID,
 		  Vector3 toCoords)
 		{
+			this._dom.CachedFleetMoveOrders.Remove(fleetID);
 			return this.db.ExecuteIntegerQuery(string.Format(Queries.InsertMoveOrder, (object)fleetID.ToSQLiteValue(), (object)fromSystemID.ToOneBasedSQLiteValue(), (object)fromCoords.ToSQLiteValue(), (object)toSystemID.ToOneBasedSQLiteValue(), (object)toCoords.ToSQLiteValue()));
 		}
 
@@ -3204,16 +3205,38 @@ namespace Kerberos.Sots.Data
 		public void UpdatePlayerTechState(int playerId, int techId, TechStates state)
 		{
 			this.db.ExecuteTableQuery(string.Format(Queries.UpdatePlayerTechState, (object)playerId.ToSQLiteValue(), (object)techId.ToSQLiteValue(), (object)((int)state).ToSQLiteValue()), true);
-			this._dom.player_techs.Clear();
+			this.ClearCachedPlayerTechs();
 		}
 
 		public void UpdatePlayerTechInfo(PlayerTechInfo techInfo)
 		{
 			this.db.ExecuteNonQuery(string.Format(Queries.UpdatePlayerTechInfo, (object)techInfo.PlayerID.ToSQLiteValue(), (object)techInfo.TechID.ToSQLiteValue(), (object)((int)techInfo.State).ToSQLiteValue(), (object)techInfo.Progress.ToSQLiteValue(), (object)techInfo.ResearchCost.ToSQLiteValue(), (object)techInfo.Feasibility.ToSQLiteValue(), (object)techInfo.PlayerFeasibility.ToSQLiteValue(), (object)techInfo.TurnResearched.ToNullableSQLiteValue()), false, true);
+			this.ClearCachedPlayerTechs();
+		}
+
+		private void ClearCachedPlayerTechs()
+		{
 			this._dom.player_techs.Clear();
+			this._dom.CachedResearchedTechGroups.Clear();
 		}
 
 		public HashSet<string> GetResearchedTechGroups(int playerId)
+		{
+			return new HashSet<string>((IEnumerable<string>)this.GetCachedResearchedTechGroups(playerId));
+		}
+
+		private HashSet<string> GetCachedResearchedTechGroups(int playerId)
+		{
+			HashSet<string> techGroups;
+			if (!this._dom.CachedResearchedTechGroups.TryGetValue(playerId, out techGroups))
+			{
+				techGroups = this.FindResearchedTechGroups(playerId);
+				this._dom.CachedResearchedTechGroups[playerId] = techGroups;
+			}
+			return techGroups;
+		}
+
+		private HashSet<string> FindResearchedTechGroups(int playerId)
 		{
 			List<PlayerTechInfo> source = new List<PlayerTechInfo>(this.GetPlayerTechInfos(playerId).Where<PlayerTechInfo>((Func<PlayerTechInfo, bool>)(x => x.State == TechStates.Researched)));
 			HashSet<string> stringSet = new HashSet<string>();
@@ -3920,6 +3943,7 @@ namespace Kerberos.Sots.Data
 		public void DuplicateTechs(int newPlayer, int oldPlayer)
 		{
 			this.db.ExecuteNonQuery(string.Format(Queries.DuplicateTechs, (object)newPlayer, (object)oldPlayer), false, true);
+			this.ClearCachedPlayerTechs();
 		}
 
 		public void UpdatePsionicPotential(int playerId, int newPotential)
@@ -4307,6 +4331,7 @@ namespace Kerberos.Sots.Data
 			this._dom.ships.Clear();
 			this._dom.players.Clear();
 			this.db.ExecuteNonQuery(string.Format(Queries.RemoveStarSystem, (object)systemId), false, true);
+			this._dom.CachedFleetMoveOrders.Clear();
 		}
 
 		public void DestroyStarSystem(GameSession game, int systemId)
@@ -6008,6 +6033,7 @@ namespace Kerberos.Sots.Data
 				this._dom.CachedSystemHasGateFlags.Clear();
 			this._dom.CachedSystemStratSensorRanges.Clear();
 			this.db.ExecuteNonQuery(string.Format(Queries.RemoveFleet, (object)fleetID), false, true);
+			this._dom.CachedFleetMoveOrders.Remove(fleetID);
 			foreach (int key in this._dom.ships.Values.Where<ShipInfo>((Func<ShipInfo, bool>)(x => x.FleetID == fleetID)).Select<ShipInfo, int>((Func<ShipInfo, int>)(y => y.ID)).ToList<int>())
 				this._dom.ships.Remove(key);
 			foreach (int key in this._dom.missions.Values.Where<MissionInfo>((Func<MissionInfo, bool>)(x => x.TargetFleetID == fleetID)).Select<MissionInfo, int>((Func<MissionInfo, int>)(y => y.ID)).ToList<int>())
@@ -6037,10 +6063,27 @@ namespace Kerberos.Sots.Data
 
 		public MoveOrderInfo GetMoveOrderInfoByFleetID(int fleetID)
 		{
-			Kerberos.Sots.Data.SQLite.Table source = this.db.ExecuteTableQuery(string.Format(Queries.GetMoveOrderInfoByFleetID, (object)fleetID), true);
-			if (source.Count<Row>() == 0)
-				return (MoveOrderInfo)null;
-			return this.ParseMoveOrder(source[0]);
+			MoveOrderInfo moveOrderInfo;
+			if (!this._dom.CachedFleetMoveOrders.TryGetValue(fleetID, out moveOrderInfo))
+			{
+				Kerberos.Sots.Data.SQLite.Table source = this.db.ExecuteTableQuery(string.Format(Queries.GetMoveOrderInfoByFleetID, (object)fleetID), true);
+				moveOrderInfo = source.Count<Row>() == 0 ? (MoveOrderInfo)null : this.ParseMoveOrder(source[0]);
+				this._dom.CachedFleetMoveOrders[fleetID] = moveOrderInfo;
+			}
+			// Callers change the progress of what they get back, so give them their own copy.
+			return moveOrderInfo == null ? (MoveOrderInfo)null : moveOrderInfo.Copy();
+		}
+
+		private void RemoveCachedMoveOrder(int moveID)
+		{
+			foreach (KeyValuePair<int, MoveOrderInfo> keyValuePair in this._dom.CachedFleetMoveOrders)
+			{
+				if (keyValuePair.Value != null && keyValuePair.Value.ID == moveID)
+				{
+					this._dom.CachedFleetMoveOrders.Remove(keyValuePair.Key);
+					break;
+				}
+			}
 		}
 
 		public IEnumerable<MoveOrderInfo> GetMoveOrdersByDestinationSystem(
@@ -6053,6 +6096,7 @@ namespace Kerberos.Sots.Data
 		public void UpdateMoveOrder(int moveID, float progress)
 		{
 			this.db.ExecuteTableQuery(string.Format(Queries.UpdateMoveOrder, (object)moveID, (object)progress), true);
+			this.RemoveCachedMoveOrder(moveID);
 		}
 
 		public IEnumerable<MoveOrderInfo> GetTempMoveOrders()
@@ -6075,6 +6119,7 @@ namespace Kerberos.Sots.Data
 				this.TempMoveOrders = new List<MoveOrderInfo>();
 			this.TempMoveOrders.Add(this.GetMoveOrderInfos().FirstOrDefault<MoveOrderInfo>((Func<MoveOrderInfo, bool>)(x => x.ID == moveID)));
 			this.db.ExecuteTableQuery(string.Format(Queries.RemoveMoveOrder, (object)moveID), true);
+			this.RemoveCachedMoveOrder(moveID);
 		}
 
 		public void RemoveTurnEvent(int turnEventID)
@@ -9168,7 +9213,7 @@ namespace Kerberos.Sots.Data
 				if (playerTechInfo != null && playerTechInfo.State == TechStates.Researched)
 					return true;
 			}
-			return this.GetResearchedTechGroups(playerID).Contains(techName);
+			return this.GetCachedResearchedTechGroups(playerID).Contains(techName);
 		}
 
 		public bool PlayerHasAntimatter(int playerID)

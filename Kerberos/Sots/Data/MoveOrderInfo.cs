@@ -18,5 +18,10 @@ namespace Kerberos.Sots.Data
 		public float Progress;
 
 		public int ID { get; set; }
+
+		public MoveOrderInfo Copy()
+		{
+			return (MoveOrderInfo)this.MemberwiseClone();
+		}
 	}
 }

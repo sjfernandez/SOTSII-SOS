@@ -59,6 +59,11 @@ namespace Kerberos.Sots.Data
 
 		public Dictionary<DataObjectCache.SystemPlayerID, bool> CachedSystemHasGateFlags { get; private set; }
 
+		// The move order of each fleet looked up so far, or null if it has none.
+		public Dictionary<int, MoveOrderInfo> CachedFleetMoveOrders { get; private set; }
+
+		public Dictionary<int, HashSet<string>> CachedResearchedTechGroups { get; private set; }
+
 		public DataObjectCache(SQLiteConnection db, AssetDatabase assets)
 		{
 			this.diplomacy_states = new DiplomacyStatesCache(db, assets);
@@ -83,6 +88,8 @@ namespace Kerberos.Sots.Data
 			this.star_systems = new TableCache<int, StarSystemInfo>();
 			this.player_techs = new TableCache<PlayerTechInfo.PrimaryKey, PlayerTechInfo>();
 			this.player_tech_branches = new TableCache<PlayerBranchInfo.PrimaryKey, PlayerBranchInfo>();
+			this.CachedFleetMoveOrders = new Dictionary<int, MoveOrderInfo>();
+			this.CachedResearchedTechGroups = new Dictionary<int, HashSet<string>>();
 			this.CachedPlayerShipNames = new Dictionary<int, Dictionary<string, int>>();
 			this.CachedPlayerDesignNames = new Dictionary<int, HashSet<string>>();
 			this.CachedSystemStratSensorRanges = new Dictionary<DataObjectCache.SystemPlayerID, float>();
@@ -115,6 +122,8 @@ namespace Kerberos.Sots.Data
 			this.CachedPlayerDesignNames.Clear();
 			this.CachedSystemStratSensorRanges.Clear();
 			this.CachedSystemHasGateFlags.Clear();
+			this.CachedFleetMoveOrders.Clear();
+			this.CachedResearchedTechGroups.Clear();
 		}
 
 		public struct SystemPlayerID
