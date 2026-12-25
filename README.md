@@ -25,12 +25,24 @@ For every colony fleet and every planet it considered, the AI simulated up to 50
 
 The test game had 8 AI empires (3 of them Loa), and the times are averaged over 2 turns on one PC. Yours will be different. Loa empires gained the most. The new turn code hasn't been tried in multiplayer yet.
 
+## Interface size
+
+**The interface is readable on screens bigger than 1080p** in v2.0.0-beta4 and later. The game draws its text and buttons at a fixed size, so on a 1440p or 4K screen they shrink. Now they're the size they'd be at 1080p, and the 3D still runs at full resolution. At 1080p and below, nothing changes.
+
+Want it bigger or smaller? Open `bin\x86\uiscale.ini` in Notepad, change `Height` and restart the game. 1200 is a bit smaller, 900 is a bit bigger and 0 turns it off. Text is slightly softer than before, because the game's fonts are pictures that now get enlarged.
+
+I've played it at 1440p in a borderless window. It hasn't been tried on a 4K screen or in real fullscreen yet, so if you do, tell me how it goes.
+
+It works through a small helper, `bin\x86\X3DAudio1_7.dll`, that sits beside `mars.exe` and never edits it. Delete the DLL to remove the feature. The source is in `tools/uiscale/`. `build.sh` builds it and its test program from Git Bash with LLVM and the Windows 10 SDK.
+
+## Battle speed dial
+
+The game has always had keys to speed up a battle, but nothing on screen mentioned them. Since v2.0.0-beta4 there's a dial under the battle clock. Click the middle to pause or play. It shows the current speed, even while you're paused.
+
+The arrows change the speed by 1x or 4x. "Max" jumps to 100x, and "1x" takes you back to normal. The keys still work, and if you hover over a button it tells you which key does the same thing.
+
+The dial is hidden when you're fighting another human player, because the game doesn't allow speed changes there.
+
 ## 4 GB patch
 
 `SOS 4GB Patch/` has a script that sets the Large Address Aware flag on the player's own `bin\x86\mars.exe`, so the 32-bit game can use 4 GB of memory instead of 2 GB on 64-bit Windows. It patches the file in place and never ships a copy of `mars.exe`. See `SOS 4GB Patch/README.txt`.
-
-## Interface size
-
-On screens taller than 1080 pixels, the interface is drawn the size it would be at 1080p, and the 3D stays at full resolution. Change `Height` in `bin\x86\uiscale.ini` to adjust it, or set it to 0 to turn it off.
-
-It works through a small helper, `bin\x86\X3DAudio1_7.dll`, that sits beside `mars.exe` and never edits it. Delete the DLL to remove the feature. The source is in `tools/uiscale/`. `build.sh` builds it and its test program from Git Bash with LLVM and the Windows 10 SDK.
