@@ -4246,11 +4246,16 @@ namespace Kerberos.Sots.Data
 
 		public Vector3 GetStarSystemOrigin(int systemId)
 		{
+			// This is called constantly while planning routes, so use the cached systems instead of a query each time.
+			StarSystemInfo starSystemInfo = this.GetStarSystemInfo(systemId);
+			if (starSystemInfo != (StarSystemInfo)null)
+				return starSystemInfo.Origin;
 			return Vector3.Parse(this.db.ExecuteStringQuery(string.Format(Queries.GetStarSystemOrigin, (object)systemId)));
 		}
 
 		public void UpdateStarSystemOrigin(int systemId, Vector3 origin)
 		{
+			this._dom.star_systems.Clear();
 			this.db.ExecuteNonQuery(string.Format(Queries.UpdateStarSystemOrigin, (object)systemId, (object)origin.ToSQLiteValue()), false, true);
 		}
 

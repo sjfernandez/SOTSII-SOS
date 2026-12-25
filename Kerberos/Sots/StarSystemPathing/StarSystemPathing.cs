@@ -16,10 +16,14 @@ namespace Kerberos.Sots.StarSystemPathing
 	internal class StarSystemPathing
 	{
 		private static Dictionary<int, Dictionary<int, List<LinkNodeChild>>> _playerSystemNodes = new Dictionary<int, Dictionary<int, List<LinkNodeChild>>>();
+		// Per player, then per starting system: the previous system on the shortest route to each system that can be reached.
+		// The AI asks for thousands of routes a turn, so these are kept until the network changes.
+		private static Dictionary<int, Dictionary<int, Dictionary<int, int>>> _playerRoutes = new Dictionary<int, Dictionary<int, Dictionary<int, int>>>();
 
 		public static void LoadAllNodes(GameSession game, GameDatabase db)
 		{
 			Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes.Clear();
+			Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerRoutes.Clear();
 			List<PlayerInfo> list = db.GetStandardPlayerInfos().ToList<PlayerInfo>();
 			List<Player> playerList = new List<Player>();
 			foreach (PlayerInfo playerInfo in list)
@@ -56,6 +60,7 @@ namespace Kerberos.Sots.StarSystemPathing
 		{
 			if (!Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes.ContainsKey(playerId))
 				return;
+			Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerRoutes.Remove(playerId);
 			if (!Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes[playerId].ContainsKey(fromSystemId))
 				Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes[playerId].Add(fromSystemId, new List<LinkNodeChild>());
 			if (!Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes[playerId].ContainsKey(toSystemId))
@@ -80,6 +85,7 @@ namespace Kerberos.Sots.StarSystemPathing
 
 		public static void RemoveNodeLine(int nodeId)
 		{
+			Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerRoutes.Clear();
 			foreach (KeyValuePair<int, Dictionary<int, List<LinkNodeChild>>> playerSystemNode in Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes)
 			{
 				foreach (KeyValuePair<int, List<LinkNodeChild>> keyValuePair in playerSystemNode.Value)
@@ -100,86 +106,78 @@ namespace Kerberos.Sots.StarSystemPathing
 			int toNodeSystem = Kerberos.Sots.StarSystemPathing.StarSystemPathing.ClosestNodeSystem(db, playerId, toSystemId);
 			if (num1 <= 0 || toNodeSystem <= 0 || nodeLinesOnly && (num1 != fromSystemId || toNodeSystem != toSystemId))
 				return new List<int>();
-			foreach (KeyValuePair<int, List<LinkNodeChild>> keyValuePair in Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes[playerId])
-			{
-				foreach (LinkNodeChild linkNodeChild in keyValuePair.Value)
-				{
-					linkNodeChild.HasBeenChecked = linkNodeChild.SystemId == num1;
-					linkNodeChild.ParentLink = (LinkNodeChild)null;
-					linkNodeChild.TotalDistance = 0.0f;
-				}
-			}
-			LinkNodeChild from = new LinkNodeChild()
-			{
-				ParentLink = (LinkNodeChild)null,
-				HasBeenChecked = true,
-				SystemId = num1,
-				Distance = 0.0f,
-				TotalDistance = 0.0f,
-				NodeId = 0
-			};
-			Kerberos.Sots.StarSystemPathing.StarSystemPathing.LinkNodes(playerId, from, toNodeSystem, 0.0f);
-			List<LinkNodeChild> linkNodeChildList = new List<LinkNodeChild>();
-			foreach (KeyValuePair<int, List<LinkNodeChild>> keyValuePair in Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes[playerId])
-				linkNodeChildList.AddRange((IEnumerable<LinkNodeChild>)keyValuePair.Value.Where<LinkNodeChild>((Func<LinkNodeChild, bool>)(x => x.SystemId == toNodeSystem)).ToList<LinkNodeChild>());
-			LinkNodeChild linkNodeChild1 = (LinkNodeChild)null;
-			float num2 = float.MaxValue;
-			foreach (LinkNodeChild linkNodeChild2 in linkNodeChildList)
-			{
-				bool flag = false;
-				for (LinkNodeChild linkNodeChild3 = linkNodeChild2; linkNodeChild3 != null; linkNodeChild3 = linkNodeChild3.ParentLink)
-				{
-					if (linkNodeChild3.SystemId == num1)
-					{
-						flag = true;
-						break;
-					}
-				}
-				if (flag && (double)linkNodeChild2.TotalDistance < (double)num2)
-				{
-					linkNodeChild1 = linkNodeChild2;
-					num2 = linkNodeChild2.TotalDistance;
-				}
-			}
+			Dictionary<int, int> previousSystems = Kerberos.Sots.StarSystemPathing.StarSystemPathing.GetRoutesFrom(playerId, num1);
 			List<int> source = new List<int>();
-			if (linkNodeChild1 != null)
+			if (previousSystems.ContainsKey(toNodeSystem))
 			{
-				if (linkNodeChild1.SystemId != toSystemId)
+				if (toNodeSystem != toSystemId)
 					source.Add(toSystemId);
-				for (; linkNodeChild1 != null; linkNodeChild1 = linkNodeChild1.ParentLink)
-					source.Add(linkNodeChild1.SystemId);
-				if (source.ElementAt<int>(source.Count - 1) != fromSystemId)
+				for (int systemId = toNodeSystem; systemId != 0; systemId = previousSystems[systemId])
+					source.Add(systemId);
+				if (source[source.Count - 1] != fromSystemId)
 					source.Add(fromSystemId);
 			}
 			source.Reverse();
-			foreach (KeyValuePair<int, List<LinkNodeChild>> keyValuePair in Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes[playerId])
-			{
-				foreach (LinkNodeChild linkNodeChild2 in keyValuePair.Value)
-				{
-					linkNodeChild2.HasBeenChecked = false;
-					linkNodeChild2.ParentLink = (LinkNodeChild)null;
-					linkNodeChild2.TotalDistance = 0.0f;
-				}
-			}
 			return source;
 		}
 
-		private static void LinkNodes(int playerId, LinkNodeChild from, int toId, float totalDist)
+		private static Dictionary<int, int> GetRoutesFrom(int playerId, int startId)
 		{
-			if (from == null)
-				return;
-			foreach (LinkNodeChild from1 in Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes[playerId][from.SystemId])
+			Dictionary<int, Dictionary<int, int>> routes;
+			if (!Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerRoutes.TryGetValue(playerId, out routes))
 			{
-				float totalDist1 = from1.Distance + totalDist;
-				if (!from1.HasBeenChecked || (double)totalDist1 < (double)from1.TotalDistance)
+				routes = new Dictionary<int, Dictionary<int, int>>();
+				Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerRoutes.Add(playerId, routes);
+			}
+			Dictionary<int, int> previousSystems;
+			if (!routes.TryGetValue(startId, out previousSystems))
+			{
+				previousSystems = Kerberos.Sots.StarSystemPathing.StarSystemPathing.FindRoutesFrom(Kerberos.Sots.StarSystemPathing.StarSystemPathing._playerSystemNodes[playerId], startId);
+				routes.Add(startId, previousSystems);
+			}
+			return previousSystems;
+		}
+
+		// Dijkstra's algorithm. The start's previous system is 0; systems that can't be reached are left out.
+		private static Dictionary<int, int> FindRoutesFrom(Dictionary<int, List<LinkNodeChild>> systemNodes, int startId)
+		{
+			Dictionary<int, int> previousSystems = new Dictionary<int, int>();
+			List<LinkNodeChild> startLinks;
+			if (!systemNodes.TryGetValue(startId, out startLinks) || startLinks.Count == 0)
+				return previousSystems;
+			Dictionary<int, float> distances = new Dictionary<int, float>();
+			List<int> open = new List<int>();
+			HashSet<int> done = new HashSet<int>();
+			previousSystems[startId] = 0;
+			distances[startId] = 0.0f;
+			open.Add(startId);
+			while (open.Count > 0)
+			{
+				int nearest = 0;
+				for (int index = 1; index < open.Count; ++index)
 				{
-					from1.TotalDistance = totalDist1;
-					from1.ParentLink = from;
-					from1.HasBeenChecked = true;
-					if (from1.SystemId != toId)
-						Kerberos.Sots.StarSystemPathing.StarSystemPathing.LinkNodes(playerId, from1, toId, totalDist1);
+					if (distances[open[index]] < distances[open[nearest]])
+						nearest = index;
+				}
+				int systemId = open[nearest];
+				open.RemoveAt(nearest);
+				done.Add(systemId);
+				foreach (LinkNodeChild link in systemNodes[systemId])
+				{
+					if (done.Contains(link.SystemId))
+						continue;
+					float distance = link.Distance + distances[systemId];
+					float knownDistance;
+					bool known = distances.TryGetValue(link.SystemId, out knownDistance);
+					if (known && distance >= knownDistance)
+						continue;
+					if (!known)
+						open.Add(link.SystemId);
+					distances[link.SystemId] = distance;
+					previousSystems[link.SystemId] = systemId;
 				}
 			}
+			return previousSystems;
 		}
 
 		private static int ClosestNodeSystem(GameDatabase db, int playerId, int systemId)
