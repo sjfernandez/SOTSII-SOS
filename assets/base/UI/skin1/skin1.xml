@@ -125,6 +125,7 @@
   <sprite id="SolidWhiteTeeny" texture="ui/skin1/SolidWhite.png" x="0" y="0" w="1" h="1"></sprite>
   <sprite id="GradientHorizontal" texture="ui/skin1/GradientHorizontal.tga" x="0" y="0" w="64" h="64"></sprite>
   <sprite id="GradientVertical" texture="ui/skin1/GradientVertical.tga" x="0" y="0" w="64" h="64"></sprite>
+  <sprite id="MissionHelp" texture="ui/skin1/MissionHelp.tga" x="2" y="2" w="36" h="36"></sprite>
   <sprite id="QuestionMark" texture="ui/skin1/question_mark.png" x="0" y="0" w="64" h="64"></sprite>
 
   <!--Tutorial Screens-->
@@ -7356,7 +7357,14 @@
   <panel_template id="MissionList">
     <panel width="302" height="92" input="false">
       <panel left="0" width="302" top="5" height="24" input="false">
-        <label id="missionListHeading" font="MissionListHeading" color="238,144,33" left="6" right="parent:right-6" vcenter="parent:vcenter" justify="left" input="false"/>
+        <label id="missionListHeading" font="MissionListHeading" color="238,144,33" left="6" right="parent:right-30" vcenter="parent:vcenter" justify="left" input="false"/>
+        <!-- Shows new players that the lines have help. -->
+        <button2 id="missionListHelp" right="parent:right-6" top="3" width="18" height="18" tooltip="@UI_MISSIONLIST_HINT_HEADING">
+          <image id="idle"       shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
+          <image id="mouse_over" shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
+          <image id="pressed"    shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
+          <image id="disabled"   shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
+        </button2>
       </panel>
       <image sprite="SolidWhite" color="120,76,22" left="6" right="parent:right-6" top="31" height="1" input="false"/>
       <panel id="missionRow0" template="MissionListRow" top="36"/>
