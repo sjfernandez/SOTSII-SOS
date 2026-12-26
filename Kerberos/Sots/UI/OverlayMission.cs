@@ -25,6 +25,8 @@ namespace Kerberos.Sots.UI
 		private readonly List<ShipItem> _vitals = new List<ShipItem>();
 		private readonly List<ShipItem> _escorts = new List<ShipItem>();
 		private readonly List<ShipItem> _additionalShips = new List<ShipItem>();
+		// Ships added with the arrows in the fleet list: how many of each design, for each fleet.
+		private readonly Dictionary<int, Dictionary<int, int>> _extraShips = new Dictionary<int, Dictionary<int, int>>();
 		protected const string UIFleetList = "gameFleetList";
 		protected const string UISystemList = "gameSystemList";
 		protected const string UIRelocateFleetList = "gameRelocateFleet";
@@ -608,17 +610,22 @@ namespace Kerberos.Sots.UI
 				lists.Add(new KeyValuePair<string, MissionRow[]>(heading, rows));
 			float shipCost = estimate.ConstructionCost - estimate.StationCost;
 			if (estimate.TurnsForConstruction > 0 || (double)shipCost > 0.0)
-			{
-				MissionRow build = estimate.TurnsForConstruction > 0
-					? MissionRow.Turns("@UI_MISSIONLIST_BUILD", estimate.TurnsForConstruction, "@UI_MISSIONLIST_HINT_BUILD")
-					: MissionRow.Unknown("@UI_MISSIONLIST_BUILD", "@UI_MISSIONLIST_HINT_NO_BUILD");
-				lists.Add(new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_NEW_SHIPS", new MissionRow[2]
-				{
-					build,
-					MissionRow.Credits("@UI_MISSIONLIST_COST", shipCost, "@UI_MISSIONLIST_HINT_SHIP_COST")
-				}));
-			}
+				lists.Add(this.NewShipsList(estimate.TurnsForConstruction, shipCost));
 			this.PlaceMissionLists(lists);
+		}
+
+		private KeyValuePair<string, MissionRow[]> NewShipsList(int turns, float cost)
+		{
+			MissionRow build = !this.HasRoomForExtraShips()
+				? MissionRow.Unknown("@UI_MISSIONLIST_BUILD", "@UI_MISSIONLIST_HINT_NO_ROOM")
+				: turns > 0
+					? MissionRow.Turns("@UI_MISSIONLIST_BUILD", turns, "@UI_MISSIONLIST_HINT_BUILD")
+					: MissionRow.Unknown("@UI_MISSIONLIST_BUILD", "@UI_MISSIONLIST_HINT_NO_BUILD");
+			return new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_NEW_SHIPS", new MissionRow[2]
+			{
+				build,
+				MissionRow.Credits("@UI_MISSIONLIST_COST", cost, "@UI_MISSIONLIST_HINT_SHIP_COST")
+			});
 		}
 
 		// These missions follow a moving fleet, so there is no system to work out a travel time to.
@@ -632,14 +639,22 @@ namespace Kerberos.Sots.UI
 
 		private void ShowMovingTargetLists()
 		{
-			this.PlaceMissionLists(new List<KeyValuePair<string, MissionRow[]>>()
+			List<KeyValuePair<string, MissionRow[]>> lists = new List<KeyValuePair<string, MissionRow[]>>()
 			{
 				new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_MISSION", new MissionRow[2]
 				{
 					MissionRow.Unknown("@UI_MISSIONLIST_TOTAL", "@UI_MISSIONLIST_HINT_MOVING"),
 					MissionRow.Unknown("@UI_MISSIONLIST_TRAVEL", "@UI_MISSIONLIST_HINT_MOVING")
 				})
-			});
+			};
+			List<int> designs = this.GetDesignsToBuild();
+			if (designs.Count > 0)
+			{
+				double cost;
+				int turns = Kerberos.Sots.StarFleet.StarFleet.GetTurnsToBuild(this.App.Game, this.App.GameDatabase.GetFleetInfo(this.SelectedFleet), designs, out cost);
+				lists.Add(this.NewShipsList(turns, (float)cost));
+			}
+			this.PlaceMissionLists(lists);
 		}
 
 		private void PlaceMissionLists(List<KeyValuePair<string, MissionRow[]>> lists)
@@ -759,7 +774,39 @@ namespace Kerberos.Sots.UI
 			this._vitals.ForEach((Action<ShipItem>)(x => designs.AddRange(Enumerable.Repeat<int>(x.DesignID, x.NumAdded))));
 			this._escorts.ForEach((Action<ShipItem>)(x => designs.AddRange(Enumerable.Repeat<int>(x.DesignID, x.NumAdded))));
 			this._additionalShips.ForEach((Action<ShipItem>)(x => designs.AddRange(Enumerable.Repeat<int>(x.DesignID, x.NumAdded))));
+			Dictionary<int, int> extraShips;
+			if (this._extraShips.TryGetValue(this.SelectedFleet, out extraShips))
+			{
+				foreach (KeyValuePair<int, int> extra in extraShips)
+					designs.AddRange(Enumerable.Repeat<int>(extra.Key, extra.Value));
+			}
 			return designs;
+		}
+
+		private bool HasExtraShips()
+		{
+			Dictionary<int, int> extraShips;
+			return this._extraShips.TryGetValue(this.SelectedFleet, out extraShips) && extraShips.Values.Any<int>((Func<int, bool>)(x => x > 0));
+		}
+
+		private bool HasRoomForExtraShips()
+		{
+			if (!this.HasExtraShips())
+				return true;
+			int points = this.App.GameDatabase.GetFleetCommandPointCost(this.SelectedFleet);
+			foreach (int designID in this.GetDesignsToBuild())
+				points += this.App.GameDatabase.GetCommandPointCost(designID);
+			return points <= this.App.GameDatabase.GetFleetCommandPointQuota(this.SelectedFleet);
+		}
+
+		// A fleet waits for its new ships, so one that can't get them would never leave.
+		private bool CanBuildExtraShips()
+		{
+			if (!this.HasExtraShips())
+				return true;
+			double cost;
+			FleetInfo fleet = this.App.GameDatabase.GetFleetInfo(this.SelectedFleet);
+			return fleet != null && this.HasRoomForExtraShips() && Kerberos.Sots.StarFleet.StarFleet.GetTurnsToBuild(this.App.Game, fleet, this.GetDesignsToBuild(), out cost) > 0;
 		}
 
 		// The planet the time estimate is for. Screens with their own planet list keep the choice in their own field.
@@ -920,6 +967,7 @@ namespace Kerberos.Sots.UI
 			this._canConfirm = false;
 			this._useDirectRoute = false;
 			this._canExit = true;
+			this._extraShips.Clear();
 			this.ReBaseToggle = false;
 			if (!this._fleetCentric)
 				this.SelectedFleet = 0;
@@ -1352,6 +1400,7 @@ namespace Kerberos.Sots.UI
 				return;
 			if (this._fleetCentric)
 			{
+				this._extraShips.Clear();
 				this._fleetWidget.SetSyncedFleets(this.SelectedFleet);
 				this.UIListSelectSystem(this.TargetSystem);
 			}
@@ -1360,7 +1409,10 @@ namespace Kerberos.Sots.UI
 				List<FleetInfo> list1 = Kerberos.Sots.StarFleet.StarFleet.CollectAvailableFleets(this.App.Game, this.App.LocalPlayer.ID, this.TargetSystem, this._missionType, true).ToList<FleetInfo>();
 				List<int> list2 = list1.Select<FleetInfo, int>((Func<FleetInfo, int>)(x => x.ID)).ToList<int>();
 				if (list2.Except<int>((IEnumerable<int>)this._fleetWidget.SyncedFleets).Count<int>() != 0 || this._fleetWidget.SyncedFleets.Except<int>((IEnumerable<int>)list2).Count<int>() != 0)
+				{
+					this._extraShips.Clear();
 					this._fleetWidget.SetSyncedFleets(list1);
+				}
 			}
 			if (!this._fleetCentric)
 				this.SelectedFleet = 0;
@@ -1398,6 +1450,20 @@ namespace Kerberos.Sots.UI
 
 		private void UICommChannel_GameEvent(string eventName, string[] eventParams)
 		{
+			// Sent by the fleet list's arrows: design, fleet, ships added. Loa fleets are made of cubes, so there's no ship to order.
+			if (eventName != "AddElementsChanged" || eventParams.Length < 3 || this.App.LocalPlayer.Faction.Name == "loa")
+				return;
+			int designID = int.Parse(eventParams[0]);
+			int fleetID = int.Parse(eventParams[1]);
+			int count = Math.Max(int.Parse(eventParams[2]), 0);
+			App.Log.Trace(string.Format("Extra ships for fleet {0}: {1} of design {2}", (object)fleetID, (object)count, (object)designID), "game");
+			if (!this._extraShips.ContainsKey(fleetID))
+				this._extraShips[fleetID] = new Dictionary<int, int>();
+			this._extraShips[fleetID][designID] = count;
+			if (fleetID != this.SelectedFleet)
+				return;
+			this.RefreshMissionDetails(this.GetSelectedStationtype(), 1);
+			this.UpdateCanConfirmMission();
 		}
 
 		protected bool LoaTryCommitMission()
@@ -1454,7 +1520,7 @@ namespace Kerberos.Sots.UI
 
 		protected void UpdateCanConfirmMission()
 		{
-			this.CanConfirmMissionChanged(this.CanConfirmMission() && !this.ReBaseToggle);
+			this.CanConfirmMissionChanged(this.CanConfirmMission() && !this.ReBaseToggle && this.CanBuildExtraShips());
 			this.UpdateCanRebaseToTarget();
 		}
 
