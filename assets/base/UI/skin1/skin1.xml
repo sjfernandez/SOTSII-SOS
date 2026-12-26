@@ -17282,18 +17282,18 @@
           <image3 left="parent:left" top="1" right="parent:right"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="0,0,0" input="false"></image3>
         </panel>
         <panel id="overlay_idle" left="" right="parent:right"  height="11" input="false">
-          <image3 left="parent:left-8" top="1" right="parent:right+10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="250,120,30"  input="false"></image3>
+          <image3 left="parent:left-8" top="1" right="parent:right+10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="176,104,58"  input="false"></image3>
         </panel>
 
         <anim_image hcenter="parent:hcenter" width="parent:width:110%" bottom="parent:bottom" height="sprite:GlossSlider_MGLOW:height" input="false" clipping="false">
-          <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="254,190,157,150" input="false"></add_frame>
-          <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="254,190,250,180" input="false"></add_frame>
-          <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="254,190,157,150" input="false"></add_frame>
+          <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
+          <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="150,170,200,70" input="false"></add_frame>
+          <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
         </anim_image>
         <anim_image hcenter="parent:hcenter" width="parent:width:105%" bottom="parent:bottom" height="sprite:GlossSlider_BGLOW:height" input="false" clipping="false">
-          <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
-          <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="254,190,250,180" input="false"></add_frame>
-          <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
+          <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
+          <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="150,170,200,70" input="false"></add_frame>
+          <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
         </anim_image>
         <image3  left="parent:left" right="parent:right"  left_cap="GlossSlider_REF_LC" center_fill="GlossSlider_REF_F" right_cap="GlossSlider_REF_RC" color="255,255,255,200" input="false" clipping="false"></image3>
         <panel id="thumb_idle" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
