@@ -145,15 +145,9 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			// Both are 0 when the fleet has nothing to colonize with, and below 0 when the game gives up on the forecast.
-			// Below 0 also marks the total as a minimum.
+			// Both are 0 when the fleet has nothing to colonize with. Below 0 marks the total as a minimum.
 			if (estimate.TripsTillSelfSufficeincy == 0 && estimate.TurnsTillPhase1Completion == 0)
 				estimate.TripsTillSelfSufficeincy = -1;
-			else if (estimate.TripsTillSelfSufficeincy < 0 && estimate.TurnsTillPhase1Completion < 0)
-			{
-				estimate.TripsTillSelfSufficeincy = Colony.MaxSupportTrips;
-				estimate.NeedsMoreTrips = true;
-			}
 			int trips = estimate.TripsTillSelfSufficeincy;
 			int developed = estimate.TurnsTillPhase1Completion;
 			MissionRow support = trips < 0

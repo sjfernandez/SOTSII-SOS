@@ -1866,10 +1866,13 @@ namespace Kerberos.Sots.StarFleet
 			int num = 0;
 			if (missionByFleetId != null && fleet.PlayerID == sim.LocalPlayer.ID)
 			{
+				// Count the ships the fleet is waiting for, as they change how long a colony needs support.
+				List<int> ordered;
+				int wait = Kerberos.Sots.StarFleet.StarFleet.GetTurnsUntilShipsBuilt(sim, fleet, missionByFleetId.ID, out ordered);
 				StationInfo stationInfo = sim.GameDatabase.GetStationInfo(missionByFleetId.TargetOrbitalObjectID);
-				MissionEstimate missionEstimate = stationInfo == null ? Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, missionByFleetId.Type, StationType.INVALID_TYPE, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, (List<int>)null, 1, false, new float?(), new float?()) : Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, missionByFleetId.Type, stationInfo.DesignInfo.StationType, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, (List<int>)null, 1, false, new float?(), new float?());
+				MissionEstimate missionEstimate = stationInfo == null ? Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, missionByFleetId.Type, StationType.INVALID_TYPE, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, ordered, 1, false, new float?(), new float?()) : Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, missionByFleetId.Type, stationInfo.DesignInfo.StationType, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, ordered, 1, false, new float?(), new float?());
 				if (missionEstimate != null)
-					num = missionEstimate.TotalTurns + Kerberos.Sots.StarFleet.StarFleet.GetTurnsUntilShipsBuilt(sim, fleet, missionByFleetId.ID) + missionByFleetId.TurnStarted - sim.GameDatabase.GetTurnCount();
+					num = missionEstimate.TotalTurns - missionEstimate.TurnsForConstruction + wait + missionByFleetId.TurnStarted - sim.GameDatabase.GetTurnCount();
 			}
 			return num;
 		}
@@ -1933,8 +1936,9 @@ namespace Kerberos.Sots.StarFleet
 		}
 
 		// How long until the ships a fleet is waiting for are done, or 0 if it isn't waiting. The system builds its orders one after another.
-		private static int GetTurnsUntilShipsBuilt(GameSession sim, FleetInfo fleet, int missionID)
+		private static int GetTurnsUntilShipsBuilt(GameSession sim, FleetInfo fleet, int missionID, out List<int> ordered)
 		{
+			ordered = new List<int>();
 			int production = 0;
 			int total = 0;
 			foreach (BuildOrderInfo order in sim.GameDatabase.GetBuildOrdersForSystem(fleet.SystemID))
@@ -1942,8 +1946,10 @@ namespace Kerberos.Sots.StarFleet
 				if (sim.GameDatabase.GetDesignInfo(order.DesignID).PlayerID != fleet.PlayerID)
 					continue;
 				total += order.ProductionTarget - order.Progress;
-				if (order.MissionID == missionID)
-					production = total;
+				if (order.MissionID != missionID)
+					continue;
+				production = total;
+				ordered.Add(order.DesignID);
 			}
 			return production <= 0 ? 0 : Kerberos.Sots.StarFleet.StarFleet.GetTurnsForProduction(sim, fleet, production);
 		}
@@ -1997,6 +2003,7 @@ namespace Kerberos.Sots.StarFleet
 			int num6 = 0;
 			int num7 = 0;
 			int num8 = 0;
+			bool needsMoreTrips = false;
 			double stationCost = 0.0;
 			if (type == MissionType.COLONIZATION && planetID != 0)
 			{
@@ -2025,7 +2032,14 @@ namespace Kerberos.Sots.StarFleet
 					// Only the mission screens read this, never the AI. It simulates the colony for up to 500 turns,
 					// and the AI asks for an estimate for every fleet and planet it considers.
 					if (!sim.GetPlayerObject(fleetInfo.PlayerID).IsAI())
+					{
 						num8 = Colony.PredictTurnsToPhase1Completion(sim, colony, planetInfo);
+						if (num7 < 0)
+						{
+							num7 = Colony.MaxSupportTrips;
+							needsMoreTrips = true;
+						}
+					}
 					if (num8 > -1)
 						num8 += (num7 + 1) * 2 * num5;
 				}
@@ -2075,7 +2089,8 @@ namespace Kerberos.Sots.StarFleet
 				ConstructionCost = (float)num2,
 				StationCost = (float)stationCost,
 				TripsTillSelfSufficeincy = num7,
-				TurnsTillPhase1Completion = num8
+				TurnsTillPhase1Completion = num8,
+				NeedsMoreTrips = needsMoreTrips
 			};
 		}
 
