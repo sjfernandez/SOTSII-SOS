@@ -3613,6 +3613,9 @@ namespace Kerberos.Sots.GameStates
 				}
 			}
 			this._subState = CommonCombatState.CombatSubState.Ending;
+			// A teleport bubble that's still up when the battle ends freezes the game back on the star map.
+			foreach (Ship ship in this.Objects.OfType<Ship>())
+				ship.ShutDownPsionics();
 			this.App.PostEngineMessage((object)InteropMessageID.IMID_ENGINE_COMBAT_ENDED);
 			this.OnCombatEnding();
 			return true;

@@ -570,7 +570,7 @@ namespace Kerberos.Sots.Combat
 			List<ShipPsionicControl> shipPsionicControlList = new List<ShipPsionicControl>();
 			foreach (ShipPsionicControl shipPsionicControl in this.m_ShipPsionicControls)
 			{
-				if (shipPsionicControl.ControlledShip != null && shipPsionicControl.ControlledShip.CurrentPsiPower > 0)
+				if (shipPsionicControl.ControlledShip != null && !shipPsionicControl.ControlledShip.IsDestroyed && shipPsionicControl.ControlledShip.CurrentPsiPower > 0)
 					shipPsionicControl.Update(elapsedFrames);
 				else
 					shipPsionicControlList.Add(shipPsionicControl);
