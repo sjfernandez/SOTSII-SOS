@@ -5,9 +5,11 @@
 // Assembly location: D:\Games\Sword of the Stars II Enhanced Edition\bin\x86\sots2_managed.dll
 
 using System.CodeDom.Compiler;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
+using System.Reflection;
 using System.Resources;
 using System.Runtime.CompilerServices;
 
@@ -25,13 +27,38 @@ namespace Kerberos.Sots.Data
 		{
 		}
 
+		// The game asks for query texts constantly, and the normal lookup is slow. They never change, so keep them.
+		private sealed class QueryTexts : ResourceManager
+		{
+			private readonly Dictionary<string, string> _texts = new Dictionary<string, string>();
+
+			public QueryTexts(string baseName, Assembly assembly)
+			  : base(baseName, assembly)
+			{
+			}
+
+			public override string GetString(string name, CultureInfo culture)
+			{
+				lock (this._texts)
+				{
+					string text;
+					if (!this._texts.TryGetValue(name, out text))
+					{
+						text = base.GetString(name, culture);
+						this._texts[name] = text;
+					}
+					return text;
+				}
+			}
+		}
+
 		[EditorBrowsable(EditorBrowsableState.Advanced)]
 		internal static ResourceManager ResourceManager
 		{
 			get
 			{
 				if (object.ReferenceEquals((object)Queries.resourceMan, (object)null))
-					Queries.resourceMan = new ResourceManager("Kerberos.Sots.Data.Queries", typeof(Queries).Assembly);
+					Queries.resourceMan = new Queries.QueryTexts("Kerberos.Sots.Data.Queries", typeof(Queries).Assembly);
 				return Queries.resourceMan;
 			}
 		}

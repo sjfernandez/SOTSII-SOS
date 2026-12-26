@@ -1045,6 +1045,7 @@ namespace Kerberos.Sots.Data
 		public void RemoveModule(int moduleId)
 		{
 			this.db.ExecuteNonQuery(string.Format(Queries.RemoveModule, (object)moduleId), false, true);
+			this._dom.CachedModuleAssets.Remove(moduleId);
 		}
 
 		public int InsertSpecialProject(
@@ -3774,7 +3775,14 @@ namespace Kerberos.Sots.Data
 
 		public string GetModuleAsset(int moduleId)
 		{
-			return this.db.ExecuteStringQuery(string.Format(Queries.GetModuleAsset, (object)moduleId.ToSQLiteValue()));
+			string path;
+			if (!this._dom.CachedModuleAssets.TryGetValue(moduleId, out path))
+			{
+				path = this.db.ExecuteStringQuery(string.Format(Queries.GetModuleAsset, (object)moduleId.ToSQLiteValue()));
+				if (!string.IsNullOrEmpty(path))
+					this._dom.CachedModuleAssets[moduleId] = path;
+			}
+			return path;
 		}
 
 		public int? GetWeaponID(string weapon, int playerId)
