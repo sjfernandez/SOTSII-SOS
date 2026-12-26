@@ -77,7 +77,7 @@ namespace Kerberos.Sots.Data
 
 		protected override void OnUpdate(SQLiteConnection db, int key, MissionInfo value)
 		{
-			db.ExecuteTableQuery(string.Format(Queries.UpdateMission, (object)value.ID.ToSQLiteValue(), (object)((int)value.Type).ToSQLiteValue(), (object)value.TargetSystemID.ToOneBasedSQLiteValue(), (object)value.TargetOrbitalObjectID.ToOneBasedSQLiteValue(), (object)value.TargetFleetID.ToOneBasedSQLiteValue(), (object)value.Duration.ToSQLiteValue(), (object)value.UseDirectRoute.ToSQLiteValue()), true);
+			db.ExecuteTableQuery(string.Format(Queries.UpdateMission, (object)value.ID.ToSQLiteValue(), (object)((int)value.Type).ToSQLiteValue(), (object)value.TargetSystemID.ToOneBasedSQLiteValue(), (object)value.TargetOrbitalObjectID.ToOneBasedSQLiteValue(), (object)value.TargetFleetID.ToOneBasedSQLiteValue(), (object)value.Duration.ToSQLiteValue(), (object)value.UseDirectRoute.ToSQLiteValue(), (object)value.TurnStarted.ToSQLiteValue()), true);
 		}
 	}
 }

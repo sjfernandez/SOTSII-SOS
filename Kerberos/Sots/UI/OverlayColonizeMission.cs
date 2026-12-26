@@ -145,17 +145,18 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			// Both are 0 when the fleet has nothing to colonize with, and below 0 when the game gives up on the forecast.
-			// Below 0 also marks the total as a minimum.
+			// Both are 0 when the fleet has nothing to colonize with. Below 0 marks the total as a minimum.
 			if (estimate.TripsTillSelfSufficeincy == 0 && estimate.TurnsTillPhase1Completion == 0)
 				estimate.TripsTillSelfSufficeincy = -1;
 			int trips = estimate.TripsTillSelfSufficeincy;
 			int developed = estimate.TurnsTillPhase1Completion;
 			MissionRow support = trips < 0
 				? MissionRow.Unknown("@UI_MISSIONLIST_SUPPORT", "@UI_MISSIONLIST_HINT_UNKNOWN")
-				: MissionRow.Turns("@UI_MISSIONLIST_SUPPORT", estimate.TurnsColonySupport, "@COLONIZEMISSION_HINT");
+				: estimate.NeedsMoreTrips
+					? new MissionRow("@UI_MISSIONLIST_SUPPORT", MissionRow.TurnText(estimate.TurnsColonySupport, "+"), "@UI_MISSIONLIST_HINT_MANY_TRIPS")
+					: MissionRow.Turns("@UI_MISSIONLIST_SUPPORT", estimate.TurnsColonySupport, "@COLONIZEMISSION_HINT");
 			MissionRow completion = trips < 0 || developed <= 0
-				? MissionRow.Unknown("@UI_MISSIONLIST_DEVELOPED", "@UI_MISSIONLIST_HINT_UNKNOWN")
+				? MissionRow.Unknown("@UI_MISSIONLIST_DEVELOPED", estimate.NeedsMoreTrips ? "@UI_MISSIONLIST_HINT_MANY_TRIPS" : "@UI_MISSIONLIST_HINT_UNKNOWN")
 				: MissionRow.Turns("@UI_MISSIONLIST_DEVELOPED", estimate.TurnsForConstruction + developed, "@UI_MISSIONLIST_HINT_DEVELOPED");
 			this.ShowMissionLists(estimate, "@UI_MISSIONLIST_COLONY", support, completion);
 			if (!this._fleetCentric)

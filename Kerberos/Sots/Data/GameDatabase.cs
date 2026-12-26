@@ -1732,7 +1732,7 @@ namespace Kerberos.Sots.Data
 				foreach (int designId in designIDs)
 				{
 					DesignInfo designInfo = this.GetDesignInfo(designId);
-					this.InsertBuildOrderCore(systemId, designId, 0, priority1, new int?(missionID), designInfo.Name, designInfo.ProductionCost, invoiceInstanceID, aiFleetID, 0);
+					this.InsertBuildOrderCore(systemId, designId, 0, priority1, new int?(missionID), designInfo.Name, this.GetOrderProductionCost(designInfo, systemId), invoiceInstanceID, aiFleetID, 0);
 					++priority1;
 				}
 			}
@@ -1746,7 +1746,7 @@ namespace Kerberos.Sots.Data
 						foreach (int designId in designIDs)
 						{
 							DesignInfo designInfo = this.GetDesignInfo(designId);
-							this.InsertBuildOrderCore(systemId, designId, 0, priority2, new int?(missionID), designInfo.Name, designInfo.ProductionCost, invoiceInstanceID, aiFleetID, 0);
+							this.InsertBuildOrderCore(systemId, designId, 0, priority2, new int?(missionID), designInfo.Name, this.GetOrderProductionCost(designInfo, systemId), invoiceInstanceID, aiFleetID, 0);
 							++priority2;
 						}
 					}
@@ -1755,6 +1755,14 @@ namespace Kerberos.Sots.Data
 					++priority2;
 				}
 			}
+		}
+
+		// What a ship ordered at this system takes to build, the same as an order from the build screen.
+		private int GetOrderProductionCost(DesignInfo design, int systemId)
+		{
+			bool requiresPrototype;
+			this.canBuildDesignOrder(design, systemId, out requiresPrototype);
+			return design.GetPlayerProductionCost(this, design.PlayerID, requiresPrototype, new float?());
 		}
 
 		private int InsertRetrofitOrderCore(

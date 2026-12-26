@@ -928,7 +928,7 @@ SELECT last_insert_rowid();</value>
     <value>UPDATE players SET generic_diplomacy_points = {1} WHERE id = {0}</value>
   </data>
   <data name="UpdateMission" xml:space="preserve">
-    <value>UPDATE missions SET type = {1}, target_system_id = {2}, target_orbital_object_id = {3}, target_fleet_id = {4}, duration = {5}, use_direct_route = {6} WHERE id = {0}</value>
+    <value>UPDATE missions SET type = {1}, target_system_id = {2}, target_orbital_object_id = {3}, target_fleet_id = {4}, duration = {5}, use_direct_route = {6}, turn_started = {7} WHERE id = {0}</value>
   </data>
   <data name="UpdateMorrigiRelicInfo" xml:space="preserve">
     <value>UPDATE morrigi_relic SET system_id = {1}, fleet_id = {2}, is_aggressive = {3} WHERE encounter_id = {0};</value>
