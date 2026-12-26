@@ -1265,7 +1265,9 @@ namespace Kerberos.Sots.StarFleet
 		  IList<int> designIDs)
 		{
 			FleetInfo fleetInfo = db.GetFleetInfo(fleetID);
-			db.InsertBuildOrders(fleetInfo.SystemID, (IEnumerable<int>)designIDs, 1, missionID, new int?(), new int?());
+			// The build queue only lists orders that belong to an invoice.
+			int invoiceID = db.InsertInvoiceInstance(fleetInfo.PlayerID, fleetInfo.SystemID, fleetInfo.Name);
+			db.InsertBuildOrders(fleetInfo.SystemID, (IEnumerable<int>)designIDs, 1, missionID, new int?(invoiceID), new int?());
 		}
 
 		public static float GetSensorTravelDistance(
@@ -1910,6 +1912,22 @@ namespace Kerberos.Sots.StarFleet
 			return Kerberos.Sots.StarFleet.StarFleet.GetTravelTime(game, fleetInfo, fleetInfo.SupportingSystemID, toSystemID, restrictToPermanentNodeLines, travelSpeed, nodeTravelSpeed);
 		}
 
+		// How long a fleet waits for ships ordered with its mission, and what they cost. They're built where the fleet is.
+		// 0 turns means that system can't build them.
+		public static int GetTurnsToBuild(GameSession sim, FleetInfo fleet, List<int> designs, out double cost)
+		{
+			int production = 0;
+			cost = 0.0;
+			foreach (int designID in designs)
+			{
+				DesignInfo designInfo = sim.GameDatabase.GetDesignInfo(designID);
+				production += designInfo.GetPlayerProductionCost(sim.GameDatabase, sim.LocalPlayer.ID, !designInfo.isPrototyped, new float?());
+				cost += (double)designInfo.SavingsCost;
+			}
+			int output = Kerberos.Sots.StarFleet.StarFleet.PredictProductionOutputForSystem(sim, fleet.SystemID, fleet.PlayerID);
+			return output <= 0 ? 0 : (production + (output - 1)) / output;
+		}
+
 		public static MissionEstimate GetMissionEstimate(
 		  GameSession sim,
 		  MissionType type,
@@ -1931,12 +1949,10 @@ namespace Kerberos.Sots.StarFleet
 			double num2 = 0.0;
 			if (designsToBuild != null && designsToBuild.Count<int>() > 0)
 			{
-				int num3 = 0;
+				num1 = Kerberos.Sots.StarFleet.StarFleet.GetTurnsToBuild(sim, fleetInfo, designsToBuild, out num2);
 				foreach (int designID in designsToBuild)
 				{
 					DesignInfo designInfo = sim.GameDatabase.GetDesignInfo(designID);
-					num3 += designInfo.GetPlayerProductionCost(sim.GameDatabase, sim.LocalPlayer.ID, !designInfo.isPrototyped, new float?());
-					num2 += (double)designInfo.SavingsCost;
 					list.Add(new ShipInfo()
 					{
 						DesignID = designInfo.ID,
@@ -1946,8 +1962,6 @@ namespace Kerberos.Sots.StarFleet
 						ShipName = string.Empty
 					});
 				}
-				int num4 = Kerberos.Sots.StarFleet.StarFleet.PredictProductionOutputForSystem(sim, fleetInfo.SupportingSystemID, fleetInfo.PlayerID);
-				num1 = num4 <= 0 ? 0 : (num3 + (num4 - 1)) / num4;
 			}
 			int num5 = 0;
 			int? travelTime = Kerberos.Sots.StarFleet.StarFleet.GetTravelTime(sim, fleetInfo, systemID, false, travelSpeed, nodeTravelSpeed);
