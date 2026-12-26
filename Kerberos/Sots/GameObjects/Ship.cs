@@ -3083,7 +3083,7 @@ namespace Kerberos.Sots.GameObjects
 			this.ShutDownPsionics();
 		}
 
-		private void ShutDownPsionics()
+		public void ShutDownPsionics()
 		{
 			foreach (Psionic psionic in this.Psionics)
 				psionic.ShutDown();

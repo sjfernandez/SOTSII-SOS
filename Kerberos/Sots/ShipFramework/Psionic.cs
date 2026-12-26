@@ -51,7 +51,7 @@ namespace Kerberos.Sots.ShipFramework
 		}
 
 		/// <summary>
-		/// Call when the ship using this dies. Ends the power if it's being held, and stops it being used again.
+		/// Call when the ship using this dies or the battle ends. Ends the power if it's being held, and stops it being used again.
 		/// </summary>
 		public void ShutDown()
 		{
