@@ -1870,7 +1870,19 @@ namespace Kerberos.Sots.StarFleet
 				List<int> ordered;
 				int wait = Kerberos.Sots.StarFleet.StarFleet.GetTurnsUntilShipsBuilt(sim, fleet, missionByFleetId.ID, out ordered);
 				StationInfo stationInfo = sim.GameDatabase.GetStationInfo(missionByFleetId.TargetOrbitalObjectID);
-				MissionEstimate missionEstimate = stationInfo == null ? Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, missionByFleetId.Type, StationType.INVALID_TYPE, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, ordered, 1, false, new float?(), new float?()) : Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, missionByFleetId.Type, stationInfo.DesignInfo.StationType, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, ordered, 1, false, new float?(), new float?());
+				MissionType type = missionByFleetId.Type;
+				StationType stationType = stationInfo == null ? StationType.INVALID_TYPE : stationInfo.DesignInfo.StationType;
+				int stationLevel = 1;
+				if (type == MissionType.CONSTRUCT_STN || type == MissionType.UPGRADE_STN)
+				{
+					// The estimate only knows building, and an upgrade is building the next level. Until the work is done, that's one above the station's own.
+					type = MissionType.CONSTRUCT_STN;
+					if (stationInfo != null)
+						stationLevel = stationInfo.DesignInfo.StationLevel + (missionByFleetId.Duration > 0 ? 1 : 0);
+					else if (missionByFleetId.StationType.HasValue)
+						stationType = (StationType)missionByFleetId.StationType.Value;
+				}
+				MissionEstimate missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, type, stationType, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, ordered, stationLevel, false, new float?(), new float?());
 				if (missionEstimate != null)
 					num = missionEstimate.TotalTurns - missionEstimate.TurnsForConstruction + wait + missionByFleetId.TurnStarted - sim.GameDatabase.GetTurnCount();
 			}
