@@ -2663,15 +2663,15 @@ namespace Kerberos.Sots.Data
 				PlayerID = playerid
 			};
 			float val1 = 0.0f;
-			List<PlayerInfo> list = this.GetPlayerInfos().Where<PlayerInfo>((Func<PlayerInfo, bool>)(x =>
-		   {
-			   if (x.ID != playerid)
-				   return this.GetDiplomacyStateBetweenPlayers(x.ID, playerid) == DiplomacyState.ALLIED;
-			   return false;
-		   })).ToList<PlayerInfo>();
-			list.Add(this.GetPlayerInfo(playerid));
 			if (!this._dom.CachedSystemStratSensorRanges.TryGetValue(key, out val1))
 			{
+				List<PlayerInfo> list = this.GetPlayerInfos().Where<PlayerInfo>((Func<PlayerInfo, bool>)(x =>
+			   {
+				   if (x.ID != playerid)
+					   return this.GetDiplomacyStateBetweenPlayers(x.ID, playerid) == DiplomacyState.ALLIED;
+				   return false;
+			   })).ToList<PlayerInfo>();
+				list.Add(this.GetPlayerInfo(playerid));
 				foreach (ColonyInfo colonyInfo in this.GetColonyInfosForSystem(systemid))
 				{
 					ColonyInfo colony = colonyInfo;
@@ -3471,7 +3471,14 @@ namespace Kerberos.Sots.Data
 
 		public string GetTechFileID(int techId)
 		{
-			return this.db.ExecuteStringQuery(string.Format(Queries.GetTechFileID, (object)techId.ToSQLiteValue()));
+			string fileID;
+			if (!this._dom.CachedTechFileIDs.TryGetValue(techId, out fileID))
+			{
+				fileID = this.db.ExecuteStringQuery(string.Format(Queries.GetTechFileID, (object)techId.ToSQLiteValue()));
+				if (!string.IsNullOrEmpty(fileID))
+					this._dom.CachedTechFileIDs[techId] = fileID;
+			}
+			return fileID;
 		}
 
 		public int GetTechID(string techFileId)
@@ -6514,14 +6521,7 @@ namespace Kerberos.Sots.Data
 		public IEnumerable<SectionInstanceInfo> GetShipSectionInstances(
 		  int shipID)
 		{
-			return this._dom.section_instances.Values.Where<SectionInstanceInfo>((Func<SectionInstanceInfo, bool>)(x =>
-		   {
-			   int? shipId = x.ShipID;
-			   int num = shipID;
-			   if (shipId.GetValueOrDefault() == num)
-				   return shipId.HasValue;
-			   return false;
-		   }));
+			return this._dom.section_instances.EnumerateByShipID(shipID);
 		}
 
 		private SDBInfo GetSDBInfo(Row row)

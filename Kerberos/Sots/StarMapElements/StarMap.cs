@@ -547,10 +547,7 @@ namespace Kerberos.Sots.StarMapElements
 				   return db.GetDiplomacyStateBetweenPlayers(x.ID, playerid) == DiplomacyState.ALLIED;
 			   return true;
 		   })).Select<PlayerInfo, int>((Func<PlayerInfo, int>)(x => x.ID)).ToList<int>();
-			List<int> intList = new List<int>();
-			foreach (int playerid1 in list)
-				intList.AddRange(db.GetPlayerColonySystemIDs(playerid1));
-			foreach (int num in intList)
+			foreach (int num in list.SelectMany<int, int>((Func<int, IEnumerable<int>>)(x => db.GetPlayerColonySystemIDs(x))))
 			{
 				StarSystemInfo starSystemInfo = db.GetStarSystemInfo(num);
 				if (!(starSystemInfo == (StarSystemInfo)null))
@@ -560,17 +557,13 @@ namespace Kerberos.Sots.StarMapElements
 						return true;
 				}
 			}
-			List<FleetInfo> fleetInfoList = new List<FleetInfo>();
-			foreach (int playerID in list)
-				fleetInfoList.AddRange(db.GetFleetInfosByPlayerID(playerID, FleetType.FL_ALL_COMBAT | FleetType.FL_NORMAL | FleetType.FL_CARAVAN));
-			float stratSensorRange1 = db.AssetDatabase.DefaultStratSensorRange;
-			foreach (FleetInfo fleet in fleetInfoList)
+			foreach (FleetInfo fleet in list.SelectMany<int, FleetInfo>((Func<int, IEnumerable<FleetInfo>>)(x => db.GetFleetInfosByPlayerID(x, FleetType.FL_ALL_COMBAT | FleetType.FL_NORMAL | FleetType.FL_CARAVAN))))
 			{
 				List<ShipInfo> cachedShips = (List<ShipInfo>)null;
 				if (cachedFleetShips != null && !cachedFleetShips.TryGetValue(fleet.ID, out cachedShips))
 					cachedShips = new List<ShipInfo>();
 				float num = GameSession.GetFleetSensorRange(db.AssetDatabase, db, fleet, cachedShips);
-				if ((double)num == 0.0 && db.GetShipsByFleetID(fleet.ID).Any<int>())
+				if ((double)num == 0.0 && db.GetShipInfoByFleetID(fleet.ID, false).Any<ShipInfo>())
 					num = db.AssetDatabase.DefaultStratSensorRange;
 				if ((double)(db.GetFleetLocation(fleet.ID, false).Coords - loc).Length <= (double)num * (double)rangeMultiplier)
 					return true;
