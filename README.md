@@ -25,6 +25,16 @@ For every colony fleet and every planet it considered, the AI simulated up to 50
 
 The test game had 8 AI empires (3 of them Loa), and the times are averaged over 2 turns on one PC. Yours will be different. Loa empires gained the most. The new turn code hasn't been tried in multiplayer yet.
 
+## Mission screens
+
+**You can see what a mission will take before you send the fleet** in v2.0.0-beta6 and later. The old details box scrolled, cut off its labels and showed times that were always 0. Now it's up to 3 short lists, and the title says when the fleet arrives.
+
+![The top right of the colonize screen. Three lists show the mission time, how long the colony takes to develop, and the build time and cost of the new ships.](.github/images/mission-lists.jpg)
+
+This one is a colony mission with an extra colonizer. The fleet waits 1 turn for the ship, and the colony is fully developed after 114 turns. Hover over any line to see what it means.
+
+The up and down arrows next to a ship in the fleet list work too. They used to do nothing. Now they order that many extra ships when you confirm, and you can see or cancel them in the build queue. Loa fleets still pick their ships after you confirm.
+
 ## Interface size
 
 **The interface is readable on screens bigger than 1080p** in v2.0.0-beta4 and later. The game draws its text and buttons at a fixed size, so on a 1440p or 4K screen they shrink. Now they're the size they'd be at 1080p, and the 3D still runs at full resolution. At 1080p and below, nothing changes.
