@@ -65,6 +65,7 @@ namespace Kerberos.Sots.UI
 		protected int _selectedFleet;
 		protected int _selectedPlanet;
 		protected MissionEstimate _missionEstimate;
+		private string _missionEstimateKey;
 		protected FleetWidget _fleetWidget;
 		private bool _canConfirm;
 		public bool BlindEnter;
@@ -575,7 +576,7 @@ namespace Kerberos.Sots.UI
 
 			public static string TurnText(int turns, string suffix)
 			{
-				return turns.ToString() + suffix + " " + App.Localize(turns == 1 && suffix.Length == 0 ? "@UI_MISSIONLIST_TURN" : "@UI_MISSIONLIST_TURNS");
+				return turns.ToString("N0") + suffix + " " + App.Localize(turns == 1 && suffix.Length == 0 ? "@UI_MISSIONLIST_TURN" : "@UI_MISSIONLIST_TURNS");
 			}
 		}
 
@@ -770,6 +771,27 @@ namespace Kerberos.Sots.UI
 			}
 		}
 
+		// Everything a colony estimate depends on, or null for the missions that are quick to work out.
+		private string GetEstimateKey(List<int> designs)
+		{
+			if (this._missionType != MissionType.COLONIZATION)
+				return null;
+			FleetInfo fleet = this.App.GameDatabase.GetFleetInfo(this.SelectedFleet);
+			if (fleet == null)
+				return null;
+			return string.Join("|", new string[]
+			{
+				this.App.GameDatabase.GetTurnCount().ToString(),
+				fleet.ID.ToString(),
+				fleet.SupportingSystemID.ToString(),
+				string.Join(",", this.App.GameDatabase.GetShipInfoByFleetID(fleet.ID, false).Select<ShipInfo, string>((Func<ShipInfo, string>)(x => x.ID.ToString()))),
+				this.TargetSystem.ToString(),
+				this.EstimatePlanet.ToString(),
+				string.Join(",", designs.Select<int, string>((Func<int, string>)(x => x.ToString()))),
+				this.ReBaseToggle.ToString()
+			});
+		}
+
 		protected virtual void RefreshMissionDetails(StationType type = StationType.INVALID_TYPE, int stationLevel = 1)
 		{
 			if (this.ChasesFleet)
@@ -794,10 +816,17 @@ namespace Kerberos.Sots.UI
 			{
 				if (this.MissionType != MissionType.REACTION)
 					OverlayMission.RefreshFleetAdmiralDetails(this.App, this.ID, this.SelectedFleet, "admiralDetails");
-				System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
-				this._missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(this.App.Game, this._missionType, type, this.SelectedFleet, this.TargetSystem, this.EstimatePlanet, this.GetDesignsToBuild(), stationLevel, this.ReBaseToggle, new float?(), new float?());
-				if (timer.ElapsedMilliseconds >= 50L)
-					App.Log.Trace(string.Format("{0} estimate took {1} ms", (object)this._missionType, (object)timer.ElapsedMilliseconds), "game");
+				List<int> designs = this.GetDesignsToBuild();
+				// Picking a fleet refreshes this three times over, and a colony forecast can simulate hundreds of turns.
+				string key = this.GetEstimateKey(designs);
+				if (key == null || key != this._missionEstimateKey || this._missionEstimate == null)
+				{
+					System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
+					this._missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(this.App.Game, this._missionType, type, this.SelectedFleet, this.TargetSystem, this.EstimatePlanet, designs, stationLevel, this.ReBaseToggle, new float?(), new float?());
+					this._missionEstimateKey = key;
+					if (timer.ElapsedMilliseconds >= 50L)
+						App.Log.Trace(string.Format("{0} estimate took {1} ms", (object)this._missionType, (object)timer.ElapsedMilliseconds), "game");
+				}
 				missionDetailsTitle += OverlayMission.GetArrivalText(this._missionEstimate.TurnsToArrival);
 				this.OnRefreshMissionDetails(this._missionEstimate);
 			}
