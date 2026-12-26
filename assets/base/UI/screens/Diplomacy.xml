@@ -7,13 +7,13 @@
         <image id="imgAvatar" width="120" height="120" left="5" top="45"/>
         <panel id="eliminated" shape="imgAvatar" template="xboxOverlay" hidden="true"></panel>
         <image id="imgBadge" top="132" width="55" height="55" />
-        <image id="imgRelation" left="105" top="145" width="32" height="32" />
+        <image id="imgRelation" left="90" top="131" width="32" height="32" />
         <image id="imgMood" left="4" top="49" width="40" height="40"/>
         <label id="hazardtitle" text="@UI_DIPLOMACY_HAZARD_RATING" font="StandardMedTitle_Bold" justify="hcenter" left="125" top="45" right="parent:right-5" />
         <label id="lblHazardValue" text="+200" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="62" right="parent:right-5" />
         <label text="@UI_DIPLOMACY_DRIVE_TECH" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="90" right="parent:right-5" />
         <label id="lblDriveTechValue" text="@UI_DIPLOMACY_ANTIMATTER" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="107" right="parent:right-5" />
-        <label id="lblDriveSpecialValue" text="@UI_DIPLOMACY_NODE_PATHING" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="122" right="parent:right-5" />
+        <text_box2 id="lblDriveSpecialValue" text="@UI_DIPLOMACY_NODE_PATHING" font="StandardMedTitle_Bold" justify="hcenter" left="117" top="122" right="parent:right" height="32" input="false" />
 
         <label id="lblPlayerRelation" text="Peace" font="StandardHeaderBold" justify="hcenter" left="125" top="154" right="parent:right-5" />
 

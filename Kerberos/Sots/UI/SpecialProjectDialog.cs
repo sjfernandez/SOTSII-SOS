@@ -178,7 +178,7 @@ namespace Kerberos.Sots.UI
 				if (num2 < 0)
 					num2 = 10000;
 				if (num2 < 5000)
-					this._app.UI.SetPropertyString("projectTurnCount|" + rate.ID.ToString(), "text", num2.ToString() + " Turns");
+					this._app.UI.SetPropertyString("projectTurnCount|" + rate.ID.ToString(), "text", num2.ToString() + (num2 == 1 ? " Turn" : " Turns"));
 				else
 					this._app.UI.SetPropertyString("projectTurnCount|" + rate.ID.ToString(), "text", "∞ Turns");
 				if (rate.Progress >= 0)
