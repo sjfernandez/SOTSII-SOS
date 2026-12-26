@@ -35,38 +35,38 @@
   <var id="DesignBlue" value="66,84,110"></var>
 
   <!--Color for Sotspedia books-->
-  <var id="HumanColor"          value="104,90,76"></var>
-  <var id="HumanColorIdle"      value="104,90,76"></var>
+  <var id="HumanColor"          value="120,104,88"></var>
+  <var id="HumanColorIdle"      value="120,104,88"></var>
   <var id="HumanColorMouseOver" value="160,144,126"></var>
   <var id="HumanColorPressed"   value="255,255,255"></var>
   <var id="HumanColorDisabled"  value="128,128,128"></var>
 
-  <var id="HiverColor"          value="116,100,62"></var>
-  <var id="HiverColorIdle"      value="116,100,62"></var>
+  <var id="HiverColor"          value="134,116,72"></var>
+  <var id="HiverColorIdle"      value="134,116,72"></var>
   <var id="HiverColorMouseOver" value="176,158,112"></var>
   <var id="HiverColorPressed"   value="255,255,255"></var>
   <var id="HiverColorDisabled"  value="128,128,128"></var>
 
-  <var id="TarkasColor"           value="56,104,88"></var>
-  <var id="TarkasColorIdle"       value="56,104,88"></var>
+  <var id="TarkasColor"           value="66,122,104"></var>
+  <var id="TarkasColorIdle"       value="66,122,104"></var>
   <var id="TarkasColorMouseOver"  value="100,156,136"></var>
   <var id="TarkasColorPressed"    value="255,255,255"></var>
   <var id="TarkasColorDisabled"   value="128,128,128"></var>
 
-  <var id="MorrigiColor"          value="92,72,104"></var>
-  <var id="MorrigiColorIdle"      value="92,72,104"></var>
+  <var id="MorrigiColor"          value="106,84,120"></var>
+  <var id="MorrigiColorIdle"      value="106,84,120"></var>
   <var id="MorrigiColorMouseOver" value="146,124,158"></var>
   <var id="MorrigiColorPressed"   value="255,255,255"></var>
   <var id="MorrigiColorDisabled"  value="128,128,128"></var>
 
-  <var id="LiirColor"           value="72,98,120"></var>
-  <var id="LiirColorIdle"       value="72,98,120"></var>
+  <var id="LiirColor"           value="82,112,136"></var>
+  <var id="LiirColorIdle"       value="82,112,136"></var>
   <var id="LiirColorMouseOver"  value="124,152,174"></var>
   <var id="LiirColorPressed"    value="255,255,255"></var>
   <var id="LiirColorDisabled"   value="128,128,128"></var>
 
-  <var id="ZuulColor"           value="112,62,54"></var>
-  <var id="ZuulColorIdle"       value="112,62,54"></var>
+  <var id="ZuulColor"           value="130,72,62"></var>
+  <var id="ZuulColorIdle"       value="130,72,62"></var>
   <var id="ZuulColorMouseOver"  value="164,112,102"></var>
   <var id="ZuulColorPressed"    value="255,255,255"></var>
   <var id="ZuulColorDisabled"   value="128,128,128"></var>
@@ -19226,7 +19226,7 @@
 
   <panel_template id="GeneralFleetItem">
     <fleet_item expanded="false" expand_duration="0.01"  input="true"
-                expanded_height="expanded:height+38" collapsed_height="36" width="parent:width" drag_target="true">
+                expanded_height="expanded:height+38" collapsed_height="34" width="parent:width" drag_target="true">
       <var id="badge" value="LV_CMD"></var>
       <var id="Player" value="70,270,170"></var>
       <var id="BG" value="70,70,70"></var>
@@ -19353,7 +19353,7 @@
       <panel id="on_mission" template="Header_Mission" left="23" right="parent:right" top="7"></panel>
 
       <panel id="expand_button" template="expand_button" vcenter="14" ></panel>
-      <label id="sub_title" left="27" top="22" text="@UI_MISSIONFLEET_NO_MISSION" font="Tiny_NO" width="parent:width" hidden="false" shorten="true" input="false"/>
+      <label id="sub_title" left="27" top="20" text="@UI_MISSIONFLEET_NO_MISSION" font="Tiny_NO" width="parent:width" hidden="false" shorten="true" input="false"/>
       <image id="gold_star" sprite="GoldStar" left="parent:right-40" tooltip="@UI_TOOLTIP_PREFERRED_FLEET" top="2" width="22" height="22" hidden="true"></image>
     </fleet_item>
   </panel_template>

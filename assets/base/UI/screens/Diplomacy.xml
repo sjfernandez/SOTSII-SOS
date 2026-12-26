@@ -13,7 +13,7 @@
         <label id="lblHazardValue" text="+200" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="62" right="parent:right-5" />
         <label text="@UI_DIPLOMACY_DRIVE_TECH" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="90" right="parent:right-5" />
         <label id="lblDriveTechValue" text="@UI_DIPLOMACY_ANTIMATTER" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="107" right="parent:right-5" />
-        <text_box2 id="lblDriveSpecialValue" text="@UI_DIPLOMACY_NODE_PATHING" font="StandardMedTitle_Bold" justify="hcenter" left="126" top="122" right="parent:right-2" height="32" input="false" />
+        <text_box2 id="lblDriveSpecialValue" text="@UI_DIPLOMACY_NODE_PATHING" font="StandardMedTitle_Bold" justify="hcenter" left="117" top="122" right="parent:right" height="32" input="false" />
 
         <label id="lblPlayerRelation" text="Peace" font="StandardHeaderBold" justify="hcenter" left="125" top="154" right="parent:right-5" />
 
