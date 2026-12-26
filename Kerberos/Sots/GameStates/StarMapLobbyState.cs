@@ -32,6 +32,7 @@ namespace Kerberos.Sots.GameStates
 		private string _createGameGUID = "";
 		private string _directConnectGUID = "";
 		private string _passwordGUID = "";
+		private string _newGameNameGUID = "";
 		private Dictionary<int, bool> _settingsDirty = new Dictionary<int, bool>();
 		private const int PLAYER_UPDATE_INTERVAL = 60;
 		private const string DebugTestCombatButton = "debugTestCombatButton";
@@ -829,12 +830,14 @@ namespace Kerberos.Sots.GameStates
 				}
 				if (!this.App.GameSetup.IsMultiplayer)
 				{
-					Action action = (Action)null;
-					if (this._enterState == LobbyEntranceState.SinglePlayerLoad)
-						action = new Action(this.LoadSinglePlayer);
-					else if (this._enterState == LobbyEntranceState.SinglePlayer)
-						action = new Action(this.NewSinglePlayer);
-					this.App.SwitchGameStateViaLoadingScreen(action, (LoadingFinishedDelegate)null, (GameState)this.App.GetGameState<StarMapState>(), (object[])null);
+					if (this._enterState == LobbyEntranceState.SinglePlayer)
+					{
+						// The Start button locks the screen, which would stop the player typing.
+						this.App.UI.UnlockUI();
+						this._newGameNameGUID = this.App.UI.CreateDialog((Dialog)new NewGameNameDialog(this.App), null);
+					}
+					else
+						this.StartSinglePlayer(this._enterState == LobbyEntranceState.SinglePlayerLoad ? new Action(this.LoadSinglePlayer) : (Action)null);
 				}
 				else if (this.App.Network.IsJoined || this.App.Network.IsHosting)
 				{
@@ -874,6 +877,14 @@ namespace Kerberos.Sots.GameStates
 						return;
 					StarMapLobbyState._lastIPTyped = msgParams[1];
 					this.App.Network.DirectConnect(msgParams[1], msgParams[2]);
+				}
+				else if (panelName == this._newGameNameGUID)
+				{
+					if (!(msgParams[0] == "True"))
+						return;
+					this.App.UI.LockUI();
+					this.App.GameSetup.GameName = msgParams[1];
+					this.StartSinglePlayer(new Action(this.NewSinglePlayer));
 				}
 				else if (panelName == this._passwordGUID)
 				{
@@ -1351,6 +1362,11 @@ namespace Kerberos.Sots.GameStates
 			this.App.GameSetup.IsMultiplayer = true;
 			this.App.Network.InLobby(false);
 			this.App.SwitchGameState<GameSetupState>((object)true);
+		}
+
+		private void StartSinglePlayer(Action action)
+		{
+			this.App.SwitchGameStateViaLoadingScreen(action, (LoadingFinishedDelegate)null, (GameState)this.App.GetGameState<StarMapState>(), (object[])null);
 		}
 
 		private void LoadSinglePlayer()

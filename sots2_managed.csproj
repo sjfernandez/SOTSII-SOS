@@ -1131,6 +1131,7 @@
     <Compile Include="Kerberos\Sots\UI\NetCreateUserDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\NetProcessNetworkDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\NetCreateGameDialog.cs" />
+    <Compile Include="Kerberos\Sots\UI\NewGameNameDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\SaveGameDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\LoadGameDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\EventHistoryDialog.cs" />

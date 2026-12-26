@@ -11,7 +11,7 @@ namespace Kerberos.Sots.UI
 	internal class GenericTextEntryDialog : GenericQuestionDialog
 	{
 		public const string EditBoxPanel = "edit_text";
-		private string _enteredText;
+		protected string _enteredText;
 		private int _maxChars;
 		private int _minChars;
 		private bool _cancelEnabled;
@@ -60,7 +60,7 @@ namespace Kerberos.Sots.UI
 			}
 		}
 
-		public void Confirm()
+		public virtual void Confirm()
 		{
 			if (this._enteredText.Count<char>() < this._minChars)
 			{
