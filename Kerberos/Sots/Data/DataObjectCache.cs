@@ -67,6 +67,9 @@ namespace Kerberos.Sots.Data
 		// The file of each module looked up so far.
 		public Dictionary<int, string> CachedModuleAssets { get; private set; }
 
+		// The file ID of each tech looked up so far.
+		public Dictionary<int, string> CachedTechFileIDs { get; private set; }
+
 		public DataObjectCache(SQLiteConnection db, AssetDatabase assets)
 		{
 			this.diplomacy_states = new DiplomacyStatesCache(db, assets);
@@ -94,6 +97,7 @@ namespace Kerberos.Sots.Data
 			this.CachedFleetMoveOrders = new Dictionary<int, MoveOrderInfo>();
 			this.CachedResearchedTechGroups = new Dictionary<int, HashSet<string>>();
 			this.CachedModuleAssets = new Dictionary<int, string>();
+			this.CachedTechFileIDs = new Dictionary<int, string>();
 			this.CachedPlayerShipNames = new Dictionary<int, Dictionary<string, int>>();
 			this.CachedPlayerDesignNames = new Dictionary<int, HashSet<string>>();
 			this.CachedSystemStratSensorRanges = new Dictionary<DataObjectCache.SystemPlayerID, float>();
@@ -128,6 +132,7 @@ namespace Kerberos.Sots.Data
 			this.CachedSystemHasGateFlags.Clear();
 			this.CachedFleetMoveOrders.Clear();
 			this.CachedModuleAssets.Clear();
+			this.CachedTechFileIDs.Clear();
 			this.CachedResearchedTechGroups.Clear();
 		}
 

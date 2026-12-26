@@ -19,6 +19,8 @@ namespace Kerberos.Sots.Data
 		private ArmorInstancesCache armor_instances;
 		private WeaponInstancesCache weapon_instances;
 		private ModuleInstancesCache module_instances;
+		// The sections of each ship, in ID order. Reading every section to find one ship's took much of a late turn.
+		private readonly Dictionary<int, List<int>> shipIdToSectionInstanceIds = new Dictionary<int, List<int>>();
 
 		public SectionInstancesCache(
 		  SQLiteConnection db,
@@ -48,14 +50,50 @@ namespace Kerberos.Sots.Data
 			module_instances.RowObjectDirtied += new RowObjectDirtiedEventHandler<int>(this.module_instances_RowObjectDirtied);
 		}
 
+		protected override void OnCleared()
+		{
+			base.OnCleared();
+			this.shipIdToSectionInstanceIds.Clear();
+		}
+
+		public IEnumerable<SectionInstanceInfo> EnumerateByShipID(int shipID)
+		{
+			this.SynchronizeWithDatabase();
+			List<int> ids;
+			if (!this.shipIdToSectionInstanceIds.TryGetValue(shipID, out ids))
+				return Enumerable.Empty<SectionInstanceInfo>();
+			return ids.Select<int, SectionInstanceInfo>((Func<int, SectionInstanceInfo>)(x => this[x])).Where<SectionInstanceInfo>((Func<SectionInstanceInfo, bool>)(x => x.ShipID == shipID));
+		}
+
+		private void SectionInstanceLoaded(SectionInstanceInfo section)
+		{
+			if (!section.ShipID.HasValue)
+				return;
+			List<int> ids;
+			if (!this.shipIdToSectionInstanceIds.TryGetValue(section.ShipID.Value, out ids))
+			{
+				ids = new List<int>();
+				this.shipIdToSectionInstanceIds.Add(section.ShipID.Value, ids);
+			}
+			int index = ids.BinarySearch(section.ID);
+			if (index < 0)
+				ids.Insert(~index, section.ID);
+		}
+
+		private void SyncSection(int sectionInstanceID)
+		{
+			if (this.ContainsKey(sectionInstanceID))
+				this.Sync(sectionInstanceID);
+		}
+
 		private void module_instances_RowObjectDirtied(object sender, int key)
 		{
-			this.SyncRange(this.Values.Where<SectionInstanceInfo>((Func<SectionInstanceInfo, bool>)(x => this.module_instances[key].SectionInstanceID == x.ID)).Select<SectionInstanceInfo, int>((Func<SectionInstanceInfo, int>)(y => y.ID)));
+			this.SyncSection(this.module_instances[key].SectionInstanceID);
 		}
 
 		private void weapon_instances_RowObjectDirtied(object sender, int key)
 		{
-			this.SyncRange(this.Values.Where<SectionInstanceInfo>((Func<SectionInstanceInfo, bool>)(x => this.weapon_instances[key].SectionInstanceID == x.ID)).Select<SectionInstanceInfo, int>((Func<SectionInstanceInfo, int>)(y => y.ID)));
+			this.SyncSection(this.weapon_instances[key].SectionInstanceID);
 		}
 
 		private void stations_RowObjectRemoving(object sender, int key)
@@ -73,14 +111,7 @@ namespace Kerberos.Sots.Data
 
 		private void ships_RowObjectRemoving(object sender, int key)
 		{
-			foreach (SectionInstanceInfo sectionInstanceInfo in this.Values.Where<SectionInstanceInfo>((Func<SectionInstanceInfo, bool>)(x =>
-		   {
-			   int? shipId = x.ShipID;
-			   int num = key;
-			   if (shipId.GetValueOrDefault() == num)
-				   return shipId.HasValue;
-			   return false;
-		   })).ToList<SectionInstanceInfo>())
+			foreach (SectionInstanceInfo sectionInstanceInfo in this.EnumerateByShipID(key).ToList<SectionInstanceInfo>())
 				this.Remove(sectionInstanceInfo.ID);
 		}
 
@@ -119,6 +150,7 @@ namespace Kerberos.Sots.Data
 				foreach (Row row in db.ExecuteTableQuery(Queries.GetAllShipSectionInstances, true))
 				{
 					SectionInstanceInfo o = this.GetSectionInstanceInfoFromRow(row);
+					this.SectionInstanceLoaded(o);
 					yield return new KeyValuePair<int, SectionInstanceInfo>(o.ID, o);
 				}
 			}
@@ -129,6 +161,7 @@ namespace Kerberos.Sots.Data
 					foreach (Row row in db.ExecuteTableQuery(string.Format(Queries.GetShipSectionInstance, (object)num.ToSQLiteValue()), true))
 					{
 						SectionInstanceInfo o = this.GetSectionInstanceInfoFromRow(row);
+						this.SectionInstanceLoaded(o);
 						yield return new KeyValuePair<int, SectionInstanceInfo>(o.ID, o);
 					}
 				}
@@ -151,6 +184,10 @@ namespace Kerberos.Sots.Data
 
 		protected override void OnRemove(SQLiteConnection db, int key)
 		{
+			int? shipID = this[key].ShipID;
+			List<int> ids;
+			if (shipID.HasValue && this.shipIdToSectionInstanceIds.TryGetValue(shipID.Value, out ids) && ids.Remove(key) && ids.Count == 0)
+				this.shipIdToSectionInstanceIds.Remove(shipID.Value);
 			db.ExecuteNonQuery(string.Format(Queries.RemoveSectionInstance, (object)key.ToSQLiteValue()), false, true);
 		}
 	}

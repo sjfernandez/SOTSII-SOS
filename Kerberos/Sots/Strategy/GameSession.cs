@@ -12512,10 +12512,13 @@ namespace Kerberos.Sots.Strategy
 
 		public void RepairFleetsAtSystem(int systemid, int playerid)
 		{
+			List<FleetInfo> fleets = this._db.GetFleetInfoBySystemID(systemid, FleetType.FL_ALL | FleetType.FL_STATION).Where<FleetInfo>((Func<FleetInfo, bool>)(x => x.PlayerID == playerid)).ToList<FleetInfo>();
+			if (fleets.Count == 0)
+				return;
 			int availpoints = this.GetSystemRepairPoints(systemid, playerid);
 			if (availpoints <= 0)
 				return;
-			foreach (FleetInfo fleetInfo in this._db.GetFleetInfoBySystemID(systemid, FleetType.FL_ALL | FleetType.FL_STATION).Where<FleetInfo>((Func<FleetInfo, bool>)(x => x.PlayerID == playerid)).ToList<FleetInfo>())
+			foreach (FleetInfo fleetInfo in fleets)
 				availpoints = this.RepairFleet(fleetInfo.ID, availpoints);
 		}
 

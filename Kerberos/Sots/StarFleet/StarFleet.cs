@@ -163,9 +163,9 @@ namespace Kerberos.Sots.StarFleet
 					}
 				}
 			}
-			List<ShipInfo> list3 = game.GameDatabase.GetBattleRidersByParentID(shipid).ToList<ShipInfo>();
 			if (num3 > 0)
 			{
+				List<ShipInfo> list3 = game.GameDatabase.GetBattleRidersByParentID(shipid).ToList<ShipInfo>();
 				int num4 = num3;
 				foreach (ShipInfo shipInfo in list3)
 				{
