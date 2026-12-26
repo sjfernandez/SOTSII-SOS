@@ -3080,6 +3080,13 @@ namespace Kerberos.Sots.GameObjects
 				this.PostSetProp(nameof(KillShip), instantRemove);
 			this._bIsDestroyed = true;
 			this.IsDriveless = true;
+			this.ShutDownPsionics();
+		}
+
+		private void ShutDownPsionics()
+		{
+			foreach (Psionic psionic in this.Psionics)
+				psionic.ShutDown();
 		}
 
 		public override bool OnEngineMessage(InteropMessageID messageId, ScriptMessageReader message)
@@ -3169,6 +3176,7 @@ namespace Kerberos.Sots.GameObjects
 						this._instantlyKilled = message.ReadBool();
 						this._bIsDestroyed = true;
 						this.IsDriveless = true;
+						this.ShutDownPsionics();
 						return true;
 					}
 					if (str == "BlindFireActive")
@@ -3248,6 +3256,7 @@ namespace Kerberos.Sots.GameObjects
 						foreach (IGameObject turret in this.Turrets)
 							turret.PostSetProp("Disable", true);
 						this._bIsDestroyed = true;
+						this.ShutDownPsionics();
 						return true;
 					}
 					if (str == "UpdatePsiPower")

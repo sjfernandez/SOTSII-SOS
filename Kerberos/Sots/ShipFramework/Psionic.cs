@@ -13,6 +13,7 @@ namespace Kerberos.Sots.ShipFramework
 	internal class Psionic : GameObject
 	{
 		private bool _isActive;
+		private bool _isShutDown;
 		private float _percentConsumed;
 
 		public SectionEnumerations.PsionicAbility Type { get; set; }
@@ -27,7 +28,7 @@ namespace Kerberos.Sots.ShipFramework
 
 		public void Activate()
 		{
-			if (this._isActive)
+			if (this._isActive || this._isShutDown)
 				return;
 			this.PostSetProp("ActivatePsionic");
 		}
@@ -37,6 +38,17 @@ namespace Kerberos.Sots.ShipFramework
 			if (!this._isActive)
 				return;
 			this.PostSetProp("ReleasePsionic");
+		}
+
+		/// <summary>
+		/// Call when the ship using this dies. Lets go of the power if it's being held, and stops it being used again.
+		/// </summary>
+		public void ShutDown()
+		{
+			if (this._isShutDown)
+				return;
+			this._isShutDown = true;
+			this.Deactivate();
 		}
 
 		public float PercentConsumed
@@ -60,6 +72,9 @@ namespace Kerberos.Sots.ShipFramework
 				if (str == "IsActive")
 				{
 					this._isActive = message.ReadBool();
+					// The ship can die between asking for a power and the engine starting it.
+					if (this._isShutDown)
+						this.Deactivate();
 					return true;
 				}
 			}
