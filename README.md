@@ -1,7 +1,30 @@
 # Save Our SOTS2
-Thread on Kerberos forums: https://forums.kerberos-productions.com/phpBB3/viewtopic.php?t=58002
 
-To collaborators: please avoid committing directly into **"master"**, when possible.
+A community patch for **Sword of the Stars II**. It fixes crashes and broken missions, makes late-game turns about 3 times faster, and gives the interface a calmer, more modern look. It's in beta, and it carries on from WILLDIEH's original SOS.
+
+**[Download the latest beta](https://github.com/sjfernandez/SOTSII-SOS/releases)** · [Forum thread](https://forums.kerberos-productions.com/phpBB3/viewtopic.php?t=58002) · [Report a bug](https://github.com/sjfernandez/SOTSII-SOS/issues)
+
+![The star map with the slate interface](.github/images/star-map.jpg)
+
+## What's changed
+
+- **[Faster late-game turns](#faster-late-game-turns):** a turn 200 save went from 134 seconds a turn to 41.
+- **[Clearer mission screens](#mission-screens):** see the travel time, build time and cost before you send a fleet.
+- **[Readable on big screens](#interface-size):** text and buttons no longer shrink above 1080p.
+- **[Battle speed dial](#battle-speed-dial):** pause or speed up a battle with the mouse, up to 100x.
+- **Calmer look:** dark slate panels, softer empire colors and a quieter star map.
+- **Fixed missions:** evacuations bring people home, and you can add extra colonizers to a fleet.
+- **Fewer crashes:** a damaged autosave no longer crashes the game as a battle starts, and the Von Neumann crash is fixed.
+- **Smaller saves:** old battle records and unused AI ship designs get cleared out as you play.
+- **Smarter AI:** WILLDIEH's reworked AI for budgets, colonies and fleets, and each AI empire now makes its own choices.
+- **[More memory](#4-gb-patch):** an optional script lets the game use 4 GB instead of 2 GB.
+
+Saves from the earlier betas still work. Each release has patch notes with the full list of changes.
+
+## Install
+
+1. Back up `bin\x86\sots2_managed.dll` and the `assets` folder in your Sword of the Stars II folder.
+2. Extract the download into that folder and overwrite when asked.
 
 ## Faster late-game turns
 
@@ -56,3 +79,7 @@ The dial is hidden when you're fighting another human player, because the game d
 ## 4 GB patch
 
 `SOS 4GB Patch/` has a script that sets the Large Address Aware flag on the player's own `bin\x86\mars.exe`, so the 32-bit game can use 4 GB of memory instead of 2 GB on 64-bit Windows. It patches the file in place and never ships a copy of `mars.exe`. See `SOS 4GB Patch/README.txt`.
+
+## Contributing
+
+To collaborators: please avoid committing directly into **"master"**, when possible.
