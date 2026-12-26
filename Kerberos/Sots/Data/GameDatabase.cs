@@ -437,6 +437,7 @@ namespace Kerberos.Sots.Data
 			}
 			dbConnection.ExecuteNonQueryReferenceUTF8(end);
 			GameDatabase gameDatabase = new GameDatabase(dbConnection, assetdb);
+			gameDatabase.AddLookupIndexes();
 			if (initialize)
 			{
 				gameDatabase.InsertNameValuePair("dbver", 2080.ToString());
@@ -480,10 +481,76 @@ namespace Kerberos.Sots.Data
 			}
 			if (dbver < 2080)
 				gameDatabase.Upgrade(dbver);
+			gameDatabase.AddLookupIndexes();
 			gameDatabase.ClearStratModCache();
 			if (ScriptHost.AllowConsole)
 				gameDatabase.ValidateShipParents();
 			return gameDatabase;
+		}
+
+		// The game's own indexes compare without case, and SQLite can't use those to look up a number. Deleting one ship
+		// late in a game read every weapon, armor and turn event row. Only add indexes that return rows in ID order, so
+		// queries without an ORDER BY still give the AI the same list.
+		private static readonly string[] LookupIndexes = new string[]
+		{
+			"section_instances(ship_id)",
+			"section_instances(station_id)",
+			"armor_instances(section_instance_id)",
+			"weapon_instances(section_instance_id)",
+			"weapon_instances(module_instance_id)",
+			"module_instances(section_instance_id)",
+			"turn_events(ship_id)",
+			"turn_events(fleet_id)",
+			"turn_events(mission_id)",
+			"turn_events(design_id)",
+			"turn_events(player_id, turn_number)",
+			"ships(fleet_id)",
+			"ships(design_id)",
+			"ships(parent_id)",
+			"freighters(ship_id)",
+			"freighters(design_id)",
+			"freighters(system_id)",
+			"stations(ship_id)",
+			"stations(design_id)",
+			"design_section_weapon_banks(design_section_id)",
+			"design_section_weapon_banks(design_id)",
+			"design_modules(design_section_id)",
+			"design_modules(design_id)",
+			"design_sections(design_id)",
+			"design_section_techs(id)",
+			"designs(retrofit_design_id)",
+			"invoice_build_orders(invoice_id)",
+			"invoices(player_id)",
+			"loa_fleet_ship_def(composition_id)",
+			"loa_fleet_ship_def(design_id)",
+			"government_actions(player_id)",
+			"diplomacy_reaction_history(player_id, towards_player_id)",
+			"player_techs(player_id)",
+			"player_tech_branches(player_id, to_id)",
+			"fleets(system_id)",
+			"fleets(player_id)",
+			"fleets(admiral_id)",
+			"fleets(supporting_system_id)",
+			"orbital_objects(star_system_id)",
+			"orbital_objects(parent_id)",
+			"move_orders(fleet_id)",
+			"move_orders(to_system)",
+			"missions(fleet_id)",
+			"waypoints(mission_id)",
+			"admirals(player_id)",
+			"admiral_traits(admiral_id)",
+			"colony_morale_history(colony_id)",
+			"loa_line_records(fleet_id)",
+			"ai_fleet_info(fleet_id)"
+		};
+
+		private void AddLookupIndexes()
+		{
+			foreach (string columns in GameDatabase.LookupIndexes)
+			{
+				string name = "idx_lookup_" + columns.Replace("(", "_").Replace(", ", "_").Replace(")", string.Empty);
+				this.db.ExecuteNonQuery("CREATE INDEX IF NOT EXISTS " + name + " ON " + columns, true, true);
+			}
 		}
 
 		public static GameDatabase Connect(string filename, AssetDatabase assetdb)
@@ -978,6 +1045,7 @@ namespace Kerberos.Sots.Data
 		public void RemoveModule(int moduleId)
 		{
 			this.db.ExecuteNonQuery(string.Format(Queries.RemoveModule, (object)moduleId), false, true);
+			this._dom.CachedModuleAssets.Remove(moduleId);
 		}
 
 		public int InsertSpecialProject(
@@ -3707,7 +3775,14 @@ namespace Kerberos.Sots.Data
 
 		public string GetModuleAsset(int moduleId)
 		{
-			return this.db.ExecuteStringQuery(string.Format(Queries.GetModuleAsset, (object)moduleId.ToSQLiteValue()));
+			string path;
+			if (!this._dom.CachedModuleAssets.TryGetValue(moduleId, out path))
+			{
+				path = this.db.ExecuteStringQuery(string.Format(Queries.GetModuleAsset, (object)moduleId.ToSQLiteValue()));
+				if (!string.IsNullOrEmpty(path))
+					this._dom.CachedModuleAssets[moduleId] = path;
+			}
+			return path;
 		}
 
 		public int? GetWeaponID(string weapon, int playerId)
