@@ -807,6 +807,13 @@ namespace Kerberos.Sots.Strategy
 			this.StarMapCamera.SnapToDesiredPosition();
 		}
 
+		// The save name without "(Autosave)", "(Precombat)" or the file extension.
+		public static string GetPlainSaveName(string name)
+		{
+			string pattern = "(?:\\s*\\((?:" + Regex.Replace(App.Localize("@AUTOSAVE_SUFFIX"), "([\\(\\)])", string.Empty) + "|Precombat)\\).*|\\.sots2save)";
+			return Regex.Replace(name, pattern, string.Empty);
+		}
+
 		public GameSession(
 		  App app,
 		  GameDatabase db,
@@ -818,9 +825,7 @@ namespace Kerberos.Sots.Strategy
 		  GameSession.Flags flags = (GameSession.Flags)0)
 		{
 			GameSession.SimAITurns = 0;
-			string pattern = "(?:\\s*\\((?:" + Regex.Replace(App.Localize("@AUTOSAVE_SUFFIX"), "([\\(\\)])", string.Empty) + "|Precombat)\\).*|\\.sots2save)";
-
-			saveGameFileName = Regex.Replace(Path.GetFileName(saveGameFileName) ?? string.Empty, pattern, string.Empty);
+			saveGameFileName = GameSession.GetPlainSaveName(Path.GetFileName(saveGameFileName) ?? string.Empty);
 			if (string.IsNullOrEmpty(saveGameFileName))
 				throw new ArgumentNullException(nameof(saveGameFileName), "GameSession must be constructed with a valid save game filename. By default this could be gameSetup.GetDefaultSaveGameFileName().");
 			this._db = db;
