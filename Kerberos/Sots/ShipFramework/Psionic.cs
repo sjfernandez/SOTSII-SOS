@@ -41,14 +41,24 @@ namespace Kerberos.Sots.ShipFramework
 		}
 
 		/// <summary>
-		/// Call when the ship using this dies. Lets go of the power if it's being held, and stops it being used again.
+		/// Ends the power without using it. Releasing Movement only makes the engine wait for a destination, so its bubble stays; this removes it.
+		/// </summary>
+		public void Cancel()
+		{
+			if (!this._isActive)
+				return;
+			this.PostSetProp("CancelPsionic");
+		}
+
+		/// <summary>
+		/// Call when the ship using this dies. Ends the power if it's being held, and stops it being used again.
 		/// </summary>
 		public void ShutDown()
 		{
 			if (this._isShutDown)
 				return;
 			this._isShutDown = true;
-			this.Deactivate();
+			this.Cancel();
 		}
 
 		public float PercentConsumed
@@ -74,7 +84,7 @@ namespace Kerberos.Sots.ShipFramework
 					this._isActive = message.ReadBool();
 					// The ship can die between asking for a power and the engine starting it.
 					if (this._isShutDown)
-						this.Deactivate();
+						this.Cancel();
 					return true;
 				}
 			}
