@@ -11129,18 +11129,18 @@
     <panel template="Chipped_Corner_GlossPanel" id="ShipCost" height="175" width="240">
       <var id="BG_color" value="18,18,24,220"></var>
       <column width="parent:width" vcenter="parent:vcenter" clipping="false">
-        <panel height="20">
+        <panel height="20" clipping="false">
           <label font="StandardHeaderBold" text="@UI_SHIPCOST_SHIP_COST" justify="left" left="10" color="165,182,208,215" right="parent:right-20"></label>
           <label id="gameShipSavCost" font="StandardHeaderBold" text="999 ,999 ,999 ,999"   justify="right" left="10" right="parent:right-10" color="255,255,255,255"></label>
         </panel>
-        <panel height="20">
+        <panel height="20" clipping="false">
           <label font="StandardHeaderBold" text="@UI_SHIPCOST_CONSTRUCTION_COST"  justify="left" right="parent:right-20" left="10" color="165,182,208,215"></label>
           <label id="gameShipConCost" font="StandardHeaderBold" text="999 ,999 Mhrs" justify="right" right="parent:right-10"  left="10" color="255,255,255,255"></label>
         </panel>
-        <panel height="7">
-          <image sprite="SolidWhite" left="5" right="parent:right-5" height="1" top="5" />
+        <panel height="5">
+          <image sprite="SolidWhite" left="5" right="parent:right-5" height="1" top="3" />
         </panel>
-        <panel height="20">
+        <panel height="20" clipping="false">
           <label font="StandardHeaderBold" text="@UI_SHIPCOST_UPKEEP_COST"  justify="left" right="parent:right-20" left="10" color="165,182,208,215"></label>
         </panel>
         <panel height="30" clipping="false">
@@ -11149,10 +11149,10 @@
           <label id="gameShipResUpkeepCost" input="true" tooltip="@UI_SHIPCOST_TOOLTIP_RESERVE" font="StandardHeaderBold" text="999 ,999 Mhrs" justify="hcenter" left="parent:width:50%" top="0" right="parent:right" color="255,255,255,255"></label>
           <label font="Tiny_NO" justify="hcenter" left="parent:width:50%" top="20" right="parent:right" text="@UI_SHIP_RESERVE"/>
         </panel>
-        <panel height="7">
-          <image sprite="SolidWhite" left="5" right="parent:right-5" height="1" top="5"/>
+        <panel height="5">
+          <image sprite="SolidWhite" left="5" right="parent:right-5" height="1" top="3"/>
         </panel>
-        <panel height="20">
+        <panel height="20" clipping="false">
           <label id="gameDesignComissionHeader" font="StandardHeaderBold" text="Designed on turn 000" top="0" justify="left" right="parent:right-20" left="10" color="165,182,208,215"></label>
         </panel>
         <panel height="30" clipping="false">
@@ -14808,7 +14808,7 @@
           <var id="box_olcolor" value="255,255,255,120"></var>
         </panel>
         <image id="icon" sprite="var:sticon" height="32" width="32" left="2" top="2" input="false"></image>
-        <label text="var:stationlabel" font="StandardHeaderBold" left="40" color="55,37,10,200" vcenter="parent:vcenter" right="parent:right"></label>
+        <label text="var:stationlabel" font="StandardHeaderBold" left="40" color="125,125,125,220" vcenter="parent:vcenter" right="parent:right"></label>
       </panel>
 
 
@@ -14844,7 +14844,7 @@
           <var id="box_olcolor" value="255,255,255,120"></var>
         </panel>
         <image id="icon" sprite="var:sticon" height="32" width="32" left="2" top="2" input="false"></image>
-        <label text="var:stationlabel" font="StandardHeaderBold" left="40" vcenter="parent:vcenter" color="55,37,10,200" right="parent:right"></label>
+        <label text="var:stationlabel" font="StandardHeaderBold" left="40" vcenter="parent:vcenter" color="125,125,125,220" right="parent:right"></label>
       </panel>
     </check_box>
   </panel_template>
@@ -16464,7 +16464,7 @@
           <var id="box_bgcolor" value="25,25,25"></var>
           <var id="box_olcolor" value="255,255,255,120"></var>
         </panel>
-        <label id="menulabel" text="var:menuLabel" left="parent:left" right="parent:right" vcenter="parent:vcenter" font="Standard_NO" justify="hcenter" color="55,37,10,200"></label>
+        <label id="menulabel" text="var:menuLabel" left="parent:left" right="parent:right" vcenter="parent:vcenter" font="Standard_NO" justify="hcenter" color="125,125,125,220"></label>
       </panel>
     </button2>
   </panel_template>
@@ -16652,7 +16652,7 @@
           <var id="box_bgcolor" value="25,25,25"></var>
           <var id="box_olcolor" value="255,255,255,120"></var>
         </panel>
-        <label id="menulabel" text="var:menuLabel" left="parent:left" right="parent:right" vcenter="parent:vcenter" font="Standard_NO" justify="hcenter" color="55,37,10,200"></label>
+        <label id="menulabel" text="var:menuLabel" left="parent:left" right="parent:right" vcenter="parent:vcenter" font="Standard_NO" justify="hcenter" color="125,125,125,220"></label>
       </panel>
     </button2>
   </panel_template>
@@ -22395,33 +22395,33 @@
           <row id="MoraleRow" item_spacing="6" height="24" clipping="false" width="parent:width" input="false" >
             <var id="itemSize" value="15"/>
             <var id="itemShift" value="24"/>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_human" width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_human" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_human" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_hiver"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_hiver" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_hiver" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_tarkas"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_tarkas" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_tarkas" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_liir_zuul"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_liir_zuul" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_liir_zuul" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_morrigi"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_morrigi" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_morrigi" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_zuul"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_zuul" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_zuul" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_loa"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_loa" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_loa" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
           </row>
         </column>
@@ -22655,33 +22655,33 @@
           <row id="MoraleRow" item_spacing="6" height="24" clipping="false" width="parent:width" input="false" >
             <var id="itemSize" value="15"/>
             <var id="itemShift" value="24"/>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_human" width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_human" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_human" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_hiver"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_hiver" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_hiver" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_tarkas"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_tarkas" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_tarkas" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_liir_zuul"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_liir_zuul" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_liir_zuul" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_morrigi"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_morrigi" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_morrigi" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_zuul"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_zuul" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_zuul" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
-            <panel height="var:itemShift" width="var:itemSize" input="false">
+            <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
               <image sprite="logo_loa"  width="parent:width" height="var:itemSize" input="false"/>
-              <label id="gameMorale_loa" font="var:SlidersubText" right="parent:right" justify="hcenter" bottom="parent:bottom" width="parent:width" text="000" color="var:subTextValue_color"/>
+              <label id="gameMorale_loa" font="var:SlidersubText" left="parent:left-4" right="parent:right+4" justify="hcenter" bottom="parent:bottom" text="000" color="var:subTextValue_color"/>
             </panel>
           </row>
         </column>
@@ -23063,11 +23063,11 @@
             <image sprite="SolidWhite" height="1" width="parent:width" vcenter="parent:vcenter"></image>
           </panel>
           <panel height="12" clipping="false">
-            <label font="var:subText" left="20" width="100" text="@UI_STATION_MANAGER_STRATEGIC" color="var:subTextTitle_color"/>
+            <label font="var:subText" left="2" width="100" text="@UI_STATION_MANAGER_STRATEGIC" color="var:subTextTitle_color"/>
             <label id="stationStratSensorRange" font="var:subText" right="parent:right" justify="right" width="parent:width" text="" color="var:subTextValue_color"/>
           </panel>
           <panel height="12" clipping="false">
-            <label font="var:subText" left="20" width="100" text="@UI_STATION_MANAGER_TACTICAL" color="var:subTextTitle_color"/>
+            <label font="var:subText" left="2" width="100" text="@UI_STATION_MANAGER_TACTICAL" color="var:subTextTitle_color"/>
             <label id="stationTacSensorRange" font="var:subText" right="parent:right" justify="right" width="parent:width" text="" color="var:subTextValue_color"/>
           </panel>
         </column>
@@ -26364,7 +26364,11 @@
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="@MISSIONTITLE_CONSTRUCTION_MISSION" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
         <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:vcenter" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
-        <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
+        <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="gameFleetList:bottom+3" draw_layer="-3" input="false">
+          <var id="box_olcolor" value="120,140,165,110"/>
+          <var id="box_bgcolor" value="0,10,20,190"/>
+        </panel>
+        <panel template="boxpanel_scale" left="gameFleetList:left-2" width="388" top="gameFleetList:bottom+30" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
           <var id="box_bgcolor" value="0,10,20,190"/>
         </panel>
@@ -26407,7 +26411,7 @@
 
         </panel>
 
-        <panel id="stationTypes" template="SysListInRange" left="gameFleetList:left-10" top="gameFleetList:bottom+5"  width="220" bottom="parent:bottom-10" input="false">
+        <panel id="stationTypes" template="SysListInRange" left="gameFleetList:left-10" top="gameFleetList:bottom+5"  width="396" bottom="parent:bottom-10" input="false">
           <var id="headerlabel" value="Upgradable Stations"></var>
           <panel id="station_list" template="v3ListBox" item_template="navalStation_DetailsCard" selection_template="" left="3" width="460" top="30" bottom="parent:bottom-10" input="false"></panel>
         </panel>
@@ -27224,7 +27228,7 @@
         <var id="itemSize" value="48"/>
         <var id="itemShift" value="22"/>
         <panel height="var:itemShift" width="parent:width" >
-          <panel height="var:itemShift" width="var:itemSize" input="false">
+          <panel height="var:itemShift" width="var:itemSize" clipping="false" input="false">
             <image id="factionicon" sprite="logo_human" width="22" height="20" right="parent:right" input="false"/>
             <label id="gameMorale_human" font="var:SlidersubText" right="parent:right" justify="left" bottom="parent:bottom-2" width="parent:width" text="000" color="var:subTextValue_color"/>
           </panel>
