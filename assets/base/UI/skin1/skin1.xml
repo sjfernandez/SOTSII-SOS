@@ -8562,7 +8562,7 @@
 
   <panel_template id="Chipped_Corner_BottomFadePanel">
     <panel input="false">
-      <var id="BG_color" value="255,125,125,50"></var>
+      <var id="BG_color" value="44,56,74,200"></var>
       <var id="H_color" value="255,255,255,125"></var>
 
       <image id="BLC" sprite="ChippedCorner_BLC" bottom="parent:bottom" left="parent:left" input="false" color="var:BG_color"></image>
