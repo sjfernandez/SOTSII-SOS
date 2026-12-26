@@ -511,6 +511,9 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 			return Colony.MaintainColony(sim, ref colony1, ref planet1, ref plagues, 0.0, 0.0, (FleetInfo)null, out civPopulation, out achievedSuperWorld, true);
 		}
 
+		// The forecast gives up after this many supply trips.
+		public const int MaxSupportTrips = 50;
+
 		public static int SupportTripsTillSelfSufficient(
 		  GameSession sim,
 		  ColonyInfo colony,
@@ -522,10 +525,8 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 			if (sim.GameDatabase.GetPlayerFaction(fleet.PlayerID).Name == "loa" && sim.GetPlayerObject(fleet.PlayerID).IsAI())
 				return 1;
 			List<PlagueInfo> plagues = new List<PlagueInfo>();
-			int num1 = Kerberos.Sots.StarFleet.StarFleet.GetNumColonizationShips(sim, fleet.ID);
-			if (sim.GameDatabase.GetPlayerFaction(fleet.PlayerID).Name == "loa" && sim.GetPlayerObject(fleet.PlayerID).IsAI())
-				num1 = 2;
-			if (colSpace <= 0.0 || num1 <= 0)
+			// The space can come from ships that aren't built yet, so the fleet's own colonizers aren't counted here.
+			if (colSpace <= 0.0)
 				return -1;
 			int num2 = 0;
 			while (!Colony.IsColonySelfSufficient(sim, colony, planet))
@@ -534,7 +535,7 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 				List<ColonyFactionInfo> civPopulation;
 				bool achievedSuperWorld;
 				Colony.MaintainColony(sim, ref colony, ref planet, ref plagues, colSpace, terSpace, fleet, out civPopulation, out achievedSuperWorld, false);
-				if (num2 > 50)
+				if (num2 > Colony.MaxSupportTrips)
 					return -1;
 			}
 			return num2;

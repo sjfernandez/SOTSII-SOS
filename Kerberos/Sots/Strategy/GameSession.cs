@@ -5768,6 +5768,12 @@ namespace Kerberos.Sots.Strategy
 						}
 					}
 				}
+				else
+				{
+					// The mission doesn't start until the fleet's new ships are done, so the turns left don't count down yet.
+					++mission.TurnStarted;
+					this._db.UpdateMission(mission);
+				}
 				if (waypointForMission != null)
 					return;
 				this._db.RemoveMission(mission.ID);

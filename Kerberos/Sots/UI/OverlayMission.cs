@@ -600,10 +600,10 @@ namespace Kerberos.Sots.UI
 		{
 			List<KeyValuePair<string, MissionRow[]>> lists = new List<KeyValuePair<string, MissionRow[]>>();
 			// The support trips are part of the total, so without them the total is only a minimum.
-			bool minimum = estimate.TripsTillSelfSufficeincy < 0;
+			bool minimum = estimate.TripsTillSelfSufficeincy < 0 || estimate.NeedsMoreTrips;
 			lists.Add(new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_MISSION", new MissionRow[2]
 			{
-				new MissionRow("@UI_MISSIONLIST_TOTAL", MissionRow.TurnText(estimate.TotalTurns, minimum ? "+" : string.Empty), minimum ? "@UI_MISSIONLIST_HINT_MINIMUM" : "@UI_MISSIONLIST_HINT_TOTAL"),
+				new MissionRow("@UI_MISSIONLIST_TOTAL", MissionRow.TurnText(estimate.TotalTurns, minimum ? "+" : string.Empty), estimate.NeedsMoreTrips ? "@UI_MISSIONLIST_HINT_MANY_TRIPS" : minimum ? "@UI_MISSIONLIST_HINT_MINIMUM" : "@UI_MISSIONLIST_HINT_TOTAL"),
 				travel
 			}));
 			if (rows.Length > 0)

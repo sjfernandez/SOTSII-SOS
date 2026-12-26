@@ -17,6 +17,8 @@ namespace Kerberos.Sots.StarFleet
 		public float StationCost;
 		public int TripsTillSelfSufficeincy;
 		public int TurnsTillPhase1Completion;
+		// The colony needs more supply trips than the forecast covers, so TripsTillSelfSufficeincy is only a minimum.
+		public bool NeedsMoreTrips;
 
 		public int TotalTurns
 		{

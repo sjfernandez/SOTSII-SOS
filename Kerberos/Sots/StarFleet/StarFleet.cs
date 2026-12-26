@@ -1869,7 +1869,7 @@ namespace Kerberos.Sots.StarFleet
 				StationInfo stationInfo = sim.GameDatabase.GetStationInfo(missionByFleetId.TargetOrbitalObjectID);
 				MissionEstimate missionEstimate = stationInfo == null ? Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, missionByFleetId.Type, StationType.INVALID_TYPE, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, (List<int>)null, 1, false, new float?(), new float?()) : Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, missionByFleetId.Type, stationInfo.DesignInfo.StationType, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, (List<int>)null, 1, false, new float?(), new float?());
 				if (missionEstimate != null)
-					num = missionEstimate.TotalTurns + missionByFleetId.TurnStarted - sim.GameDatabase.GetTurnCount();
+					num = missionEstimate.TotalTurns + Kerberos.Sots.StarFleet.StarFleet.GetTurnsUntilShipsBuilt(sim, fleet, missionByFleetId.ID) + missionByFleetId.TurnStarted - sim.GameDatabase.GetTurnCount();
 			}
 			return num;
 		}
@@ -1918,14 +1918,40 @@ namespace Kerberos.Sots.StarFleet
 		{
 			int production = 0;
 			cost = 0.0;
+			HashSet<int> prototypes = new HashSet<int>();
 			foreach (int designID in designs)
 			{
+				// Only the first ship of a new design costs extra.
 				DesignInfo designInfo = sim.GameDatabase.GetDesignInfo(designID);
-				production += designInfo.GetPlayerProductionCost(sim.GameDatabase, sim.LocalPlayer.ID, !designInfo.isPrototyped, new float?());
-				cost += (double)designInfo.SavingsCost;
+				bool requiresPrototype;
+				sim.GameDatabase.canBuildDesignOrder(designInfo, fleet.SystemID, out requiresPrototype);
+				requiresPrototype = requiresPrototype && prototypes.Add(designID);
+				production += designInfo.GetPlayerProductionCost(sim.GameDatabase, fleet.PlayerID, requiresPrototype, new float?());
+				cost += requiresPrototype ? (double)BuildScreenState.GetDesignCost(sim.App, designInfo, 0) : (double)designInfo.SavingsCost;
 			}
-			int output = Kerberos.Sots.StarFleet.StarFleet.PredictProductionOutputForSystem(sim, fleet.SystemID, fleet.PlayerID);
-			return output <= 0 ? 0 : (production + (output - 1)) / output;
+			return Kerberos.Sots.StarFleet.StarFleet.GetTurnsForProduction(sim, fleet, production);
+		}
+
+		// How long until the ships a fleet is waiting for are done, or 0 if it isn't waiting. The system builds its orders one after another.
+		private static int GetTurnsUntilShipsBuilt(GameSession sim, FleetInfo fleet, int missionID)
+		{
+			int production = 0;
+			int total = 0;
+			foreach (BuildOrderInfo order in sim.GameDatabase.GetBuildOrdersForSystem(fleet.SystemID))
+			{
+				if (sim.GameDatabase.GetDesignInfo(order.DesignID).PlayerID != fleet.PlayerID)
+					continue;
+				total += order.ProductionTarget - order.Progress;
+				if (order.MissionID == missionID)
+					production = total;
+			}
+			return production <= 0 ? 0 : Kerberos.Sots.StarFleet.StarFleet.GetTurnsForProduction(sim, fleet, production);
+		}
+
+		private static int GetTurnsForProduction(GameSession sim, FleetInfo fleet, int production)
+		{
+			float output = (float)Kerberos.Sots.StarFleet.StarFleet.PredictProductionOutputForSystem(sim, fleet.SystemID, fleet.PlayerID) * sim.GetStationBuildModifierForSystem(fleet.SystemID, fleet.PlayerID);
+			return (double)output < 1.0 ? 0 : (int)Math.Ceiling((double)production / (double)output);
 		}
 
 		public static MissionEstimate GetMissionEstimate(

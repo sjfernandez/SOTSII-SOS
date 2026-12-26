@@ -10540,9 +10540,9 @@
 
   <panel_template id="InvoiceListItem">
     <panel width="parent:width" height="20" input="false">
-      <label width="parent:width:40%" id="invoiceName" text="invoiceItem" font="Standard_NO" input="false" />
-      <label left="invoiceName:right" width="parent:width:35%" id="invoiceTime" text="999 Turns" font="Standard_NO" input="false"/>
-      <label left="invoiceTime:right" width="parent:width:25%" id="invoicePercent" text="100%" font="Standard_NO" input="false"/>
+      <label width="parent:width:60%" id="invoiceName" text="invoiceItem" font="Standard_NO" input="false" shorten="true" />
+      <label left="invoiceName:right" width="parent:width:25%" id="invoiceTime" text="999 Turns" font="Standard_NO" input="false"/>
+      <label left="invoiceTime:right" width="parent:width:15%" id="invoicePercent" text="100%" font="Standard_NO" input="false"/>
     </panel>
   </panel_template>
 
