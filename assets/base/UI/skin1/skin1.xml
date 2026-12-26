@@ -11006,11 +11006,14 @@
 
   <panel_template id="FillBar">
     <panel id="Fill_Bar" height="15" clipping="false">
-      <var id="BG_Bar" value="0,255,25"></var>
+      <var id="BG_Bar" value="84,168,97"></var>
 
       <panel id="Fill_Amount" input="false">
-        <image3 id="fill_bg" left_cap="FillBar_BG_LC" right_cap="FillBar_BG_RC" center_fill="FillBar_BG_MF"
+        <!-- The game paints fill_bg and fill_glow pure red or green, so they stay hidden and fill_color shows our color. -->
+        <image3 id="fill_bg" hidden="true" left_cap="FillBar_BG_LC" right_cap="FillBar_BG_RC" center_fill="FillBar_BG_MF"
                 input="false" color="var:BG_bar" width="parent:width"></image3>
+        <image3 id="fill_color" left_cap="FillBar_BG_LC" right_cap="FillBar_BG_RC" center_fill="FillBar_BG_MF"
+                input="false" color="var:BG_Bar" width="parent:width"></image3>
       </panel>
 
       <panel width="parent:width" height="parent:height" input="false" clipping="false">
@@ -11018,21 +11021,21 @@
         <image id="RC" sprite="FillBar_BottomRef_RC" right="parent:right"  color="255,255,255,0" input="false"></image>
         <image sprite="FillBar_BottomRef_MF" left="LC:right" right="RC:left"  color="255,255,255,0" input="false"></image>
 
-        <image3 id="fill_glow" left_cap="FillBar_Glow_LC" right_cap="FillBar_Glow_RC" center_fill="FillBar_Glow_MF"
+        <image3 id="fill_glow" hidden="true" left_cap="FillBar_Glow_LC" right_cap="FillBar_Glow_RC" center_fill="FillBar_Glow_MF"
                 input="false" color="var:BG_bar" bottom="parent:bottom" height="44"
                 left="LC:right - sprite:FillBar_Glow_LC:width"
                 right="RC:left + sprite:FillBar_Glow_RC:width"></image3>
 
-        <image sprite="FillBar_Glow_LC" bottom="parent:bottom" height="44" right="LC:right" color="var:BG_Bar,125" input="false"></image>
-        <image sprite="FillBar_Glow_RC" bottom="parent:bottom" height="44" left="RC:left" color="var:BG_Bar,125" input="false" ></image>
-        <image sprite="FillBar_Glow_MF" bottom="parent:bottom" height="44" left="LC:right" right="RC:left" color="var:BG_Bar,125" input="false"></image>
+        <image sprite="FillBar_Glow_LC" bottom="parent:bottom" height="44" right="LC:right" color="var:BG_Bar,30" input="false"></image>
+        <image sprite="FillBar_Glow_RC" bottom="parent:bottom" height="44" left="RC:left" color="var:BG_Bar,30" input="false" ></image>
+        <image sprite="FillBar_Glow_MF" bottom="parent:bottom" height="44" left="LC:right" right="RC:left" color="var:BG_Bar,30" input="false"></image>
       </panel>
 
 
       <panel width="parent:width" height="parent:height" input="false">
-        <image id="LC" sprite="FillBar_BottomRef_LC" left="parent:left" color="255,255,255" input="false"></image>
-        <image id="RC" sprite="FillBar_BottomRef_RC" right="parent:right"  color="255,255,255" input="false"></image>
-        <image sprite="FillBar_BottomRef_MF" left="LC:right" right="RC:left"  color="255,255,255" input="false"></image>
+        <image id="LC" sprite="FillBar_BottomRef_LC" left="parent:left" color="255,255,255,60" input="false"></image>
+        <image id="RC" sprite="FillBar_BottomRef_RC" right="parent:right"  color="255,255,255,60" input="false"></image>
+        <image sprite="FillBar_BottomRef_MF" left="LC:right" right="RC:left"  color="255,255,255,60" input="false"></image>
       </panel>
 
       <panel width="parent:width" height="parent:height" input="false">
@@ -11164,7 +11167,9 @@
   <panel_template id="SupplyGauge">
     <supply_gauge height="sprite:SupplyIcon:height" width="300" input="false" clipping="false">
       <var id="label" value=""></var>
-      <panel id="required" template="FillBar" top="parent:top" left="0" right="parent:right-70" height="15" clipping="false"></panel>
+      <panel id="required" template="FillBar" top="parent:top" left="0" right="parent:right-70" height="15" clipping="false">
+        <var id="BG_Bar" value="199,122,84"></var>
+      </panel>
       <panel id="available" template="FillBar" bottom="parent:bottom" left="0" right="parent:right-70" height="15" clipping="false"></panel>
       <label text="var:label" font="StandardMedTitle_Bold" top="parent:top" right="parent:right" justify="right" clipping="false"></label>
       <label id="value_text" font="StandardMedTitle_Bold" text="999/999" bottom="parent:bottom" right="parent:right" justify="right" clipping="false"></label>
