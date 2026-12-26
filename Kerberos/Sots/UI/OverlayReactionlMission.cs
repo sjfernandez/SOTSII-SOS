@@ -114,7 +114,7 @@ namespace Kerberos.Sots.UI
 				MissionEstimate missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(this.App.Game, MissionType.REACTION, type, this._selectedReaction.Reaction.fleet.ID, systemId, this.SelectedPlanet, this.GetDesignsToBuild(), stationLevel, false, new float?(), new float?());
 				if (missionEstimate != null)
 					this._missionEstimate = missionEstimate;
-				missionDetailsTitle += string.Format(App.Localize("@UI_MISSION_ETA_TURNS"), (object)this._missionEstimate.TurnsToTarget);
+				missionDetailsTitle += OverlayMission.GetArrivalText(this._missionEstimate.TurnsToTarget);
 				this.OnRefreshMissionDetails(this._missionEstimate);
 				this.App.UI.AutoSizeContents("gameMissionDetails");
 			}

@@ -76,8 +76,7 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			this.AddCommonMissionTimes(estimate);
-			this.AddMissionCost(estimate);
+			this.ShowMissionLists(estimate);
 		}
 
 		protected override void OnEnter()

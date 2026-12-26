@@ -1119,6 +1119,8 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 		  bool isSupplyRun = false)
 		{
 			OrbitalObjectInfo orbitalObjectInfo = sim.GameDatabase.GetOrbitalObjectInfo(planet.ID);
+			// Forecasts run made-up colonies with no ID through here, and those mustn't earn achievements.
+			bool isRealColony = colony.ID != 0;
 			if (!isSupplyRun && (double)colony.OverharvestRate > (double)sim.GameDatabase.GetStratModifier<float>(StratModifiers.MinOverharvestRate, colony.PlayerID))
 			{
 				if (colony.TurnsOverharvested > 5)
@@ -1370,14 +1372,14 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 					planet.Suitability += num;
 					if ((double)val1_3 > 0.0 && (double)val1_3 - (double)num <= 0.0)
 						Colony.SetOutputRate(sim.GameDatabase, sim.AssetDatabase, ref colony, planet, Colony.OutputRate.Terra, 0.0f);
-					if ((double)val1_3 > 0.0 && (double)val1_3 - (double)num <= 0.0 && playerInfo1.ID == sim.LocalPlayer.ID)
+					if ((double)val1_3 > 0.0 && (double)val1_3 - (double)num <= 0.0 && isRealColony && playerInfo1.ID == sim.LocalPlayer.ID)
 						sim.App.SteamHelper.DoAchievement(AchievementType.SOTS2_HOT_COLD);
 					planet.Biosphere += (int)Colony.GetBiosphereDelta(sim, colony, planet, terraformingBonus);
 					planet.Biosphere = Math.Max(0, planet.Biosphere);
 				}
 				planet.Resources -= (int)Colony.CalcOverharvestRate(sim.AssetDatabase, sim.GameDatabase, colony, planet);
 				planet.Resources -= (int)Colony.CalcOverharvestFromOverpopulation(sim.GameDatabase, colony, planet);
-				if (planet.Resources == 0 && playerInfo1.ID == sim.LocalPlayer.ID)
+				if (planet.Resources == 0 && isRealColony && playerInfo1.ID == sim.LocalPlayer.ID)
 					sim.App.SteamHelper.DoAchievement(AchievementType.SOTS2_NOTHIN);
 				int val1_1 = 100;
 				foreach (ColonyFactionInfo faction in colony.Factions)

@@ -135,19 +135,29 @@ namespace Kerberos.Sots.UI
 			this.UpdateCanConfirmMission();
 		}
 
+		protected override int EstimatePlanet
+		{
+			get
+			{
+				return this._selectedPlanetForColonize;
+			}
+		}
+
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			this.AddCommonMissionTimes(estimate);
-			string hint1 = App.Localize("@MISSIONWIDGET_TOOLTIP_COLONIZATION_TIME");
-			this.AddMissionTime(2, App.Localize("@MISSIONWIDGET_COLONIZATION_TIME"), estimate.TurnsAtTarget, hint1);
-			string hint2 = App.Localize("@COLONIZEMISSION_HINT");
-			this.AddMissionTime(6, App.Localize("@MISSIONWIDGET_SUPPORT_TIME"), estimate.TurnsColonySupport, hint2);
-			this.AddMissionCost(estimate);
-			int num = estimate.TurnsTillPhase1Completion;
-			if (num < 1)
-				num = 1;
-			string str = num == 1 ? App.Localize("@UI_GENERAL_TURN") : App.Localize("@UI_GENERAL_TURNS");
-			this.AddMissionNote(string.Format(App.Localize("@MISSIONWIDGET_PHASE_ONE"), (object)num, (object)str));
+			// Both are 0 when the fleet has nothing to colonize with, and below 0 when the game gives up on the forecast.
+			// Below 0 also marks the total as a minimum.
+			if (estimate.TripsTillSelfSufficeincy == 0 && estimate.TurnsTillPhase1Completion == 0)
+				estimate.TripsTillSelfSufficeincy = -1;
+			int trips = estimate.TripsTillSelfSufficeincy;
+			int developed = estimate.TurnsTillPhase1Completion;
+			MissionRow support = trips < 0
+				? MissionRow.Unknown("@UI_MISSIONLIST_SUPPORT", "@UI_MISSIONLIST_HINT_UNKNOWN")
+				: MissionRow.Turns("@UI_MISSIONLIST_SUPPORT", estimate.TurnsColonySupport, "@COLONIZEMISSION_HINT");
+			MissionRow completion = trips < 0 || developed <= 0
+				? MissionRow.Unknown("@UI_MISSIONLIST_DEVELOPED", "@UI_MISSIONLIST_HINT_UNKNOWN")
+				: MissionRow.Turns("@UI_MISSIONLIST_DEVELOPED", estimate.TurnsForConstruction + developed, "@UI_MISSIONLIST_HINT_DEVELOPED");
+			this.ShowMissionLists(estimate, "@UI_MISSIONLIST_COLONY", support, completion);
 			if (!this._fleetCentric)
 				return;
 			FleetUI.SyncPlanetListControl(this.App.Game, this.App.UI.Path(this.ID, "overlayPlanetList"), this.GetMissionTargetPlanets());

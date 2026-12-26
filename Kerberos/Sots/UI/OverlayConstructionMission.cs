@@ -137,7 +137,7 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			OverlayConstructionMission.ReRefreshMissionDetails(this._app, estimate);
+			this.ShowStationLists(estimate, "@UI_MISSIONLIST_CONSTRUCTION", "@MISSIONWIDGET_TOOLTIP_CONSTRUCTION_TIME");
 		}
 
 		protected override IEnumerable<int> GetMissionTargetPlanets()

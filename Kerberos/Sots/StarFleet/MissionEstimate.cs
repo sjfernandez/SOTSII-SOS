@@ -13,6 +13,8 @@ namespace Kerberos.Sots.StarFleet
 		public int TurnsAtTarget;
 		public int TurnsForConstruction;
 		public float ConstructionCost;
+		// The part of ConstructionCost that pays for the station. The rest is for ships built for the mission.
+		public float StationCost;
 		public int TripsTillSelfSufficeincy;
 		public int TurnsTillPhase1Completion;
 
@@ -21,6 +23,15 @@ namespace Kerberos.Sots.StarFleet
 			get
 			{
 				return 0 + this.TurnsForConstruction + this.TurnsToTarget + this.TurnsAtTarget + this.TurnsToReturn + this.TurnsColonySupport;
+			}
+		}
+
+		// When the fleet reaches its target, counting any wait for new ships.
+		public int TurnsToArrival
+		{
+			get
+			{
+				return this.TurnsForConstruction + this.TurnsToTarget;
 			}
 		}
 

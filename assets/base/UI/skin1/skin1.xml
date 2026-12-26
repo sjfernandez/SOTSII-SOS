@@ -109,6 +109,9 @@
 
   <font id="Super_F_U_N_LABEL_FONT" asset="fonts/Myriad_Pro_36px_bold.fnt" height="18" drop_shadow="false" />
 
+  <font id="MissionListHeading" asset="fonts/Myriad_Pro_36px_bold.fnt" height="16" drop_shadow="false" />
+  <font id="MissionListText" asset="fonts/Myriad_Pro_36px_bold.fnt" height="18" drop_shadow="false" />
+
   <font id="SotspediaTitle" asset="fonts/Myriad_Pro_36px.fnt" height="36" />
   <font id="SotspediaHeader" asset="fonts/Myriad_Pro_36px_bold.fnt" height="24" />
   <font id="SotspediaText" asset="fonts/Myriad_Pro_18px.fnt" height="18"/>
@@ -122,6 +125,7 @@
   <sprite id="SolidWhiteTeeny" texture="ui/skin1/SolidWhite.png" x="0" y="0" w="1" h="1"></sprite>
   <sprite id="GradientHorizontal" texture="ui/skin1/GradientHorizontal.tga" x="0" y="0" w="64" h="64"></sprite>
   <sprite id="GradientVertical" texture="ui/skin1/GradientVertical.tga" x="0" y="0" w="64" h="64"></sprite>
+  <sprite id="MissionHelp" texture="ui/skin1/MissionHelp.tga" x="2" y="2" w="36" h="36"></sprite>
   <sprite id="QuestionMark" texture="ui/skin1/question_mark.png" x="0" y="0" w="64" h="64"></sprite>
 
   <!--Tutorial Screens-->
@@ -3808,9 +3812,9 @@
   <panel_template id="StandardTooltip">
     <!--Tooltips that show text require a child named "tooltip_text" with a "text" property to set.-->
     <panel template="boxpanel_scale" draw_layer="2147483600" width="tooltip_text:width+4" height="tooltip_text:height-12" input="false" children_input="false">
-      <var id="box_bgcolor" value="25,25,50,200"></var>
-      <var id="box_olcolor" value="100,110,255,128"></var>
-      <text_box2 id="tooltip_text" font="StandardText" dynamic_size="true" dynamic_width="true" left="4" max_dynamic_width="300" width="300" top="4" bottom="96"/>
+      <var id="box_bgcolor" value="18,24,33,250"></var>
+      <var id="box_olcolor" value="120,140,165,170"></var>
+      <text_box2 id="tooltip_text" font="Standard_NO" dynamic_size="true" dynamic_width="true" left="4" max_dynamic_width="300" width="300" top="4" bottom="96"/>
     </panel>
   </panel_template>
 
@@ -7336,6 +7340,48 @@
       <label left="label:right-30" height="parent:height" width="100" justify="right" id="value" template="MissionListItem" />
       <label left="value:right" height="parent:height" width="60" justify="left" id="units" template="MissionListItem" />
       <hint right="parent:right" width="10" hidden="true" id="hint" template="StandardHint" />
+    </panel>
+  </panel_template>
+
+  <!-- The lists at the top right of the mission screens. OverlayMission fills them; slot 0 is the rightmost.
+       A label is as tall as its font's full size, whatever height the font is drawn at, so each one is
+       centred in a panel of the height it should take up. -->
+  <panel_template id="MissionLists">
+    <panel right="parent:right-14" top="0" width="950" height="92" input="false">
+      <panel id="missionList0" template="MissionList" left="648" hidden="true"/>
+      <panel id="missionList1" template="MissionList" left="324" hidden="true"/>
+      <panel id="missionList2" template="MissionList" left="0" hidden="true"/>
+    </panel>
+  </panel_template>
+
+  <panel_template id="MissionList">
+    <panel width="302" height="92" input="false">
+      <panel left="0" width="302" top="5" height="24" input="false">
+        <label id="missionListHeading" font="MissionListHeading" color="238,144,33" left="6" right="parent:right-30" vcenter="parent:vcenter" justify="left" input="false"/>
+        <!-- Shows new players that the lines have help. -->
+        <button2 id="missionListHelp" right="parent:right-6" top="3" width="18" height="18" tooltip="@UI_MISSIONLIST_HINT_HEADING">
+          <image id="idle"       shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
+          <image id="mouse_over" shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
+          <image id="pressed"    shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
+          <image id="disabled"   shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
+        </button2>
+      </panel>
+      <image sprite="SolidWhite" color="120,76,22" left="6" right="parent:right-6" top="31" height="1" input="false"/>
+      <panel id="missionRow0" template="MissionListRow" top="36"/>
+      <panel id="missionRow1" template="MissionListRow" top="60"/>
+    </panel>
+  </panel_template>
+
+  <panel_template id="MissionListRow">
+    <panel width="302" height="24" input="false">
+      <button2 id="missionRowHover" shape="parent">
+        <image id="idle"       shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
+        <image id="mouse_over" shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
+        <image id="pressed"    shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
+        <image id="disabled"   shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
+      </button2>
+      <label id="missionRowLabel" font="MissionListText" color="186,178,160" left="6" width="170" vcenter="parent:vcenter" justify="left" input="false"/>
+      <label id="missionRowValue" font="MissionListText" color="236,236,232" left="110" right="parent:right-6" vcenter="parent:vcenter" justify="right" input="false"/>
     </panel>
   </panel_template>
 
@@ -25086,9 +25132,7 @@
         </panel>
         <!--<panel id="gameMissionDetails" template="MissionDetails" height="83" top="5" right="parent:right-5" width="300" ></panel>-->
 
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
 
 
 
@@ -25242,9 +25286,7 @@
         </panel>
         <!--<panel id="gameMissionDetails" template="MissionDetails" height="83" top="5" right="parent:right-5" width="300" ></panel>-->
 
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
 
 
 
@@ -25418,9 +25460,7 @@
         </panel>
         <!--<panel id="gameMissionDetails" template="MissionDetails" height="83" top="5" right="parent:right-5" width="300" ></panel>-->
 
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
 
 
 
@@ -25548,9 +25588,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
 
@@ -25692,9 +25730,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
       <!--<panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="340" right="parent:right+30" hidden="var:exitbutton">
@@ -25823,9 +25859,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
       <!--<panel template="Chipped_Corner_Panel" bottom="parent:bottom+5" height="50" width="340" right="parent:right+30" hidden="var:exitbutton">
@@ -25947,9 +25981,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-75" right="parent:right" left="parent:right-300">
@@ -26104,9 +26136,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
 
@@ -26274,9 +26304,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
 
@@ -26382,9 +26410,7 @@
         <panel id="admiralDetails" left="300" right="700" height="80" top="40">
           <panel template="AdmiralCard" shape="parent"/>
         </panel>
-        <panel id="gameMissionTimes" template="StandardListBox" height="83" top="5" right="parent:right-5" width="300" item_template="MissionTimeEstimate">
-
-        </panel>
+        <panel id="missionLists" template="MissionLists"/>
       </panel>
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-50" right="parent:right" left="parent:right-300">

@@ -22,7 +22,6 @@ namespace Kerberos.Sots.UI
 	internal abstract class OverlayMission : Dialog
 	{
 		private readonly string SystemButton = "systembtn";
-		private int _nextMissionNoteItemId = 1;
 		private readonly List<ShipItem> _vitals = new List<ShipItem>();
 		private readonly List<ShipItem> _escorts = new List<ShipItem>();
 		private readonly List<ShipItem> _additionalShips = new List<ShipItem>();
@@ -66,6 +65,7 @@ namespace Kerberos.Sots.UI
 		protected int _selectedFleet;
 		protected int _selectedPlanet;
 		protected MissionEstimate _missionEstimate;
+		private string _missionEstimateKey;
 		protected FleetWidget _fleetWidget;
 		private bool _canConfirm;
 		public bool BlindEnter;
@@ -539,11 +539,167 @@ namespace Kerberos.Sots.UI
 				this.App.UI.AddItem("invalid", "name", escort.ShipID, escort.Name);
 		}
 
-		protected void AddCommonMissionTimes(MissionEstimate estimate)
+		// One line of the lists at the top right of a mission screen.
+		protected sealed class MissionRow
 		{
-			OverlayMission.AddCommonMissionTimes(this.App, estimate);
+			public string Label;
+			public string Value;
+			public string Hint;
+			public bool Dim;
+
+			public MissionRow(string label, string value, string hint, bool dim = false)
+			{
+				this.Label = App.Localize(label);
+				this.Value = value;
+				this.Hint = App.Localize(hint);
+				this.Dim = dim;
+			}
+
+			// None for a real 0.
+			public static MissionRow Turns(string label, int turns, string hint)
+			{
+				if (turns <= 0)
+					return new MissionRow(label, App.Localize("@UI_MISSIONLIST_NONE"), hint, true);
+				return new MissionRow(label, MissionRow.TurnText(turns, string.Empty), hint);
+			}
+
+			// A dash for a number the game can't work out.
+			public static MissionRow Unknown(string label, string hint)
+			{
+				return new MissionRow(label, "-", hint, true);
+			}
+
+			public static MissionRow Credits(string label, float credits, string hint)
+			{
+				return new MissionRow(label, credits.ToString("N0") + " " + App.Localize("@UI_MISSIONLIST_CREDITS"), hint);
+			}
+
+			public static string TurnText(int turns, string suffix)
+			{
+				return turns.ToString("N0") + suffix + " " + App.Localize(turns == 1 && suffix.Length == 0 ? "@UI_MISSIONLIST_TURN" : "@UI_MISSIONLIST_TURNS");
+			}
 		}
 
+		private const int MissionListCount = 3;
+		private const int MissionListRowCount = 2;
+
+		protected static MissionRow TravelRow(MissionEstimate estimate)
+		{
+			return MissionRow.Turns("@UI_MISSIONLIST_TRAVEL", estimate.TotalTravelTurns, estimate.TurnsToReturn > 0 ? "@UI_MISSIONLIST_HINT_TRAVEL" : "@SURVEYMISSION_HINT");
+		}
+
+		// Fills the lists: the mission itself, then whatever this kind of mission adds, then the ships it still needs.
+		protected void ShowMissionLists(MissionEstimate estimate, string heading = null, params MissionRow[] rows)
+		{
+			this.ShowMissionLists(estimate, OverlayMission.TravelRow(estimate), heading, rows);
+		}
+
+		protected void ShowMissionLists(MissionEstimate estimate, MissionRow travel, string heading, params MissionRow[] rows)
+		{
+			List<KeyValuePair<string, MissionRow[]>> lists = new List<KeyValuePair<string, MissionRow[]>>();
+			// The support trips are part of the total, so without them the total is only a minimum.
+			bool minimum = estimate.TripsTillSelfSufficeincy < 0;
+			lists.Add(new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_MISSION", new MissionRow[2]
+			{
+				new MissionRow("@UI_MISSIONLIST_TOTAL", MissionRow.TurnText(estimate.TotalTurns, minimum ? "+" : string.Empty), minimum ? "@UI_MISSIONLIST_HINT_MINIMUM" : "@UI_MISSIONLIST_HINT_TOTAL"),
+				travel
+			}));
+			if (rows.Length > 0)
+				lists.Add(new KeyValuePair<string, MissionRow[]>(heading, rows));
+			float shipCost = estimate.ConstructionCost - estimate.StationCost;
+			if (estimate.TurnsForConstruction > 0 || (double)shipCost > 0.0)
+			{
+				MissionRow build = estimate.TurnsForConstruction > 0
+					? MissionRow.Turns("@UI_MISSIONLIST_BUILD", estimate.TurnsForConstruction, "@UI_MISSIONLIST_HINT_BUILD")
+					: MissionRow.Unknown("@UI_MISSIONLIST_BUILD", "@UI_MISSIONLIST_HINT_NO_BUILD");
+				lists.Add(new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_NEW_SHIPS", new MissionRow[2]
+				{
+					build,
+					MissionRow.Credits("@UI_MISSIONLIST_COST", shipCost, "@UI_MISSIONLIST_HINT_SHIP_COST")
+				}));
+			}
+			this.PlaceMissionLists(lists);
+		}
+
+		// These missions follow a moving fleet, so there is no system to work out a travel time to.
+		private bool ChasesFleet
+		{
+			get
+			{
+				return this.MissionType == MissionType.INTERCEPT || this.MissionType == MissionType.SPECIAL_CONSTRUCT_STN;
+			}
+		}
+
+		private void ShowMovingTargetLists()
+		{
+			this.PlaceMissionLists(new List<KeyValuePair<string, MissionRow[]>>()
+			{
+				new KeyValuePair<string, MissionRow[]>("@UI_MISSIONLIST_MISSION", new MissionRow[2]
+				{
+					MissionRow.Unknown("@UI_MISSIONLIST_TOTAL", "@UI_MISSIONLIST_HINT_MOVING"),
+					MissionRow.Unknown("@UI_MISSIONLIST_TRAVEL", "@UI_MISSIONLIST_HINT_MOVING")
+				})
+			});
+		}
+
+		private void PlaceMissionLists(List<KeyValuePair<string, MissionRow[]>> lists)
+		{
+			// Slot 0 is the one against the right edge, so the lists are placed from the last one back.
+			for (int slot = 0; slot < OverlayMission.MissionListCount; ++slot)
+			{
+				string list = this.App.UI.Path(this.ID, "missionList" + (object)slot);
+				bool used = slot < lists.Count;
+				this.App.UI.SetVisible(list, used);
+				if (!used)
+					continue;
+				KeyValuePair<string, MissionRow[]> content = lists[lists.Count - 1 - slot];
+				this.App.UI.SetText(this.App.UI.Path(list, "missionListHeading"), App.Localize(content.Key));
+				for (int index = 0; index < OverlayMission.MissionListRowCount; ++index)
+					this.ShowMissionRow(this.App.UI.Path(list, "missionRow" + (object)index), index < content.Value.Length ? content.Value[index] : null);
+			}
+		}
+
+		protected void ShowStationLists(MissionEstimate estimate, string timeLabel, string timeHint)
+		{
+			MissionRow time = estimate.TurnsAtTarget > 0
+				? MissionRow.Turns(timeLabel, estimate.TurnsAtTarget, timeHint)
+				: MissionRow.Unknown(timeLabel, timeHint);
+			if ((double)estimate.StationCost > 0.0)
+				this.ShowMissionLists(estimate, "@UI_MISSIONLIST_STATION", time, MissionRow.Credits("@UI_MISSIONLIST_COST", estimate.StationCost, "@UI_MISSIONLIST_HINT_STATION_COST"));
+			else
+				this.ShowMissionLists(estimate, "@UI_MISSIONLIST_STATION", time);
+		}
+
+		private void ShowMissionRow(string panel, MissionRow row)
+		{
+			this.App.UI.SetVisible(panel, row != null);
+			if (row == null)
+				return;
+			this.App.UI.SetText(this.App.UI.Path(panel, "missionRowLabel"), row.Label);
+			string value = this.App.UI.Path(panel, "missionRowValue");
+			this.App.UI.SetText(value, row.Value);
+			if (row.Dim)
+				this.App.UI.SetPropertyColor(value, "color", 122f, 116f, 104f);
+			else
+				this.App.UI.SetPropertyColor(value, "color", 236f, 236f, 232f);
+			this.App.UI.SetTooltip(this.App.UI.Path(panel, "missionRowHover"), row.Hint);
+		}
+
+		private void HideMissionLists()
+		{
+			for (int slot = 0; slot < OverlayMission.MissionListCount; ++slot)
+				this.App.UI.SetVisible(this.App.UI.Path(this.ID, "missionList" + (object)slot), false);
+		}
+
+		// Added to the end of the title, for example " - Arrives in 2 turns".
+		protected static string GetArrivalText(int turns)
+		{
+			if (turns <= 0)
+				return string.Empty;
+			return " " + string.Format(App.Localize(turns == 1 ? "@UI_MISSION_ARRIVES_TURN" : "@UI_MISSION_ARRIVES_TURNS"), (object)turns);
+		}
+
+		// The rows below are only used by the station placement screen, which keeps its own small list.
 		public static void AddCommonMissionTimes(App game, MissionEstimate estimate)
 		{
 			OverlayMission.AddMissionTime(game, 0, App.Localize("@MISSIONWIDGET_TOTAL_MISSION_TIME"), estimate.TotalTurns, string.Empty);
@@ -578,11 +734,6 @@ namespace Kerberos.Sots.UI
 				game.UI.SetVisible(game.UI.Path(game.UI.GetItemGlobalID("gameMissionTimes", string.Empty, itemId, string.Empty), nameof(hint)), false);
 		}
 
-		protected void AddMissionTime(int itemId, string label, int numTurns, string hint)
-		{
-			OverlayMission.AddMissionTime(this.App, itemId, label, numTurns, hint);
-		}
-
 		public static void AddMissionTime(
 		  App game,
 		  int itemId,
@@ -593,16 +744,6 @@ namespace Kerberos.Sots.UI
 			string str = string.Format("{0}", (object)numTurns);
 			string units = numTurns == 1 ? App.Localize("@TURN") : App.Localize("@TURNS");
 			OverlayMission.AddMissionEstimate(game, itemId, label, str, units, string.Empty, string.Empty, hint);
-		}
-
-		protected void AddMissionNote(string note)
-		{
-			this.App.UI.AddItem("gameMissionNotes", string.Empty, this._nextMissionNoteItemId++, note);
-		}
-
-		protected void AddMissionCost(MissionEstimate estimate)
-		{
-			OverlayMission.AddMissionCost(this.App, estimate);
 		}
 
 		public static void AddMissionCost(App game, MissionEstimate estimate)
@@ -621,22 +762,76 @@ namespace Kerberos.Sots.UI
 			return designs;
 		}
 
+		// The planet the time estimate is for. Screens with their own planet list keep the choice in their own field.
+		protected virtual int EstimatePlanet
+		{
+			get
+			{
+				return this.SelectedPlanet;
+			}
+		}
+
+		// Everything a colony estimate depends on, or null for the missions that are quick to work out.
+		private string GetEstimateKey(List<int> designs)
+		{
+			if (this._missionType != MissionType.COLONIZATION)
+				return null;
+			FleetInfo fleet = this.App.GameDatabase.GetFleetInfo(this.SelectedFleet);
+			if (fleet == null)
+				return null;
+			return string.Join("|", new string[]
+			{
+				this.App.GameDatabase.GetTurnCount().ToString(),
+				fleet.ID.ToString(),
+				fleet.SupportingSystemID.ToString(),
+				string.Join(",", this.App.GameDatabase.GetShipInfoByFleetID(fleet.ID, false).Select<ShipInfo, string>((Func<ShipInfo, string>)(x => x.ID.ToString()))),
+				this.TargetSystem.ToString(),
+				this.EstimatePlanet.ToString(),
+				string.Join(",", designs.Select<int, string>((Func<int, string>)(x => x.ToString()))),
+				this.ReBaseToggle.ToString()
+			});
+		}
+
 		protected virtual void RefreshMissionDetails(StationType type = StationType.INVALID_TYPE, int stationLevel = 1)
 		{
+			if (this.ChasesFleet)
+			{
+				if (this.SelectedFleet != 0)
+				{
+					OverlayMission.RefreshFleetAdmiralDetails(this.App, this.ID, this.SelectedFleet, "admiralDetails");
+					this.ShowMovingTargetLists();
+				}
+				else
+					this.HideMissionLists();
+				this.App.UI.SetText(this.App.UI.Path(this.ID, "gameMissionTitle"), this.GetMissionDetailsTitle());
+				return;
+			}
 			if (this.TargetSystem == 0)
 				return;
+			// Most callers don't know which station is picked, and without it the time and cost come out as 0.
+			if (type == StationType.INVALID_TYPE)
+				type = this.GetSelectedStationtype();
 			string missionDetailsTitle = this.GetMissionDetailsTitle();
 			if (this.SelectedFleet != 0)
 			{
 				if (this.MissionType != MissionType.REACTION)
 					OverlayMission.RefreshFleetAdmiralDetails(this.App, this.ID, this.SelectedFleet, "admiralDetails");
-				this.App.UI.ClearItems("gameMissionTimes");
-				this.App.UI.ClearItems("gameMissionNotes");
-				this._missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(this.App.Game, this._missionType, type, this.SelectedFleet, this.TargetSystem, this.SelectedPlanet, this.GetDesignsToBuild(), stationLevel, this.ReBaseToggle, new float?(), new float?());
-				missionDetailsTitle += string.Format(App.Localize("@UI_MISSION_ETA_TURNS"), (object)this._missionEstimate.TotalTurns);
+				List<int> designs = this.GetDesignsToBuild();
+				// Picking a fleet refreshes this three times over, and a colony forecast can simulate hundreds of turns.
+				string key = this.GetEstimateKey(designs);
+				if (key == null || key != this._missionEstimateKey || this._missionEstimate == null)
+				{
+					System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
+					this._missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(this.App.Game, this._missionType, type, this.SelectedFleet, this.TargetSystem, this.EstimatePlanet, designs, stationLevel, this.ReBaseToggle, new float?(), new float?());
+					this._missionEstimateKey = key;
+					if (timer.ElapsedMilliseconds >= 50L)
+						App.Log.Trace(string.Format("{0} estimate took {1} ms", (object)this._missionType, (object)timer.ElapsedMilliseconds), "game");
+				}
+				missionDetailsTitle += OverlayMission.GetArrivalText(this._missionEstimate.TurnsToArrival);
 				this.OnRefreshMissionDetails(this._missionEstimate);
-				this.App.UI.AutoSizeContents("gameMissionDetails");
 			}
+			else
+				this.HideMissionLists();
 			this.App.UI.SetText(this.App.UI.Path(this.ID, "gameMissionTitle"), missionDetailsTitle);
 		}
 

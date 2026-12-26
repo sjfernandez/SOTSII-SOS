@@ -54,10 +54,7 @@ namespace Kerberos.Sots.UI
 
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
-			this.AddCommonMissionTimes(estimate);
-			string hint = App.Localize("@UI_STRIKE_OVERLAY_MISSION_HINT");
-			this.AddMissionTime(2, App.Localize("@UI_STRIKE_TIME"), estimate.TurnsAtTarget, hint);
-			this.AddMissionCost(estimate);
+			this.ShowMissionLists(estimate);
 		}
 
 		protected override IEnumerable<int> GetMissionTargetPlanets()
