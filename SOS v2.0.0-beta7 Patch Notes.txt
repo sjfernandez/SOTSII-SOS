@@ -1,0 +1,83 @@
+Save Our SOTS2 v2.0.0-beta7
+===========================
+
+Community patch for Sword of the Stars II. Builds on WILLDIEH's original SOS,
+Rossinna's updates, and zerk-js's v2.0.0-beta0.
+
+Changes since v2.0.0-beta6. A small one: it fixes a freeze after Suul'ka
+battles.
+
+
+Install
+-------
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of the
+   Stars II install folder.
+2. Extract this archive into the Sword of the Stars II folder (the one that has
+   bin and assets in it) and overwrite when asked.
+3. Optional: run the 4 GB patch. The README in "SOS 4GB Patch" has the details.
+
+Saves from the earlier betas load fine. The save format hasn't changed.
+
+
+Suul'ka battles
+---------------
+
+- The game could freeze on the star map right after a Suul'ka battle. It
+  happened when a teleport bubble was still up at the end of the battle, whether
+  the Suul'ka was dead or alive.
+- A dead Suul'ka could hold on to the power it was using and even start new
+  ones. Now its powers end when it dies.
+
+Other ships with psionics get the same clean-up, yours included.
+
+
+Testing
+-------
+
+The game played the same battle against itself on a copy of a turn 200 save,
+with the Suul'ka He Does Not Hear.
+
+- Until the fix was finished, all 4 battles that ended with a bubble up froze
+  the game.
+- With the fix, 6 battles out of 6 went back to the star map. The Suul'ka lived
+  in 2 of them, died with a bubble up in 2 and died using Hold in 2.
+
+Some players have reported a crash after killing a Suul'ka. This looks like the
+same problem, but we can't be sure. If it still happens to you, please send the
+log.
+
+These haven't been tried:
+
+- The other Suul'ka.
+- Your own ships using psionics as a battle ends.
+- Multiplayer.
+
+
+Known issues
+------------
+
+- An evacuation stops at about 1,000 civilians. The colony stays, and its
+  population grows back.
+- The last evacuation trip can drop off more people than it picked up.
+- Fleet lists still say "1 Ships". That text is inside mars.exe.
+- Independent races are still off (EE_INDEPENDENT is 0 in
+  assets\base\commonassets.xml) because of a random crash from Rossinna's era.
+  The cause is still unknown.
+- Morrigi colony traps may still desync multiplayer games.
+- Interface scaling is still untested on a 4K screen and in real fullscreen.
+- Still a beta. Keep a backup of any save you care about.
+
+Found a crash? Open an issue on GitHub and attach your log from
+"[USER]\AppData\Local\Sword of the Stars II\log\" plus the save file. If the
+picture looks wrong, attach bin\x86\uiscale.log too.
+
+Logs can include your Windows username, because it's part of the folder names.
+Search the file for it and take it out before you post if that bothers you.
+
+
+Thanks
+------
+
+WILLDIEH for SOS, Rossinna for keeping it alive, and zerk-js for beta0. Thanks
+also to the players on Steam who reported the Suul'ka problems.
