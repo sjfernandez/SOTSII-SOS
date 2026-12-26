@@ -35,39 +35,39 @@
   <var id="DesignBlue" value="66,84,110"></var>
 
   <!--Color for Sotspedia books-->
-  <var id="HumanColor"          value="167,132,95"></var>
-  <var id="HumanColorIdle"      value="167,132,95"></var>
-  <var id="HumanColorMouseOver" value="207,189,169"></var>
+  <var id="HumanColor"          value="104,90,76"></var>
+  <var id="HumanColorIdle"      value="104,90,76"></var>
+  <var id="HumanColorMouseOver" value="160,144,126"></var>
   <var id="HumanColorPressed"   value="255,255,255"></var>
   <var id="HumanColorDisabled"  value="128,128,128"></var>
 
-  <var id="HiverColor"          value="212,168,52"></var>
-  <var id="HiverColorIdle"      value="212,168,52"></var>
-  <var id="HiverColorMouseOver" value="232,210,148"></var>
+  <var id="HiverColor"          value="116,100,62"></var>
+  <var id="HiverColorIdle"      value="116,100,62"></var>
+  <var id="HiverColorMouseOver" value="176,158,112"></var>
   <var id="HiverColorPressed"   value="255,255,255"></var>
   <var id="HiverColorDisabled"  value="128,128,128"></var>
 
-  <var id="TarkasColor"           value="30,186,110"></var>
-  <var id="TarkasColorIdle"       value="30,186,110"></var>
-  <var id="TarkasColorMouseOver"  value="129,216,174"></var>
+  <var id="TarkasColor"           value="56,104,88"></var>
+  <var id="TarkasColorIdle"       value="56,104,88"></var>
+  <var id="TarkasColorMouseOver"  value="100,156,136"></var>
   <var id="TarkasColorPressed"    value="255,255,255"></var>
   <var id="TarkasColorDisabled"   value="128,128,128"></var>
 
-  <var id="MorrigiColor"          value="130,78,131"></var>
-  <var id="MorrigiColorIdle"      value="130,78,131"></var>
-  <var id="MorrigiColorMouseOver" value="189,162,190"></var>
+  <var id="MorrigiColor"          value="92,72,104"></var>
+  <var id="MorrigiColorIdle"      value="92,72,104"></var>
+  <var id="MorrigiColorMouseOver" value="146,124,158"></var>
   <var id="MorrigiColorPressed"   value="255,255,255"></var>
   <var id="MorrigiColorDisabled"  value="128,128,128"></var>
 
-  <var id="LiirColor"           value="95,135,160"></var>
-  <var id="LiirColorIdle"       value="95,135,160"></var>
-  <var id="LiirColorMouseOver"  value="171,192,205"></var>
+  <var id="LiirColor"           value="72,98,120"></var>
+  <var id="LiirColorIdle"       value="72,98,120"></var>
+  <var id="LiirColorMouseOver"  value="124,152,174"></var>
   <var id="LiirColorPressed"    value="255,255,255"></var>
   <var id="LiirColorDisabled"   value="128,128,128"></var>
 
-  <var id="ZuulColor"           value="149,38,16"></var>
-  <var id="ZuulColorIdle"       value="149,38,16"></var>
-  <var id="ZuulColorMouseOver"  value="199,141,129"></var>
+  <var id="ZuulColor"           value="112,62,54"></var>
+  <var id="ZuulColorIdle"       value="112,62,54"></var>
+  <var id="ZuulColorMouseOver"  value="164,112,102"></var>
   <var id="ZuulColorPressed"    value="255,255,255"></var>
   <var id="ZuulColorDisabled"   value="128,128,128"></var>
 
@@ -4411,18 +4411,18 @@
           <image3 left="parent:left" top="1" right="parent:right"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="0,0,0" input="false"></image3>
         </panel>
         <panel id="overlay_idle" left="" right="parent:right"  height="11" input="false">
-          <image3 left="parent:left-8" top="1" right="parent:right+10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="250,120,30"  input="false"></image3>
+          <image3 left="parent:left-8" top="1" right="parent:right+10"  left_cap="GlossSlider_FILL_LC" center_fill="GlossSlider_FILL_F" right_cap="GlossSlider_FILL_RC" color="176,104,58"  input="false"></image3>
         </panel>
 
         <anim_image hcenter="parent:hcenter" width="parent:width:110%" bottom="parent:bottom" height="sprite:GlossSlider_MGLOW:height" input="false" clipping="false">
-          <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="254,190,157,150" input="false"></add_frame>
-          <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="254,190,250,180" input="false"></add_frame>
-          <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="254,190,157,150" input="false"></add_frame>
+          <add_frame frame_count="50,8" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
+          <add_frame frame_count="98,50" sprite="GlossSlider_MGLOW" color="150,170,200,70" input="false"></add_frame>
+          <add_frame frame_count="57,10" sprite="GlossSlider_MGLOW" color="130,150,180,50" input="false"></add_frame>
         </anim_image>
         <anim_image hcenter="parent:hcenter" width="parent:width:105%" bottom="parent:bottom" height="sprite:GlossSlider_BGLOW:height" input="false" clipping="false">
-          <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
-          <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="254,190,250,180" input="false"></add_frame>
-          <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="254,190,157" input="false"></add_frame>
+          <add_frame frame_count="50,40" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
+          <add_frame frame_count="98,20" sprite="GlossSlider_BGLOW" color="150,170,200,70" input="false"></add_frame>
+          <add_frame frame_count="57,50" sprite="GlossSlider_BGLOW" color="130,150,180,60" input="false"></add_frame>
         </anim_image>
         <image3  left="parent:left" right="parent:right"  left_cap="GlossSlider_REF_LC" center_fill="GlossSlider_REF_F" right_cap="GlossSlider_REF_RC" color="255,255,255,200" input="false" clipping="false"></image3>
         <panel id="thumb_idle" width="sprite:Slider_TrackBall:width" height="sprite:Slider_Marker:height" input="false" clipping="false">
@@ -19226,7 +19226,7 @@
 
   <panel_template id="GeneralFleetItem">
     <fleet_item expanded="false" expand_duration="0.01"  input="true"
-                expanded_height="expanded:height+38" collapsed_height="32" width="parent:width" drag_target="true">
+                expanded_height="expanded:height+38" collapsed_height="36" width="parent:width" drag_target="true">
       <var id="badge" value="LV_CMD"></var>
       <var id="Player" value="70,270,170"></var>
       <var id="BG" value="70,70,70"></var>
@@ -21451,7 +21451,7 @@
         </progress_bar>
 
         <panel id="gameLeftList" selection_template="" template="v3ListBox" item_template="GeneralFleetItem" left="parent:left" top="listframe:top+4" height="listframe:height-10" right="parent:width:49%"></panel>
-        <panel id="gameRightList" selection_template="" template="v3ListBox" item_template="GeneralFleetItem" right="parent:right-5" top="listframe:top+4" height="listframe:height-10" left="parent:width:51%"></panel>
+        <panel id="gameRightList" selection_template="" template="v3ListBox" item_template="GeneralFleetItem" right="parent:right-14" top="listframe:top+4" height="listframe:height-10" left="parent:width:51%"></panel>
         <panel id="gameUndoAllButton" template="menubutton" height="18" bottom="parent:bottom-10" width="80" left="parent:left+10" >
           <var id="menuLabel" value="@UI_REPAIR_UNDO_ALL"></var>
         </panel>
@@ -21486,7 +21486,7 @@
         <label text="@UI_HEADER_REPAIR" font="StandardHeaderBold" justify="hcenter" top="0" hcenter="parent:hcenter" color="255,255,255,100"></label>
 
         <panel id="repairWidgetColonyList" selection_template="" template="v3ListBox" item_template="SuulkaRepairPlanet" left="parent:left" top="listframe:top+4" height="listframe:height-10" right="parent:width:49%"></panel>
-        <panel id="gameRightListS" selection_template="" template="v3ListBox" item_template="GeneralFleetItem" right="parent:right-5" top="listframe:top+4" height="listframe:height-10" left="parent:width:51%"></panel>
+        <panel id="gameRightListS" selection_template="" template="v3ListBox" item_template="GeneralFleetItem" right="parent:right-14" top="listframe:top+4" height="listframe:height-10" left="parent:width:51%"></panel>
         <panel id="gameBackButton" template="menubutton" height="18" bottom="parent:bottom-10" width="80" right="parent:right-10" >
           <var id="menuLabel" value="@UI_GENERAL_BACK"></var>
         </panel>
@@ -21528,7 +21528,7 @@
         <panel template="boxpanel_scale" width="120" height="120" left="5" top="25" />
         <image id="imgAvatar" width="120" height="120" left="5" top="25"/>
         <image id="imgBadge" top="112" width="55" height="55" />
-        <image id="imgRelation" left="105" top="125" width="32" height="32" />
+        <image id="imgRelation" left="90" top="111" width="32" height="32" />
       </panel>
     </panel>
   </panel_template>
@@ -24116,7 +24116,7 @@
   <panel_template id="dialogRequestType">
     <panel shape="parent" input="false">
       <image sprite="SolidWhite" color="0,0,0,160" shape="parent" layer="-50" input="true" />
-      <panel template="DiplomacyPopup" id="pnlRequest" width="420" height="190" hcenter="parent:hcenter" vcenter="parent:vcenter">
+      <panel template="DiplomacyPopup" id="pnlRequest" width="480" height="190" hcenter="parent:hcenter" vcenter="parent:vcenter">
         <panel template="boxpanel_scale" top="24" left="125"  right="parent:right-2" height="140" draw_layer="0">
           <var id="box_bgcolor" value="0,0,0,200" />
           <column shape="parent">
@@ -24892,7 +24892,7 @@
 
         <panel template="boxpanel_scale" left="120" top="parent:bottom-148" bottom="parent:bottom-40" right="parent:right-10">
           <var id="box_bgcolor" value="0,0,0,0"></var>
-          <panel id="research_sliderD" template="ResearchSlider" left="parent:left+10" right="parent:right-10" top="parent:top+10"></panel>
+          <panel id="research_sliderD" template="ResearchSlider_Slate" left="parent:left+10" right="parent:right-10" top="parent:top+10"></panel>
           <label font="SubTitleBold" text="@UI_RESEARCH_SAVINGS" left="parent:left+10" top="parent:top+20"></label>
           <label font="SubTitleBold" text="@UI_RESEARCH_RESEARCH" right="parent:right-10" justify="right" top="parent:top+20"></label>
 
@@ -24906,15 +24906,15 @@
 
           <column top="25" right="parent:right-10" left="parent:left+120"  bottom="parent:bottom-5" item_spacing="even">
             <panel height="7" />
-            <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+            <panel template="FillSlider_Slate"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
               <var id="slider_id" value="currentProjectSliderD"/>
             </panel>
             <panel height="7" />
-            <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+            <panel template="FillSlider_Slate"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
               <var id="slider_id" value="specialProjectSliderD"/>
             </panel>
             <panel height="7" />
-            <panel template="FillSlider"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
+            <panel template="FillSlider_Slate"  left="parent:width:30%" right="parent:right-50"  top="6" clipping="false">
               <var id="slider_id" value="salvageResearchSliderD"/>
             </panel>
           </column>
@@ -27232,7 +27232,7 @@
             <image id="factionicon" sprite="logo_human" width="22" height="20" right="parent:right" input="false"/>
             <label id="gameMorale_human" font="var:SlidersubText" right="parent:right" justify="left" bottom="parent:bottom-2" width="parent:width" text="000" color="var:subTextValue_color"/>
           </panel>
-          <panel id="partPopSlider" template="FlatSlider" height="10" left="55" right="parent:right-110" vcenter="parent:vcenter"/>
+          <panel id="partPopSlider" template="FlatSlider" height="10" left="55" right="parent:right-130" vcenter="parent:vcenter"/>
           <label id="popRatio" font="var:subText" right="parent:right-4" justify="right" bottom="parent:bottom-6" width="parent:width" text="1.5M / 5.5M"/>
         </panel>
     </panel>

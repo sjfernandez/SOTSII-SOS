@@ -690,8 +690,8 @@ namespace Kerberos.Sots.GameStates
 			this.App.UI.SetText(EmpireSummaryState.UIFinancialDue, text20);
 			this.App.UI.SetText(EmpireSummaryState.UIFinancialDueTotal, text42);
 			this.App.UI.SetPropertyColor("summaryProjectedValue", "color", (float)byte.MaxValue, (float)byte.MaxValue, (float)byte.MaxValue);
-			this.App.UI.SetText("coloniesvalue", str1 + " " + App.Localize("@UI_PLANET_MANAGER_OWNED_PLANETS"));
-			this.App.UI.SetText("provincesvalue", str2 + " " + App.Localize("@UI_STARMAPVIEW_PROVINCE_DISPLAY"));
+			this.App.UI.SetText("coloniesvalue", str1 + " " + App.Localize(numColonies == 1 ? "@UI_EMPIRESUMMARY_ONE_COLONY" : "@UI_PLANET_MANAGER_OWNED_PLANETS"));
+			this.App.UI.SetText("provincesvalue", str2 + " " + App.Localize(numProvinces == 1 ? "@UI_EMPIRESUMMARY_ONE_PROVINCE" : "@UI_STARMAPVIEW_PROVINCE_DISPLAY"));
 			this.App.UI.SetText("basesvalue", text32);
 			this.App.UI.SetText("fleetsvalue", text33);
 			this.App.UI.SetText("shipsvalue", text34);

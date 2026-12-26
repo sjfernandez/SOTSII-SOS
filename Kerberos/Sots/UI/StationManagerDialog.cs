@@ -480,7 +480,7 @@ namespace Kerberos.Sots.UI
 				}
 			}
 			this.App.UI.SetText("queueCost", "$" + num.ToString("N0"));
-			this.App.UI.SetText("turnsToComplete", list.Count.ToString() + " " + App.Localize("@UI_GENERAL_TURNS"));
+			this.App.UI.SetText("turnsToComplete", list.Count.ToString() + " " + App.Localize(list.Count == 1 ? "@UI_GENERAL_TURN" : "@UI_GENERAL_TURNS"));
 		}
 
 		protected void PopulateModulesList(StationInfo station)
