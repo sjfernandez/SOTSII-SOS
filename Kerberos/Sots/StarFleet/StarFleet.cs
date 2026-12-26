@@ -1294,6 +1294,7 @@ namespace Kerberos.Sots.StarFleet
 			{
 				case MissionType.COLONIZATION:
 				case MissionType.SUPPORT:
+				case MissionType.EVACUATE:
 				case MissionType.RELOCATION:
 				case MissionType.PATROL:
 				case MissionType.INTERCEPT:
@@ -1318,6 +1319,7 @@ namespace Kerberos.Sots.StarFleet
 			{
 				case MissionType.COLONIZATION:
 				case MissionType.SUPPORT:
+				case MissionType.EVACUATE:
 				case MissionType.RELOCATION:
 				case MissionType.INTERCEPT:
 				case MissionType.RETURN:
@@ -1906,7 +1908,12 @@ namespace Kerberos.Sots.StarFleet
 				}
 				MissionEstimate missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, type, stationType, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, ordered, stationLevel, false, new float?(), new float?());
 				if (missionEstimate != null)
+				{
 					num = missionEstimate.TotalTurns - missionEstimate.TurnsForConstruction + wait + missionByFleetId.TurnStarted - sim.GameDatabase.GetTurnCount();
+					// The estimate counts trips from the people still there. Once the fleet has picked some up, the trip it's on comes on top.
+					if (type == MissionType.EVACUATE && sim.GameDatabase.GetCivilianPopulation(missionByFleetId.TargetOrbitalObjectID, 0, false) > (double)sim.AssetDatabase.CivilianPopulationStartAmount && !sim.GameDatabase.GetWaypointsByMissionID(missionByFleetId.ID).Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.DoMission)))
+						num += missionEstimate.TurnsToTarget + missionEstimate.TurnsToReturn;
+				}
 			}
 			return num;
 		}

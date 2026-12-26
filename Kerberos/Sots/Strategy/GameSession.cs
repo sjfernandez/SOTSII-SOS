@@ -5945,10 +5945,13 @@ namespace Kerberos.Sots.Strategy
 				if (this._db.GetCivilianPopulation(colonyInfo1.OrbitalObjectID, 0, false) >= (double)colonyInfo1.CivilianWeight * Kerberos.Sots.Strategy.InhabitedPlanet.Colony.GetMaxCivilianPop(this._db, this._db.GetPlanetInfo(colonyInfo1.OrbitalObjectID)))
 					GameSession.ApplyMoralEvent(this.App, MoralEvent.ME_EVAC_OVERPOPULATION_PLANET, colonyInfo1.PlayerID, new int?(colonyInfo1.ID), new int?(), new int?());
 				List<ColonyInfo> list3 = this._db.GetColonyInfosForSystem(mission.TargetSystemID).Where<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == fleet.PlayerID)).OrderBy<ColonyInfo, double>((Func<ColonyInfo, double>)(x => this.GameDatabase.GetCivilianPopulation(x.OrbitalObjectID, 0, false))).ToList<ColonyInfo>();
-				if (list3.Count > 0 && this.GameDatabase.GetCivilianPopulation(list3.Last<ColonyInfo>().OrbitalObjectID, 0, false) > 0.0)
+				// An empty colony gets a few civilians back from its imperials each turn, so those don't count as people left to fetch.
+				if (list3.Count > 0 && this.GameDatabase.GetCivilianPopulation(list3.Last<ColonyInfo>().OrbitalObjectID, 0, false) > (double)this.AssetDatabase.CivilianPopulationStartAmount)
 				{
 					ColonyInfo colonyInfo2 = list3.Last<ColonyInfo>();
 					mission.TargetOrbitalObjectID = colonyInfo2.OrbitalObjectID;
+					// The estimate only covers the trips that are left, so count turns from the next one. It sets off next turn.
+					mission.TurnStarted = this.GameDatabase.GetTurnCount() + 1;
 					this.GameDatabase.UpdateMission(mission);
 					Kerberos.Sots.StarFleet.StarFleet.SetWaypointsForMission(this._app.Game, MissionType.EVACUATE, mission.ID, fleet.ID, mission.TargetSystemID, 0, new int?());
 				}
