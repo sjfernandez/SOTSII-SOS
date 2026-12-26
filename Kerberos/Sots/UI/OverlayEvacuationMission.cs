@@ -40,7 +40,10 @@ namespace Kerberos.Sots.UI
 
 		protected override bool CanConfirmMission()
 		{
-			if (!this.IsValidFleetID(this.SelectedFleet) || Kerberos.Sots.StarFleet.StarFleet.GetNumColonizationShips(this._app.Game, this.SelectedFleet) <= 0)
+			if (!this.IsValidFleetID(this.SelectedFleet))
+				return false;
+			// Loa fleets are cubes until their ships are chosen, which comes after Confirm.
+			if (this._app.LocalPlayer.Faction.Name != "loa" && Kerberos.Sots.StarFleet.StarFleet.GetNumColonizationShips(this._app.Game, this.SelectedFleet) <= 0)
 				return false;
 			ColonyInfo colonyInfoForPlanet = this.App.GameDatabase.GetColonyInfoForPlanet(this._selectedPlanetToEvacuate);
 			if (colonyInfoForPlanet != null && colonyInfoForPlanet.PlayerID == this.App.LocalPlayer.ID && this.App.GameDatabase.GetCivilianPopulation(this._selectedPlanetToEvacuate, 0, false) > 0.0)
@@ -69,6 +72,13 @@ namespace Kerberos.Sots.UI
 			}
 			if (this._selectedPlanetToEvacuate == 0)
 				return;
+			if (this._app.LocalPlayer.Faction.Name == "loa")
+			{
+				// Build again for this mission, so the colonizers come before anything the cubes may not stretch to.
+				Kerberos.Sots.StarFleet.StarFleet.ConvertFleetIntoLoaCubes(this._app.Game, this._selectedFleet);
+				Kerberos.Sots.StarFleet.StarFleet.BuildFleetFromComposition(this._app.Game, this._selectedFleet, MissionType.EVACUATE);
+				this.RebuildShipLists(this.SelectedFleet);
+			}
 			Kerberos.Sots.StarFleet.StarFleet.SetEvacuationMission(this.App.Game, this.SelectedFleet, this.TargetSystem, this._useDirectRoute, this._selectedPlanetToEvacuate, this.GetDesignsToBuild());
 			AdmiralInfo admiralInfo = this.App.GameDatabase.GetAdmiralInfo(this.App.GameDatabase.GetFleetInfo(this._selectedFleet).AdmiralID);
 			if (admiralInfo != null)
@@ -142,6 +152,9 @@ namespace Kerberos.Sots.UI
 		protected override void OnRefreshMissionDetails(MissionEstimate estimate)
 		{
 			// TurnsTillPhase1Completion stays 0 when the fleet has nothing to carry people in. The first trip isn't in TurnsColonySupport.
+			// Below 0 marks the total as a minimum.
+			if (estimate.TurnsTillPhase1Completion == 0)
+				estimate.TripsTillSelfSufficeincy = -1;
 			MissionRow evacuation = estimate.TurnsTillPhase1Completion == 0
 				? MissionRow.Unknown("@UI_MISSIONLIST_EVACUATION", "@UI_MISSIONLIST_HINT_UNKNOWN")
 				: MissionRow.Turns("@UI_MISSIONLIST_EVACUATION", estimate.TurnsToTarget + estimate.TurnsToReturn + estimate.TurnsColonySupport, "@EVACUATEMISSION_HINT");

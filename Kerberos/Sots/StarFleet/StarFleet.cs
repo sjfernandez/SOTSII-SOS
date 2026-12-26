@@ -1294,6 +1294,7 @@ namespace Kerberos.Sots.StarFleet
 			{
 				case MissionType.COLONIZATION:
 				case MissionType.SUPPORT:
+				case MissionType.EVACUATE:
 				case MissionType.RELOCATION:
 				case MissionType.PATROL:
 				case MissionType.INTERCEPT:
@@ -1318,6 +1319,7 @@ namespace Kerberos.Sots.StarFleet
 			{
 				case MissionType.COLONIZATION:
 				case MissionType.SUPPORT:
+				case MissionType.EVACUATE:
 				case MissionType.RELOCATION:
 				case MissionType.INTERCEPT:
 				case MissionType.RETURN:
@@ -1860,12 +1862,34 @@ namespace Kerberos.Sots.StarFleet
 			return game.GameDatabase.GetFleetInfosByPlayerID(game.LocalPlayer.ID, FleetType.FL_NORMAL | FleetType.FL_RESERVE).Where<FleetInfo>((Func<FleetInfo, bool>)(x => Kerberos.Sots.StarFleet.StarFleet.IsFleetAvailableForMission(game, x.ID, systemId))).ToList<FleetInfo>();
 		}
 
+		private static int GetTurnsUntilHome(GameSession sim, FleetInfo fleet, bool useDirectRoute)
+		{
+			int home = sim.GameDatabase.GetHomeSystem(fleet);
+			if (home == 0)
+				return 0;
+			MoveOrderInfo move = sim.GameDatabase.GetMoveOrderInfoByFleetID(fleet.ID);
+			if (move == null && fleet.SystemID == 0)
+				move = new MoveOrderInfo() { FleetID = fleet.ID, ToSystemID = home };
+			int stop = move == null ? fleet.SystemID : move.ToSystemID;
+			int turnsToStop = move == null ? 0 : sim.GetArrivalTurns(move, fleet.ID);
+			if (stop == home || stop == 0)
+				return Math.Max(turnsToStop, 0);
+			// A stop on the way ends the turn, so both parts round up.
+			int turnsFromStop;
+			float distance;
+			Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(sim, fleet.ID, stop, home, out turnsFromStop, out distance, useDirectRoute);
+			return Math.Max(turnsToStop + turnsFromStop, 0);
+		}
+
 		public static int GetTurnsRemainingForMissionFleet(GameSession sim, FleetInfo fleet)
 		{
 			MissionInfo missionByFleetId = sim.GameDatabase.GetMissionByFleetID(fleet.ID);
 			int num = 0;
 			if (missionByFleetId != null && fleet.PlayerID == sim.LocalPlayer.ID)
 			{
+				// These have no target to estimate from.
+				if (missionByFleetId.Type == MissionType.RETURN || missionByFleetId.Type == MissionType.RETREAT)
+					return Kerberos.Sots.StarFleet.StarFleet.GetTurnsUntilHome(sim, fleet, missionByFleetId.UseDirectRoute);
 				// Count the ships the fleet is waiting for, as they change how long a colony needs support.
 				List<int> ordered;
 				int wait = Kerberos.Sots.StarFleet.StarFleet.GetTurnsUntilShipsBuilt(sim, fleet, missionByFleetId.ID, out ordered);
@@ -1884,7 +1908,12 @@ namespace Kerberos.Sots.StarFleet
 				}
 				MissionEstimate missionEstimate = Kerberos.Sots.StarFleet.StarFleet.GetMissionEstimate(sim, type, stationType, fleet.ID, missionByFleetId.TargetSystemID, missionByFleetId.TargetOrbitalObjectID, ordered, stationLevel, false, new float?(), new float?());
 				if (missionEstimate != null)
+				{
 					num = missionEstimate.TotalTurns - missionEstimate.TurnsForConstruction + wait + missionByFleetId.TurnStarted - sim.GameDatabase.GetTurnCount();
+					// The estimate counts trips from the people still there. Once the fleet has picked some up, the trip it's on comes on top.
+					if (type == MissionType.EVACUATE && sim.GameDatabase.GetCivilianPopulation(missionByFleetId.TargetOrbitalObjectID, 0, false) > (double)sim.AssetDatabase.CivilianPopulationStartAmount && !sim.GameDatabase.GetWaypointsByMissionID(missionByFleetId.ID).Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.DoMission)))
+						num += missionEstimate.TurnsToTarget + missionEstimate.TurnsToReturn;
+				}
 			}
 			return num;
 		}
