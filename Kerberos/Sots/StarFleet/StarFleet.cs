@@ -1265,7 +1265,9 @@ namespace Kerberos.Sots.StarFleet
 		  IList<int> designIDs)
 		{
 			FleetInfo fleetInfo = db.GetFleetInfo(fleetID);
-			db.InsertBuildOrders(fleetInfo.SystemID, (IEnumerable<int>)designIDs, 1, missionID, new int?(), new int?());
+			// The build queue only lists orders that belong to an invoice.
+			int invoiceID = db.InsertInvoiceInstance(fleetInfo.PlayerID, fleetInfo.SystemID, fleetInfo.Name);
+			db.InsertBuildOrders(fleetInfo.SystemID, (IEnumerable<int>)designIDs, 1, missionID, new int?(invoiceID), new int?());
 		}
 
 		public static float GetSensorTravelDistance(
