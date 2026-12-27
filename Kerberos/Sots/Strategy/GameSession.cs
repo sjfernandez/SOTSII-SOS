@@ -9299,8 +9299,8 @@ namespace Kerberos.Sots.Strategy
 					if (num7 > 0)
 					{
 						int num4 = (int)((double)project.Rate * (double)num6);
-						if (project.Type == SpecialProjectType.AsteroidMonitor)
-							num4 = (int)((double)num4 * (double)this._db.GetStratModifierFloatToApply(StratModifiers.AsteroidMonitorResearchModifier, playerId));
+						// Loa get twice the progress here. It must not take twice the budget.
+						float bonus = project.Type == SpecialProjectType.AsteroidMonitor ? this._db.GetStratModifierFloatToApply(StratModifiers.AsteroidMonitorResearchModifier, playerId) : 1f;
 						if (project.Type == SpecialProjectType.NeutronStar)
 						{
 							NeutronStarInfo neutronStarInfo = this._app.GameDatabase.GetNeutronStarInfo(project.EncounterID);
@@ -9332,10 +9332,10 @@ namespace Kerberos.Sots.Strategy
 						}
 						else
 							num7 -= num4;
-						project.Progress += num4;
+						project.Progress += (int)((double)num4 * (double)bonus);
 						if (project.Progress > project.Cost)
 						{
-							num7 += project.Progress - project.Cost;
+							num7 += (int)((double)(project.Progress - project.Cost) / (double)bonus);
 							project.Progress = project.Cost;
 						}
 						this._app.GameDatabase.UpdateSpecialProjectProgress(project.ID, project.Progress);

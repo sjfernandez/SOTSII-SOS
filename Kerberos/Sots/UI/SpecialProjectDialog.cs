@@ -171,9 +171,12 @@ namespace Kerberos.Sots.UI
 			{
 				this._app.UI.SetSliderValue("projectRate|" + rate.ID.ToString(), (int)((double)rate.Rate * 100.0));
 				int num1 = rate.Cost - rate.Progress;
-				int num2 = this._specialPoints > 0 ? (int)((double)num1 / ((double)rate.Rate * (double)this._specialPoints)) : 10000;
+				double points = (double)this._specialPoints;
+				if (rate.Type == SpecialProjectType.AsteroidMonitor)
+					points *= (double)this._app.GameDatabase.GetStratModifierFloatToApply(StratModifiers.AsteroidMonitorResearchModifier, rate.PlayerID);
+				int num2 = this._specialPoints > 0 ? (int)((double)num1 / ((double)rate.Rate * points)) : 10000;
 				if (rate.Progress == -1)
-					num2 = this._specialPoints > 0 ? num1 / this._specialPoints : 10000;
+					num2 = this._specialPoints > 0 ? (int)((double)num1 / points) : 10000;
 				++num2;
 				if (num2 < 0)
 					num2 = 10000;
