@@ -24421,8 +24421,9 @@
           </panel>
           <panel id="pnlArmisticePanel" width="parent:width" top="pnlStandardTreaty:bottom+5" height="25" hidden="true">
             <label text="@UI_TREATY_ARMISTICETYPE" font="StandardMedTitle_Bold" top="6" color="150,150,150"/>
-            <panel id="lstArmisticeType" template="menubuttondropdown" left="parent:width:50%" right="parent:right"/>
+            <panel id="lstArmisticeType" template="menubuttondropdown" left="parent:width:35%" right="parent:right"/>
           </panel>
+          <text_box2 id="lblArmisticeNote" left="4" width="parent:width-10" top="180" height="52" text="" font="StandardMedTitle_Bold" color="225,225,225" hidden="true"/>
           <panel  id="pnlDurationPanel" width="parent:width" top="pnlStandardTreaty:bottom+5" height="200">
             <panel id="pnlDurationRow" width="parent:width" height="20">
               <label text="@UI_TREATY_DURATION" font="StandardMedTitle_Bold"  color="150,150,150" width="parent:width:50%" />

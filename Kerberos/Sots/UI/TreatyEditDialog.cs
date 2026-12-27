@@ -336,8 +336,41 @@ namespace Kerberos.Sots.UI
 			foreach (LimitationTreatyType index in Enum.GetValues(typeof(LimitationTreatyType)))
 				this._app.UI.AddItem("lstLimitationType", string.Empty, (int)index, App.Localize(TreatyEditDialog.LimitationTreatyTypeLocMap[index]));
 			this._app.UI.ClearItems("lstArmisticeType");
-			foreach (DiplomacyState armisticeTypeMove in this.GetArmisticeTypeMoves(stateBetweenPlayers))
-				this._app.UI.AddItem("lstArmisticeType", string.Empty, (int)armisticeTypeMove, App.Localize(TreatyEditDialog.ArmisticeTypeLocMap[armisticeTypeMove]));
+			foreach (DiplomacyState armisticeTypeMove in this.GetArmisticeOptions(stateBetweenPlayers))
+				this._app.UI.AddItem("lstArmisticeType", string.Empty, (int)armisticeTypeMove, string.Format("{0} ({1} {2})", (object)App.Localize(TreatyEditDialog.ArmisticeTypeLocMap[armisticeTypeMove]), (object)this.GetArmisticeCost(armisticeTypeMove), (object)App.Localize("@DIPLOMACY_RDP")));
+		}
+
+		// Cheapest first
+		private IEnumerable<DiplomacyState> GetArmisticeOptions(DiplomacyState currentState)
+		{
+			return this.GetArmisticeTypeMoves(currentState).OrderBy<DiplomacyState, int>(x => this.GetArmisticeCost(x));
+		}
+
+		private int GetArmisticeCost(DiplomacyState state)
+		{
+			return this._app.Game.GetTreatyRdpCost(new ArmisticeTreatyInfo()
+			{
+				InitiatingPlayerId = this._editedTreaty.InitiatingPlayerId,
+				ReceivingPlayerId = this._editedTreaty.ReceivingPlayerId,
+				Type = TreatyType.Armistice,
+				SuggestedDiplomacyState = state
+			});
+		}
+
+		// General points only count for half, so say what's really there to spend. Also warn when an AI is bound to refuse.
+		private string GetArmisticeNote()
+		{
+			int me = this._editedTreaty.InitiatingPlayerId;
+			int them = this._editedTreaty.ReceivingPlayerId;
+			string note = string.Format(App.Localize("@UI_TREATY_RDP_TO_SPEND"), (object)this._app.GameDatabase.GetPlayerInfo(me).GetTotalDiplomacyPoints(this._app.GameDatabase.GetPlayerFactionID(them)));
+			StrategicAI ai = this._app.Game.GetPlayerObject(them).GetAI();
+			if (ai == null || this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(me, them) != DiplomacyState.WAR)
+				return note;
+			int length = ai.GetWarLength(me);
+			if (length >= StrategicAI.TruceTurns)
+				return note;
+			int started = this._app.GameDatabase.GetTurnCount() - length;
+			return note + "\n" + string.Format(App.Localize("@UI_TREATY_WAR_TOO_NEW"), (object)started, (object)(started + StrategicAI.TruceTurns));
 		}
 
 		private List<DiplomacyState> GetArmisticeTypeMoves(DiplomacyState currentState)
@@ -411,20 +444,25 @@ namespace Kerberos.Sots.UI
 				int id = this._editedTreaty.ID;
 				if (!typeof(ArmisticeTreatyInfo).IsAssignableFrom(this._editedTreaty.GetType()))
 				{
-					this._editedTreaty = (TreatyInfo)new ArmisticeTreatyInfo();
+					ArmisticeTreatyInfo armistice = new ArmisticeTreatyInfo();
+					this._editedTreaty = (TreatyInfo)armistice;
 					this._editedTreaty.ID = id;
 					this._editedTreaty.InitiatingPlayerId = this._app.Game.LocalPlayer.ID;
 					this._editedTreaty.ReceivingPlayerId = receivingPlayerId;
 					this._editedTreaty.Type = TreatyType.Armistice;
+					armistice.SuggestedDiplomacyState = this.GetArmisticeOptions(this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(this._editedTreaty.InitiatingPlayerId, receivingPlayerId)).FirstOrDefault<DiplomacyState>();
 					this._editedTreaty.StartingTurn = this._app.GameDatabase.GetTurnCount() + 1;
 				}
 				ArmisticeTreatyInfo editedTreaty = (ArmisticeTreatyInfo)this._editedTreaty;
 				this._app.UI.SetEnabled("btnDone", editedTreaty.SuggestedDiplomacyState >= DiplomacyState.CEASE_FIRE);
 				this._app.UI.SetSelection("lstArmisticeType", (int)editedTreaty.SuggestedDiplomacyState);
+				this._app.UI.SetText("lblArmisticeNote", this.GetArmisticeNote());
+				this._app.UI.SetVisible("lblArmisticeNote", true);
 			}
 			else
 			{
 				this._app.UI.SetVisible("pnlArmisticePanel", false);
+				this._app.UI.SetVisible("lblArmisticeNote", false);
 				this._app.UI.SetVisible("pnlDurationPanel", true);
 				if (this._durationSpinner != null)
 					this._durationSpinner.SetValue((double)this._editedTreaty.Duration);

@@ -37,6 +37,11 @@ unless another of their enemies has a colony in that system. For 10 turns the
 AI won't declare war on you again. It won't agree to surrender, give up
 territory or hand over slaves in that time either.
 
+The treaty window now shows what each relationship costs, cheapest first.
+Neutral ends a war for 100 points, where Cease Fire costs 250. It also shows
+how many points you can spend on that empire, and warns you when a war is too
+new for the AI to agree.
+
 When a war ends, your own fleets call off any chase or invasion against that
 empire and go home. They used to carry on and start the war again. You can
 still attack during a peace by sending a fleet after it's signed. A recalled
