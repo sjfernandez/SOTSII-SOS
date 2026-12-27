@@ -1,8 +1,8 @@
-# Save Our SOTS2
+# Save Our SOTS2 Extended
 
 A community patch for **Sword of the Stars II**. It fixes crashes and broken missions, makes late-game turns about 3 times faster, and gives the interface a calmer, more modern look. It's in beta, and it carries on from WILLDIEH's original SOS.
 
-**[Download the latest beta](https://github.com/sjfernandez/SOTSII-SOS/releases)** · [Forum thread](https://forums.kerberos-productions.com/phpBB3/viewtopic.php?t=58002) · [Report a bug](https://github.com/sjfernandez/SOTSII-SOS/issues)
+**[Download the latest beta](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases)** · [Forum thread](https://forums.kerberos-productions.com/phpBB3/viewtopic.php?t=58002) · [Report a bug](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/issues)
 
 ![The star map with the slate interface](.github/images/star-map.jpg)
 
@@ -28,7 +28,7 @@ Saves from the earlier betas still work. Each release has patch notes with the f
 
 ## Faster late-game turns
 
-**Late-game turns are about 3 times faster** in v2.0.0-beta5 and later. On the same turn 200 save, ending a turn went from 134 seconds to 41. The download is on the [releases page](https://github.com/sjfernandez/SOTSII-SOS/releases).
+**Late-game turns are about 3 times faster** in v2.0.0-beta5 and later. On the same turn 200 save, ending a turn went from 134 seconds to 41. The download is on the [releases page](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases).
 
 ```text
 Seconds to end a turn, turn 200
