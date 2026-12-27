@@ -714,7 +714,8 @@ namespace Kerberos.Sots.UI
 						game.UI.SetPropertyColor(game.UI.Path(this.ID, "systemOwnershipmain"), "color", vector3);
 					}
 				}
-				if (game.Game.IsMultiplayer)
+				// The session's own flag stays false when a host loads a save before going online.
+				if (game.GameSetup.IsMultiplayer)
 				{
 					game.UI.SetEnabled(game.UI.Path(this.ID, "btnCombatManager"), false);
 					game.UI.SetTooltip(game.UI.Path(this.ID, "btnCombatManager"), "Combat Manager Disabled in Multiplayer");

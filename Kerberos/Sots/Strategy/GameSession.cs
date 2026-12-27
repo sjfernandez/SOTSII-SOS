@@ -489,6 +489,8 @@ namespace Kerberos.Sots.Strategy
 						case GameSession.IntelMissionResults.CriticalSuccess:
 							this.GameDatabase.RemoveCounterIntelSting(intelStingMission.ID);
 							GameSession.Warn("Adding Mission Critical Success Event");
+							// The accident can end the project, so look before it's rolled.
+							bool hasProject1 = this.GameDatabase.GetPlayerResearchingTechID(DefendingPlayer) != 0;
 							double researchBoostFunds1 = playerInfo.ResearchBoostFunds;
 							playerInfo.ResearchBoostFunds = 10000000.0;
 							float num2 = this.CalcBoostResearchAccidentOdds(DefendingPlayer) * 100f;
@@ -498,7 +500,7 @@ namespace Kerberos.Sots.Strategy
 							TurnEvent ev1 = new TurnEvent();
 							ev1.FeasibilityPercent = (int)num2;
 							ev1.EventType = TurnEventType.EV_COUNTER_INTEL_CRITICAL_SUCCESS;
-							ev1.EventMessage = TurnEventMessage.EM_COUNTER_INTEL_CRITICAL_SUCCESS;
+							ev1.EventMessage = hasProject1 ? TurnEventMessage.EM_COUNTER_INTEL_CRITICAL_SUCCESS : TurnEventMessage.EM_COUNTER_INTEL_NO_PROJECT;
 							ev1.PlayerID = SpyPlayer;
 							ev1.TargetPlayerID = DefendingPlayer;
 							ev1.TurnNumber = this.GameDatabase.GetTurnCount();
@@ -519,6 +521,7 @@ namespace Kerberos.Sots.Strategy
 						case GameSession.IntelMissionResults.Success:
 							this.GameDatabase.RemoveCounterIntelSting(intelStingMission.ID);
 							GameSession.Warn("Adding Mission Success Event");
+							bool hasProject2 = this.GameDatabase.GetPlayerResearchingTechID(DefendingPlayer) != 0;
 							double researchBoostFunds2 = playerInfo.ResearchBoostFunds;
 							playerInfo.ResearchBoostFunds = 100000.0;
 							float num3 = this.CalcBoostResearchAccidentOdds(DefendingPlayer) * 100f;
@@ -528,7 +531,7 @@ namespace Kerberos.Sots.Strategy
 							TurnEvent turnEvent = new TurnEvent();
 							turnEvent.FeasibilityPercent = (int)num3;
 							turnEvent.EventType = TurnEventType.EV_COUNTER_INTEL_SUCCESS;
-							turnEvent.EventMessage = TurnEventMessage.EM_COUNTER_INTEL_SUCCESS;
+							turnEvent.EventMessage = hasProject2 ? TurnEventMessage.EM_COUNTER_INTEL_SUCCESS : TurnEventMessage.EM_COUNTER_INTEL_NO_PROJECT;
 							turnEvent.PlayerID = SpyPlayer;
 							turnEvent.TargetPlayerID = DefendingPlayer;
 							turnEvent.TurnNumber = this.GameDatabase.GetTurnCount();
@@ -5944,11 +5947,17 @@ namespace Kerberos.Sots.Strategy
 			if (colonizationShips > 0)
 			{
 				List<ColonyInfo> list1 = this._db.GetColonyInfosForSystem(fleet.SystemID).Where<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == fleet.PlayerID)).ToList<ColonyInfo>();
-				// Most room last, as that's the one the people go to.
-				list1 = list1.OrderBy<ColonyInfo, double>((Func<ColonyInfo, double>)(x => Kerberos.Sots.Strategy.InhabitedPlanet.Colony.GetMaxCivilianPop(this._db, this._db.GetPlanetInfo(x.OrbitalObjectID)) - this._db.GetCivilianPopulation(x.OrbitalObjectID, 0, false))).ToList<ColonyInfo>();
+				// Most room last, as that's the one the people go to. Anyone over the limit is lost next turn, so this has to be the same limit.
+				list1 = list1.OrderBy<ColonyInfo, double>((Func<ColonyInfo, double>)(x => Kerberos.Sots.Strategy.InhabitedPlanet.Colony.GetMaxCivilianPop(this._db, this._db.GetPlanetInfo(x.OrbitalObjectID)) * (x.CurrentStage == Kerberos.Sots.Data.ColonyStage.GemWorld ? (double)this.AssetDatabase.GemWorldCivMaxBonus : 1.0) * (double)x.CivilianWeight - this._db.GetCivilianPopulation(x.OrbitalObjectID, 0, false))).ToList<ColonyInfo>();
 				if (list1.Count == 0)
 					return true;
 				ColonyInfo colonyInfo1 = list1.Last<ColonyInfo>();
+				if (colonyInfo1.Factions.Length == 0)
+				{
+					// A new colony has no civilians to add to yet, so these are its first.
+					this._db.InsertColonyFaction(colonyInfo1.OrbitalObjectID, this._db.GetPlayerFactionID(fleet.PlayerID), 0.0, 1f, this._db.GetTurnCount());
+					colonyInfo1 = this._db.GetColonyInfoForPlanet(colonyInfo1.OrbitalObjectID);
+				}
 				List<ColonyFactionInfo> list2 = ((IEnumerable<ColonyFactionInfo>)colonyInfo1.Factions).ToList<ColonyFactionInfo>();
 				if (list2.Count == 0)
 					return true;

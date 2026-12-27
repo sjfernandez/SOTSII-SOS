@@ -462,6 +462,7 @@ namespace Kerberos.Sots.Strategy
 				case TurnEventMessage.EM_ADMIRAL_INTEL_LEAK_TAKE:
 					return "ui\\events\\admiral_info_taken.tga";
 				case TurnEventMessage.EM_COUNTER_INTEL_SUCCESS:
+				case TurnEventMessage.EM_COUNTER_INTEL_NO_PROJECT:
 					return "ui\\events\\ev_counter_intel_success.tga";
 				case TurnEventMessage.EM_COUNTER_INTEL_CRITICAL_SUCCESS:
 					return "ui\\events\\ev_counter_intel_critical_success.tga";

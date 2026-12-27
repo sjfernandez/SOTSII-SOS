@@ -182,6 +182,9 @@ namespace Kerberos.Sots.GameStates
 				GovernmentActionInfo governmentActionInfo = list2[index];
 				if (governmentActionInfo.Turn >= num)
 				{
+					// Older versions saved the text's name with a * in front when the text was missing.
+					if (governmentActionInfo.Description != null && governmentActionInfo.Description.StartsWith("*@"))
+						governmentActionInfo.Description = App.Localize(governmentActionInfo.Description.Substring(1));
 					string str1 = "";
 					if (governmentActionInfo.AuthoritarianismChange > 0)
 						str1 = string.Format("+" + App.Localize("@UI_GOVERNMENT_AUTHORITARIANISM"), (object)governmentActionInfo.AuthoritarianismChange);

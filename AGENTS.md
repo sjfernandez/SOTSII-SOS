@@ -8,14 +8,14 @@ If you're working on the owner's PC, read `dist/agents/HANDBOOK.md` next. It has
 
 ## The project
 
-Save Our SOTS2 Extended is a community patch for Sword of the Stars II. It's a fork of `zerk-js/SOTSII-SOS`, which builds on WILLDIEH's original SOS and Rossinna's updates. We work on fixes, speed, a calmer look and quality of life. [CHANGELOG.md](CHANGELOG.md) lists every change so far.
+Save Our SOTS2 Extended is a community patch for Sword of the Stars II. It's a fork of `zerk-js/SOTSII-SOS`, which builds on WILLDIEH's original SOS and Rossinna's updates. We work on fixes, speed, a calmer look and quality of life. [CHANGELOG.md](CHANGELOG.md) lists the main changes so far.
 
 | Where | What |
 |---|---|
 | `Kerberos/` | The game's managed code, decompiled C#. Builds to `sots2_managed.dll` |
 | `assets/` | Layouts, textures and data that override the game's own files |
 | `tools/uiscale/` | Source of `X3DAudio1_7.dll`, a helper that patches the engine in memory |
-| `SOS 4GB Patch/` | A script that lets the game use 4 GB of memory |
+| `SOS 4GB Patch/` | A script that lets the game use up to 4 GB of memory on 64-bit Windows |
 | `SOS v… Patch Notes.txt` | One file per release |
 | `dist/` | Local only: releases, backups, test files, handbook |
 
@@ -49,8 +49,8 @@ The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have 
 
 ## Building
 
-- The managed DLL targets .NET Framework 4.0 Client Profile, x86. Build Release with `DebugType=none`, or the DLL will contain your local paths.
-- MSBuild can exit with an error about missing `.nlp` files after compiling fine. Look for `error CS` to tell. The DLL is in the `obj` folder. 43 warnings is normal.
+- The managed DLL targets .NET Framework 4.0 Client Profile, AnyCPU, and runs inside the 32-bit engine. Build Release with `DebugType=none`, or the DLL will contain your local paths.
+- MSBuild can exit with an error about missing `.nlp` files after compiling fine. Only ignore the errors about copying those files. Any other error is real, and so is a missing or old DLL. The DLL is in the `obj` folder. 43 warnings is normal.
 - `tools/uiscale/build.sh <output folder>` builds the helper with LLVM and the Windows SDK.
 - Source files use CRLF and most start with a BOM. Keep both, or the diff will be the whole file.
 
@@ -64,10 +64,13 @@ The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have 
 
 **Saves and SQLite**
 - A save is an SQLite file. The engine ships version 3.7.5, so newer SQL won't work.
-- The game's own indexes are `COLLATE NOCASE`, so SQLite can't use them for numbers. `GameDatabase.AddLookupIndexes` adds plain ones on New and Load.
+- Most of the game's own indexes are `COLLATE NOCASE`, so SQLite can't use them for numbers. `GameDatabase.AddLookupIndexes` adds plain ones on New and Load.
 - A new index can change the order rows come back in, and that changes the game. Compare the order before and after. Indexes on `designs(player_id)` and on two columns of `player_techs` do change it.
 - With SQLite this old, updating a row that has a foreign key can read every table pointing at that row. If a small update is slow, look for a column that points at it and has no plain index.
 - Old saves have to keep loading. Don't change the meaning of a stored value without handling the old one.
+- After a change to what's stored, check a new game, an old save caught halfway through the thing you changed, and a host loading a save before others join. If you can't check one, say so.
+- Enums like `TurnEventMessage` are stored as numbers. Add new ones at the end.
+- `GameSession.IsMultiplayer` stays false when a host loads a save before going online. Ask `GameSetup.IsMultiplayer`.
 
 **Speed**
 - Profile first. Guesses from reading the code were wrong more than once.

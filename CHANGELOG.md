@@ -1,6 +1,6 @@
 # Changelog
 
-Every change in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
+The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
 ## Unreleased
 
@@ -12,10 +12,12 @@ Every change in each beta, newest first. The patch notes in each download have m
 - Node lines and Zuul tunnels go behind system names, badges and station icons, like fleet paths do. They still cross the homeworld star.
 
 **Fixed**
-- The last trip of an evacuation dropped off a full load of people, even when fewer had boarded. People now go to the colony with the most room, too.
-- The game could crash when a counter-intel sting hit an empire that wasn't researching anything.
+- The last trip of an evacuation dropped off a full load of people, even when fewer had boarded. People now go to the colony with the most room under its civilian population slider, too. A fleet already heading home in an older save still drops off a full load, once.
+- If the evacuees' new home was a brand new colony with no civilians yet, everyone on board was lost.
+- The game could crash when a counter-intel sting hit an empire that wasn't researching anything. The report also claimed their project was set back, and now says there wasn't one.
 - Opening or closing a system, intel missions and battles in deep space showed raw text names like `*@GA_INTEL`. So did the Head Hunter admiral trait.
-- The bars on fleets were brighter than the ones on planets.
+- The Combat Manager button is turned off in multiplayer, but stayed on when the host started from a saved game. Not tested in a multiplayer game.
+- The bars on fleets and station lists were brighter than the ones on planets.
 
 ## v2.0.0-beta8 (2026-12-27)
 
@@ -26,7 +28,7 @@ The project's new name is Save Our SOTS2 Extended. It's the same mod, and the ol
 - Saves are a bit bigger in return, by about 3.5 MB at turn 200.
 
 **New**
-- The game asks for a name when you start a new single player game, so its autosaves no longer replace your last game's.
+- The game suggests an unused name when you start a new single player game, and warns you before you reuse one, so its autosaves don't replace your last game's by accident.
 - The Fleet Maintenance list on the build screen has a Stations line.
 
 **Star map**
@@ -98,7 +100,7 @@ The project's new name is Save Our SOTS2 Extended. It's the same mod, and the ol
 ## v2.0.0-beta3 (2026-12-22)
 
 **New**
-- An optional 4 GB patch, so long games don't run out of memory. It comes with an undo script.
+- An optional patch that lets the game use up to 4 GB of memory on 64-bit Windows, so long games are less likely to run out. It comes with an undo script.
 
 **Looks**
 - Dark slate panels, buttons and windows instead of bright teal and blue.
