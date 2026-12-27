@@ -451,7 +451,7 @@ namespace Kerberos.Sots.Data
 
 		public void QueryLogging(bool value)
 		{
-			this.db.LogQueries = true;
+			this.db.LogQueries = value;
 		}
 
 		public void UpdateDBVer(int value)
@@ -967,6 +967,9 @@ namespace Kerberos.Sots.Data
 		{
 			if (!turn.HasValue && id.HasValue)
 				throw new ArgumentException("No query supports ID without a Turn.", nameof(turn));
+			// Only multiplayer reads the history. A host can load a save before the game counts as multiplayer, so make sure
+			// logging is on from the first read.
+			this.db.LogQueries = true;
 			lastId = !id.HasValue ? 0 : id.Value;
 			Kerberos.Sots.Data.SQLite.Table table = !turn.HasValue ? this.db.ExecuteTableQuery(Queries.GetDatabaseHistory, true) : (!id.HasValue ? this.db.ExecuteTableQuery(string.Format(Queries.GetDatabaseHistoryByTurn, (object)turn), true) : this.db.ExecuteTableQuery(string.Format(Queries.GetDatabaseHistoryByTurnAndId, (object)turn, (object)id), true));
 			List<string> stringList = new List<string>();
