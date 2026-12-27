@@ -458,7 +458,12 @@ namespace Kerberos.Sots.Strategy
 			else
 			{
 				if (StrategicAI.GetDiplomacyStateRank(preferredDiplomacyState) <= StrategicAI.GetDiplomacyStateRank(di.State))
-					return;
+				{
+					// It doesn't like them enough to ask, but it may be losing or tired of the war.
+					if (di.State != DiplomacyState.WAR || !this.WantsTruce(di.TowardsPlayerID))
+						return;
+					preferredDiplomacyState = DiplomacyState.NEUTRAL;
+				}
 				ArmisticeTreatyInfo armisticeTreatyInfo = new ArmisticeTreatyInfo();
 				armisticeTreatyInfo.Active = false;
 				armisticeTreatyInfo.Removed = false;
@@ -1645,6 +1650,12 @@ namespace Kerberos.Sots.Strategy
 			// Each race answers requests in its own way: Liir-Zuul are easy to talk to and Zuul hardly listen.
 			double odds = (length + losing + Math.Min((double)otherWars * 0.1, 0.2) + liking) * (double)this._db.GetStratModifier<float>(StratModifiers.DiplomacyRequestWeight, this._player.ID);
 			return Math.Max(0.0, Math.Min(odds, 0.8));
+		}
+
+		private bool WantsTruce(int otherPlayerID)
+		{
+			bool askedRecently = this._db.GetDiplomacyActionHistory(this._player.ID, otherPlayerID, this._db.GetTurnCount(), StrategicAI.TruceTurns).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice);
+			return !askedRecently && this._random.CoinToss(this.GetTruceOdds(otherPlayerID));
 		}
 
 		private IEnumerable<DiplomacyActionHistoryEntryInfo> GetHistoryWith(int otherPlayerID, int turns)
