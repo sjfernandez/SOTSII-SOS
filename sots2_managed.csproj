@@ -1157,6 +1157,7 @@
     <Compile Include="Kerberos\Sots\UI\TreatyEditDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\IncentiveEditDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\ConsequenceEditDialog.cs" />
+    <Compile Include="Kerberos\Sots\UI\GameRulesDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\VictoryConditionDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\PostCombatDialog.cs" />
     <Compile Include="Kerberos\Sots\UI\OptionsDialog.cs" />

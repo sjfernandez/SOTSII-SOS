@@ -220,6 +220,8 @@ namespace Kerberos.Sots.Strategy
 			}
 		}
 
+		public bool AIPeace { get; set; }
+
 		public AvailablePlayerFeatures AvailablePlayerFeatures { get; set; }
 
 		public List<PlayerSetup> Players
@@ -385,6 +387,7 @@ namespace Kerberos.Sots.Strategy
 			this._researchEfficiency = 100;
 			this._randomEncounterFrequency = 100;
 			this._grandMenaceCount = 1;
+			this.AIPeace = true;
 			this.StrategicTurnLength = float.MaxValue;
 			this.CombatTurnLength = 5f;
 			this.ResetPlayers();

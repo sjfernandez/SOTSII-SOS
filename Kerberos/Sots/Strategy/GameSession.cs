@@ -3774,15 +3774,16 @@ namespace Kerberos.Sots.Strategy
 				int proposerLiking = this.GameDatabase.GetDiplomacyInfo(proposer, other).Relations;
 				int otherLiking = this.GameDatabase.GetDiplomacyInfo(other, proposer).Relations;
 				this.GameDatabase.ChangeDiplomacyState(proposer, other, armisticeTreatyInfo.SuggestedDiplomacyState);
-				if (endsWar)
+				if (endsWar && this.GameDatabase.GetAIPeace())
 				{
 					// Left near zero, the AI would declare war again within five turns.
 					DiplomacyState state = this.GameDatabase.GetDiplomacyStateBetweenPlayers(proposer, other);
 					this.GameDatabase.UpdateDiplomacyState(proposer, other, state, Math.Max(proposerLiking, 900), false);
 					this.GameDatabase.UpdateDiplomacyState(other, proposer, state, Math.Max(otherLiking, 900), false);
 					this.GameDatabase.InsertDiplomacyActionHistoryEntry(other, proposer, this.GameDatabase.GetTurnCount(), DiplomacyAction.TREATY, new int?((int)TreatyType.Armistice), new float?((float)state), new int?(), new int?(), new float?());
-					this.CallOffAttacks(proposer, other);
 				}
+				if (endsWar)
+					this.CallOffAttacks(proposer, other);
 				this.GameDatabase.RemoveTreatyInfo(armisticeTreatyInfo.ID);
 				if (armisticeTreatyInfo.SuggestedDiplomacyState == DiplomacyState.PEACE || armisticeTreatyInfo.SuggestedDiplomacyState == DiplomacyState.ALLIED)
 				{
