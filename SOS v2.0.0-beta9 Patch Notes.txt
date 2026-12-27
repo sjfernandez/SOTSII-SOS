@@ -37,8 +37,9 @@ unless another of their enemies has a colony in that system. For 10 turns the
 AI won't declare war on you again. It won't agree to surrender, give up
 territory or hand over slaves in that time either.
 
-If your own fleet is chasing one of theirs when the war ends, it now turns
-back. It used to carry on, and catching its target started the war again.
+When a war ends, your own fleets turn back if they're chasing one of theirs or
+on their way to invade them. They used to carry on and start the war again. You
+can still attack during a peace by sending a fleet after it's signed.
 
 One AI war check made attacks more likely the more the AI liked you.
 At neutral relations the chance fell from 91% a turn to 9% on that check.
@@ -127,9 +128,6 @@ Known issues
 - AI truce offers are rare because they cost diplomacy points. The AI never
   offers trade or limit treaties. Money gifts to an AI count twice toward
   relations. The treaty window still shows internal names for weapons.
-- If your invasion fleet is already on its way when you make peace, it still
-  attacks, and that starts the war again. Recall it first. We found this in
-  the code and haven't seen it happen.
 - After an evacuation, the game can turn 1,000 imperials into civilians.
   The colony stays and its population grows back.
 - Fleet lists still say "1 Ships".

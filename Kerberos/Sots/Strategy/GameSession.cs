@@ -3733,11 +3733,25 @@ namespace Kerberos.Sots.Strategy
 			// DoInvasionMission decides for AI fleets when they arrive.
 			if (this.GetPlayerObject(fleet.PlayerID).IsAI())
 				return false;
-			AIColonyIntel intel = this._db.GetColonyIntelForPlanet(fleet.PlayerID, mission.TargetOrbitalObjectID);
-			if (intel != null)
-				return intel.OwningPlayerID == playerID;
-			// Nobody known on that planet, so it would go for another colony in the system.
-			return this._db.GetColonyInfosForSystem(mission.TargetSystemID).Any<ColonyInfo>(x => x.PlayerID == playerID);
+			AIColonyIntel target = this.GetInvasionTarget(mission, fleet);
+			return target != null && target.OwningPlayerID == playerID;
+		}
+
+		private AIColonyIntel GetInvasionTarget(MissionInfo mission, FleetInfo fleet)
+		{
+			AIColonyIntel target = this._db.GetColonyIntelForPlanet(fleet.PlayerID, mission.TargetOrbitalObjectID);
+			if (target != null)
+				return target;
+			// Nobody known on that planet, so it goes for the first other colony it knows in the system.
+			// AI fleets have always gone by what the local player knows. Changing that changes who they attack.
+			int observer = this.GetPlayerObject(fleet.PlayerID).IsAI() ? this._app.LocalPlayer.ID : fleet.PlayerID;
+			return this._db.GetStarSystemPlanets(mission.TargetSystemID).ToList<int>().Where<int>(x => this._db.CanInvadePlanet(observer, x)).Select<int, AIColonyIntel>(x => this._db.GetColonyIntelForPlanet(fleet.PlayerID, x)).FirstOrDefault<AIColonyIntel>(x => x != null && x.OwningPlayerID != fleet.PlayerID);
+		}
+
+		private bool EndedWarSince(int playerA, int playerB, int turn)
+		{
+			int now = this._db.GetTurnCount();
+			return this._db.GetDiplomacyActionHistory(playerA, playerB, now, now - turn).Concat<DiplomacyActionHistoryEntryInfo>(this._db.GetDiplomacyActionHistory(playerB, playerA, now, now - turn)).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice && x.ActionData.HasValue);
 		}
 
 		public void AcceptTreaty(TreatyInfo _treatyInfo)
@@ -4778,26 +4792,14 @@ namespace Kerberos.Sots.Strategy
 
 		public bool DoInvasionMission(MissionInfo mission, FleetInfo fleet)
 		{
-			AIColonyIntel aiColonyIntel = this._db.GetColonyIntelForPlanet(fleet.PlayerID, mission.TargetOrbitalObjectID);
-			if (aiColonyIntel == null)
-			{
-				foreach (int planetID in StarSystemDetailsUI.CollectPlanetListItemsForInvasionMission(this._app, mission.TargetSystemID).ToList<int>())
-				{
-					aiColonyIntel = this._db.GetColonyIntelForPlanet(fleet.PlayerID, planetID);
-					if (aiColonyIntel != null)
-					{
-						if (aiColonyIntel.OwningPlayerID != fleet.PlayerID)
-							break;
-					}
-					aiColonyIntel = (AIColonyIntel)null;
-				}
-			}
+			AIColonyIntel aiColonyIntel = this.GetInvasionTarget(mission, fleet);
 			if (aiColonyIntel == null || aiColonyIntel.OwningPlayerID == fleet.PlayerID)
 				return true;
 			bool atWar = this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(aiColonyIntel.OwningPlayerID, fleet.PlayerID) == DiplomacyState.WAR;
-			if (!atWar && this.GetPlayerObject(fleet.PlayerID).IsAI() && this._db.GetPlayerInfo(aiColonyIntel.OwningPlayerID).isStandardPlayer)
+			if (!atWar && this._db.GetPlayerInfo(aiColonyIntel.OwningPlayerID).isStandardPlayer && (this.GetPlayerObject(fleet.PlayerID).IsAI() || this.EndedWarSince(fleet.PlayerID, aiColonyIntel.OwningPlayerID, mission.TurnStarted)))
 			{
 				// The war ended while the fleet was on its way. Only stay if another enemy lives here.
+				// CallOffAttacks misses a player's fleet if the planet's owner wasn't known when peace was signed.
 				if (!this._db.GetColonyInfosForSystem(mission.TargetSystemID).ToList<ColonyInfo>().Any<ColonyInfo>(x => x.PlayerID != fleet.PlayerID && this._db.GetDiplomacyStateBetweenPlayers(x.PlayerID, fleet.PlayerID) == DiplomacyState.WAR))
 					return true;
 			}
