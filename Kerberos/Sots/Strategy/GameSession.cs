@@ -5181,6 +5181,9 @@ namespace Kerberos.Sots.Strategy
 		{
 			if (this.isHostilesAtSystem(fleet.PlayerID, fleet.SystemID))
 				return false;
+			// An evacuation has no use for the duration, so from pickup to drop-off it holds the people on board, as a negative number.
+			mission.Duration = 0;
+			this._db.UpdateMission(mission);
 			List<ColonyInfo> list = this._db.GetColonyInfosForSystem(fleet.SystemID).Where<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == fleet.PlayerID)).OrderBy<ColonyInfo, double>((Func<ColonyInfo, double>)(x => this.GameDatabase.GetCivilianPopulation(x.OrbitalObjectID, 0, false))).ToList<ColonyInfo>();
 			ColonyInfo colony1 = this._db.GetColonyInfoForPlanet(mission.TargetOrbitalObjectID);
 			if (colony1 == null && list.Count > 0)
@@ -5195,6 +5198,8 @@ namespace Kerberos.Sots.Strategy
 				if (colonizationShips > 0)
 				{
 					double val1 = Math.Min(this.GameDatabase.GetCivilianPopulation(colony1.OrbitalObjectID, 0, false), (double)colonizationShips * (double)this.AssetDatabase.EvacCivPerCol);
+					mission.Duration = -(int)Math.Min(val1, (double)int.MaxValue);
+					this._db.UpdateMission(mission);
 					bool flag1 = val1 > 0.0;
 					int factionId = this.GameDatabase.GetPlayerFactionID(fleet.PlayerID);
 					ColonyFactionInfo civPop1 = ((IEnumerable<ColonyFactionInfo>)colony1.Factions).FirstOrDefault<ColonyFactionInfo>((Func<ColonyFactionInfo, bool>)(x => x.FactionID == factionId));
@@ -5225,7 +5230,8 @@ namespace Kerberos.Sots.Strategy
 						this._db.UpdateColony(colony1);
 						this._db.UpdatePlanet(this._db.GetPlanetInfo(colony1.OrbitalObjectID));
 					}
-					if (val1 > 0.0)
+					// Rounding can leave a sliver of a person behind, and that mustn't cost the player the colony.
+					if (val1 >= 1.0)
 					{
 						list.RemoveAll((Predicate<ColonyInfo>)(x => x.OrbitalObjectID == mission.TargetOrbitalObjectID));
 						this.GameDatabase.RemoveColonyOnPlanet(mission.TargetOrbitalObjectID);
@@ -5934,14 +5940,19 @@ namespace Kerberos.Sots.Strategy
 			if (colonizationShips > 0)
 			{
 				List<ColonyInfo> list1 = this._db.GetColonyInfosForSystem(fleet.SystemID).Where<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == fleet.PlayerID)).ToList<ColonyInfo>();
-				list1.OrderBy<ColonyInfo, double>((Func<ColonyInfo, double>)(x => Kerberos.Sots.Strategy.InhabitedPlanet.Colony.GetMaxCivilianPop(this._db, this._db.GetPlanetInfo(x.OrbitalObjectID)) - this._db.GetCivilianPopulation(x.OrbitalObjectID, 0, false)));
+				// Most room last, as that's the one the people go to.
+				list1 = list1.OrderBy<ColonyInfo, double>((Func<ColonyInfo, double>)(x => Kerberos.Sots.Strategy.InhabitedPlanet.Colony.GetMaxCivilianPop(this._db, this._db.GetPlanetInfo(x.OrbitalObjectID)) - this._db.GetCivilianPopulation(x.OrbitalObjectID, 0, false))).ToList<ColonyInfo>();
 				if (list1.Count == 0)
 					return true;
 				ColonyInfo colonyInfo1 = list1.Last<ColonyInfo>();
 				List<ColonyFactionInfo> list2 = ((IEnumerable<ColonyFactionInfo>)colonyInfo1.Factions).ToList<ColonyFactionInfo>();
 				if (list2.Count == 0)
 					return true;
-				double num = (double)colonizationShips * (double)this._app.AssetDatabase.EvacCivPerCol / (double)list2.Count;
+				double people = (double)colonizationShips * (double)this._app.AssetDatabase.EvacCivPerCol;
+				// Fleets already on their way home in an older save have no number, so those still count as full.
+				if (mission.Duration <= 0)
+					people = Math.Min(people, -(double)mission.Duration);
+				double num = people / (double)list2.Count;
 				foreach (ColonyFactionInfo civPop in list2)
 				{
 					civPop.CivilianPop += num;

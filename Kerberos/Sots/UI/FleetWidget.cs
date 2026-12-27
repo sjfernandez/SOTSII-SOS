@@ -759,7 +759,7 @@ namespace Kerberos.Sots.UI
 			if (missionByFleetId != null)
 			{
 				str7 = GameSession.GetMissionDesc(this.App.GameDatabase, missionByFleetId);
-				num9 = missionByFleetId.Duration;
+				num9 = Math.Max(missionByFleetId.Duration, 0);
 				num10 = Kerberos.Sots.StarFleet.StarFleet.GetTurnsRemainingForMissionFleet(this.App.Game, fleet);
 				if (this._game.GameDatabase.GetMissionByFleetID(fleet.ID) != null && this._game.GameDatabase.GetMissionByFleetID(fleet.ID).Type == MissionType.PIRACY && !this._game.GameDatabase.PirateFleetVisibleToPlayer(fleet.ID, this._game.LocalPlayer.ID))
 				{
