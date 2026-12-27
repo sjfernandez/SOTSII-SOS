@@ -1,85 +1,103 @@
+![Save Our SOTS2 Extended](.github/images/title.jpg)
+
 # Save Our SOTS2 Extended
 
-A community patch for **Sword of the Stars II**. It fixes crashes and broken missions, makes late-game turns about 3 times faster, and gives the interface a calmer, more modern look. It's in beta, and it carries on from WILLDIEH's original SOS.
+This community patch for **Sword of the Stars II** builds on WILLDIEH's original SOS. It fixes crashes and broken missions, speeds up late-game turns and gives the interface a calmer, more modern look. It's still in beta.
 
 **[Download the latest beta](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases)** · [Forum thread](https://forums.kerberos-productions.com/phpBB3/viewtopic.php?t=58002) · [Report a bug](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/issues)
 
-![The star map with the slate interface](.github/images/star-map.jpg)
-
-## What's changed
-
-- **[Faster late-game turns](#faster-late-game-turns):** a turn 200 save went from 134 seconds a turn to 41.
-- **[Clearer mission screens](#mission-screens):** see the travel time, build time and cost before you send a fleet.
-- **[Readable on big screens](#interface-size):** text and buttons no longer shrink above 1080p.
-- **[Battle speed dial](#battle-speed-dial):** pause or speed up a battle with the mouse, up to 100x.
-- **Calmer look:** dark slate panels, softer empire colors and a quieter star map.
-- **Fixed missions:** evacuations bring people home, and you can add extra colonizers to a fleet.
-- **Fewer crashes:** a damaged autosave no longer crashes the game as a battle starts, and the Von Neumann crash is fixed.
-- **Smaller saves:** old battle records and unused AI ship designs get cleared out as you play.
-- **Smarter AI:** WILLDIEH's reworked AI for budgets, colonies and fleets, and each AI empire now makes its own choices.
-- **[More memory](#4-gb-patch):** an optional script lets the game use 4 GB instead of 2 GB.
-
-Saves from the earlier betas still work. Each release has patch notes with the full list of changes.
+![The full star map screen at turn 100, with dark slate panels, purple systems and fleet paths between them](.github/images/star-map.jpg)
 
 ## Install
 
-1. Back up `bin\x86\sots2_managed.dll` and the `assets` folder in your Sword of the Stars II folder.
+Each release has one `.7z` file. That's the one you need.
+
+1. Open your Sword of the Stars II folder. Back up `bin\x86\sots2_managed.dll` and the `assets` folder.
 2. Extract the download into that folder and overwrite when asked.
+
+**Saves from the earlier betas still work.** Saves from the unpatched game haven't been tested, and neither has multiplayer with the new turn code.
+
+On 64-bit Windows you can also run the optional [4 GB patch](#4-gb-patch), which gives the game more memory.
+
+## What's changed
+
+- **[Faster late-game turns](#faster-late-game-turns):** a turn 200 save went from 133 seconds a turn to 12.
+- **[Clearer mission screens](#mission-screens):** see when your fleet arrives and what extra ships cost before you send it.
+- **[Readable on big screens](#interface-size):** text and buttons no longer shrink above 1080p.
+- **[Battle speed dial](#battle-speed-dial):** pause or speed up a battle with the mouse, up to 100x.
+- **Calmer look:** dark slate panels, softer empire colors, and a star map with clearer icons and sharper stars.
+- **Fixed missions:** evacuations bring people home, and you can add extra colonizers to a fleet.
+- **Fewer crashes:** a damaged autosave no longer crashes the game when a battle starts, and the Von Neumann crash is fixed.
+- **Smaller saves:** old battle records and unused AI ship designs get cleared out as you play.
+- **Smarter AI:** WILLDIEH reworked how it handles budgets, colonies and fleets, and each AI empire now makes its own choices.
+
+The [release notes](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases) have the full list of changes.
 
 ## Faster late-game turns
 
-**Late-game turns are about 3 times faster** in v2.0.0-beta5 and later. On the same turn 200 save, ending a turn went from 134 seconds to 41. The download is on the [releases page](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases).
+**Late-game turns are about 11 times faster** in v2.0.0-beta8. On a turn 200 save, ending a turn used to take over 2 minutes. Now it takes 12 seconds.
 
 ```text
 Seconds to end a turn, turn 200
 
-Before  ██████████████████████████████████████  134
-After   ████████████  41
+Before  ██████████████████████████████████████  133
+Now     ███  12
 ```
 
-| Seconds per turn | Before | After |
-| --- | ---: | ---: |
-| **Whole turn** | **134** | **41** |
-| AI planning | 93 | 24 |
-| Battles, end of turn | 30 | 11 |
-| Fleet movement | 11 | 6 |
+Most of the wait was wasted work. For every colony fleet and every planet it considered, the AI simulated up to 500 turns of colony growth, then threw the answer away. To check one ship's damage, the game read the sections of every other ship too. Now it skips all that.
 
-For every colony fleet and every planet it considered, the AI simulated up to 500 turns of colony growth, then threw the answer away. Now it skips that. The game also remembers things it kept asking its database for, such as where each fleet is going.
-
-The test game had 8 AI empires (3 of them Loa), and the times are averaged over 2 turns on one PC. Yours will be different. Loa empires gained the most. The new turn code hasn't been tried in multiplayer yet.
+"Before" is v2.0.0-beta4, the last version without any speed work. The times are averaged over 3 turns of the same save on one PC. It had 8 AI empires, 3 of them Loa, and about 6,000 ships. Your times will be different.
 
 ## Mission screens
 
-**You can see what a mission will take before you send the fleet** in v2.0.0-beta6 and later. The old details box scrolled, cut off its labels and showed times that were always 0. Now it's up to 3 short lists, and the title says when the fleet arrives.
+Since v2.0.0-beta6, the mission title tells you when the fleet will arrive. Up to three short lists show the details, including travel time and shipbuilding costs. Hover over a line to see what it means.
 
-![The top right of the colonize screen. Three lists show the mission time, how long the colony takes to develop, and the build time and cost of the new ships.](.github/images/mission-lists.jpg)
+![The whole colonize screen. The title says the fleet arrives in 2 turns, and the lists are at the top right.](.github/images/mission-screen.jpg)
 
-This one is a colony mission with an extra colonizer. The fleet waits 1 turn for the ship, and the colony is fully developed after 114 turns. Hover over any line to see what it means.
+Here are the lists up close:
 
-The up and down arrows next to a ship in the fleet list work too. They used to do nothing. Now they order that many extra ships when you confirm, and you can see or cancel them in the build queue. Loa fleets still pick their ships after you confirm.
+![Three lists: mission time, how long the colony takes to develop, and the build time and cost of the extra ship](.github/images/mission-lists.jpg)
+
+In this example, the fleet waits one turn for an extra colonizer. The colony is fully developed after 106 turns.
+
+Use the up and down arrows next to a ship in the fleet list to choose how many extra ships to order. The order goes through when you confirm the mission. You can check or cancel it in the build queue. Loa fleets still choose their ships after you confirm.
 
 ## Interface size
 
-**The interface is readable on screens bigger than 1080p** in v2.0.0-beta4 and later. The game draws its text and buttons at a fixed size, so on a 1440p or 4K screen they shrink. Now they're the size they'd be at 1080p, and the 3D still runs at full resolution. At 1080p and below, nothing changes.
+Since v2.0.0-beta4, text and buttons on screens above 1080p appear the size they'd be at 1080p. The 3D view stays at full resolution. The game enlarges the original font images, so text looks a little softer. At 1080p and below, nothing changes by default.
 
-Want it bigger or smaller? Open `bin\x86\uiscale.ini` in Notepad, change `Height` and restart the game. 1200 is a bit smaller, 900 is a bit bigger and 0 turns it off. Text is slightly softer than before, because the game's fonts are pictures that now get enlarged.
+To adjust the size, open `bin\x86\uiscale.ini` in Notepad. Change `Height`, save the file and restart the game.
 
-I've played it at 1440p in a borderless window. It hasn't been tried on a 4K screen or in real fullscreen yet, so if you do, tell me how it goes.
+| Height | What you'll see |
+| --- | --- |
+| `900` | A slightly larger interface |
+| `1200` | A slightly smaller interface |
+| `0` | Scaling off |
 
-It works through a small helper, `bin\x86\X3DAudio1_7.dll`, that sits beside `mars.exe` and never edits it. Delete the DLL to remove the feature. The source is in `tools/uiscale/`. `build.sh` builds it and its test program from Git Bash with LLVM and the Windows 10 SDK.
+I've played it at 1440p in a borderless window. It hasn't been tried on a 4K screen or in real fullscreen yet, so if you do, please [tell me how it goes](https://forums.kerberos-productions.com/phpBB3/viewtopic.php?t=58002).
+
+It works through a small helper, `bin\x86\X3DAudio1_7.dll`, that sits beside `mars.exe` and never edits it. Delete it to remove the feature.
 
 ## Battle speed dial
 
-The game has always had keys to speed up a battle, but nothing on screen mentioned them. Since v2.0.0-beta4 there's a dial under the battle clock. Click the middle to pause or play. It shows the current speed, even while you're paused.
+Since v2.0.0-beta4, there's a speed dial under the battle clock. Click the middle to pause or resume. The dial shows the current speed even when you're paused.
 
-The arrows change the speed by 1x or 4x. "Max" jumps to 100x, and "1x" takes you back to normal. The keys still work, and if you hover over a button it tells you which key does the same thing.
+The arrows change the speed in steps of 1x or 4x. Click **Max** for 100x or **1x** for normal speed. The keyboard shortcuts still work. Hover over a button to see its shortcut.
 
-The dial is hidden when you're fighting another human player, because the game doesn't allow speed changes there.
+The dial stays hidden when you fight another human player because the game doesn't allow speed changes in those battles.
 
 ## 4 GB patch
 
-`SOS 4GB Patch/` has a script that sets the Large Address Aware flag on the player's own `bin\x86\mars.exe`, so the 32-bit game can use 4 GB of memory instead of 2 GB on 64-bit Windows. It patches the file in place and never ships a copy of `mars.exe`. See `SOS 4GB Patch/README.txt`.
+On 64-bit Windows, this optional script lets the 32-bit game use 4 GB of memory instead of 2 GB. Read `SOS 4GB Patch/README.txt` before you run it.
+
+The script sets the Large Address Aware flag in your own `bin\x86\mars.exe`. It edits that file in place. The download doesn't include a copy of the executable.
 
 ## Contributing
 
-To collaborators: please avoid committing directly into **"master"**, when possible.
+If you're a collaborator, please avoid committing directly to `master` when possible.
+
+The interface scaling source is in `tools/uiscale/`. To build the helper and its test program, run `build.sh` from Git Bash with LLVM and the Windows 10 SDK installed.
+
+## Picture credits
+
+The galaxy is NGC 1300. Photo: NASA, ESA, and The Hubble Heritage Team (STScI/AURA). The ship badges in the title picture are from the game, by Kerberos Productions.
