@@ -5,8 +5,8 @@ Community patch for Sword of the Stars II. Builds on WILLDIEH's original SOS,
 Rossinna's updates, and zerk-js's v2.0.0-beta0.
 
 Changes since v2.0.0-beta7. Late-game turns are about 3 times faster again, you
-can name a new game, the star map has new system icons, and the interface fits
-smaller screens.
+can name a new game, the star map has new icons and name plates, and the
+interface fits smaller screens.
 
 
 Install
@@ -56,14 +56,20 @@ warns you if you already have saves with that name.
 The new window is in English only for now.
 
 
-Star map icons
---------------
+Star map
+--------
 
 - Systems you own had a thick solid ring, with a solid disc behind the sun. The
   new ring is lighter and partly see-through, and the sun sits on dark space.
 - Province capitals keep their 6 points, now half light and half dark like the
   homeworld star.
 - The homeworld star is the same picture, redrawn with cleaner lines.
+
+- New name plates and station icons, drawn sharper. Plates still stretch to fit
+  long names.
+- Free station slots are easy to spot. They show a broken ring with a plus sign;
+  before, it was a ring too faint to see unless you zoomed in.
+- Fleet paths go behind the names, icons and suns. They used to be drawn on top.
 
 Every empire gets the new icons in its own color.
 
