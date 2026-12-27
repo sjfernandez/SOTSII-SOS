@@ -9,6 +9,8 @@
 // It also tells Windows that the game copes with display scaling. Without that, a screen set to 125%
 // gives the game fewer pixels and Windows stretches the picture, which blurs it.
 //
+// Last, it gives empty station slots on the star map a picture of their own (see EmptySlots).
+//
 // uiscale.ini beside the DLL: [UI] Height=1080 and SharpScaling=1. 0 turns either off. Delete the DLL
 // to remove it.
 #define COBJMACROS
@@ -416,6 +418,125 @@ static void SharpScaling(void)
 	Log("sharp scaling %s, screen %dx%d", ok ? "on" : "NOT ACCEPTED", GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
 }
 
+// ---- empty station slots on the star map ----
+// The engine draws a ring for each slot under a system's name plate. For an empty one it uses the same
+// ring, much fainter, which can't be seen zoomed out. This draws the sprite SystemTagEmpty (skin1.xml)
+// there instead, the same way the engine draws the station icons, and hides the faint ring.
+// Without the sprite, or with another mars.exe, the engine's own ring stays.
+static void *g_empty, *p_find, *p_texture, *p_coords, *p_draw, *p_iconsDone, *p_dimRest, *p_dimDone;
+static const wchar_t *p_name = L"SystemTagEmpty";
+
+// Runs where the engine looks up its last station icon: ecx is the skin, the name and a 0 are on the stack.
+static __declspec(naked) void FindIcons(void)
+{
+	__asm {
+		push ecx
+		push 0
+		push dword ptr [p_name]
+		call dword ptr [p_find]
+		mov g_empty, eax
+		pop ecx
+		jmp dword ptr [p_find]
+	}
+}
+
+// Runs once per slot, 45 units apart, when the engine has no built station left to draw.
+static __declspec(naked) void DrawEmpty(void)
+{
+	__asm {
+		cmp g_empty, 0
+		je done
+		mov eax, [esp + 0x6c]
+		mov ecx, [eax + 0x844] // slots in this system
+		imul ecx, 45
+		cmp [esp + 0x30], ecx
+		jge done
+		mov edx, g_empty
+		mov eax, [edx + 0x4c]
+		call dword ptr [p_texture]
+		mov edi, [esp + 0x64]
+		mov esi, eax
+		cmp [edi + 0x90], esi
+		je same
+		test esi, esi
+		je drop
+		mov eax, [esi]
+		push esi
+		call dword ptr [eax + 4]
+	drop:
+		mov eax, [edi + 0x90]
+		test eax, eax
+		je keep
+		mov ecx, [eax]
+		push eax
+		call dword ptr [ecx + 8]
+	keep:
+		mov [edi + 0x90], esi
+	same:
+		mov eax, g_empty
+		lea edx, [esp + 0xcc]
+		lea esi, [esp + 0xd8]
+		call dword ptr [p_coords]
+		dec dword ptr [esp + 0x28] // the engine counts what it draws here as built
+		jmp dword ptr [p_draw]
+	done:
+		jmp dword ptr [p_iconsDone]
+	}
+}
+
+// Runs for each piece of an empty slot's ring, to pick its color.
+static __declspec(naked) void DimRing(void)
+{
+	__asm {
+		cmp g_empty, 0
+		je dim
+		xor eax, eax
+		mov [esp + 0xa4], eax
+		mov [esp + 0xa8], eax
+		mov [esp + 0xac], eax
+		mov [esp + 0xb0], eax
+		jmp dword ptr [p_dimDone]
+	dim:
+		mov ecx, [esp + 0x164]
+		jmp dword ptr [p_dimRest]
+	}
+}
+
+static BOOL PatchCode(BYTE *at, const char *head, int nh, void *fn, int len)
+{
+	DWORD old; int i;
+	if (!VirtualProtect(at, len, PAGE_EXECUTE_READWRITE, &old)) return FALSE;
+	for (i = 0; i < nh; i++) at[i] = (BYTE)head[i];
+	*(int *)(at + nh) = (int)((BYTE *)fn - (at + nh + 4));
+	for (i = nh + 4; i < len; i++) at[i] = 0x90;
+	VirtualProtect(at, len, old, &old);
+	FlushInstructionCache(GetCurrentProcess(), at, len);
+	return TRUE;
+}
+
+static void EmptySlots(void)
+{
+	static const struct { DWORD at; int n; const char *is; } code[] = { // what this mars.exe has in the places we use
+		{ 0x1601ef, 5, "\xe8\xdc\x97\x07\x00" },
+		{ 0x15eef6, 6, "\x0f\x84\xb1\x03\x00\x00" },
+		{ 0x15ef04, 6, "\x0f\x85\xa3\x03\x00\x00" },
+		{ 0x15ef53, 29, "\x8b\x4c\x24\x60\x8b\x81\x5c\x14\x00\x00\x8d\x94\x24\xcc\x00\x00\x00\x8d\xb4\x24\xd8\x00\x00\x00\xe8\xc0\x25\x0d\x00" },
+		{ 0x15ef78, 12, "\x8b\x4c\x24\x64\x8b\x11\x8b\x02\xff\x44\x24\x28" },
+		{ 0x15f2ad, 11, "\x8b\x44\x24\x6c\x83\xb8\x44\x08\x00\x00\x00" },
+		{ 0x15f4fb, 2, "\x7d\x3a" },
+		{ 0x15f537, 14, "\x8b\x8c\x24\x64\x01\x00\x00\x8b\x94\x24\x68\x01\x00\x00" },
+	};
+	BYTE *b = (BYTE *)GetModuleHandleW(0); int i;
+	DWORD size = ((IMAGE_NT_HEADERS *)(b + ((IMAGE_DOS_HEADER *)b)->e_lfanew))->OptionalHeader.SizeOfImage;
+	for (i = 0; i < (int)(sizeof(code) / sizeof(code[0])); i++)
+		if (code[i].at + code[i].n > size || memcmp(b + code[i].at, code[i].is, code[i].n)) { Log("not the mars.exe we know, empty station slots left alone"); return; }
+	p_find = b + 0x1d99d0; p_texture = b + 0x3d4c0; p_coords = b + 0x231530; p_draw = b + 0x15ef78;
+	p_iconsDone = b + 0x15f2ad; p_dimRest = b + 0x15f53e; p_dimDone = b + 0x15f56f;
+	i = PatchCode(b + 0x1601ef, "\xe8", 1, FindIcons, 5) && PatchCode(b + 0x15eef6, "\x0f\x84", 2, DrawEmpty, 6)
+		&& PatchCode(b + 0x15ef04, "\x0f\x85", 2, DrawEmpty, 6) && PatchCode(b + 0x15f537, "\xe9", 1, DimRing, 7);
+	Log(i ? "empty station slots on" : "COULD NOT CHANGE THE EMPTY STATION SLOTS");
+}
+
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 {
 	wchar_t p[MAX_PATH]; int n, ok, sharp;
@@ -432,6 +553,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 	g_log = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
 	Log("SOS UI scaling, target height %d", g_target);
 	if (sharp) SharpScaling(); else Log("sharp scaling off");
+	EmptySlots();
 	if (g_target <= 0) return TRUE;
 	ok = HookImport("USER32.dll", "RegisterClassExW", h_RegisterClassExW, (void **)&o_RegisterClassExW)
 		&& HookImport("USER32.dll", "GetClientRect", h_GetClientRect, (void **)&o_GetClientRect)
