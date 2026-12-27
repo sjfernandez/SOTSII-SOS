@@ -6,7 +6,11 @@
 // high, then enlarges every screen sized image and drawing area behind its back. The window and
 // the 3D stay at full resolution, mouse positions are converted, and mars.exe is never edited.
 //
-// uiscale.ini beside the DLL: [UI] Height=1080. 0 turns it off. Delete the DLL to remove it.
+// It also tells Windows that the game copes with display scaling. Without that, a screen set to 125%
+// gives the game fewer pixels and Windows stretches the picture, which blurs it.
+//
+// uiscale.ini beside the DLL: [UI] Height=1080 and SharpScaling=1. 0 turns either off. Delete the DLL
+// to remove it.
 #define COBJMACROS
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -401,9 +405,20 @@ void __cdecl LoadReal(void)
 __declspec(naked) void X3DAudioCalculate(void) { __asm { call LoadReal } __asm { jmp dword ptr [p_Calculate] } }
 __declspec(naked) void X3DAudioInitialize(void) { __asm { call LoadReal } __asm { jmp dword ptr [p_Initialize] } }
 
+// Has to run before the game makes a window or asks for the screen size. Loading with mars.exe is early enough.
+static void SharpScaling(void)
+{
+	HMODULE u = GetModuleHandleW(L"user32.dll");
+	BOOL (WINAPI *context)(HANDLE) = (void *)GetProcAddress(u, "SetProcessDpiAwarenessContext"); // Windows 10 and later
+	BOOL (WINAPI *aware)(void) = (void *)GetProcAddress(u, "SetProcessDPIAware");
+	BOOL ok = context && context((HANDLE)-3); // per screen, so a second screen with another scale is sharp too
+	if (!ok && aware) ok = aware();
+	Log("sharp scaling %s, screen %dx%d", ok ? "on" : "NOT ACCEPTED", GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
+}
+
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 {
-	wchar_t p[MAX_PATH]; int n, ok;
+	wchar_t p[MAX_PATH]; int n, ok, sharp;
 	if (why != DLL_PROCESS_ATTACH) return TRUE;
 	DisableThreadLibraryCalls(inst);
 	n = (int)GetModuleFileNameW(inst, g_dir, MAX_PATH);
@@ -412,9 +427,11 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 	if (n > MAX_PATH - 20) return TRUE;
 	lstrcpyW(p, g_dir); lstrcatW(p, L"uiscale.ini");
 	g_target = (int)GetPrivateProfileIntW(L"UI", L"Height", 1080, p);
+	sharp = (int)GetPrivateProfileIntW(L"UI", L"SharpScaling", 1, p);
 	lstrcpyW(p, g_dir); lstrcatW(p, L"uiscale.log");
 	g_log = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
 	Log("SOS UI scaling, target height %d", g_target);
+	if (sharp) SharpScaling(); else Log("sharp scaling off");
 	if (g_target <= 0) return TRUE;
 	ok = HookImport("USER32.dll", "RegisterClassExW", h_RegisterClassExW, (void **)&o_RegisterClassExW)
 		&& HookImport("USER32.dll", "GetClientRect", h_GetClientRect, (void **)&o_GetClientRect)
