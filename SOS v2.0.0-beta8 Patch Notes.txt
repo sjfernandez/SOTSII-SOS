@@ -1,12 +1,15 @@
-Save Our SOTS2 v2.0.0-beta8
-===========================
+Save Our SOTS2 Extended v2.0.0-beta8
+====================================
+
+The project has a new name: Save Our SOTS2 Extended. It's the same mod, and the
+old GitHub links still work.
 
 Community patch for Sword of the Stars II. Builds on WILLDIEH's original SOS,
 Rossinna's updates, and zerk-js's v2.0.0-beta0.
 
 Changes since v2.0.0-beta7. Late-game turns are about 3 times faster again, you
-can name a new game, the star map has new icons and name plates, and the
-interface fits smaller screens.
+can name a new game, the star map has new icons, name plates and a sharper
+background, and the interface fits smaller screens.
 
 
 Install
@@ -72,6 +75,10 @@ Star map
 - Fleet paths go behind the names, icons and suns. They used to be drawn on top.
 
 Every empire gets the new icons in its own color.
+
+The background is new too. The stars are smaller and sharper, there's dark
+grey-blue gas all the way round, and the big galaxy is now the full-size Hubble
+photo. The picture has 4 times as many pixels, so this download is bigger.
 
 
 Screens and scaling
@@ -147,3 +154,5 @@ Thanks
 ------
 
 WILLDIEH for SOS, Rossinna for keeping it alive, and zerk-js for beta0.
+
+Galaxy photo (NGC 1300): NASA, ESA, and The Hubble Heritage Team (STScI/AURA).
