@@ -4762,24 +4762,11 @@ namespace Kerberos.Sots.Strategy
 			pendingCombat.ConflictID = GameSession.GetNextUniqueCombatID();
 			pendingCombat.CardID = 1;
 			this.m_Combats.Add(pendingCombat);
-			foreach (Kerberos.Sots.PlayerFramework.Player player in list3)
+			// Only the owner of the chased fleet is being attacked. Everyone else in list3 just has something in the system.
+			if (fi.PlayerID != fleet.PlayerID && list3.Any<Kerberos.Sots.PlayerFramework.Player>((Func<Kerberos.Sots.PlayerFramework.Player, bool>)(x => x.ID == fi.PlayerID && x.IsStandardPlayer)) && this.GameDatabase.GetDiplomacyStateBetweenPlayers(fleet.PlayerID, fi.PlayerID) != DiplomacyState.WAR)
 			{
-				if (player.ID != fleet.PlayerID && player.IsStandardPlayer)
-				{
-					if (flag1 || flag2)
-					{
-						if (player.ID != fi.PlayerID)
-						{
-							this.GameDatabase.UpdateDiplomacyState(fleet.PlayerID, player.ID, DiplomacyState.WAR, 500, true);
-							this.GameDatabase.InsertGovernmentAction(fleet.PlayerID, App.Localize("@GA_DECLAREWAR"), "DeclareWar", 0, 0);
-						}
-					}
-					else
-					{
-						this.GameDatabase.UpdateDiplomacyState(fleet.PlayerID, player.ID, DiplomacyState.WAR, 500, true);
-						this.GameDatabase.InsertGovernmentAction(fleet.PlayerID, App.Localize("@GA_DECLAREWAR"), "DeclareWar", 0, 0);
-					}
-				}
+				this.GameDatabase.UpdateDiplomacyState(fleet.PlayerID, fi.PlayerID, DiplomacyState.WAR, 500, true);
+				this.GameDatabase.InsertGovernmentAction(fleet.PlayerID, App.Localize("@GA_DECLAREWAR"), "DeclareWar", 0, 0);
 			}
 			return true;
 		}
@@ -10168,9 +10155,8 @@ namespace Kerberos.Sots.Strategy
 				int reactionAmount = 0;
 				if (this.GetPlayerObject(give.ReceivingPlayer).IsAI() && this.GetPlayerObject(give.ReceivingPlayer).IsStandardPlayer)
 				{
-					DiplomacyInfo diplomacyInfo = this._db.GetDiplomacyInfo(give.ReceivingPlayer, give.InitiatingPlayer);
+					// ApplyDiplomacyReaction adds this to their liking. Adding it here as well would count every gift twice.
 					reactionAmount = (int)((double)(int)Math.Min(give.GiveValue / 20000f, 100f) * ((this._db.GetPlayerFaction(give.InitiatingPlayer).Name == "morrigi" ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") * 0.5 : 0.0) + (this._db.PlayerHasTech(give.InitiatingPlayer, "PSI_Lesser_Glamour") ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") : 0.0) + 1.0));
-					diplomacyInfo.Relations += reactionAmount;
 				}
 				switch (give.Type)
 				{

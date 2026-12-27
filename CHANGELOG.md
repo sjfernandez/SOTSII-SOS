@@ -2,6 +2,13 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
+## Unreleased
+
+**Fixed**
+- Catching a fleet you were chasing started a war with every empire that had a colony, station or fleet in that system. Now it's only with the owner of the fleet you caught.
+- Catching a fleet of an empire you were already at war with counted as declaring war again. That nudged your government each time, and set how much the two of you like each other to 500 out of 2,000, even if they hated you.
+- Gifts of money or research to an AI empire counted twice toward how much it likes you. A gift of 1,000,000 added 120 in our test and now adds 70.
+
 ## v2.0.0-beta9 (2026-12-27)
 
 **Speed**
