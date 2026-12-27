@@ -15,6 +15,7 @@ namespace Kerberos.Sots.Combat
 		public float directFireFactor;
 		public float armorFactor;
 		public float structureFactor;
+		public float startingStructure;
 		public float pdFactor;
 		public int battleRiders;
 		public int drones;
