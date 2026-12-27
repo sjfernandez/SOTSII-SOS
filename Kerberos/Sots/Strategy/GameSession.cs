@@ -11411,12 +11411,14 @@ namespace Kerberos.Sots.Strategy
 
 		private bool IsStationInterdicted(StationInfo info)
 		{
-			foreach (MissionInfo missionInfo in this._db.GetMissionsByPlanetDest(info.OrbitalObjectID))
+			// Interdiction missions are aimed at a system, not at a station. The mission starts before the fleet gets there.
+			int systemId = this._db.GetOrbitalObjectInfo(info.OrbitalObjectID).StarSystemID;
+			foreach (MissionInfo missionInfo in this._db.GetMissionsBySystemDest(systemId))
 			{
 				if (missionInfo.Type == MissionType.INTERDICTION)
 				{
 					FleetInfo fleetInfo = this._db.GetFleetInfo(missionInfo.FleetID);
-					if (this._db.GetDiplomacyStateBetweenPlayers(info.PlayerID, fleetInfo.PlayerID) == DiplomacyState.WAR)
+					if (fleetInfo != null && fleetInfo.SystemID == systemId && this._db.GetDiplomacyStateBetweenPlayers(info.PlayerID, fleetInfo.PlayerID) == DiplomacyState.WAR)
 						return true;
 				}
 			}
