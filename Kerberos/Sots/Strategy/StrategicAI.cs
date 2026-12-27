@@ -1633,12 +1633,12 @@ namespace Kerberos.Sots.Strategy
 			return flag;
 		}
 
-		private const int TruceTurns = 10;
+		public const int TruceTurns = 10;
 
 		// Declaring war takes the victim's liking to zero, so liking alone would never let a war end.
 		private double GetTruceOdds(int otherPlayerID)
 		{
-			int turns = this.GetTurnsSinceWarDeclared(otherPlayerID) ?? this._db.GetTurnCount();
+			int turns = this.GetWarLength(otherPlayerID);
 			if (turns < StrategicAI.TruceTurns)
 				return 0.0;
 			double length = Math.Min((double)(turns - StrategicAI.TruceTurns) / 160.0, 0.25);
@@ -1662,6 +1662,11 @@ namespace Kerberos.Sots.Strategy
 		{
 			int turnCount = this._db.GetTurnCount();
 			return this._db.GetDiplomacyActionHistory(this._player.ID, otherPlayerID, turnCount, turns).Concat<DiplomacyActionHistoryEntryInfo>(this._db.GetDiplomacyActionHistory(otherPlayerID, this._player.ID, turnCount, turns));
+		}
+
+		public int GetWarLength(int otherPlayerID)
+		{
+			return this.GetTurnsSinceWarDeclared(otherPlayerID) ?? this._db.GetTurnCount();
 		}
 
 		private int? GetTurnsSinceWarDeclared(int otherPlayerID)
