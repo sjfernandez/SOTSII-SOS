@@ -564,6 +564,9 @@ namespace Kerberos.Sots.UI
 			bool flag = true;
 			if (this._editedTreaty.Type == TreatyType.Armistice)
 				flag = ((ArmisticeTreatyInfo)this._editedTreaty).SuggestedDiplomacyState >= DiplomacyState.CEASE_FIRE;
+			LimitationTreatyInfo limitation = this._editedTreaty as LimitationTreatyInfo;
+			if (this._editedTreaty.Type == TreatyType.Limitation && limitation != null && TreatyEditDialog.EnableGroupList.Contains(limitation.LimitationType))
+				flag = !string.IsNullOrEmpty(limitation.LimitationGroup);
 			this._app.UI.SetEnabled("btnDone", treatyRdpCost <= this._app.GameDatabase.GetPlayerInfo(this._app.LocalPlayer.ID).GetTotalDiplomacyPoints(this._app.GameDatabase.GetPlayerFactionID(ti.ReceivingPlayerId)) && this.hasTreaty && flag);
 		}
 
@@ -582,7 +585,12 @@ namespace Kerberos.Sots.UI
 				else if (panelId == "lstLimitationType")
 				{
 					LimitationTreatyInfo editedTreaty = (LimitationTreatyInfo)this._editedTreaty;
-					editedTreaty.LimitationType = (LimitationTreatyType)int.Parse(msgParams[0]);
+					LimitationTreatyType limitationType = (LimitationTreatyType)int.Parse(msgParams[0]);
+					if (editedTreaty.LimitationType != limitationType)
+						editedTreaty.LimitationGroup = null; // each kind of limit has its own list
+					editedTreaty.LimitationType = limitationType;
+					this._app.UI.SetEnabled("txtLimitationValue", TreatyEditDialog.EnableValueList.Contains(limitationType));
+					this._app.UI.SetEnabled("lstLimitationGroup", TreatyEditDialog.EnableGroupList.Contains(limitationType));
 					if (TreatyEditDialog.EnableValueList.Contains(editedTreaty.LimitationType))
 					{
 						this._limitationValueSpinner.SetValueDescriptor(TreatyEditDialog.LimitationTypeSpinnerDescriptors[editedTreaty.LimitationType]);
@@ -622,6 +630,7 @@ namespace Kerberos.Sots.UI
 							editedTreaty.LimitationGroup = msgParams[0];
 							break;
 					}
+					this.SyncRDPCost((TreatyInfo)editedTreaty);
 				}
 				else if (panelId == "lstConsequences")
 					this._selectedConsequence = string.IsNullOrEmpty(msgParams[0]) ? new int?() : new int?(int.Parse(msgParams[0]));

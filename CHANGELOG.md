@@ -31,6 +31,10 @@ Direct fire is turned down to match, so about as many ships are lost as before: 
 - Opening or closing a system, intel missions and battles in deep space showed raw text names like `*@GA_INTEL`. So did the Head Hunter admiral trait.
 - The Combat Manager button is turned off in multiplayer, but stayed on when the host started from a saved game. Not tested in a multiplayer game.
 - Trading with an AI empire roughly tripled how much it liked you every turn, so hatred turned to love in 2 turns. It now gains 5 points a turn on a scale of 2,000, plus the usual diplomacy bonuses.
+- A limit treaty could crash the game: when the window for a ban on one technology opened, or at the end of the turn if you sent a limit without picking what it covers. Done now stays off until you've picked.
+- Demanding a system or a province also took the colonies a third empire had there.
+- Treaty penalties: a diplomacy point fine now goes to the other side, losing trade works whichever side proposed the trade treaty, and a ban on a branch of research now binds the side that proposed it too.
+- The windows and messages for limit treaties showed numbers instead of names, and could name the wrong empire.
 - The bars on fleets and station lists were brighter than the ones on planets.
 
 ## v2.0.0-beta8 (2026-12-27)

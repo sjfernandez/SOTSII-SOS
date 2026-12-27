@@ -2957,7 +2957,7 @@ namespace Kerberos.Sots.Strategy
 							while (enumerator.MoveNext())
 							{
 								TreatyInfo current = enumerator.Current;
-								if (current.Type == TreatyType.Trade && (current.ReceivingPlayerId == offendingPlayer && current.InitiatingPlayerId == receivingPlayer || current.InitiatingPlayerId == receivingPlayer && current.ReceivingPlayerId == receivingPlayer))
+								if (current.Type == TreatyType.Trade && (current.ReceivingPlayerId == offendingPlayer && current.InitiatingPlayerId == receivingPlayer || current.InitiatingPlayerId == offendingPlayer && current.ReceivingPlayerId == receivingPlayer))
 									db.RemoveTreatyInfo(current.ID);
 							}
 							continue;
@@ -2981,8 +2981,9 @@ namespace Kerberos.Sots.Strategy
 							continue;
 						}
 					case ConsequenceType.DiplomaticPointPenalty:
-						db.UpdateGenericDiplomacyPoints(offendingPlayer, playerInfo1.GenericDiplomacyPoints - (int)consequence.ConsequenceValue);
-						db.UpdateGenericDiplomacyPoints(offendingPlayer, playerInfo2.GenericDiplomacyPoints + (int)consequence.ConsequenceValue);
+						int points = Math.Max(0, Math.Min((int)consequence.ConsequenceValue, playerInfo1.GenericDiplomacyPoints));
+						db.UpdateGenericDiplomacyPoints(offendingPlayer, playerInfo1.GenericDiplomacyPoints - points);
+						db.UpdateGenericDiplomacyPoints(receivingPlayer, playerInfo2.GenericDiplomacyPoints + points);
 						continue;
 					case ConsequenceType.War:
 						db.ChangeDiplomacyState(offendingPlayer, receivingPlayer, DiplomacyState.WAR);
@@ -3000,6 +3001,10 @@ namespace Kerberos.Sots.Strategy
 		  out int playerId)
 		{
 			playerId = 0;
+			// The treaty window used to accept these with nothing picked, or with the pick from another kind of limit.
+			int group;
+			if (TreatyEditDialog.EnableGroupList.Contains(lti.LimitationType) && lti.LimitationType != LimitationTreatyType.ResearchTree && !int.TryParse(lti.LimitationGroup, out group))
+				return true;
 			switch (lti.LimitationType)
 			{
 				case LimitationTreatyType.FleetSize:
@@ -3079,23 +3084,16 @@ namespace Kerberos.Sots.Strategy
 					}
 					return true;
 				case LimitationTreatyType.ResearchTree:
-					int researchingTechId1 = db.GetPlayerResearchingTechID(lti.ReceivingPlayerId);
-					if (researchingTechId1 == 0)
-						return true;
-					string fileId = db.GetTechFileID(researchingTechId1);
-					if (db.AssetDatabase.MasterTechTree.Technologies.First<Kerberos.Sots.Data.TechnologyFramework.Tech>((Func<Kerberos.Sots.Data.TechnologyFramework.Tech, bool>)(x => x.Id == fileId)).Family == lti.LimitationGroup)
+					foreach (int id in new int[2] { lti.ReceivingPlayerId, lti.InitiatingPlayerId })
 					{
-						playerId = lti.ReceivingPlayerId;
-						return false;
+						string fileId = db.GetTechFileID(db.GetPlayerResearchingTechID(id));
+						if (db.AssetDatabase.MasterTechTree.Technologies.Any(x => x.Id == fileId && x.Family == lti.LimitationGroup))
+						{
+							playerId = id;
+							return false;
+						}
 					}
-					int researchingTechId2 = db.GetPlayerResearchingTechID(lti.InitiatingPlayerId);
-					if (researchingTechId2 == 0)
-						return true;
-					fileId = db.GetTechFileID(researchingTechId2);
-					if (!(db.AssetDatabase.MasterTechTree.Technologies.First<Kerberos.Sots.Data.TechnologyFramework.Tech>((Func<Kerberos.Sots.Data.TechnologyFramework.Tech, bool>)(x => x.Id == fileId)).Family == lti.LimitationGroup))
-						return true;
-					playerId = lti.InitiatingPlayerId;
-					return false;
+					return true;
 				case LimitationTreatyType.ResearchTech:
 					if (db.GetPlayerResearchingTechID(lti.ReceivingPlayerId) == int.Parse(lti.LimitationGroup))
 					{
@@ -3478,9 +3476,9 @@ namespace Kerberos.Sots.Strategy
 					break;
 				case DemandType.WorldDemand:
 					StarSystemInfo starSystemInfo = this._db.GetStarSystemInfo((int)di.DemandValue);
-					if (starSystemInfo.ProvinceID.HasValue)
+					if (starSystemInfo.ProvinceID.HasValue && this._db.GetProvinceInfo(starSystemInfo.ProvinceID.Value).PlayerID == di.ReceivingPlayer)
 						this._db.RemoveProvince(starSystemInfo.ProvinceID.Value);
-					foreach (ColonyInfo colony in this._db.GetColonyInfosForSystem((int)di.DemandValue).ToList<ColonyInfo>())
+					foreach (ColonyInfo colony in this._db.GetColonyInfosForSystem((int)di.DemandValue).Where<ColonyInfo>(x => x.PlayerID == di.ReceivingPlayer).ToList<ColonyInfo>())
 					{
 						colony.PlayerID = di.InitiatingPlayer;
 						colony.ImperialPop = 100.0;
@@ -3509,7 +3507,7 @@ namespace Kerberos.Sots.Strategy
 					   return provinceId.GetValueOrDefault() == id & provinceId.HasValue;
 				   })).ToList<StarSystemInfo>())
 					{
-						foreach (ColonyInfo colony in this._db.GetColonyInfosForSystem(stellarInfo.ID).ToList<ColonyInfo>())
+						foreach (ColonyInfo colony in this._db.GetColonyInfosForSystem(stellarInfo.ID).Where<ColonyInfo>(x => x.PlayerID == di.ReceivingPlayer).ToList<ColonyInfo>())
 						{
 							colony.PlayerID = di.InitiatingPlayer;
 							colony.ImperialPop = 100.0;
@@ -3623,6 +3621,7 @@ namespace Kerberos.Sots.Strategy
 							EventType = TurnEventType.EV_TREATY_BROKEN_OFFENDER,
 							EventMessage = TurnEventMessage.EM_TREATY_BROKEN_OFFENDER,
 							PlayerID = playerId,
+							TargetPlayerID = playerId == treatyInfo.InitiatingPlayerId ? treatyInfo.ReceivingPlayerId : treatyInfo.InitiatingPlayerId,
 							TreatyID = treatyInfo.ID,
 							TurnNumber = this._app.GameDatabase.GetTurnCount(),
 							ShowsDialog = true
@@ -3632,6 +3631,7 @@ namespace Kerberos.Sots.Strategy
 							EventType = TurnEventType.EV_TREATY_BROKEN_VICTIM,
 							EventMessage = TurnEventMessage.EM_TREATY_BROKEN_VICTIM,
 							PlayerID = playerId == treatyInfo.InitiatingPlayerId ? treatyInfo.ReceivingPlayerId : treatyInfo.InitiatingPlayerId,
+							TargetPlayerID = playerId,
 							TreatyID = treatyInfo.ID,
 							TurnNumber = this._app.GameDatabase.GetTurnCount(),
 							ShowsDialog = true
