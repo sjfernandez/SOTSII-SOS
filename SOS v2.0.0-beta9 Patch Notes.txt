@@ -129,6 +129,9 @@ Known issues
 - AI truce offers are rare because they cost diplomacy points. The AI never
   offers trade or limit treaties. Money gifts to an AI count twice toward
   relations. The treaty window still shows internal names for weapons.
+- If your fleet catches one it's chasing in a system where an empire you're at
+  peace with has a colony, station or fleet, you can end up at war with that
+  empire too. We found this in the code and haven't seen it happen.
 - After an evacuation, the game can turn 1,000 imperials into civilians.
   The colony stays and its population grows back.
 - Fleet lists still say "1 Ships".
