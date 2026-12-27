@@ -216,5 +216,6 @@ namespace Kerberos.Sots
 		EM_LOA_CUBES_ABANDONED,
 		EM_LOA_CUBES_ABANDONED_DEEPSPACE,
 		EM_NPG_DEPLOYED,
+		EM_COUNTER_INTEL_NO_PROJECT, // saves store the number, so new ones go last
 	}
 }
