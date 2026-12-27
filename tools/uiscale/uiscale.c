@@ -10,7 +10,7 @@
 // gives the game fewer pixels and Windows stretches the picture, which blurs it.
 //
 // Last, it gives empty station slots on the star map a picture of their own (see EmptySlots)
-// and keeps fleet paths behind the icons and name plates (see PathsBehind).
+// and keeps fleet paths and node lines behind the icons and name plates (see PathsBehind).
 //
 // uiscale.ini beside the DLL: [UI] Height=1080 and SharpScaling=1. 0 turns either off. Delete the DLL
 // to remove it.
@@ -546,13 +546,16 @@ static void EmptySlots(void)
 	Log(i ? "empty station slots on" : "COULD NOT CHANGE THE EMPTY STATION SLOTS");
 }
 
-// ---- fleet paths on the star map ----
+// ---- fleet paths and node lines on the star map ----
 // The engine draws the map in passes: 0x800 has the system icons, 0x1000 the name plates and stations,
-// 0x2000 comes last. Each pass starts with the fleet paths, so the last one puts them on top of it all.
-// This draws them in the first of the three only. That pass comes out paler than the last one, so the
-// color going in is squared and dimmed a little, which gives back the shade the paths had.
-static void *p_path, *p_pathDone;
+// 0x2000 comes last. Each pass starts with the fleet paths, node lines and Zuul tunnels, so the last one
+// puts them on top of it all. This draws them in the first of the three only. That pass comes out paler
+// than the last one, so the color going in is squared and dimmed a little, which gives back the shade the
+// paths had. Node lines and tunnels have pictures with colors of their own, so theirs was matched by eye.
+// A tunnel's color shows its health, from red to purple, so those have to stay easy to tell apart.
+static void *p_path, *p_pathDone, *p_node, *p_nodeColor, *p_tunnel, *p_tunnelColor;
 static const float g_pathDim = 0.82f;
+static const float g_nodeColor[3] = { 0.9f, 0.3f, 1.4f }, g_tunnelColor[3] = { 0.72f, 1.1f, 0.9f }; // red, green, blue
 
 // Runs for each path: eax is the path, edi what the engine knows about this pass.
 static __declspec(naked) void DrawPath(void)
@@ -581,17 +584,91 @@ static __declspec(naked) void DrawPath(void)
 	}
 }
 
+static __declspec(naked) void DrawNode(void)
+{
+	__asm {
+		cmp dword ptr [edi + 0x1c], 0x800
+		jne skip
+		sub esp, 16
+		mov ecx, esp
+		jmp dword ptr [p_node]
+	skip:
+		jmp dword ptr [p_pathDone]
+	}
+}
+
+static __declspec(naked) void DrawTunnel(void)
+{
+	__asm {
+		cmp dword ptr [edi + 0x1c], 0x800
+		jne skip
+		mov edx, [eax + 0x14]
+		lea ecx, [eax + 0x24]
+		jmp dword ptr [p_tunnel]
+	skip:
+		jmp dword ptr [p_pathDone]
+	}
+}
+
+// eax is the color about to be used.
+static __declspec(naked) void NodeColor(void)
+{
+	__asm {
+		fld dword ptr [eax]
+		fmul dword ptr [g_nodeColor]
+		fstp dword ptr [eax]
+		fld dword ptr [eax + 4]
+		fmul dword ptr [g_nodeColor + 4]
+		fstp dword ptr [eax + 4]
+		fld dword ptr [eax + 8]
+		fmul dword ptr [g_nodeColor + 8]
+		fstp dword ptr [eax + 8]
+		push eax
+		push edx
+		mov edx, [ecx + 0x20]
+		jmp dword ptr [p_nodeColor]
+	}
+}
+
+static __declspec(naked) void TunnelColor(void)
+{
+	__asm {
+		fld dword ptr [eax]
+		fmul dword ptr [g_tunnelColor]
+		fstp dword ptr [eax]
+		fld dword ptr [eax + 4]
+		fmul st, st
+		fmul dword ptr [g_tunnelColor + 4]
+		fstp dword ptr [eax + 4]
+		fld dword ptr [eax + 8]
+		fmul dword ptr [g_tunnelColor + 8]
+		fstp dword ptr [eax + 8]
+		push eax
+		push edx
+		mov edx, [ecx + 0x24]
+		jmp dword ptr [p_tunnelColor]
+	}
+}
+
 static void PathsBehind(void)
 {
 	static const Code code[] = {
 		{ 0x25dcd, 4, "\x8b\x7c\x24\x14" },
 		{ 0x25e10, 25, "\x8b\x50\x18\x83\xec\x0c\x8b\xcc\x89\x11\x8b\x50\x1c\x89\x51\x04\x8b\x50\x20\x83\xec\x10\x89\x51\x08" },
 		{ 0x25e66, 6, "\x8b\x4e\x18\x2b\x4e\x14" },
+		{ 0x25e47, 5, "\x83\xec\x10\x8b\xcc" },
+		{ 0x25de7, 6, "\x8b\x50\x14\x8d\x48\x24" },
+		{ 0x25b91, 5, "\x50\x52\x8b\x51\x20" },
+		{ 0x25d60, 5, "\x50\x52\x8b\x51\x24" },
 	};
-	BYTE *b = (BYTE *)GetModuleHandleW(0);
-	if (!Known(code, sizeof(code) / sizeof(code[0]))) { Log("not the mars.exe we know, fleet paths left alone"); return; }
+	BYTE *b = (BYTE *)GetModuleHandleW(0); int i;
+	if (!Known(code, sizeof(code) / sizeof(code[0]))) { Log("not the mars.exe we know, fleet paths and node lines left alone"); return; }
 	p_path = b + 0x25e23; p_pathDone = b + 0x25e66;
-	Log(PatchCode(b + 0x25e10, "\xe9", 1, DrawPath, 6) ? "fleet paths behind the icons" : "COULD NOT MOVE THE FLEET PATHS");
+	p_node = b + 0x25e4c; p_nodeColor = b + 0x25b96; p_tunnel = b + 0x25ded; p_tunnelColor = b + 0x25d65;
+	i = PatchCode(b + 0x25e10, "\xe9", 1, DrawPath, 6)
+		&& PatchCode(b + 0x25e47, "\xe9", 1, DrawNode, 5) && PatchCode(b + 0x25b91, "\xe9", 1, NodeColor, 5)
+		&& PatchCode(b + 0x25de7, "\xe9", 1, DrawTunnel, 6) && PatchCode(b + 0x25d60, "\xe9", 1, TunnelColor, 5);
+	Log(i ? "fleet paths and node lines behind the icons" : "COULD NOT MOVE THE FLEET PATHS AND NODE LINES");
 }
 
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)

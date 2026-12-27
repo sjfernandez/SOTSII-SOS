@@ -451,7 +451,7 @@ namespace Kerberos.Sots.Data
 
 		public void QueryLogging(bool value)
 		{
-			this.db.LogQueries = true;
+			this.db.LogQueries = value;
 		}
 
 		public void UpdateDBVer(int value)
@@ -503,6 +503,8 @@ namespace Kerberos.Sots.Data
 			"turn_events(fleet_id)",
 			"turn_events(mission_id)",
 			"turn_events(design_id)",
+			"turn_events(admiral_id)",
+			"turn_events(colony_id)",
 			"turn_events(player_id, turn_number)",
 			"ships(fleet_id)",
 			"ships(design_id)",
@@ -541,7 +543,8 @@ namespace Kerberos.Sots.Data
 			"admiral_traits(admiral_id)",
 			"colony_morale_history(colony_id)",
 			"loa_line_records(fleet_id)",
-			"ai_fleet_info(fleet_id)"
+			"ai_fleet_info(fleet_id)",
+			"ai_fleet_info(admiral_id)"
 		};
 
 		private void AddLookupIndexes()
@@ -964,6 +967,9 @@ namespace Kerberos.Sots.Data
 		{
 			if (!turn.HasValue && id.HasValue)
 				throw new ArgumentException("No query supports ID without a Turn.", nameof(turn));
+			// Only multiplayer reads the history. A host can load a save before the game counts as multiplayer, so make sure
+			// logging is on from the first read.
+			this.db.LogQueries = true;
 			lastId = !id.HasValue ? 0 : id.Value;
 			Kerberos.Sots.Data.SQLite.Table table = !turn.HasValue ? this.db.ExecuteTableQuery(Queries.GetDatabaseHistory, true) : (!id.HasValue ? this.db.ExecuteTableQuery(string.Format(Queries.GetDatabaseHistoryByTurn, (object)turn), true) : this.db.ExecuteTableQuery(string.Format(Queries.GetDatabaseHistoryByTurnAndId, (object)turn, (object)id), true));
 			List<string> stringList = new List<string>();

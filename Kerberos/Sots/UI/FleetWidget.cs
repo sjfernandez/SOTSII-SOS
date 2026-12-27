@@ -759,7 +759,7 @@ namespace Kerberos.Sots.UI
 			if (missionByFleetId != null)
 			{
 				str7 = GameSession.GetMissionDesc(this.App.GameDatabase, missionByFleetId);
-				num9 = missionByFleetId.Duration;
+				num9 = Math.Max(missionByFleetId.Duration, 0);
 				num10 = Kerberos.Sots.StarFleet.StarFleet.GetTurnsRemainingForMissionFleet(this.App.Game, fleet);
 				if (this._game.GameDatabase.GetMissionByFleetID(fleet.ID) != null && this._game.GameDatabase.GetMissionByFleetID(fleet.ID).Type == MissionType.PIRACY && !this._game.GameDatabase.PirateFleetVisibleToPlayer(fleet.ID, this._game.LocalPlayer.ID))
 				{
@@ -770,7 +770,14 @@ namespace Kerberos.Sots.UI
 			float fleetTravelSpeed1 = Kerberos.Sots.StarFleet.StarFleet.GetFleetTravelSpeed(this._game.Game, fleet.ID, shipInfoByFleetId, false);
 			float fleetTravelSpeed2 = Kerberos.Sots.StarFleet.StarFleet.GetFleetTravelSpeed(this._game.Game, fleet.ID, shipInfoByFleetId, true);
 			float num11 = (double)fleetTravelSpeed2 <= 0.0 ? fleetTravelSpeed1 : fleetTravelSpeed2;
-			this.PostSetProp(nameof(SyncFleetInfo), (object)fleet.Type, (object)fleet.ID, (object)fleet.PlayerID, (object)str6, flag2 ? (object)"" : (object)str1, (object)(flag2 ? 0 : num1), (object)str2, (object)str5, (object)str3, (object)systemId1, (object)str4, (object)fleetEndurance, (object)num8, flag2 ? (object)"" : (object)str7, (object)num9, (object)num11, (object)(flag2 ? this._game.GameDatabase.GetPlayerInfo(this._game.Game.ScriptModules.Pirates.PlayerID).PrimaryColor : this._game.GameDatabase.GetPlayerInfo(fleet.PlayerID).PrimaryColor), (object)(!this._enabled ? false : (!flag1 ? true : (this._enemySelectionEnabled ? true : false))), (object)fleet.Preferred, (object)num2, (object)num10);
+			this.PostSetProp(nameof(SyncFleetInfo), (object)fleet.Type, (object)fleet.ID, (object)fleet.PlayerID, (object)str6, flag2 ? (object)"" : (object)str1, (object)(flag2 ? 0 : num1), (object)str2, (object)str5, (object)str3, (object)systemId1, (object)str4, (object)fleetEndurance, (object)num8, flag2 ? (object)"" : (object)str7, (object)num9, (object)num11, (object)FleetWidget.SoftBarColor(flag2 ? this._game.GameDatabase.GetPlayerInfo(this._game.Game.ScriptModules.Pirates.PlayerID).PrimaryColor : this._game.GameDatabase.GetPlayerInfo(fleet.PlayerID).PrimaryColor), (object)(!this._enabled ? false : (!flag1 ? true : (this._enemySelectionEnabled ? true : false))), (object)fleet.Preferred, (object)num2, (object)num10);
+		}
+
+		// Planet bars let a third of the dark panel show through the empire color. Fleet bars can't be
+		// see-through, so this mixes in the panel's color instead.
+		private static Vector3 SoftBarColor(Vector3 color)
+		{
+			return color * 0.667f + new Vector3(0.02f, 0.03f, 0.045f);
 		}
 
 		private void SyncStationListInfo(int systemID, int playerID)
@@ -778,7 +785,7 @@ namespace Kerberos.Sots.UI
 			if (systemID == 0)
 				return;
 			string str = string.Format("{0}", (object)this._game.GameDatabase.GetStarSystemInfo(systemID).Name);
-			this.PostSetProp(nameof(SyncStationListInfo), (object)FleetType.FL_STATION, (object)systemID, (object)playerID, (object)App.Localize("@FLEET_STATION_NAME"), (object)"", (object)str, (object)systemID, (object)this._game.GameDatabase.GetPlayerInfo(playerID).PrimaryColor, (object)this._enabled, (object)false);
+			this.PostSetProp(nameof(SyncStationListInfo), (object)FleetType.FL_STATION, (object)systemID, (object)playerID, (object)App.Localize("@FLEET_STATION_NAME"), (object)"", (object)str, (object)systemID, (object)FleetWidget.SoftBarColor(this._game.GameDatabase.GetPlayerInfo(playerID).PrimaryColor), (object)this._enabled, (object)false);
 		}
 
 		public static bool IsBattleRider(DesignInfo design)
