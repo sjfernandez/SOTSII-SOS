@@ -2,6 +2,21 @@
 
 Every change in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
+## Unreleased
+
+**Speed**
+- Admirals and colonies save much faster late in the game, which takes a bit off every turn.
+- Single player games no longer keep the change log that only multiplayer reads. A turn 200 save is about 2.4 MB smaller.
+
+**Star map**
+- Node lines and Zuul tunnels go behind names, icons and suns, like fleet paths do.
+
+**Fixed**
+- The last trip of an evacuation dropped off a full load of people, even when fewer had boarded. People now go to the colony with the most room, too.
+- The game could crash when a counter-intel sting hit an empire that wasn't researching anything.
+- Opening or closing a system, intel missions and battles in deep space showed raw text names like `*@GA_INTEL`. So did the Head Hunter admiral trait.
+- The bars on fleets were brighter than the ones on planets.
+
 ## v2.0.0-beta8 (2026-12-27)
 
 The project's new name is Save Our SOTS2 Extended. It's the same mod, and the old GitHub links still work.
