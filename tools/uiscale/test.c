@@ -22,6 +22,7 @@ void __cdecl Main(void)
 	float k[4] = { 0, 0, 0, 1 }; D3D10_VIEWPORT v = { 960, 540, 960, 540, 0, 1 }, w[16]; D3D10_RECT z = { 960, 540, 1440, 1080 }; ID3D10VertexShader *vx; ID3D10PixelShader *px; ID3D10Blob *b; D3D10_RASTERIZER_DESC rd; ID3D10RasterizerState *rs;
 	const char *src = "float4 V(uint i:SV_VertexID):SV_Position{return float4(i==1?3:-1,i==2?-3:1,0,1);} float4 F(float4 p:SV_Position):SV_Target{return float4(1,0,0,1);}";
 	memset(hd, 0, 20); X3DAudioInitialize(3, 343.5f, hd); Say("%s sound library passes through", hd[0] | hd[1] | hd[4] | hd[8] | hd[12] | hd[16] ? "ok  " : (bad++, "FAIL"));
+	{ DPI_AWARENESS_CONTEXT x = GetThreadDpiAwarenessContext(); Check("handles display scaling per screen", GetAwarenessFromDpiAwarenessContext(x), 0, GetPrivateProfileIntW(L"UI", L"SharpScaling", 1, L".\\uiscale.ini") ? 2 : 0, 0); }
 	c.lpfnWndProc = P; c.hInstance = GetModuleHandleW(0); c.lpszClassName = L"uiscaletest"; RegisterClassExW(&c);
 	h = CreateWindowExW(0, L"uiscaletest", L"", WS_POPUP, 0, 0, grow ? 1280 : 2560, grow ? 720 : 1440, 0, 0, c.hInstance, 0);
 	if (grow) { GetClientRect(h, &r); Check("small window left alone", r.right, r.bottom, 1280, 720); }
