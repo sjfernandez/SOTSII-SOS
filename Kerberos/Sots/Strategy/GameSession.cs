@@ -11502,6 +11502,7 @@ namespace Kerberos.Sots.Strategy
 					{
 						System = starSystemInfo,
 						Station = stationInfo,
+						LeftBehind = Math.Max(val1 - dockExportCapacity, 0),
 						ExportPoints = Math.Min(val1, dockExportCapacity),
 						Range = num
 					});
@@ -11581,6 +11582,7 @@ namespace Kerberos.Sots.Strategy
 				   return true;
 			   }));
 			}
+			List<GameSession.ExportNode> allExportNodes = exportNodeList.ToList<GameSession.ExportNode>();
 			for (int index1 = 0; index1 < exportNodeList.Count; ++index1)
 			{
 				int index2 = this._random.Next(exportNodeList.Count);
@@ -11787,12 +11789,16 @@ namespace Kerberos.Sots.Strategy
 					}
 				}
 			}
-			exportNodeList.RemoveAll((Predicate<GameSession.ExportNode>)(x => x.ExportPoints == 0));
-			foreach (GameSession.ExportNode exportNode in exportNodeList)
+			// Also the stations that sold everything, or their warehouse would sell the same goods again next turn.
+			foreach (GameSession.ExportNode exportNode in allExportNodes)
 			{
 				Dictionary<ModuleEnums.StationModuleType, int> dictionary3 = GameSession.CountStationModuleTypes(exportNode.Station, this._db, true);
-				exportNode.Station.WarehousedGoods = !dictionary3.ContainsKey(ModuleEnums.StationModuleType.Warehouse) ? 0 : Math.Min((int)((double)dictionary3[ModuleEnums.StationModuleType.Warehouse] * (double)this._db.GetStratModifierFloatToApply(StratModifiers.WarehouseCapacityModifier, exportNode.Station.PlayerID)), exportNode.ExportPoints);
-				exportNode.ExportPoints -= exportNode.Station.WarehousedGoods;
+				int warehoused = !dictionary3.ContainsKey(ModuleEnums.StationModuleType.Warehouse) ? 0 : Math.Min((int)((double)dictionary3[ModuleEnums.StationModuleType.Warehouse] * (double)this._db.GetStratModifierFloatToApply(StratModifiers.WarehouseCapacityModifier, exportNode.Station.PlayerID)), exportNode.ExportPoints + exportNode.LeftBehind);
+				if (warehoused != exportNode.Station.WarehousedGoods)
+					this._db.UpdateStationWarehousedGoods(exportNode.Station, warehoused);
+				exportNode.ExportPoints -= warehoused;
+				if (exportNode.ExportPoints <= 0)
+					continue;
 				foreach (ColonyInfo colony in this._db.GetColonyInfosForSystem(exportNode.System.ID).ToList<ColonyInfo>())
 				{
 					colony.ModifyEconomyRating(this._db, ColonyInfo.EconomicChangeReason.SpoiledGoods, exportNode.ExportPoints);
@@ -12951,6 +12957,8 @@ namespace Kerberos.Sots.Strategy
 			public List<GameSession.ImportNode> GenericSystems = new List<GameSession.ImportNode>();
 			public StarSystemInfo System;
 			public StationInfo Station;
+			// What didn't fit on the freighters.
+			public int LeftBehind;
 			public int ExportPoints;
 			public float Range;
 		}
