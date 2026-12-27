@@ -1311,6 +1311,12 @@ namespace Kerberos.Sots.Data
 			this.db.ExecuteNonQuery(string.Format(Queries.UpdateSystemCombatZones, (object)stringBuilder.ToString(), (object)systemID), false, true);
 		}
 
+		public void UpdateStationWarehousedGoods(StationInfo station, int goods)
+		{
+			this.db.ExecuteNonQuery(string.Format("UPDATE stations SET warehoused_goods = {1} WHERE orbital_object_id = {0}", (object)station.OrbitalObjectID.ToSQLiteValue(), (object)goods.ToSQLiteValue()), false, true);
+			station.WarehousedGoods = goods;
+		}
+
 		public void UpdateStation(StationInfo station)
 		{
 			this.UpdateDesign(station.DesignInfo);

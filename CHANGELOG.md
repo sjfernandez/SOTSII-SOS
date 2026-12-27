@@ -8,6 +8,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - Game setup has a Game Rules button, where you can turn off the rule that lets AI empires make peace. It starts on Yes. With No, they weigh peace the way the original game did. The choice is saved with the game, and older saves count as Yes.
 
 **Fixed**
+- Trade station warehouses no longer sell the same goods over and over. After a turn with goods left over, they could sell them again every turn for free. Now they keep for one extra turn, as the game says, even if you save and load. Goods that didn't fit on your freighters can be stored too.
 - Loa now get their double research speed on asteroid monitor projects. Before, the project used up twice the budget too, so the bonus did nothing at 100% and could take another project's share.
 - Special and salvage projects now get the share you set. Before, with two at 50% each, the second only got 25%, and the rest went back to normal research.
 - Interdict missions now stop trade. Before, they did nothing to it. While your fleet is in the system, the trade station of an empire you're at war with can't export. AI empires don't use this mission, but they may send a fleet to break a blockade.
