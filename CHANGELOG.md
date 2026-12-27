@@ -10,6 +10,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 
 **Star map**
 - Node lines and Zuul tunnels go behind system names, badges and station icons, like fleet paths do. They still cross the homeworld star.
+- The bright arcs on the left and right of the ring around systems you own are darker. The province capital icon matches.
 
 **Battles between AI empires**
 

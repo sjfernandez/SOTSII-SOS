@@ -98,6 +98,8 @@ Other fixes
   project. The report now says when there's no project to set back.
 - Recalling a fleet halfway through a chase sends it home from where it is.
   It used to fly on to the meeting point first.
+- The side arcs on the rings around your systems and on the province capital
+  icon are darker.
 - Node lines and Zuul tunnels pass behind system names and station icons.
   They still cross the homeworld star. Fleet and station bars now match
   the brightness of planet bars.
