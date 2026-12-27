@@ -424,7 +424,7 @@
 					<label id="label" text="@UI_EMPIRESUMMARY_SHIPS" font="var:text_large" justify="left" width="parent:width"/>
 					<label id="shipsvalue" text="999" font="var:text_large" justify="right" width="parent:width"/>
 				  </panel>
-				  <panel height="30" width="parent:width" clipping="false">
+				  <panel height="46" width="parent:width" clipping="false">
 					<label id="allExp" text="Pending Expenses:" font="var:text_large" color="214,158,84" justify="left" width="parent:width"/>
 					<label id="financialCommit_Value" text="999" font="var:text_large" color="214,158,84" justify="right" width="parent:width"/>
 					<label id="label" text="@UI_EMPIRE_DUE_NEXT_TURN_COLON" font="var:text_large" justify="left" width="parent:width" top="allExp:bottom" color="196,92,86"/>

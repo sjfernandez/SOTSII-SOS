@@ -584,6 +584,7 @@ namespace Kerberos.Sots.UI
 
 		private const int MissionListCount = 3;
 		private const int MissionListRowCount = 2;
+		private static readonly string[] MissionListSets = new string[2] { "missionList", "missionListCompact" };
 
 		protected static MissionRow TravelRow(MissionEstimate estimate)
 		{
@@ -662,15 +663,19 @@ namespace Kerberos.Sots.UI
 			// Slot 0 is the one against the right edge, so the lists are placed from the last one back.
 			for (int slot = 0; slot < OverlayMission.MissionListCount; ++slot)
 			{
-				string list = this.App.UI.Path(this.ID, "missionList" + (object)slot);
-				bool used = slot < lists.Count;
-				this.App.UI.SetVisible(list, used);
-				if (!used)
-					continue;
-				KeyValuePair<string, MissionRow[]> content = lists[lists.Count - 1 - slot];
-				this.App.UI.SetText(this.App.UI.Path(list, "missionListHeading"), App.Localize(content.Key));
-				for (int index = 0; index < OverlayMission.MissionListRowCount; ++index)
-					this.ShowMissionRow(this.App.UI.Path(list, "missionRow" + (object)index), index < content.Value.Length ? content.Value[index] : null);
+				// The layout shows one of the two sets, depending on how wide the screen is.
+				foreach (string set in OverlayMission.MissionListSets)
+				{
+					string list = this.App.UI.Path(this.ID, set + (object)slot);
+					bool used = slot < lists.Count;
+					this.App.UI.SetVisible(list, used);
+					if (!used)
+						continue;
+					KeyValuePair<string, MissionRow[]> content = lists[lists.Count - 1 - slot];
+					this.App.UI.SetText(this.App.UI.Path(list, "missionListHeading"), App.Localize(content.Key));
+					for (int index = 0; index < OverlayMission.MissionListRowCount; ++index)
+						this.ShowMissionRow(this.App.UI.Path(list, "missionRow" + (object)index), index < content.Value.Length ? content.Value[index] : null);
+				}
 			}
 		}
 
@@ -703,7 +708,10 @@ namespace Kerberos.Sots.UI
 		private void HideMissionLists()
 		{
 			for (int slot = 0; slot < OverlayMission.MissionListCount; ++slot)
-				this.App.UI.SetVisible(this.App.UI.Path(this.ID, "missionList" + (object)slot), false);
+			{
+				foreach (string set in OverlayMission.MissionListSets)
+					this.App.UI.SetVisible(this.App.UI.Path(this.ID, set + (object)slot), false);
+			}
 		}
 
 		// Added to the end of the title, for example " - Arrives in 2 turns".
