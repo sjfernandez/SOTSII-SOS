@@ -7353,7 +7353,7 @@
            Both sets are always filled in. These two rulers are 0 wide on a narrow screen and 3000 wide from
            1870 up, which pushes the set that isn't wanted off the screen. -->
       <panel id="wideRulerFull" left="parent:right-3964" top="0" height="1" width="parent:width:10000% - 184000" min_width="0" max_width="3000" input="false"/>
-      <panel id="wideRulerCompact" left="700" top="0" height="1" width="parent:width:10000% - 184000" min_width="0" max_width="3000" input="false"/>
+      <panel id="wideRulerCompact" left="695" top="0" height="1" width="parent:width:10000% - 184000" min_width="0" max_width="3000" input="false"/>
 
       <panel left="wideRulerFull:right" top="0" width="950" height="92" input="false">
         <panel id="missionList0" template="MissionList" left="648" hidden="true"/>
@@ -7362,7 +7362,7 @@
       </panel>
 
       <!-- Right of the admiral, under the title. -->
-      <panel left="wideRulerCompact:right" top="36" width="parent:width-708" height="58" input="false">
+      <panel left="wideRulerCompact:right" top="36" width="parent:width-697" height="58" input="false">
         <panel id="missionListCompact0" template="MissionListCompact" right="parent:right" hidden="true"/>
         <panel id="missionListCompact1" template="MissionListCompact" right="missionListCompact0:left" hidden="true"/>
         <panel id="missionListCompact2" template="MissionListCompact" right="missionListCompact1:left" hidden="true"/>
@@ -7374,15 +7374,15 @@
   <panel_template id="MissionListCompact">
     <panel width="parent:width:33%" max_width="260" height="58" input="false">
       <panel left="0" width="parent:width" top="1" height="17" input="false">
-        <label id="missionListHeading" font="MissionListCompact" color="238,144,33" left="6" right="parent:right-24" vcenter="parent:vcenter" justify="left" input="false"/>
-        <button2 id="missionListHelp" right="parent:right-6" top="1" width="14" height="14" tooltip="@UI_MISSIONLIST_HINT_HEADING">
+        <label id="missionListHeading" font="MissionListCompact" color="238,144,33" left="4" right="parent:right-24" vcenter="parent:vcenter" justify="left" input="false"/>
+        <button2 id="missionListHelp" right="parent:right-4" top="1" width="14" height="14" tooltip="@UI_MISSIONLIST_HINT_HEADING">
           <image id="idle"       shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
           <image id="mouse_over" shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
           <image id="pressed"    shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
           <image id="disabled"   shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
         </button2>
       </panel>
-      <image sprite="SolidWhite" color="120,76,22" left="6" right="parent:right-6" top="18" height="1" input="false"/>
+      <image sprite="SolidWhite" color="120,76,22" left="4" right="parent:right-4" top="18" height="1" input="false"/>
       <panel id="missionRow0" template="MissionListCompactRow" top="20"/>
       <panel id="missionRow1" template="MissionListCompactRow" top="38"/>
     </panel>
@@ -7396,8 +7396,8 @@
         <image id="pressed"    shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
         <image id="disabled"   shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
       </button2>
-      <label id="missionRowLabel" font="MissionListCompact" color="186,178,160" left="6" width="140" vcenter="parent:vcenter" justify="left" input="false"/>
-      <label id="missionRowValue" font="MissionListCompact" color="236,236,232" left="50" right="parent:right-6" vcenter="parent:vcenter" justify="right" input="false"/>
+      <label id="missionRowLabel" font="MissionListCompact" color="186,178,160" left="4" width="140" vcenter="parent:vcenter" justify="left" input="false"/>
+      <label id="missionRowValue" font="MissionListCompact" color="236,236,232" left="50" right="parent:right-4" vcenter="parent:vcenter" justify="right" input="false"/>
     </panel>
   </panel_template>
 
