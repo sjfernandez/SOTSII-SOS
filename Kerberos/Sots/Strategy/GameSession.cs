@@ -3706,6 +3706,18 @@ namespace Kerberos.Sots.Strategy
 			}
 		}
 
+		// A fleet that catches its target puts both sides at war, even when peace was signed during the chase.
+		private void CallOffChases(int playerA, int playerB)
+		{
+			foreach (MissionInfo mission in this._db.GetMissionInfos().Where<MissionInfo>(x => x.Type == MissionType.INTERCEPT).ToList<MissionInfo>())
+			{
+				FleetInfo chaser = this._db.GetFleetInfo(mission.FleetID);
+				FleetInfo target = this._db.GetFleetInfo(mission.TargetFleetID);
+				if (chaser != null && target != null && (chaser.PlayerID == playerA && target.PlayerID == playerB || chaser.PlayerID == playerB && target.PlayerID == playerA))
+					Kerberos.Sots.StarFleet.StarFleet.CancelMission(this, chaser, true);
+			}
+		}
+
 		public void AcceptTreaty(TreatyInfo _treatyInfo)
 		{
 			this._app.GameDatabase.InsertTurnEvent(new TurnEvent()
@@ -3733,6 +3745,7 @@ namespace Kerberos.Sots.Strategy
 					this.GameDatabase.UpdateDiplomacyState(proposer, other, state, Math.Max(proposerLiking, 900), false);
 					this.GameDatabase.UpdateDiplomacyState(other, proposer, state, Math.Max(otherLiking, 900), false);
 					this.GameDatabase.InsertDiplomacyActionHistoryEntry(other, proposer, this.GameDatabase.GetTurnCount(), DiplomacyAction.TREATY, new int?((int)TreatyType.Armistice), new float?((float)state), new int?(), new int?(), new float?());
+					this.CallOffChases(proposer, other);
 				}
 				this.GameDatabase.RemoveTreatyInfo(armisticeTreatyInfo.ID);
 				if (armisticeTreatyInfo.SuggestedDiplomacyState == DiplomacyState.PEACE || armisticeTreatyInfo.SuggestedDiplomacyState == DiplomacyState.ALLIED)

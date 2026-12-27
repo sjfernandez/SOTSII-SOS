@@ -1,0 +1,153 @@
+Save Our SOTS2 Extended v2.0.0-beta9
+====================================
+
+AI empires can now make peace even when they hate you. Quick battles between
+AI empires are fairer, and selling goods to an AI that hates you no longer
+turns that into love in 2 turns. Late-game turns are about 10% faster too.
+
+This community patch for Sword of the Stars II builds on WILLDIEH's SOS,
+Rossinna's updates and zerk-js's beta0. Here's what's changed since beta8.
+
+
+Install
+-------
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of
+   the Stars II install folder.
+2. If you've changed bin\x86\uiscale.ini, write down your settings. The archive
+   replaces that file.
+3. Extract the whole archive into the Sword of the Stars II folder that
+   contains bin and assets. Overwrite when asked. You need all of it: some of
+   the new text and the star map fix aren't in sots2_managed.dll.
+4. For the optional 4 GB patch, follow the README in "SOS 4GB Patch".
+
+Saves from earlier betas load in beta9.
+
+
+Making peace
+------------
+
+After 10 turns of war, the AI gives peace a better chance if it's losing,
+fighting other wars or tired of a long fight. Liir-Zuul are the most open
+to a truce. Zuul rarely agree.
+
+The AI can also offer a truce on those grounds, once every 10 turns per
+opponent. After peace, AI invasion fleets call off the attack on arrival,
+unless another of their enemies has a colony in that system. For 10 turns the
+AI won't declare war on you again. It won't agree to surrender, give up
+territory or hand over slaves in that time either.
+
+If your own fleet is chasing one of theirs when the war ends, it now turns
+back. It used to carry on, and catching its target started the war again.
+
+One AI war check made attacks more likely the more the AI liked you.
+At neutral relations the chance fell from 91% a turn to 9% on that check.
+This mostly affected players using Hiver gates or Loa accelerators.
+
+
+Trade and treaties
+------------------
+
+- Selling goods to an AI now improves relations by 5 points a turn on a
+  scale of 2,000, plus the usual diplomacy bonuses.
+- Demanding a system or province no longer takes colonies there that belong to
+  a third empire.
+- Fixed crashes when opening a technology ban or sending an incomplete
+  limit treaty. Done now waits for your choice. Messages name the right
+  empire.
+- Research bans bind both sides. Diplomacy point fines go to the other side,
+  and losing trade works whichever side proposed the deal.
+
+
+Battles between AI empires
+--------------------------
+
+- Damaged ships no longer fight at full health or come out repaired.
+- Fleets no longer shoot at their own empire's gates and accelerators, or at
+  empires they aren't at war with. The last enemy fleet on the list can finally
+  be picked as a target.
+- Fixed how groups of guns are counted. We reduced direct fire damage to
+  keep losses similar. Bombing is weaker, and destroyed ships can't bomb.
+- With no colony left in a system, every station there was destroyed, even a
+  neutral empire's or the winner's own. That's fixed.
+- Colonies nobody attacked no longer lose a turn of growth.
+
+
+Evacuations
+-----------
+
+The last trip only drops off the people who boarded. Evacuees go where
+there's the most room under the civilian population slider. They used to
+disappear if the new colony had no civilians yet.
+
+A fleet already heading home in an older save still drops off a full load
+once.
+
+
+Other fixes
+-----------
+
+- A counter-intel sting could crash the game if the target had no research
+  project. The report now says when there's no project to set back.
+- Recalling a fleet halfway through a chase sends it home from where it is.
+  It used to fly on to the meeting point first.
+- Node lines and Zuul tunnels pass behind system names and station icons.
+  They still cross the homeworld star. Fleet and station bars now match
+  the brightness of planet bars.
+- Fixed missing text for intel missions, opening and closing systems,
+  deep space battles and the Head Hunter admiral trait.
+- Combat Manager stays off when a multiplayer host loads a save.
+
+
+Testing
+-------
+
+The game ran self-tests on copies of real saves from turns 100 and 200 with
+8 AI empires, including 3 Loa.
+
+- In each of 2 AI-only games starting at turn 100, the AI made 3 offers and
+  ended 1 war in 60 turns. Both truces lasted to the end, for 46 and 50 turns.
+  Under the old rule, no wars ended.
+- On the turn 200 save, an enemy that hated you had a 0-3% chance of accepting
+  a truce before. The new odds on that save were roughly 20-60% for Loa,
+  20-45% for Tarka, 15-35% for Morrigi and about 5% for Zuul.
+- We compared 150 quick battle pairings from each save. About 60% of ships
+  were lost either way.
+- Three turns from the turn 200 save took 34 seconds instead of 37, about
+  10% faster. The single player save was about 2.4 MB smaller.
+
+Nobody's played this exact build by hand yet. We haven't tried multiplayer
+or a new game from turn 1. For AI truce offers, we checked the window text
+and the rule behind it. We haven't accepted one by hand.
+
+
+Known issues
+------------
+
+- AI truce offers are rare because they cost diplomacy points. The AI never
+  offers trade or limit treaties. Money gifts to an AI count twice toward
+  relations. The treaty window still shows internal names for weapons.
+- If your invasion fleet is already on its way when you make peace, it still
+  attacks, and that starts the war again. Recall it first. We found this in
+  the code and haven't seen it happen.
+- After an evacuation, the game can turn 1,000 imperials into civilians.
+  The colony stays and its population grows back.
+- Fleet lists still say "1 Ships".
+- Independent races are still off because of an unexplained crash.
+- Morrigi colony traps may still put multiplayer games out of sync.
+- Interface scaling is still untested at 4K and in exclusive fullscreen.
+- Keep a backup of any save you care about.
+
+Found a crash? Open an issue on GitHub with the save and the log from
+"[USER]\AppData\Local\Sword of the Stars II\log\". For display problems,
+include bin\x86\uiscale.log too. You can remove your Windows username from
+the logs before posting.
+
+
+Thanks
+------
+
+Thanks to WILLDIEH for SOS, Rossinna for keeping it alive and zerk-js for
+beta0.
+
+NGC 1300 photo by NASA, ESA and The Hubble Heritage Team (STScI/AURA).
