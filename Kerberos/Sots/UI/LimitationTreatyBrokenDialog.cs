@@ -142,7 +142,10 @@ namespace Kerberos.Sots.UI
 			PlayerInfo playerInfo1 = this._app.GameDatabase.GetPlayerInfo(this._treatyInfo.InitiatingPlayerId);
 			this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblIncentives"), "text", App.Localize("@UI_TREATY_REQUEST_INCENTIVES"));
 			PlayerInfo playerInfo2 = this._app.GameDatabase.GetPlayerInfo(this._treatyInfo.ReceivingPlayerId);
-			new DiplomacyCard(this._app, playerInfo1.ID != this._app.LocalPlayer.ID ? playerInfo1.ID : playerInfo2.ID, this.UI, "playerdiplocard1").Initialize();
+			PlayerInfo other = playerInfo1.ID != this._app.LocalPlayer.ID ? playerInfo1 : playerInfo2;
+			// Despite its name, _isVictim is true for the side that broke the treaty.
+			PlayerInfo offender = this._isVictim ? this._app.GameDatabase.GetPlayerInfo(this._app.LocalPlayer.ID) : other;
+			new DiplomacyCard(this._app, other.ID, this.UI, "playerdiplocard1").Initialize();
 			this._app.UI.ClearItems("lstIncentives");
 			foreach (TreatyIncentiveInfo incentive in this._treatyInfo.Incentives)
 				this._app.UI.AddItem("lstIncentives", string.Empty, incentive.ID, string.Format("{0} {1}", (object)App.Localize(TreatyEditDialog.IncentiveTypeLocMap[incentive.Type]), (object)incentive.IncentiveValue));
@@ -163,41 +166,42 @@ namespace Kerberos.Sots.UI
 					switch (lti.LimitationType)
 					{
 						case LimitationTreatyType.FleetSize:
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_FLEETSIZE"), (object)lti.Duration, (object)lti.LimitationAmount, (object)playerInfo2.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_FLEETSIZE"), (object)lti.Duration, (object)lti.LimitationAmount, (object)offender.Name));
 							break;
 						case LimitationTreatyType.ShipClass:
 							str = App.Localize(this._shipClassLocStringMap[(ShipClass)int.Parse(lti.LimitationGroup)]);
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_SHIPCLASS"), (object)lti.Duration, (object)lti.LimitationGroup, (object)lti.LimitationAmount, (object)playerInfo2.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_SHIPCLASS"), (object)lti.Duration, (object)str, (object)lti.LimitationAmount, (object)offender.Name));
 							break;
 						case LimitationTreatyType.Weapon:
 							str = this._app.AssetDatabase.Weapons.First<LogicalWeapon>((Func<LogicalWeapon, bool>)(x => x.UniqueWeaponID == int.Parse(lti.LimitationGroup))).Name;
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_WEAPON"), (object)lti.Duration, (object)lti.LimitationGroup, (object)playerInfo2.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_WEAPON"), (object)lti.Duration, (object)str, (object)offender.Name));
 							break;
 						case LimitationTreatyType.ResearchTree:
 							string name1 = this._app.AssetDatabase.MasterTechTree.TechFamilies.First<TechFamily>((Func<TechFamily, bool>)(x => x.Id == lti.LimitationGroup)).Name;
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_RESEARCHTREE"), (object)lti.Duration, (object)name1, (object)playerInfo2.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_RESEARCHTREE"), (object)lti.Duration, (object)name1, (object)offender.Name));
 							break;
 						case LimitationTreatyType.ResearchTech:
-							string name2 = this._app.AssetDatabase.MasterTechTree.Technologies.First<Tech>((Func<Tech, bool>)(x => x.Id == lti.LimitationGroup)).Name;
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_RESEARCHTECH"), (object)lti.Duration, (object)name2, (object)playerInfo2.Name));
+							string techFile = this._app.GameDatabase.GetTechFileID(int.Parse(lti.LimitationGroup));
+							string name2 = this._app.AssetDatabase.MasterTechTree.Technologies.First<Tech>((Func<Tech, bool>)(x => x.Id == techFile)).Name;
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_RESEARCHTECH"), (object)lti.Duration, (object)name2, (object)offender.Name));
 							break;
 						case LimitationTreatyType.EmpireSize:
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_EMPIRESIZE"), (object)lti.Duration, (object)lti.LimitationAmount, (object)playerInfo2.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_EMPIRESIZE"), (object)lti.Duration, (object)lti.LimitationAmount, (object)offender.Name));
 							break;
 						case LimitationTreatyType.ForgeGemWorlds:
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_FORGEGEMWORLDS"), (object)lti.Duration, (object)lti.LimitationAmount, (object)playerInfo2.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_FORGEGEMWORLDS"), (object)lti.Duration, (object)lti.LimitationAmount, (object)offender.Name));
 							break;
 						case LimitationTreatyType.StationType:
 							str = App.Localize(this._stationTypeLocStringMap[(StationType)int.Parse(lti.LimitationGroup)]);
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_STATIONTYPE"), (object)lti.Duration, (object)lti.LimitationGroup, (object)lti.LimitationAmount, (object)playerInfo2.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_BROKEN_STATIONTYPE"), (object)lti.Duration, (object)str, (object)lti.LimitationAmount, (object)offender.Name));
 							break;
 					}
 					break;
 			}
 			if (!this._isVictim)
-				this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyConsequences"), "text", string.Format(App.Localize("@UI_TREATY_BROKEN_VICTIM"), (object)playerInfo2.Name));
+				this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyConsequences"), "text", string.Format(App.Localize("@UI_TREATY_BROKEN_VICTIM"), (object)other.Name));
 			else
-				this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyConsequences"), "text", string.Format(App.Localize("@UI_TREATY_BROKEN_OFFENDER"), (object)playerInfo1.Name));
+				this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyConsequences"), "text", string.Format(App.Localize("@UI_TREATY_BROKEN_OFFENDER"), (object)other.Name));
 		}
 
 		protected override void OnPanelMessage(string panelName, string msgType, string[] msgParams)

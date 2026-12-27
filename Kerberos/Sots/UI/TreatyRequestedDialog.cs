@@ -164,18 +164,19 @@ namespace Kerberos.Sots.UI
 							return;
 						case LimitationTreatyType.ShipClass:
 							str = App.Localize(this._shipClassLocStringMap[(ShipClass)int.Parse(lti.LimitationGroup)]);
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_SHIPCLASS"), (object)lti.Duration, (object)lti.LimitationGroup, (object)lti.LimitationAmount, (object)playerInfo.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_SHIPCLASS"), (object)lti.Duration, (object)str, (object)lti.LimitationAmount, (object)playerInfo.Name));
 							return;
 						case LimitationTreatyType.Weapon:
 							str = this._app.AssetDatabase.Weapons.First<LogicalWeapon>((Func<LogicalWeapon, bool>)(x => x.UniqueWeaponID == int.Parse(lti.LimitationGroup))).Name;
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_WEAPON"), (object)lti.Duration, (object)lti.LimitationGroup, (object)playerInfo.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_WEAPON"), (object)lti.Duration, (object)str, (object)playerInfo.Name));
 							return;
 						case LimitationTreatyType.ResearchTree:
 							string name1 = this._app.AssetDatabase.MasterTechTree.TechFamilies.First<TechFamily>((Func<TechFamily, bool>)(x => x.Id == lti.LimitationGroup)).Name;
 							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_RESEARCHTREE"), (object)lti.Duration, (object)name1, (object)playerInfo.Name));
 							return;
 						case LimitationTreatyType.ResearchTech:
-							string name2 = this._app.AssetDatabase.MasterTechTree.Technologies.First<Tech>((Func<Tech, bool>)(x => x.Id == lti.LimitationGroup)).Name;
+							string techFile = this._app.GameDatabase.GetTechFileID(int.Parse(lti.LimitationGroup));
+							string name2 = this._app.AssetDatabase.MasterTechTree.Technologies.First<Tech>((Func<Tech, bool>)(x => x.Id == techFile)).Name;
 							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_RESEARCHTECH"), (object)lti.Duration, (object)name2, (object)playerInfo.Name));
 							return;
 						case LimitationTreatyType.EmpireSize:
@@ -186,7 +187,7 @@ namespace Kerberos.Sots.UI
 							return;
 						case LimitationTreatyType.StationType:
 							str = App.Localize(this._stationTypeLocStringMap[(StationType)int.Parse(lti.LimitationGroup)]);
-							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_STATIONTYPE"), (object)lti.Duration, (object)lti.LimitationGroup, (object)lti.LimitationAmount, (object)playerInfo.Name));
+							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_STATIONTYPE"), (object)lti.Duration, (object)str, (object)lti.LimitationAmount, (object)playerInfo.Name));
 							return;
 						default:
 							return;
