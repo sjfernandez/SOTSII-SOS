@@ -99,8 +99,6 @@ and a red cloud on the other, with the Hubble galaxy between them. Near stars
 are bright, and distant ones turn redder. Look closely at the dark parts for
 tiny red galaxies. Battle skies haven't changed.
 
-Galaxy photo (NGC 1300): NASA, ESA, and The Hubble Heritage Team (STScI/AURA).
-
 
 Other fixes
 -----------
@@ -136,9 +134,12 @@ The game ran self-tests on copies of real saves from turns 100 and 200 with
 - Three turns from the turn 200 save took 34 seconds instead of 37, about
   10% faster. The single player save was about 2.4 MB smaller.
 
-Nobody's played this exact build by hand yet. We haven't tried multiplayer
-or a new game from turn 1. For AI truce offers, we checked the window text
-and the rule behind it. We haven't accepted one by hand.
+This build has also been played by hand for 9 turns, 50 to 59, against 1 AI
+empire, with 5 battles. There were no crashes and no errors in the log.
+
+We haven't tried multiplayer or a new game from turn 1. For AI truce offers,
+we checked the window text and the rule behind it. We haven't accepted one by
+hand.
 
 
 Known issues
