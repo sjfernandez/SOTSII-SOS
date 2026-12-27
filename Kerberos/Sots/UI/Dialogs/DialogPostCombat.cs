@@ -5,6 +5,7 @@
 // Assembly location: D:\Games\Sword of the Stars II Enhanced Edition\bin\x86\sots2_managed.dll
 
 using Kerberos.Sots.Data;
+using Kerberos.Sots.GameStates;
 using Kerberos.Sots.PlayerFramework;
 using Kerberos.Sots.ShipFramework;
 using Kerberos.Sots.Strategy;
@@ -252,7 +253,7 @@ namespace Kerberos.Sots.UI.Dialogs
 							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "planetName"), "text", orbitalObjectInfo != null ? orbitalObjectInfo.Name : "?");
 							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "civslbl"), "text", civilianPopulation.ToString("N0"));
 							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "implbl"), "text", colonyInfoForPlanet.ImperialPop.ToString("N0"));
-							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "infralbl"), "text", num6.ToString());
+							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "infralbl"), "text", StarSystemDetailsUI.GetInfraString(num6));
 							double num7 = civilianPopulation + planetData2.civilianDamage.Sum<PopulationData>((Func<PopulationData, double>)(x => x.damage));
 							this._app.UI.SetSliderRange(this._app.UI.Path(itemGlobalId, "civAmount"), 0, (int)num7);
 							this._app.UI.SetSliderValue(this._app.UI.Path(itemGlobalId, "civAmount"), (int)(num7 - planetData2.civilianDamage.Sum<PopulationData>((Func<PopulationData, double>)(x => x.damage))));
@@ -427,7 +428,7 @@ namespace Kerberos.Sots.UI.Dialogs
 							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "planetName"), "text", orbitalObjectInfo != null ? orbitalObjectInfo.Name : "?");
 							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "civslbl"), "text", civilianPopulation.ToString("N0"));
 							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "implbl"), "text", colonyInfoForPlanet.ImperialPop.ToString("N0"));
-							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "infralbl"), "text", num6.ToString());
+							this._app.UI.SetPropertyString(this._app.UI.Path(itemGlobalId, "infralbl"), "text", StarSystemDetailsUI.GetInfraString(num6));
 							double num7 = civilianPopulation + planetData2.civilianDamage.Sum<PopulationData>((Func<PopulationData, double>)(x => x.damage));
 							this._app.UI.SetSliderRange(this._app.UI.Path(itemGlobalId, "civAmount"), 0, (int)num7);
 							this._app.UI.SetSliderValue(this._app.UI.Path(itemGlobalId, "civAmount"), (int)(num7 - planetData2.civilianDamage.Sum<PopulationData>((Func<PopulationData, double>)(x => x.damage))));
