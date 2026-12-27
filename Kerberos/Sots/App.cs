@@ -677,6 +677,7 @@ namespace Kerberos.Sots
 				gs.RandomEncounterFrequency = db.GetRandomEncounterFrequency();
 				gs.EconomicEfficiency = db.GetEconomicEfficiency();
 				gs.ResearchEfficiency = db.GetResearchEfficiency();
+				gs.AIPeace = db.GetAIPeace();
 				foreach (PlayerInfo playerInfo in db.GetPlayerInfos())
 				{
 					PlayerSetup playerSetup = new PlayerSetup();
@@ -754,6 +755,7 @@ namespace Kerberos.Sots
 			gameDatabase.InsertNameValuePair("VictoryValue", gameSetup._modeValue.ToString());
 			gameDatabase.InsertNameValuePair("GMCount", 0.ToString());
 			gameDatabase.InsertNameValuePair("GSGrandMenaceCount", gameSetup._grandMenaceCount.ToString());
+			gameDatabase.InsertNameValuePair("GSAIPeace", gameSetup.AIPeace.ToString());
 			gameDatabase.InsertNameValuePair("ResearchEfficiency", gameSetup._researchEfficiency.ToString());
 			gameDatabase.InsertNameValuePair("EconomicEfficiency", gameSetup._economicEfficiency.ToString());
 			gameDatabase.InsertNameValuePair("RandomEncounterFrequency", gameSetup._randomEncounterFrequency.ToString());

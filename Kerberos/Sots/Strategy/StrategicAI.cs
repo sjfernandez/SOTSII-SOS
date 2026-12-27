@@ -1639,7 +1639,7 @@ namespace Kerberos.Sots.Strategy
 		private double GetTruceOdds(int otherPlayerID)
 		{
 			int turns = this.GetWarLength(otherPlayerID);
-			if (turns < StrategicAI.TruceTurns)
+			if (turns < StrategicAI.TruceTurns || !this._db.GetAIPeace())
 				return 0.0;
 			double length = Math.Min((double)(turns - StrategicAI.TruceTurns) / 160.0, 0.25);
 			// An enemy whose colonies we can't see is rated 0, which means unknown and not weak.
@@ -1654,6 +1654,8 @@ namespace Kerberos.Sots.Strategy
 
 		private bool WantsTruce(int otherPlayerID)
 		{
+			if (!this._db.GetAIPeace())
+				return false;
 			bool askedRecently = this._db.GetDiplomacyActionHistory(this._player.ID, otherPlayerID, this._db.GetTurnCount(), StrategicAI.TruceTurns).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice);
 			return !askedRecently && this._random.CoinToss(this.GetTruceOdds(otherPlayerID));
 		}
@@ -1678,7 +1680,7 @@ namespace Kerberos.Sots.Strategy
 		// Offers are recorded too, but only GameSession.AcceptTreaty fills in ActionData, when a war ends.
 		private bool HasRecentTruce(int otherPlayerID)
 		{
-			return this.GetHistoryWith(otherPlayerID, StrategicAI.TruceTurns + 1).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice && x.ActionData.HasValue);
+			return this._db.GetAIPeace() && this.GetHistoryWith(otherPlayerID, StrategicAI.TruceTurns + 1).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice && x.ActionData.HasValue);
 		}
 
 		public bool HandleTreatyOffer(TreatyInfo ti)

@@ -364,7 +364,7 @@ namespace Kerberos.Sots.UI
 			int them = this._editedTreaty.ReceivingPlayerId;
 			string note = string.Format(App.Localize("@UI_TREATY_RDP_TO_SPEND"), (object)this._app.GameDatabase.GetPlayerInfo(me).GetTotalDiplomacyPoints(this._app.GameDatabase.GetPlayerFactionID(them)));
 			StrategicAI ai = this._app.Game.GetPlayerObject(them).GetAI();
-			if (ai == null || this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(me, them) != DiplomacyState.WAR)
+			if (ai == null || !this._app.GameDatabase.GetAIPeace() || this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(me, them) != DiplomacyState.WAR)
 				return note;
 			int length = ai.GetWarLength(me);
 			if (length >= StrategicAI.TruceTurns)

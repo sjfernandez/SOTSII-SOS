@@ -268,7 +268,7 @@
             </column>
           </panel>
 
-          <panel id="FinancialPanel" template="Chipped_Corner_BottomFadePanel" top="TurnTimesPanel:bottom-20" height="110" clipping="false">
+          <panel id="FinancialPanel" template="Chipped_Corner_BottomFadePanel" top="TurnTimesPanel:bottom-20" height="140" clipping="false">
 
             <column id="contents"  item_spacing="10" clipping="false" hcenter="parent:hcenter" width="parent:width-10" >
 
@@ -280,6 +280,10 @@
               <panel template="ValueSlider" tooltip="@UI_TOOLTIP_RESEARCH_EFFICIENCY" width="parent:width" height="var:sliderHeight">
                 <var id="slider_id" value="gameResearchEfficiency"/>
                 <var id="text" value="@UI_GAMESETUP_RESEARCH_EFFICIENCY"/>
+              </panel>
+
+              <panel id="gameRulesButton" tooltip="@UI_TOOLTIP_GAME_RULES" template="menubutton" height="20">
+                <var id="menuLabel" value="@UI_GAMESETUP_GAME_RULES"></var>
               </panel>
 
             </column>

@@ -126,6 +126,12 @@ namespace Kerberos.Sots.Data
 			return result;
 		}
 
+		// Saves from before the Game Rules window have no value, and play with the rule on.
+		public bool GetAIPeace()
+		{
+			return this.GetNameValue("GSAIPeace") != bool.FalseString;
+		}
+
 		public void SetTurnLength(GameDatabase.TurnLengthTypes type, float minutes)
 		{
 			string name = type == GameDatabase.TurnLengthTypes.Strategic ? "StrategicTurnLength" : "CombatTurnLength";

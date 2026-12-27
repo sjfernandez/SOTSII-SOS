@@ -21980,6 +21980,40 @@
     </panel>
   </panel_template>
 
+  <panel_template id="dialogGameRules">
+    <panel shape="parent" input="false">
+      <image sprite="SolidWhite" color="0,0,0,160" shape="parent"></image>
+      <panel template="Chipped_Corner_Panel" hcenter="parent:hcenter" vcenter="parent:vcenter" width="700" height="240">
+        <var id="BG_color" value="20,27,37,240"></var>
+        <panel template="Chipped_Corner_GlossReflection" shape="parent">
+          <var id="BG_color" value="0,8,16,255"></var>
+        </panel>
+
+        <panel left="20" right="parent:right-20" top="6" bottom="parent:bottom-10" clipping="false">
+          <label text="@UI_GAMERULES_TITLE" font="StandardLargeTitle" justify="hcenter" width="parent:width"/>
+          <label text="@UI_GAMERULES_AI_EMPIRES" font="StandardHeaderBold" top="54" width="parent:width" color="64,96,128"/>
+          <image sprite="SolidWhite" top="76" width="parent:width" height="1" color="64,96,128"/>
+
+          <text_box2 font="Standard_NO" left="210" right="parent:right-30" top="106" height="36" text="@UI_GAMERULES_AI_PEACE_DESC" color="150,162,178" input="false"/>
+          <text_box2 font="Standard_NO" left="0" width="parent:width" top="152" height="20" text="@UI_GAMERULES_NOTE" color="150,162,178" input="false"/>
+          <label text="@UI_GAMERULES_AI_PEACE" font="StandardSmallTitleBold" top="86" width="200" justify="right" color="128,162,194"/>
+          <panel left="210" right="parent:right" top="86" height="18" clipping="false">
+            <panel id="gameRulesAIPeace" template="OptionsDDL"/>
+          </panel>
+
+          <panel height="24" width="parent:width" bottom="parent:bottom">
+            <panel id="gameRulesReset" template="ST_MiddleButton" width="150" right="parent:right">
+              <var id="label" value="@UI_GENERAL_RESET"/>
+            </panel>
+            <panel id="gameRulesOK" template="ST_MiddleButton" width="150" right="gameRulesReset:left">
+              <var id="label" value="@UI_GENERAL_OK"/>
+            </panel>
+          </panel>
+        </panel>
+      </panel>
+    </panel>
+  </panel_template>
+
   <panel_template id="dialogVictoryCondition">
     <panel shape="parent" input="false">
       <var id="sliderHeight" value="38"/>

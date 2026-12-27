@@ -45,6 +45,7 @@ namespace Kerberos.Sots.GameStates
 		private int _maxPlayers;
 		private GameSetup _tempGameSetup;
 		private string _victoryConditionDialog;
+		private string _gameRulesDialog;
 		private int _modeSliderVal;
 		private GameMode _gameMode;
 
@@ -81,6 +82,7 @@ namespace Kerberos.Sots.GameStates
 				this.App.UI.SetVisible("gameBackButton", false);
 			}
 			this.CreateUI();
+			this._tempGameSetup.AIPeace = this.App.GameSetup.AIPeace;
 			this.SetGameMode(GameMode.LastSideStanding);
 		}
 
@@ -318,6 +320,7 @@ namespace Kerberos.Sots.GameStates
 					{
 						this.App.GameSetup._mode = this._tempGameSetup._mode;
 						this.App.GameSetup._modeValue = this._tempGameSetup._modeValue;
+						this.App.GameSetup.AIPeace = this._tempGameSetup.AIPeace;
 						this.App.GameSetup.StarMapFile = this._tempGameSetup.StarMapFile;
 						this.App.GameSetup.ScenarioFile = this._tempGameSetup.ScenarioFile;
 						if (this.App.GameSetup.HasScenarioFile())
@@ -349,6 +352,8 @@ namespace Kerberos.Sots.GameStates
 					}
 					else if (panelName == "victoryToggle")
 						this._victoryConditionDialog = this.App.UI.CreateDialog((Dialog)new VictoryConditionDialog(this.App, "dialogVictoryCondition"), null);
+					else if (panelName == "gameRulesButton")
+						this._gameRulesDialog = this.App.UI.CreateDialog((Dialog)new GameRulesDialog(this.App, this._tempGameSetup.AIPeace), null);
 					else if (panelName == "gameMapsCheckbox")
 					{
 						this.App.UI.SetChecked("gameMapsCheckbox", true);
@@ -394,6 +399,8 @@ namespace Kerberos.Sots.GameStates
 						this.SelectStarMapOrScenario(new int?(), false);
 					this.App.UI.SetEnabled("gamePlayerSetupButton", this._tempGameSetup.HasStarMapFile() || this._tempGameSetup.HasScenarioFile());
 				}
+				else if (msgType == "dialog_closed" && panelName == this._gameRulesDialog)
+					this._tempGameSetup.AIPeace = bool.Parse(msgParams[0]);
 				else
 				{
 					if (!(msgType == "dialog_closed") || !(panelName == this._victoryConditionDialog))
