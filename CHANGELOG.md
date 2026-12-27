@@ -5,11 +5,11 @@ Every change in each beta, newest first. The patch notes in each download have m
 ## Unreleased
 
 **Speed**
-- Admirals and colonies save much faster late in the game, which takes a bit off every turn.
+- Late-game turns are about 10% faster. Three turns from a turn 200 save took 34 seconds instead of 37.
 - Single player games no longer keep the change log that only multiplayer reads. A turn 200 save is about 2.4 MB smaller.
 
 **Star map**
-- Node lines and Zuul tunnels go behind names, icons and suns, like fleet paths do.
+- Node lines and Zuul tunnels go behind system names, badges and station icons, like fleet paths do. They still cross the homeworld star.
 
 **Fixed**
 - The last trip of an evacuation dropped off a full load of people, even when fewer had boarded. People now go to the colony with the most room, too.
