@@ -126,6 +126,8 @@ These haven't been tried:
 - Multiplayer. The new turn code runs there too.
 - A real laptop.
 - The other 5 races on small screens.
+- The new background in battles and system views. They pick from several, and
+  this is one of them.
 
 
 Known issues
