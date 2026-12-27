@@ -91,6 +91,17 @@ A fleet already heading home in an older save still drops off a full load
 once.
 
 
+A new star map sky
+------------------
+
+Turn the camera and look around. There's a big turquoise nebula on one side
+and a red cloud on the other, with the Hubble galaxy between them. Near stars
+are bright, and distant ones turn redder. Look closely at the dark parts for
+tiny red galaxies. Battle skies haven't changed.
+
+Galaxy photo (NGC 1300): NASA, ESA, and The Hubble Heritage Team (STScI/AURA).
+
+
 Other fixes
 -----------
 

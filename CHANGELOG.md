@@ -9,6 +9,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - Single player games no longer keep the change log that only multiplayer reads. A turn 200 save is about 2.4 MB smaller.
 
 **Star map**
+- New sky with a big turquoise nebula, a red cloud on the far side, and stars and tiny galaxies that turn redder the further away they are. Battle skies haven't changed.
 - Node lines and Zuul tunnels go behind system names, badges and station icons, like fleet paths do. They still cross the homeworld star.
 - The bright arcs on the left and right of the ring around systems you own are darker. The province capital icon matches.
 

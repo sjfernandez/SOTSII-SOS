@@ -585,7 +585,7 @@
 	<sky material="Starmap" usage="StarMap"/>
 	<sky material="Galaxy" usage="InSystem"/>
 	<sky material="Bluenova" usage="InSystem"/>
-	<sky material="Starmap" usage="InSystem"/>
+	<sky material="Starmap Battle" usage="InSystem"/>
 	<sky material="Shockwave" usage="InSystem"/>
 	<sky material="Blackspace" usage="InSystem"/>
 	<sky material="Redhole" usage="InSystem"/>
