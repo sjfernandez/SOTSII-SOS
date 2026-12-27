@@ -37,9 +37,10 @@ unless another of their enemies has a colony in that system. For 10 turns the
 AI won't declare war on you again. It won't agree to surrender, give up
 territory or hand over slaves in that time either.
 
-When a war ends, your own fleets turn back if they're chasing one of theirs or
-on their way to invade them. They used to carry on and start the war again. You
-can still attack during a peace by sending a fleet after it's signed.
+When a war ends, your own fleets call off any chase or invasion against that
+empire and go home. They used to carry on and start the war again. You can
+still attack during a peace by sending a fleet after it's signed. A recalled
+fleet may finish its current jump before it turns around.
 
 One AI war check made attacks more likely the more the AI liked you.
 At neutral relations the chance fell from 91% a turn to 9% on that check.
