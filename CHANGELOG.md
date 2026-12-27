@@ -8,6 +8,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - Game setup has a Game Rules button, where you can turn off the rule that lets AI empires make peace. It starts on Yes. With No, they weigh peace the way the original game did. The choice is saved with the game, and older saves count as Yes.
 
 **Fixed**
+- Interdict missions now stop trade. Before, they did nothing to it. While your fleet is in the system, the trade station of an empire you're at war with can't export. AI empires don't use this mission, but they may send a fleet to break a blockade.
 - Catching a fleet you were chasing started a war with every empire that had a colony, station or fleet in that system. Now it's only with the owner of the fleet you caught.
 - Catching a fleet of an empire you were already at war with counted as declaring war again. That nudged your government each time, and set how much the two of you like each other to 500 out of 2,000, even if they hated you.
 - Gifts of money or research to an AI empire counted twice toward how much it likes you. A gift of 1,000,000 added 120 in our test and now adds 70.
