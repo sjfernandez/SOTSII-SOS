@@ -67,6 +67,13 @@ namespace Kerberos.Sots.Combat
 						colonyInfo = game.GameDatabase.GetColonyInfoForPlanet(planetInfo.ID)
 					});
 			}
+			Dictionary<FleetInfo, List<ShipCombatInfo>> shipCombatInfo = CombatSimulator.GetShipCombatInfo(game, fleets);
+			CombatSimulator.Fight(game, systemId, shipCombatInfo, planets);
+			CombatSimulator.CompleteSimulation(game, systemId, shipCombatInfo, planets);
+		}
+
+		private static Dictionary<FleetInfo, List<ShipCombatInfo>> GetShipCombatInfo(GameSession game, List<FleetInfo> fleets)
+		{
 			Dictionary<FleetInfo, List<ShipCombatInfo>> shipCombatInfo = new Dictionary<FleetInfo, List<ShipCombatInfo>>();
 			foreach (FleetInfo fleet in fleets)
 			{
@@ -137,7 +144,16 @@ namespace Kerberos.Sots.Combat
 				}
 				shipCombatInfo.Add(fleet, shipCombatInfoList);
 			}
-			if (fleets.Count<FleetInfo>() > 1)
+			return shipCombatInfo;
+		}
+
+		private static void Fight(
+		  GameSession game,
+		  int systemId,
+		  Dictionary<FleetInfo, List<ShipCombatInfo>> shipCombatInfo,
+		  List<PlanetCombatInfo> planets)
+		{
+			if (shipCombatInfo.Count > 1)
 			{
 				CombatSimulator.TrackingPhase(shipCombatInfo, 4f);
 				CombatSimulator.DirectPhase(shipCombatInfo, 4f);
@@ -147,7 +163,6 @@ namespace Kerberos.Sots.Combat
 			}
 			else
 				CombatSimulator.BombardmentPhase(game.GameDatabase, shipCombatInfo, planets, 2f);
-			CombatSimulator.CompleteSimulation(game, systemId, shipCombatInfo, planets);
 		}
 
 		private static void CompleteSimulation(
