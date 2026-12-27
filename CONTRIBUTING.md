@@ -15,6 +15,10 @@ Attach a zip with the newest log from `%LOCALAPPDATA%\Sword of the Stars II\log`
 
 ## Suggest a change
 
+This mod stays close to the original game. We fix what's clearly broken and finish what Kerberos clearly started, so current players don't have to relearn anything. Exploits count as broken. New systems and big rebalances don't fit here, even good ones.
+
+Tell us why you think your idea suits the base game.
+
 Open an issue before you start on anything big. Changes to game balance need a yes there first, even when the old numbers look wrong. Loa play differently from every other race, and that has to stay.
 
 ## Send a change

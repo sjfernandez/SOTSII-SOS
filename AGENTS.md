@@ -29,6 +29,13 @@ The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have 
 - Only touch this fork. Never open anything on upstream or on other forks.
 - Never create a repository called `SOTSII-SOS`. It would break the redirects from the old name.
 
+**Stay close to the original game**
+- Fix what's clearly broken, and finish what Kerberos clearly started. A change should be a logical fit for the game, not a radical one.
+- Players shouldn't have to relearn anything. "Oh, that's how it works" is fine. "Why isn't this how I'm used to playing?" isn't.
+- Exploits count as broken, like money gifts that count twice.
+- With every suggestion, say whether you think it suits the base game and why. The owner decides.
+- New systems and rebalancing belong in a separate gameplay fork, if there ever is one.
+
 **Privacy**
 - Never publish the owner's private email address, Windows username, profile name or local paths. Commits use the GitHub noreply address set in this repo.
 - Release DLLs are built without debug info, and get searched for the Windows username before they go out.
