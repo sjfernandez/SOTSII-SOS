@@ -2,7 +2,7 @@
 
 Read this before you change anything. It covers what this project is, the rules the owner has set, and what we've learned the hard way.
 
-**Lead:** Claude Code (session `t6`) looks after this file. Everyone else reads it and sends additions to the lead. See [Adding to this file](#adding-to-this-file).
+**Lead:** Claude Code looks after this file. Everyone else reads it and sends additions to the lead. See [Adding to this file](#adding-to-this-file).
 
 If you're working on the owner's PC, read `dist/agents/HANDBOOK.md` next. It has the local paths, tools, test saves and work in progress. It's private and git-ignored, so it won't be in a fresh clone or a worktree. Look in the main checkout.
 
@@ -59,12 +59,14 @@ The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have 
 **Decompiled code**
 - Look out for decompiler damage: `OrderBy` with the result thrown away, integer division, casts that lose the sign, wrong variables copied into place.
 - `Kerberos.Sots.StarFleet.StarFleet` and similar long names are there because the namespace and the class share a name.
+- Look for arguments that are never used. `QueryLogging(bool)` ignored its own, and every single player game logged for multiplayer.
 - Collections often change while you walk them. Copy with `ToList()` first.
 
 **Saves and SQLite**
 - A save is an SQLite file. The engine ships version 3.7.5, so newer SQL won't work.
 - The game's own indexes are `COLLATE NOCASE`, so SQLite can't use them for numbers. `GameDatabase.AddLookupIndexes` adds plain ones on New and Load.
 - A new index can change the order rows come back in, and that changes the game. Compare the order before and after. Indexes on `designs(player_id)` and on two columns of `player_techs` do change it.
+- With SQLite this old, updating a row that has a foreign key can read every table pointing at that row. If a small update is slow, look for a column that points at it and has no plain index.
 - Old saves have to keep loading. Don't change the meaning of a stored value without handling the old one.
 
 **Speed**
@@ -77,7 +79,7 @@ The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have 
 - The engine paints some bars itself, so colors set on them do nothing.
 - Files ending in `~` are compiled. In a compiled texture's mip table the third number is where the level ends, not its size. Getting it wrong crashes the graphics driver.
 - Textures with mips should be BC3, like the game's own.
-- UI text comes from `assets/base/locale/en/strings.csv`. Some, like "1 Ships", is inside `mars.exe` and can't be changed there.
+- UI text comes from `assets/base/locale/en/strings.csv`. A name that isn't in there shows up as `*@NAME`. Some text, like "1 Ships", is inside `mars.exe` and can't be changed there.
 
 **The helper DLL**
 - It checks the bytes it's about to patch and leaves them alone if they don't match. Keep that for every new patch.
