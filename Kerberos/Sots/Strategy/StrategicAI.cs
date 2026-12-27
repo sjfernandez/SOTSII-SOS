@@ -6764,7 +6764,7 @@ namespace Kerberos.Sots.Strategy
 								if (!flag)
 								{
 									float num3 = this.AssessPlayerStrength(playerId1);
-									if ((num1 == 0 || (double)num3 < (double)num2) && this.Random.CoinToss((double)((float)this._db.GetDiplomacyInfo(this._player.ID, playerId1).Relations / (float)((double)DiplomacyInfo.MaxDeplomacyRelations / 2.0 + 100.0))))
+									if ((num1 == 0 || (double)num3 < (double)num2) && this.Random.CoinToss(1.0 - (double)this._db.GetDiplomacyInfo(this._player.ID, playerId1).Relations / ((double)DiplomacyInfo.MaxDeplomacyRelations / 2.0 + 100.0)))
 									{
 										num1 = playerId1;
 										num2 = num3;
