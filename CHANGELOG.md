@@ -11,6 +11,17 @@ The main changes in each beta, newest first. The patch notes in each download ha
 **Star map**
 - Node lines and Zuul tunnels go behind system names, badges and station icons, like fleet paths do. They still cross the homeworld star.
 
+**Battles between AI empires**
+
+The game settles these with a quick calculation. It had mistakes that could hand the win to the wrong side:
+- Damaged ships fought at full health, and came out of the battle repaired.
+- Fleets could shoot at their own empire's gates and accelerators, and at empires they weren't at war with.
+- Groups of guns were counted twice for missiles, point defense and bombing. For everything else, only a ship's last group counted.
+- Destroyed ships still bombed the planet.
+- The last fleet in the list could never be shot at.
+
+About as many ships are lost as before. Bombing is weaker, because it was the most overcounted.
+
 **Fixed**
 - The last trip of an evacuation dropped off a full load of people, even when fewer had boarded. People now go to the colony with the most room under its civilian population slider, too. A fleet already heading home in an older save still drops off a full load, once.
 - If the evacuees' new home was a brand new colony with no civilians yet, everyone on board was lost.
