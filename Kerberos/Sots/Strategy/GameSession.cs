@@ -9263,7 +9263,8 @@ namespace Kerberos.Sots.Strategy
 				{
 					if (num3 > 0)
 					{
-						int num4 = (int)((double)project.Rate * (double)num3);
+						// A share of the whole budget, as the projects window promises, not of what earlier projects left.
+						int num4 = (int)((double)project.Rate * (double)num2);
 						if (num3 - num4 < 0)
 						{
 							num4 = num3;
@@ -9297,7 +9298,7 @@ namespace Kerberos.Sots.Strategy
 					SpecialProjectInfo project = specialProjectInfo;
 					if (num7 > 0)
 					{
-						int num4 = (int)((double)project.Rate * (double)num7);
+						int num4 = (int)((double)project.Rate * (double)num6);
 						if (project.Type == SpecialProjectType.AsteroidMonitor)
 							num4 = (int)((double)num4 * (double)this._db.GetStratModifierFloatToApply(StratModifiers.AsteroidMonitorResearchModifier, playerId));
 						if (project.Type == SpecialProjectType.NeutronStar)
