@@ -172,16 +172,17 @@
   <sprite id="GoldStar" texture="ui/skin1/gold_star.png" x="0" y="0" w="64" h="64"></sprite>
 
   <!--system tags-->
-  <sprite id="SystemTag_Owned_Left" texture="ui/skin1/System_Tags.tga" x="0" y="416" w="150" h="96"></sprite>
-  <sprite id="SystemTag_Owned_Middle" texture="ui/skin1/System_Tags.tga" x="150" y="416" w="1" h="96"></sprite>
-  <sprite id="SystemTag_Owned_Right" texture="ui/skin1/System_Tags.tga" x="150" y="416" w="280" h="96"></sprite>
-  <sprite id="SystemTag_Owned_LeftR" texture="ui/skin1/System_Tags.tga" x="0" y="320" w="150" h="96"></sprite>
-  <sprite id="SystemTag_Owned_MiddleR" texture="ui/skin1/System_Tags.tga" x="150" y="320" w="1" h="96"></sprite>
-  <sprite id="SystemTag_Owned_RightR" texture="ui/skin1/System_Tags.tga" x="150" y="320" w="280" h="96"></sprite>
+  <sprite id="SystemTag_Owned_Left" texture="ui/skin1/System_Tags.tga" x="0" y="832" w="300" h="192"></sprite>
+  <sprite id="SystemTag_Owned_Middle" texture="ui/skin1/System_Tags.tga" x="300" y="832" w="2" h="192"></sprite>
+  <sprite id="SystemTag_Owned_Right" texture="ui/skin1/System_Tags.tga" x="300" y="832" w="560" h="192"></sprite>
+  <sprite id="SystemTag_Owned_LeftR" texture="ui/skin1/System_Tags.tga" x="0" y="640" w="300" h="192"></sprite>
+  <sprite id="SystemTag_Owned_MiddleR" texture="ui/skin1/System_Tags.tga" x="300" y="640" w="2" h="192"></sprite>
+  <sprite id="SystemTag_Owned_RightR" texture="ui/skin1/System_Tags.tga" x="300" y="640" w="560" h="192"></sprite>
 
-  <sprite id="SystemTag_Surveyed_Right" texture="ui/skin1/System_Tags.tga" x="150" y="224" w="280" h="96"></sprite>
-  <sprite id="SystemTag_Surveyed_RightR" texture="ui/skin1/System_Tags.tga" x="150" y="128" w="280" h="96"></sprite>
+  <sprite id="SystemTag_Surveyed_Right" texture="ui/skin1/System_Tags.tga" x="300" y="448" w="560" h="192"></sprite>
+  <sprite id="SystemTag_Surveyed_RightR" texture="ui/skin1/System_Tags.tga" x="300" y="256" w="560" h="192"></sprite>
 
+  <sprite id="SystemTagEmpty"      texture="ui/skin1/System_Tags.tga" x="0" y="0" w="256" h="256"></sprite>
   <sprite id="AnchorTag"            texture="ui/skin1/Anchor_Tag.tga"></sprite>
   <sprite id="SystemTagCivilian"   texture="ui/skin1/systemTag_Civilian.tga"></sprite>
   <sprite id="SystemTagDiplomatic" texture="ui/skin1/systemTag_Diplomatic.tga"></sprite>
