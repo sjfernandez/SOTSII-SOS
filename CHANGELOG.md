@@ -30,6 +30,7 @@ Direct fire is turned down to match, so about as many ships are lost as before: 
 - The game could crash when a counter-intel sting hit an empire that wasn't researching anything. The report also claimed their project was set back, and now says there wasn't one.
 - Opening or closing a system, intel missions and battles in deep space showed raw text names like `*@GA_INTEL`. So did the Head Hunter admiral trait.
 - The Combat Manager button is turned off in multiplayer, but stayed on when the host started from a saved game. Not tested in a multiplayer game.
+- Trading with an AI empire more than doubled how much it liked you every turn. It now gains 5 points a turn on a scale of 2,000, plus the usual diplomacy bonuses.
 - The bars on fleets and station lists were brighter than the ones on planets.
 
 ## v2.0.0-beta8 (2026-12-27)
