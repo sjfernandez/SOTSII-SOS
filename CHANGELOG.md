@@ -31,6 +31,9 @@ Direct fire is turned down to match, so about as many ships are lost as before: 
 - Opening or closing a system, intel missions and battles in deep space showed raw text names like `*@GA_INTEL`. So did the Head Hunter admiral trait.
 - The Combat Manager button is turned off in multiplayer, but stayed on when the host started from a saved game. Not tested in a multiplayer game.
 - Trading with an AI empire roughly tripled how much it liked you every turn, so hatred turned to love in 2 turns. It now gains 5 points a turn on a scale of 2,000, plus the usual diplomacy bonuses.
+- AI empires can agree to end a war. Before, declaring war took the victim's liking to zero, and their chance of accepting peace was multiplied by it. From turn 10 of a war they now weigh how long it has lasted, who's stronger, how many other wars they have and how much they like you. Each race still answers in its own way: Liir-Zuul are the easiest to talk to and Zuul hardly listen.
+- An AI empire that's losing or tired of a long war can offer you or another empire a truce, at most once every 10 turns.
+- A peace holds for at least 10 turns, and during those turns an AI refuses to surrender or hand over worlds or slaves. AI invasion fleets that are already on their way no longer attack an empire they've just made peace with.
 - One of the ways an AI empire picks a war was backwards: the more it liked you, the likelier it was to attack. At neutral the chance was 91% a turn, and it's now 9%. At 1,100 out of 2,000 or more it's zero. It mostly affected players using Hiver gates or Loa accelerators.
 - A limit treaty could crash the game: when the window for a ban on one technology opened, or at the end of the turn if you sent a limit without picking what it covers. Done now stays off until you've picked.
 - Demanding a system or a province also took the colonies a third empire had there.

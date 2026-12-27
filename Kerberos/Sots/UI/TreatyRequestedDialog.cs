@@ -146,6 +146,11 @@ namespace Kerberos.Sots.UI
 			switch (this._treatyInfo.Type)
 			{
 				case TreatyType.Armistice:
+					if (((ArmisticeTreatyInfo)this._treatyInfo).SuggestedDiplomacyState == DiplomacyState.NEUTRAL)
+					{
+						this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblArmisticeTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_TRUCE_DESC"), (object)playerInfo.Name));
+						break;
+					}
 					this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblArmisticeTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_ARMISTICE_DESC"), (object)App.Localize(this._diplomacyTypeLocMap[((ArmisticeTreatyInfo)this._treatyInfo).SuggestedDiplomacyState]), (object)playerInfo.Name));
 					break;
 				case TreatyType.Trade:

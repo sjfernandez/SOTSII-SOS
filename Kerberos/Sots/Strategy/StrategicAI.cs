@@ -449,7 +449,7 @@ namespace Kerberos.Sots.Strategy
 			{
 				PlayerInfo playerInfo1 = this._db.GetPlayerInfo(this._player.ID);
 				PlayerInfo playerInfo2 = this._db.GetPlayerInfo(di.TowardsPlayerID);
-				if (!this._game.CanPerformDiplomacyAction(playerInfo1, playerInfo2, DiplomacyAction.DECLARATION, new RequestType?(), new DemandType?()))
+				if (this.HasRecentTruce(di.TowardsPlayerID) || !this._game.CanPerformDiplomacyAction(playerInfo1, playerInfo2, DiplomacyAction.DECLARATION, new RequestType?(), new DemandType?()))
 					return;
 				int? diplomacyActionCost = this._game.GetDiplomacyActionCost(DiplomacyAction.DECLARATION, new RequestType?(), new DemandType?());
 				this._db.SpendDiplomacyPoints(playerInfo1, playerInfo2.FactionID, diplomacyActionCost.Value);
@@ -458,7 +458,12 @@ namespace Kerberos.Sots.Strategy
 			else
 			{
 				if (StrategicAI.GetDiplomacyStateRank(preferredDiplomacyState) <= StrategicAI.GetDiplomacyStateRank(di.State))
-					return;
+				{
+					// It doesn't like them enough to ask, but it may be losing or tired of the war.
+					if (di.State != DiplomacyState.WAR || !this.WantsTruce(di.TowardsPlayerID))
+						return;
+					preferredDiplomacyState = DiplomacyState.NEUTRAL;
+				}
 				ArmisticeTreatyInfo armisticeTreatyInfo = new ArmisticeTreatyInfo();
 				armisticeTreatyInfo.Active = false;
 				armisticeTreatyInfo.Removed = false;
@@ -1595,6 +1600,9 @@ namespace Kerberos.Sots.Strategy
 
 		public bool HandleDemandRequest(DemandInfo di)
 		{
+			// Ending a war raises liking, which must not make the next demand a way to win it.
+			if ((di.Type == DemandType.SurrenderDemand || di.Type == DemandType.WorldDemand || di.Type == DemandType.ProvinceDemand || di.Type == DemandType.SlavesDemand) && this.HasRecentTruce(di.InitiatingPlayer))
+				return false;
 			float num1 = this.AssessOwnStrength();
 			float num2 = this.AssessPlayerStrength(di.InitiatingPlayer) * 1.2f / num1;
 			double num3 = (double)this._db.GetDiplomacyInfo(di.ReceivingPlayer, di.InitiatingPlayer).Relations / 2000.0;
@@ -1625,6 +1633,49 @@ namespace Kerberos.Sots.Strategy
 			return flag;
 		}
 
+		private const int TruceTurns = 10;
+
+		// Declaring war takes the victim's liking to zero, so liking alone would never let a war end.
+		private double GetTruceOdds(int otherPlayerID)
+		{
+			int turns = this.GetTurnsSinceWarDeclared(otherPlayerID) ?? this._db.GetTurnCount();
+			if (turns < StrategicAI.TruceTurns)
+				return 0.0;
+			double length = Math.Min((double)(turns - StrategicAI.TruceTurns) / 160.0, 0.25);
+			// An enemy whose colonies we can't see is rated 0, which means unknown and not weak.
+			double enemyStrength = (double)this.AssessPlayerStrength(otherPlayerID);
+			double losing = enemyStrength > 0.0 ? Math.Max(-0.2, Math.Min((enemyStrength / (double)this.AssessOwnStrength() - 1.0) * 0.5, 0.25)) : 0.0;
+			int otherWars = this._db.GetPlayerInfos().Count<PlayerInfo>(x => x.ID != this._player.ID && x.ID != otherPlayerID && !x.isDefeated && (x.isStandardPlayer || x.isAIRebellionPlayer) && this._db.GetDiplomacyInfo(this._player.ID, x.ID).isEncountered && this._db.GetDiplomacyStateBetweenPlayers(this._player.ID, x.ID) == DiplomacyState.WAR);
+			double liking = (double)this._db.GetDiplomacyInfo(this._player.ID, otherPlayerID).Relations / (double)DiplomacyInfo.MaxDeplomacyRelations * 0.5;
+			// Each race answers requests in its own way: Liir-Zuul are easy to talk to and Zuul hardly listen.
+			double odds = (length + losing + Math.Min((double)otherWars * 0.1, 0.2) + liking) * (double)this._db.GetStratModifier<float>(StratModifiers.DiplomacyRequestWeight, this._player.ID);
+			return Math.Max(0.0, Math.Min(odds, 0.8));
+		}
+
+		private bool WantsTruce(int otherPlayerID)
+		{
+			bool askedRecently = this._db.GetDiplomacyActionHistory(this._player.ID, otherPlayerID, this._db.GetTurnCount(), StrategicAI.TruceTurns).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice);
+			return !askedRecently && this._random.CoinToss(this.GetTruceOdds(otherPlayerID));
+		}
+
+		private IEnumerable<DiplomacyActionHistoryEntryInfo> GetHistoryWith(int otherPlayerID, int turns)
+		{
+			int turnCount = this._db.GetTurnCount();
+			return this._db.GetDiplomacyActionHistory(this._player.ID, otherPlayerID, turnCount, turns).Concat<DiplomacyActionHistoryEntryInfo>(this._db.GetDiplomacyActionHistory(otherPlayerID, this._player.ID, turnCount, turns));
+		}
+
+		private int? GetTurnsSinceWarDeclared(int otherPlayerID)
+		{
+			int turnCount = this._db.GetTurnCount();
+			return this.GetHistoryWith(otherPlayerID, turnCount + 1).Where<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.DECLARATION || x.Action == DiplomacyAction.SURPRISEATTACK).Min<DiplomacyActionHistoryEntryInfo>(x => turnCount - x.TurnCount);
+		}
+
+		// Offers are recorded too, but only GameSession.AcceptTreaty fills in ActionData, when a war ends.
+		private bool HasRecentTruce(int otherPlayerID)
+		{
+			return this.GetHistoryWith(otherPlayerID, StrategicAI.TruceTurns + 1).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice && x.ActionData.HasValue);
+		}
+
 		public bool HandleTreatyOffer(TreatyInfo ti)
 		{
 			foreach (TreatyIncentiveInfo incentive in ti.Incentives)
@@ -1641,7 +1692,19 @@ namespace Kerberos.Sots.Strategy
 				float num4 = Math.Abs(this._game.GameDatabase.GetStratModifier<float>(StratModifiers.DiplomacyDemandWeight, ti.ReceivingPlayerId) - this._game.GameDatabase.GetStratModifier<float>(StratModifiers.DiplomacyRequestWeight, ti.ReceivingPlayerId));
 				float num5 = (float)((this._db.GetPlayerFaction(ti.InitiatingPlayerId).Name == "morrigi" ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") * 0.5 : 0.0) + (this._db.PlayerHasTech(ti.InitiatingPlayerId, "PSI_Lesser_Glamour") ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") : 0.0));
 				double num6 = (double)num3;
-				return this._random.CoinToss(num2 * num6 * ((double)num4 + (double)num5));
+				double odds = num2 * num6 * ((double)num4 + (double)num5);
+				DiplomacyState suggested = ((ArmisticeTreatyInfo)ti).SuggestedDiplomacyState;
+				if (diplomacyInfo.State == DiplomacyState.WAR && suggested != DiplomacyState.ALLIED)
+				{
+					double truce = this.GetTruceOdds(ti.InitiatingPlayerId);
+					if (truce > 0.0)
+						truce += (double)num5;
+					// Stopping the fighting is one thing, a pact with the enemy is another.
+					if (suggested != DiplomacyState.NEUTRAL && suggested != DiplomacyState.CEASE_FIRE)
+						truce *= 0.5;
+					odds = Math.Max(odds, truce);
+				}
+				return this._random.CoinToss(odds);
 			}
 			if (ti.Type != TreatyType.Trade)
 				return this._random.CoinToss(0.5);
@@ -6752,7 +6815,7 @@ namespace Kerberos.Sots.Strategy
 							Player playerObject = this._game.GetPlayerObject(playerId1);
 							if (playerObject == null || GameSession.SimAITurns != 0 || !playerObject.IsAI())
 							{
-								bool flag = false;
+								bool flag = this.HasRecentTruce(playerId1);
 								foreach (int playerId2 in this._db.GetPlayerIDs())
 								{
 									if (playerId1 != playerId2 && this._player.ID != playerId2 && this._db.GetDiplomacyStateBetweenPlayers(playerId1, playerId2) == DiplomacyState.ALLIED)
