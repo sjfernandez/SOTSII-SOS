@@ -2,7 +2,7 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
-## Unreleased
+## v2.0.0-beta9 (2026-12-27)
 
 **Speed**
 - Late-game turns are about 10% faster. Three turns from a turn 200 save took 34 seconds instead of 37.

@@ -6,7 +6,7 @@ Thanks for wanting to help. You don't need to write code: a clear bug report is 
 
 Open an [issue](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/issues) and tell us:
 
-- which version you're on, for example v2.0.0-beta8
+- which version you're on, for example v2.0.0-beta9
 - what happened and what you expected
 - how to make it happen again
 - your race, and whether it was single player or multiplayer
