@@ -1101,9 +1101,10 @@ namespace Kerberos.Sots.StarFleet
 						game.GameDatabase.RemoveMoveOrder(orderInfoByFleetId.ID);
 					}
 				}
-				else if (orderInfoByFleetId != null && orderInfoByFleetId.FromSystemID == 0 && orderInfoByFleetId.ToSystemID == 0)
+				else if (missionByFleetId.Type == MissionType.INTERCEPT && orderInfoByFleetId != null && orderInfoByFleetId.FromSystemID == 0 && orderInfoByFleetId.ToSystemID == 0)
 				{
 					// Halfway through a chase. The move order is the only record of where the fleet is, so swap it for one that goes home from here.
+					// Only for chases: Loa accelerator routes have legs like this too, with more queued behind them.
 					int home = game.GameDatabase.GetHomeSystem(fleetInfo);
 					if (home != 0)
 					{
