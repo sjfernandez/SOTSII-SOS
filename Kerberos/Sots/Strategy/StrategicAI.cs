@@ -1595,6 +1595,9 @@ namespace Kerberos.Sots.Strategy
 
 		public bool HandleDemandRequest(DemandInfo di)
 		{
+			// Ending a war raises liking, which must not make the next demand a way to win it.
+			if ((di.Type == DemandType.SurrenderDemand || di.Type == DemandType.WorldDemand || di.Type == DemandType.ProvinceDemand || di.Type == DemandType.SlavesDemand) && this.HasRecentTruce(di.InitiatingPlayer))
+				return false;
 			float num1 = this.AssessOwnStrength();
 			float num2 = this.AssessPlayerStrength(di.InitiatingPlayer) * 1.2f / num1;
 			double num3 = (double)this._db.GetDiplomacyInfo(di.ReceivingPlayer, di.InitiatingPlayer).Relations / 2000.0;
@@ -1642,15 +1645,22 @@ namespace Kerberos.Sots.Strategy
 			return Math.Max(0.0, Math.Min(odds, 0.8));
 		}
 
+		private IEnumerable<DiplomacyActionHistoryEntryInfo> GetHistoryWith(int otherPlayerID, int turns)
+		{
+			int turnCount = this._db.GetTurnCount();
+			return this._db.GetDiplomacyActionHistory(this._player.ID, otherPlayerID, turnCount, turns).Concat<DiplomacyActionHistoryEntryInfo>(this._db.GetDiplomacyActionHistory(otherPlayerID, this._player.ID, turnCount, turns));
+		}
+
 		private int? GetTurnsSinceWarDeclared(int otherPlayerID)
 		{
 			int turnCount = this._db.GetTurnCount();
-			return this._db.GetDiplomacyActionHistory(this._player.ID, otherPlayerID, turnCount, turnCount + 1).Concat<DiplomacyActionHistoryEntryInfo>(this._db.GetDiplomacyActionHistory(otherPlayerID, this._player.ID, turnCount, turnCount + 1)).Where<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.DECLARATION || x.Action == DiplomacyAction.SURPRISEATTACK).Min<DiplomacyActionHistoryEntryInfo>(x => turnCount - x.TurnCount);
+			return this.GetHistoryWith(otherPlayerID, turnCount + 1).Where<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.DECLARATION || x.Action == DiplomacyAction.SURPRISEATTACK).Min<DiplomacyActionHistoryEntryInfo>(x => turnCount - x.TurnCount);
 		}
 
+		// Offers are recorded too, but only GameSession.AcceptTreaty fills in ActionData, when a war ends.
 		private bool HasRecentTruce(int otherPlayerID)
 		{
-			return this._db.GetDiplomacyReactionHistory(this._player.ID, otherPlayerID, this._db.GetTurnCount(), StrategicAI.TruceTurns).Any<DiplomacyReactionHistoryEntryInfo>(x => x.Reaction == StratModifiers.DiplomacyReactionPeaceTreaty) && this.GetTurnsSinceWarDeclared(otherPlayerID).HasValue;
+			return this.GetHistoryWith(otherPlayerID, StrategicAI.TruceTurns + 1).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice && x.ActionData.HasValue);
 		}
 
 		public bool HandleTreatyOffer(TreatyInfo ti)

@@ -3728,11 +3728,11 @@ namespace Kerberos.Sots.Strategy
 				this.GameDatabase.ChangeDiplomacyState(proposer, other, armisticeTreatyInfo.SuggestedDiplomacyState);
 				if (endsWar)
 				{
-					// Both sides now have the proposer's liking. Left near zero, the AI would declare war again within five turns.
-					int liking = Math.Max(proposerLiking, 900);
-					this.GameDatabase.UpdateDiplomacyState(proposer, other, this.GameDatabase.GetDiplomacyStateBetweenPlayers(proposer, other), liking, true);
-					this.GameDatabase.InsertDiplomacyReactionHistoryEntry(proposer, other, this.GameDatabase.GetTurnCount(), liking - proposerLiking, StratModifiers.DiplomacyReactionPeaceTreaty);
-					this.GameDatabase.InsertDiplomacyReactionHistoryEntry(other, proposer, this.GameDatabase.GetTurnCount(), liking - otherLiking, StratModifiers.DiplomacyReactionPeaceTreaty);
+					// Left near zero, the AI would declare war again within five turns.
+					DiplomacyState state = this.GameDatabase.GetDiplomacyStateBetweenPlayers(proposer, other);
+					this.GameDatabase.UpdateDiplomacyState(proposer, other, state, Math.Max(proposerLiking, 900), false);
+					this.GameDatabase.UpdateDiplomacyState(other, proposer, state, Math.Max(otherLiking, 900), false);
+					this.GameDatabase.InsertDiplomacyActionHistoryEntry(other, proposer, this.GameDatabase.GetTurnCount(), DiplomacyAction.TREATY, new int?((int)TreatyType.Armistice), new float?((float)state), new int?(), new int?(), new float?());
 				}
 				this.GameDatabase.RemoveTreatyInfo(armisticeTreatyInfo.ID);
 				if (armisticeTreatyInfo.SuggestedDiplomacyState == DiplomacyState.PEACE || armisticeTreatyInfo.SuggestedDiplomacyState == DiplomacyState.ALLIED)
@@ -4760,10 +4760,13 @@ namespace Kerberos.Sots.Strategy
 			if (aiColonyIntel == null || aiColonyIntel.OwningPlayerID == fleet.PlayerID)
 				return true;
 			bool atWar = this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(aiColonyIntel.OwningPlayerID, fleet.PlayerID) == DiplomacyState.WAR;
-			// The war ended while the fleet was on its way.
 			if (!atWar && this.GetPlayerObject(fleet.PlayerID).IsAI() && this._db.GetPlayerInfo(aiColonyIntel.OwningPlayerID).isStandardPlayer)
-				return true;
-			if (!atWar)
+			{
+				// The war ended while the fleet was on its way. Only stay if another enemy lives here.
+				if (!this._db.GetColonyInfosForSystem(mission.TargetSystemID).ToList<ColonyInfo>().Any<ColonyInfo>(x => x.PlayerID != fleet.PlayerID && this._db.GetDiplomacyStateBetweenPlayers(x.PlayerID, fleet.PlayerID) == DiplomacyState.WAR))
+					return true;
+			}
+			else if (!atWar)
 				this.DeclareWarInformally(fleet.PlayerID, aiColonyIntel.OwningPlayerID);
 			GameSession.Trace("Fleet " + (object)fleet.ID + " is invading system " + (object)mission.TargetSystemID);
 			return Kerberos.Sots.StarFleet.StarFleet.IsFleetExhausted(this, fleet);
