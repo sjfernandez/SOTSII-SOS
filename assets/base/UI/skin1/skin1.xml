@@ -20213,7 +20213,7 @@
         </panel>
 
         <!-- scalar weapon stats rof, planetary damage for example -->
-        <column id="scalarStats" left="parent:left+20" top="graphGroup:top+20" right="graphGroup:left-20" bottom="rangeTableLegend:top-16" item_spacing="even" debug="false">
+        <column id="scalarStats" left="parent:left" top="graphGroup:top+20" right="graphGroup:left-10" bottom="rangeTableLegend:top-16" item_spacing="even" debug="false">
           <panel id="rofIconLabel" template="TextureIconLabel_Right" height="28" tooltip="@UI_WEAPONINFOPANEL_RATEOFFIRE_TOOLTIP">
             <var id="icon" value="weapons\StatIcons\rof.tga"/>
           </panel>

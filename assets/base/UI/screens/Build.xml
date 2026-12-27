@@ -228,7 +228,7 @@
       </panel>
     </panel>
     
-    <panel id="FinancialDetails" left="division:hcenter+5" top="ShipInfo:bottom+10" height="140" right="parent:right-10">
+    <panel id="FinancialDetails" left="division:hcenter+5" top="ShipInfo:bottom+10" height="150" right="parent:right-10">
       <label text="@UI_BUILD_FINANCIAL_DETAILS" font="StandardMediumTitleBold" left="4" top="3"></label>
       <piechart id="piechart" left="20" top="40" width="70" height="70"></piechart>
       <button2 id="game_budget_pie" width="71" height="71" hcenter="piechart:hcenter" vcenter="piechart:vcenter">
@@ -262,16 +262,18 @@
         <image sprite="Budget_ref" color="255,255,255,100" top="1" hcenter="parent:hcenter" input="false"></image>
       </panel>
       
-      <label text="@UI_BUILD_FLEET_MAINTENANCE" font="StandardHeaderBold" left="140" top="40"></label>
+      <label text="@UI_BUILD_FLEET_MAINTENANCE" font="StandardHeaderBold" left="140" top="30"></label>
 
-      <column left="150" top="60">
+      <column left="150" top="50">
         <label text="@UI_BUILD_CURRENT" font="StandardHeaderBold" ></label>
+        <label text="@FLEET_STATION_NAME" font="StandardHeaderBold" ></label>
         <label text="@UI_BUILD_PROJECTED_COSTS" font="StandardHeaderBold" ></label>
         <label text="@UI_BUILD_TOTAL" font="StandardHeaderBold" ></label>
       </column>
 
-      <column left="150" top="60" right="parent:right-10">
+      <column left="150" top="50" right="parent:right-10">
         <label id="financeCurrent" text="500" font="StandardHeaderBold" justify="right"></label>
+        <label id="financeStations" text="500" font="StandardHeaderBold" justify="right"></label>
         <label id="financeProjectedCost" text="500" font="StandardHeaderBold"  justify="right"></label>
         <label id="financeTotal" text="1000" font="StandardHeaderBold"  justify="right"></label>
       </column>
