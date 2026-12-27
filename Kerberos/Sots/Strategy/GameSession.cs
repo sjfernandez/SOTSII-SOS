@@ -505,10 +505,14 @@ namespace Kerberos.Sots.Strategy
 							ev1.ShowsDialog = false;
 							playerInfo.ResearchBoostFunds = researchBoostFunds1;
 							PlayerTechInfo playerTechInfo = this.GameDatabase.GetPlayerTechInfo(DefendingPlayer, this.GameDatabase.GetPlayerResearchingTechID(DefendingPlayer));
-							GameSession.Warn("Current Enemy Research Progress: " + (object)playerTechInfo.Progress);
-							playerTechInfo.Progress = 0;
-							this.GameDatabase.UpdatePlayerTechInfo(playerTechInfo);
-							GameSession.Warn("Updated Enemy Research Progress: " + (object)playerTechInfo.Progress);
+							// Null when they're between projects.
+							if (playerTechInfo != null)
+							{
+								GameSession.Warn("Current Enemy Research Progress: " + (object)playerTechInfo.Progress);
+								playerTechInfo.Progress = 0;
+								this.GameDatabase.UpdatePlayerTechInfo(playerTechInfo);
+								GameSession.Warn("Updated Enemy Research Progress: " + (object)playerTechInfo.Progress);
+							}
 							gameDatabase1.InsertTurnEvent(ev1);
 							this.GameDatabase.InsertGovernmentAction(DefendingPlayer, App.Localize("@GA_COUNTERINTEL"), "CounterIntel", 0, 0);
 							return;
