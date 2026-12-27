@@ -369,7 +369,7 @@ namespace Kerberos.Sots.Encounters
 			}
 			else
 			{
-				vonNeumannInfo.Resources += vonNeumannInfo.ResourcesCollectedLastTurn;
+				// SendCollector already added last turn's haul.
 				vonNeumannInfo.ResourcesCollectedLastTurn = 0;
 				if (vonNeumannInfo.ProjectDesignId.HasValue)
 					this.BuildProject(game, ref vonNeumannInfo);

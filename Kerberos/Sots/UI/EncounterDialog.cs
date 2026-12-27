@@ -743,7 +743,7 @@ namespace Kerberos.Sots.UI
 			StarSystemMapUI.Sync(game, pendingCombat.SystemID, game.UI.Path(panelName, EncounterDialog.UIMiniMapPanel, EncounterDialog.UIMiniMapPart), false);
 			if (AlliedPlayers.Count > 1 && !selectedAlly.HasValue)
 			{
-				StarmapUI.SyncPlayerCard(game, game.UI.Path(panelName, EncounterDialog.UILocalPlayer), App.Localize("@UI_POST_COMBAT_ALLIANCE"), App.Localize("@DIPLO_REACTION_LOVE"), "", "");
+				StarmapUI.SyncPlayerCard(game, game.UI.Path(panelName, EncounterDialog.UILocalPlayer), App.Localize("@UI_POST_COMBAT_ALLIANCE"), "Love", "", "");
 				this._preCombatLocalFleetWidget.SetSyncedFleets(list3.Where<FleetInfo>((Func<FleetInfo, bool>)(x =>
 			   {
 				   if (AlliedPlayers.Contains(x.PlayerID) && this._selectedCombat.FleetIDs.Contains(x.ID))
@@ -765,7 +765,7 @@ namespace Kerberos.Sots.UI
 			{
 				if (EnemyPlayers.Count > 1 && !selectedEnemy.HasValue)
 				{
-					StarmapUI.SyncPlayerCard(game, game.UI.Path(panelName, EncounterDialog.UIEncounterPlayer), App.Localize("@UI_POST_COMBAT_ENEMIES"), App.Localize("@DIPLO_REACTION_HATE"), "", "");
+					StarmapUI.SyncPlayerCard(game, game.UI.Path(panelName, EncounterDialog.UIEncounterPlayer), App.Localize("@UI_POST_COMBAT_ENEMIES"), "Hate", "", "");
 					this._preCombatEncounterFleetWidget.SetSyncedFleets(list3.Where<FleetInfo>((Func<FleetInfo, bool>)(x =>
 				   {
 					   if (EnemyPlayers.Contains(x.PlayerID))
@@ -985,7 +985,7 @@ namespace Kerberos.Sots.UI
 			}
 			if (AlliedPlayers.Count > 1 && !selectedAlly.HasValue)
 			{
-				StarmapUI.SyncPlayerCard(game, game.UI.Path(panelName, EncounterDialog.UIAlliedPlayerCard), App.Localize("@UI_POST_COMBAT_ALLIANCE"), App.Localize("@DIPLO_RELATION_LOVE"), "", "");
+				StarmapUI.SyncPlayerCard(game, game.UI.Path(panelName, EncounterDialog.UIAlliedPlayerCard), App.Localize("@UI_POST_COMBAT_ALLIANCE"), "Love", "", "");
 				this._postCombatLocalFleetWidget.SetSyncedFleets(combatResults.FleetsInCombat.Where<FleetInfo>((Func<FleetInfo, bool>)(x => AlliedPlayers.Contains(x.PlayerID))).ToList<FleetInfo>());
 				Dictionary<int, float> damageTable = new Dictionary<int, float>();
 				foreach (KeyValuePair<int, Dictionary<int, float>> keyValuePair1 in combatResults.WeaponDamageTable)
@@ -1023,7 +1023,7 @@ namespace Kerberos.Sots.UI
 			}
 			if (EnemyPlayers.Count > 1 && !selectedEnemy.HasValue)
 			{
-				StarmapUI.SyncPlayerCard(game, game.UI.Path(panelName, EncounterDialog.UIEnemyPlayerCard), App.Localize("@UI_POST_COMBAT_ENEMIES"), App.Localize("@DIPLO_RELATION_HATE"), "", "");
+				StarmapUI.SyncPlayerCard(game, game.UI.Path(panelName, EncounterDialog.UIEnemyPlayerCard), App.Localize("@UI_POST_COMBAT_ENEMIES"), "Hate", "", "");
 				this._postCombatEncounterFleetWidget.SetSyncedFleets(combatResults.FleetsInCombat.Where<FleetInfo>((Func<FleetInfo, bool>)(x => EnemyPlayers.Contains(x.PlayerID))).ToList<FleetInfo>());
 				Dictionary<int, float> damageTable = new Dictionary<int, float>();
 				foreach (KeyValuePair<int, Dictionary<int, float>> keyValuePair1 in combatResults.WeaponDamageTable)
