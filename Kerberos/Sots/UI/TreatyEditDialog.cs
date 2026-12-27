@@ -336,8 +336,14 @@ namespace Kerberos.Sots.UI
 			foreach (LimitationTreatyType index in Enum.GetValues(typeof(LimitationTreatyType)))
 				this._app.UI.AddItem("lstLimitationType", string.Empty, (int)index, App.Localize(TreatyEditDialog.LimitationTreatyTypeLocMap[index]));
 			this._app.UI.ClearItems("lstArmisticeType");
-			foreach (DiplomacyState armisticeTypeMove in this.GetArmisticeTypeMoves(stateBetweenPlayers).OrderBy<DiplomacyState, int>(x => this.GetArmisticeCost(x)))
+			foreach (DiplomacyState armisticeTypeMove in this.GetArmisticeOptions(stateBetweenPlayers))
 				this._app.UI.AddItem("lstArmisticeType", string.Empty, (int)armisticeTypeMove, string.Format("{0} ({1} {2})", (object)App.Localize(TreatyEditDialog.ArmisticeTypeLocMap[armisticeTypeMove]), (object)this.GetArmisticeCost(armisticeTypeMove), (object)App.Localize("@DIPLOMACY_RDP")));
+		}
+
+		// Cheapest first
+		private IEnumerable<DiplomacyState> GetArmisticeOptions(DiplomacyState currentState)
+		{
+			return this.GetArmisticeTypeMoves(currentState).OrderBy<DiplomacyState, int>(x => this.GetArmisticeCost(x));
 		}
 
 		private int GetArmisticeCost(DiplomacyState state)
@@ -364,7 +370,7 @@ namespace Kerberos.Sots.UI
 			if (length >= StrategicAI.TruceTurns)
 				return note;
 			int started = this._app.GameDatabase.GetTurnCount() - length;
-			return note + " " + string.Format(App.Localize("@UI_TREATY_WAR_TOO_NEW"), (object)started, (object)(started + StrategicAI.TruceTurns));
+			return note + "\n" + string.Format(App.Localize("@UI_TREATY_WAR_TOO_NEW"), (object)started, (object)(started + StrategicAI.TruceTurns));
 		}
 
 		private List<DiplomacyState> GetArmisticeTypeMoves(DiplomacyState currentState)
@@ -438,11 +444,13 @@ namespace Kerberos.Sots.UI
 				int id = this._editedTreaty.ID;
 				if (!typeof(ArmisticeTreatyInfo).IsAssignableFrom(this._editedTreaty.GetType()))
 				{
-					this._editedTreaty = (TreatyInfo)new ArmisticeTreatyInfo();
+					ArmisticeTreatyInfo armistice = new ArmisticeTreatyInfo();
+					this._editedTreaty = (TreatyInfo)armistice;
 					this._editedTreaty.ID = id;
 					this._editedTreaty.InitiatingPlayerId = this._app.Game.LocalPlayer.ID;
 					this._editedTreaty.ReceivingPlayerId = receivingPlayerId;
 					this._editedTreaty.Type = TreatyType.Armistice;
+					armistice.SuggestedDiplomacyState = this.GetArmisticeOptions(this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(this._editedTreaty.InitiatingPlayerId, receivingPlayerId)).FirstOrDefault<DiplomacyState>();
 					this._editedTreaty.StartingTurn = this._app.GameDatabase.GetTurnCount() + 1;
 				}
 				ArmisticeTreatyInfo editedTreaty = (ArmisticeTreatyInfo)this._editedTreaty;
