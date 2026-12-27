@@ -160,7 +160,10 @@ namespace Kerberos.Sots.Combat
 			foreach (SectionInstanceInfo sectionInstanceInfo in game.GameDatabase.GetShipSectionInstances(ship.ID).ToList<SectionInstanceInfo>())
 			{
 				SectionInstanceInfo sii = sectionInstanceInfo;
-				DesignSectionInfo section = ((IEnumerable<DesignSectionInfo>)ship.DesignInfo.DesignSections).First<DesignSectionInfo>((Func<DesignSectionInfo, bool>)(x => x.ID == sii.SectionID));
+				DesignSectionInfo section = ((IEnumerable<DesignSectionInfo>)ship.DesignInfo.DesignSections).FirstOrDefault<DesignSectionInfo>((Func<DesignSectionInfo, bool>)(x => x.ID == sii.SectionID));
+				// A design that changed hands in a rebellion can have new section numbers.
+				if (section == null)
+					continue;
 				List<string> techs = section.Techs.Select<int, string>((Func<int, string>)(x => game.GameDatabase.GetTechFileID(x))).ToList<string>();
 				int most = Ship.GetStructureWithTech(game.AssetDatabase, techs, game.AssetDatabase.GetShipSectionAsset(section.FilePath).Structure);
 				int least = section.GetMinStructure(game.GameDatabase, game.AssetDatabase);
@@ -262,9 +265,12 @@ namespace Kerberos.Sots.Combat
 						foreach (SectionInstanceInfo sectionInstanceInfo in game.GameDatabase.GetShipSectionInstances(sci.shipInfo.ID).ToList<SectionInstanceInfo>())
 						{
 							SectionInstanceInfo sii = sectionInstanceInfo;
-							int minStructure = ((IEnumerable<DesignSectionInfo>)sci.shipInfo.DesignInfo.DesignSections).First<DesignSectionInfo>((Func<DesignSectionInfo, bool>)(x => x.ID == sii.SectionID)).GetMinStructure(game.GameDatabase, game.AssetDatabase);
-							// Every section loses the same share.
-							sii.Structure = Math.Max(minStructure + (int)Math.Round((double)(sii.Structure - minStructure) * kept), minStructure);
+							DesignSectionInfo section = ((IEnumerable<DesignSectionInfo>)sci.shipInfo.DesignInfo.DesignSections).FirstOrDefault<DesignSectionInfo>((Func<DesignSectionInfo, bool>)(x => x.ID == sii.SectionID));
+							if (section == null)
+								continue;
+							int minStructure = section.GetMinStructure(game.GameDatabase, game.AssetDatabase);
+							// Every section loses the same share. Rounded up, so a ship that survives has something left.
+							sii.Structure = Math.Max(minStructure + (int)Math.Ceiling((double)(sii.Structure - minStructure) * kept), minStructure);
 							game.GameDatabase.UpdateSectionInstance(sii);
 							if (sii.Structure == minStructure)
 							{
@@ -307,7 +313,8 @@ namespace Kerberos.Sots.Combat
 					else
 					{
 						flag = false;
-						planet.colonyInfo.DamagedLastTurn = true;
+						if (planet.attacked)
+							planet.colonyInfo.DamagedLastTurn = true;
 						game.GameDatabase.UpdateColony(planet.colonyInfo);
 						foreach (ColonyFactionInfo faction in planet.colonyInfo.Factions)
 							game.GameDatabase.UpdateCivilianPopulation(faction);
@@ -316,8 +323,14 @@ namespace Kerberos.Sots.Combat
 			}
 			if (flag)
 			{
+				// Only an enemy fleet that's still there can take a station out.
+				List<int> survivors = shipCombatInfo.Where<KeyValuePair<FleetInfo, List<ShipCombatInfo>>>((Func<KeyValuePair<FleetInfo, List<ShipCombatInfo>>, bool>)(x => CombatSimulator.IsFleetAlive(x.Value))).Select<KeyValuePair<FleetInfo, List<ShipCombatInfo>>, int>((Func<KeyValuePair<FleetInfo, List<ShipCombatInfo>>, int>)(x => x.Key.PlayerID)).Distinct<int>().ToList<int>();
 				foreach (StationInfo stationInfo in game.GameDatabase.GetStationForSystem(systemId).ToList<StationInfo>())
-					game.GameDatabase.DestroyStation(game, stationInfo.ID, 0);
+				{
+					int owner = stationInfo.PlayerID;
+					if (survivors.Any<int>((Func<int, bool>)(x => x != owner && game.GameDatabase.ShouldPlayersFight(x, owner, systemId))))
+						game.GameDatabase.DestroyStation(game, stationInfo.ID, 0);
+				}
 			}
 			game.GameDatabase.InsertCombatData(systemId, combatData.CombatID, combatData.Turn, combatData.ToByteArray());
 		}
@@ -518,6 +531,7 @@ namespace Kerberos.Sots.Combat
 						{
 							if (shipCombatInfo1.shipDead)
 								continue;
+							pci.attacked = true;
 							pci.planetInfo.Infrastructure -= (float)((double)shipCombatInfo1.bombFactorInfrastructure * (double)damageMultiplier * 0.0500000007450581);
 							pci.planetInfo.Suitability += (float)((double)num1 * (double)shipCombatInfo1.bombFactorHazard * (double)damageMultiplier * 0.5);
 							pci.planetInfo.Infrastructure = Math.Max(0.0f, pci.planetInfo.Infrastructure);

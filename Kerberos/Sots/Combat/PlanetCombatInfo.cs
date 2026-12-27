@@ -12,5 +12,6 @@ namespace Kerberos.Sots.Combat
 	{
 		public PlanetInfo planetInfo;
 		public ColonyInfo colonyInfo;
+		public bool attacked;
 	}
 }

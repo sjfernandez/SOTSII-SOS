@@ -13,14 +13,16 @@ The main changes in each beta, newest first. The patch notes in each download ha
 
 **Battles between AI empires**
 
-The game settles these with a quick calculation. It had mistakes that could hand the win to the wrong side:
+The game settles most of these with a quick calculation. It had mistakes that could hand the win to the wrong side:
 - Damaged ships fought at full health, and came out of the battle repaired.
 - Fleets could shoot at their own empire's gates and accelerators, and at empires they weren't at war with.
-- Groups of guns were counted twice for missiles, point defense and bombing. For everything else, only a ship's last group counted.
+- A group of guns was multiplied by its size twice for missiles, torpedoes, point defense and bombing. For direct fire, only a ship's last group counted.
 - Destroyed ships still bombed the planet.
-- The last fleet in the list could never be shot at.
+- With several enemy fleets to choose from, the last one was never picked.
+- If no colony was left in the system, every station there was destroyed, even a neutral empire's or the winner's own.
+- Colonies nobody attacked still lost a turn of growth.
 
-About as many ships are lost as before. Bombing is weaker, because it was the most overcounted.
+Direct fire is turned down to match, so about as many ships are lost as before: around 60% in 150 test pairings each from a turn 100 and a turn 200 save. Bombing is weaker.
 
 **Fixed**
 - The last trip of an evacuation dropped off a full load of people, even when fewer had boarded. People now go to the colony with the most room under its civilian population slider, too. A fleet already heading home in an older save still drops off a full load, once.
