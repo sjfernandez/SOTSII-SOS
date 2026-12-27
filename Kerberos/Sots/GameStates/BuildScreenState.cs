@@ -41,6 +41,7 @@ namespace Kerberos.Sots.GameStates
 		private static readonly string UISystemMap = "partMiniSystem";
 		private static readonly string UICurrentMaintenance = "financeCurrent";
 		private static readonly string UIProjectedCost = "financeProjectedCost";
+		private static readonly string UIStationMaintenance = "financeStations";
 		private static readonly string UITotalMaintenance = "financeTotal";
 		private static readonly string UISysName = "sysnameValue";
 		private static readonly string UISysProductionValue = "sysproductionValue";
@@ -1013,6 +1014,7 @@ namespace Kerberos.Sots.GameStates
 			Budget budget = Budget.GenerateBudget(game.Game, game.GameDatabase.GetPlayerInfo(game.LocalPlayer.ID), (IEnumerable<DesignInfo>)this.GetAdditionalShipDesigns(game.GameDatabase, game.LocalPlayer.ID), BudgetProjection.Pessimistic);
 			this.App.UI.SetPropertyString(BuildScreenState.UICurrentMaintenance, "text", budget.CurrentShipUpkeepExpenses.ToString("N0"));
 			this.App.UI.SetPropertyString(BuildScreenState.UIProjectedCost, "text", budget.AdditionalUpkeepExpenses.ToString("N0"));
+			this.App.UI.SetPropertyString(BuildScreenState.UIStationMaintenance, "text", budget.CurrentStationUpkeepExpenses.ToString("N0"));
 			this.App.UI.SetPropertyString(BuildScreenState.UITotalMaintenance, "text", budget.UpkeepExpenses.ToString("N0"));
 			this._piechart.SetSlices(budget);
 		}
