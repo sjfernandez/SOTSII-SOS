@@ -307,7 +307,7 @@ namespace Kerberos.Sots.UI
 				case AdmiralInfo.TraitType.Evangelist:
 					return App.Localize("@ADMIRALTRAITS_EVANGELIST");
 				case AdmiralInfo.TraitType.HeadHunter:
-					return App.Localize("@ADMIRALTRAITS_HEAD_HUNTER");
+					return App.Localize("@ADMIRALTRAITS_HEADHUNTER");
 				case AdmiralInfo.TraitType.TrueGrit:
 					return App.Localize("@ADMIRALTRAITS_TRUEGRIT");
 				case AdmiralInfo.TraitType.Hunter:
