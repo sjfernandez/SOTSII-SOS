@@ -11759,10 +11759,8 @@ namespace Kerberos.Sots.Strategy
 				{
 					if (this.GetPlayerObject(keyValuePair2.Key).IsAI() && this.GetPlayerObject(keyValuePair2.Key).IsStandardPlayer)
 					{
-						DiplomacyInfo diplomacyInfo = this._db.GetDiplomacyInfo(keyValuePair2.Key, keyValuePair1.Key);
-						diplomacyInfo.Relations += Math.Min((int)Math.Max(keyValuePair2.Value / 20000.0, 100.0), 5);
-						int reactionAmount = (int)((double)diplomacyInfo.Relations * ((this._db.GetPlayerFaction(keyValuePair1.Key).Name == "morrigi" ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") * 0.5 : 0.0) + (this._db.PlayerHasTech(keyValuePair1.Key, "PSI_Lesser_Glamour") ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") : 0.0) + 1.0));
-						diplomacyInfo.Relations += reactionAmount;
+						// A small, steady gain for each empire traded with, every turn. ApplyDiplomacyReaction does the adding.
+						int reactionAmount = (int)Math.Round(5.0 * ((this._db.GetPlayerFaction(keyValuePair1.Key).Name == "morrigi" ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") * 0.5 : 0.0) + (this._db.PlayerHasTech(keyValuePair1.Key, "PSI_Lesser_Glamour") ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") : 0.0) + 1.0));
 						this._db.ApplyDiplomacyReaction(keyValuePair2.Key, keyValuePair1.Key, reactionAmount, new StratModifiers?(StratModifiers.DiplomacyReactionTrade), 1);
 					}
 				}
