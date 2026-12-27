@@ -503,6 +503,8 @@ namespace Kerberos.Sots.Data
 			"turn_events(fleet_id)",
 			"turn_events(mission_id)",
 			"turn_events(design_id)",
+			"turn_events(admiral_id)",
+			"turn_events(colony_id)",
 			"turn_events(player_id, turn_number)",
 			"ships(fleet_id)",
 			"ships(design_id)",
@@ -541,7 +543,8 @@ namespace Kerberos.Sots.Data
 			"admiral_traits(admiral_id)",
 			"colony_morale_history(colony_id)",
 			"loa_line_records(fleet_id)",
-			"ai_fleet_info(fleet_id)"
+			"ai_fleet_info(fleet_id)",
+			"ai_fleet_info(admiral_id)"
 		};
 
 		private void AddLookupIndexes()
