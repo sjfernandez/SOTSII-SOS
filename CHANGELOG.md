@@ -1,0 +1,119 @@
+# Changelog
+
+Every change in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
+
+## v2.0.0-beta8 (2026-12-27)
+
+The project's new name is Save Our SOTS2 Extended. It's the same mod, and the old GitHub links still work.
+
+**Speed**
+- Late-game turns are about 3 times faster again. A turn 200 save went from 36 seconds a turn to 12. It was 133 in beta4.
+- Saves are a bit bigger in return, by about 3.5 MB at turn 200.
+
+**New**
+- The game asks for a name when you start a new single player game, so its autosaves no longer replace your last game's.
+- The Fleet Maintenance list on the build screen has a Stations line.
+
+**Star map**
+- New rings around systems you own, lighter and partly see-through.
+- Redrawn province capital and homeworld icons.
+- Sharper name plates and station icons.
+- Free station slots show a broken ring with a plus sign.
+- Fleet paths go behind names, icons and suns.
+- New background with sharper stars, dark gas clouds and a Hubble photo of a galaxy.
+
+**Fixed**
+- Mission lists covered the title and the admiral on screens narrower than about 1840 pixels.
+- "Due Next Turn" on the empire screen was cut off on short screens.
+- The picture was blurry with Windows display scaling above 100%. `SharpScaling=0` in `uiscale.ini` goes back to the old way.
+- Population damage on the weapon panel could lose its first digit.
+- The battle report showed infrastructure as a long decimal.
+
+## v2.0.0-beta7 (2026-12-26)
+
+**Fixed**
+- The game could freeze on the star map after a Suul'ka battle that ended with a teleport bubble up.
+- A dead Suul'ka could hold on to its power and start new ones. Any ship's psionics now end when it dies.
+
+## v2.0.0-beta6 (2026-12-26)
+
+**Mission screens**
+- The scrolling details box is now up to 3 short lists. Hover over a line to see what it means.
+- The title says when the fleet arrives.
+- Colonize shows when the planet will be fully developed, and Evacuate shows how long it'll take.
+- The up and down arrows next to a ship work. They order extra ships for the mission, and you can see or cancel them in the build queue.
+- Ships ordered by a mission cost the same production as ships from the build screen.
+
+**Fixed**
+- Evacuations lost the people they picked up and stopped after 1 trip.
+- Loa fleets couldn't evacuate.
+- Turns left on the star map now counts the wait for new ships, station building and supply trips.
+- Fleets on their way home could show a negative number of turns left.
+- Cut-off text on the diplomacy, build and station upgrade screens.
+- "Nutrino", and lines like "1 Provinces".
+
+**Looks**
+- Calmer sliders in the options, game setup, lobby, salvage and special project screens.
+- Slate boxes on game setup instead of red ones.
+- Calmer supply, energy and crew bars on the ship design screen. The supply bar isn't covered up anymore.
+- Readable greyed-out buttons and solid tooltips.
+- SotSpedia's bright green is gone.
+
+## v2.0.0-beta5 (2026-12-25)
+
+**Speed**
+- Late-game turns are about 3 times faster. The AI no longer simulates up to 500 turns of colony growth and throws the answer away.
+- Faster route planning, with the same routes.
+
+**Fixed**
+- AI fleets showed internal names like DEFAULT_INVASION. Older saves get fixed when you load them.
+
+## v2.0.0-beta4 (2026-12-24)
+
+**New**
+- The interface scales up on screens taller than 1080 pixels. Change the size in `bin\x86\uiscale.ini`.
+- A dial for battle speed, with pause, under the battle clock.
+- "Battle at" and the system's name in the bottom right of a battle.
+- The Summary box is back on the empire screen.
+
+**Looks**
+- Softer colors on the research, empire and ship design screens.
+- Quieter planet and colony bars.
+
+## v2.0.0-beta3 (2026-12-22)
+
+**New**
+- An optional 4 GB patch, so long games don't run out of memory. It comes with an undo script.
+
+**Looks**
+- Dark slate panels, buttons and windows instead of bright teal and blue.
+- Softer empire colors.
+- Dimmer suns, nebulae and background stars on the star map.
+- The selection ring is dimmer and stays sharp when you zoom out.
+- The budget pie matches the slider next to it.
+
+**Fixed**
+- The "Equilibrium:" label in the Population Manager.
+- The "Speed:" label in the Fleet Summary.
+
+## v2.0.0-beta2 (2026-12-21)
+
+**Fixed**
+- Saves kept growing in long games. Old battle records and retired AI ship designs are now cleaned out.
+- The game crashed if a fleet, design or empire had a `"` in its name.
+
+## v2.0.0-beta1 (2026-12-21)
+
+**Fixed**
+- The game crashed entering combat if an autosave file was damaged. A failed save now leaves your last one alone.
+- AI players made identical choices because they shared the same random numbers.
+- The Von Neumann encounter could crash the game. Based on a partial fix by Saskia.
+- Tarka admirals had no voice lines (Saskia).
+- The station upgrade message had no sound (Saskia).
+
+**Under the hood**
+- Compiler warnings cleaned up (Rawrafox).
+
+## v2.0.0-beta0 (2019-11-20)
+
+zerk-js's version, which this mod started from. It builds on WILLDIEH's original SOS and Rossinna's updates. Their changes are listed in `SOS Patch Release Notes.txt`.
