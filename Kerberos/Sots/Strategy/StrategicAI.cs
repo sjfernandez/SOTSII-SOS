@@ -1637,7 +1637,9 @@ namespace Kerberos.Sots.Strategy
 			if (turns < StrategicAI.TruceTurns)
 				return 0.0;
 			double length = Math.Min((double)(turns - StrategicAI.TruceTurns) / 160.0, 0.25);
-			double losing = Math.Max(-0.2, Math.Min(((double)this.AssessPlayerStrength(otherPlayerID) / (double)this.AssessOwnStrength() - 1.0) * 0.5, 0.25));
+			// An enemy whose colonies we can't see is rated 0, which means unknown and not weak.
+			double enemyStrength = (double)this.AssessPlayerStrength(otherPlayerID);
+			double losing = enemyStrength > 0.0 ? Math.Max(-0.2, Math.Min((enemyStrength / (double)this.AssessOwnStrength() - 1.0) * 0.5, 0.25)) : 0.0;
 			int otherWars = this._db.GetPlayerInfos().Count<PlayerInfo>(x => x.ID != this._player.ID && x.ID != otherPlayerID && !x.isDefeated && (x.isStandardPlayer || x.isAIRebellionPlayer) && this._db.GetDiplomacyInfo(this._player.ID, x.ID).isEncountered && this._db.GetDiplomacyStateBetweenPlayers(this._player.ID, x.ID) == DiplomacyState.WAR);
 			double liking = (double)this._db.GetDiplomacyInfo(this._player.ID, otherPlayerID).Relations / (double)DiplomacyInfo.MaxDeplomacyRelations * 0.5;
 			// Each race answers requests in its own way: Liir-Zuul are easy to talk to and Zuul hardly listen.
