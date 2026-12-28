@@ -2,7 +2,7 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
-## Unreleased
+## v2.0.0-beta10 (2026-12-28)
 
 **New**
 - Game setup has a Game Rules button, where you can turn off the rule that lets AI empires make peace. It starts on Yes. With No, they weigh peace the way the original game did. The choice is saved with the game, and older saves count as Yes.
