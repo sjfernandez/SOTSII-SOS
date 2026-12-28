@@ -1113,6 +1113,8 @@ namespace Kerberos.Sots.StarFleet
 						game.GameDatabase.InsertMoveOrder(fleetInfo.ID, 0, coords, home, Vector3.Zero);
 					}
 				}
+				if (missionByFleetId.Type == MissionType.EVACUATE)
+					game.GameDatabase.SetEvacuees(missionByFleetId.ID, null);
 				missionByFleetId.Type = MissionType.RETURN;
 				missionByFleetId.TargetSystemID = 0;
 				missionByFleetId.TargetOrbitalObjectID = 0;
