@@ -2013,19 +2013,9 @@ namespace Kerberos.Sots.Data
 			return this.HasHomeSystem(fi) ? fi.SupportingSystemID : this.FindNewHomeSystem(fi);
 		}
 
-		private bool HasHomeSystem(FleetInfo fi)
+		public bool HasHomeSystem(FleetInfo fi)
 		{
 			return !(this.GetStarSystemInfo(fi.SupportingSystemID) == (StarSystemInfo)null) && (this.GetColonyInfosForSystem(fi.SupportingSystemID).ToList<ColonyInfo>().Any<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == fi.PlayerID)) || this.GetStationForSystemPlayerAndType(fi.SupportingSystemID, fi.PlayerID, StationType.NAVAL) != null);
-		}
-
-		public int GetHomeSystem(GameSession sim, int missionId, FleetInfo fi)
-		{
-			if (this.HasHomeSystem(fi))
-				return fi.SupportingSystemID;
-			int newHomeSystem = this.FindNewHomeSystem(fi);
-			if (this.GetRemainingSupportPoints(sim, fi.PlayerID, newHomeSystem) < this.GetFleetCruiserEquivalent(fi.ID) || this.GetFleetCommandPointCost(fi.ID) > this.GetFleetCommandPointQuota(fi.ID))
-				this.InsertWaypoint(missionId, WaypointType.DisbandFleet, new int?());
-			return newHomeSystem;
 		}
 
 		public int FindNewHomeSystem(FleetInfo fi)
