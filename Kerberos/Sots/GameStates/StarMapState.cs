@@ -622,7 +622,7 @@ namespace Kerberos.Sots.GameStates
 						else if (waypointForMission.Type == WaypointType.TravelTo || waypointForMission.Type == WaypointType.ReturnHome)
 						{
 							List<Vector3> path = new List<Vector3>();
-							int toSystem = waypointForMission.SystemID.HasValue ? waypointForMission.SystemID.Value : this.App.Game.GameDatabase.GetHomeSystem(this.App.Game, waypointForMission.MissionID, fi);
+							int toSystem = waypointForMission.SystemID.HasValue ? waypointForMission.SystemID.Value : this.App.Game.GameDatabase.GetHomeSystem(fi);
 							int fromSystem;
 							if (fi.SystemID == 0)
 							{

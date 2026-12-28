@@ -4030,6 +4030,8 @@ namespace Kerberos.Sots.Strategy
 						break;
 					}
 					flag = this.MoveFleet(wi, fi, useDirectRoute);
+					if (flag && wi.Type == WaypointType.ReturnHome)
+						this.FindRoomForFleet(wi.MissionID, this._db.GetFleetInfo(fi.ID));
 					if (flag && this.App.Game.ScriptModules != null && (this.App.Game.ScriptModules.Swarmers != null && this.App.Game.ScriptModules.Swarmers.PlayerID == fi.PlayerID))
 					{
 						SwarmerInfo si = this.App.GameDatabase.GetSwarmerInfos().FirstOrDefault<SwarmerInfo>((Func<SwarmerInfo, bool>)(x =>
@@ -4243,6 +4245,17 @@ namespace Kerberos.Sots.Strategy
 			this._db.RemoveWaypoint(wi.ID);
 		}
 
+		// A fleet that lost its home has gone to the nearest colony. It moves in if there's room, and disbands if there isn't.
+		private void FindRoomForFleet(int missionId, FleetInfo fleet)
+		{
+			if (fleet == null || this._db.HasHomeSystem(fleet) || this._db.GetWaypointsByMissionID(missionId).Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.DisbandFleet)))
+				return;
+			if (this._db.GetRemainingSupportPoints(this, fleet.SystemID, fleet.PlayerID) < this._db.GetFleetCruiserEquivalent(fleet.ID) || this._db.GetFleetCommandPointCost(fleet.ID) > this._db.GetFleetCommandPointQuota(fleet.ID))
+				this._db.InsertWaypoint(missionId, WaypointType.DisbandFleet, new int?());
+			else if (fleet.IsNormalFleet && this._db.GetColonyInfosForSystem(fleet.SystemID).Any<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == fleet.PlayerID)))
+				this.DoRelocationMission((MissionInfo)null, fleet);
+		}
+
 		public int GetNumSupportTrips(int fleetId, int systemId)
 		{
 			FleetInfo fleetInfo = this._app.GameDatabase.GetFleetInfo(fleetId);
@@ -4319,7 +4332,7 @@ namespace Kerberos.Sots.Strategy
 			{
 				int toSystem = 0;
 				if (wi.Type == WaypointType.ReturnHome)
-					toSystem = this._db.GetHomeSystem(this, wi.MissionID, fi);
+					toSystem = this._db.GetHomeSystem(fi);
 				else if (wi.SystemID.HasValue)
 					toSystem = wi.SystemID.Value;
 				if (fi.SystemID == toSystem || toSystem == 0)
@@ -8283,7 +8296,7 @@ namespace Kerberos.Sots.Strategy
 							label_8:
 							int tripTime;
 							float tripDistance;
-							List<int> bestTravelPath = Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fi.ID, fi.SystemID, waypointInfo.Type == WaypointType.ReturnHome ? game.GameDatabase.GetHomeSystem(game, waypointInfo.MissionID, fi) : waypointInfo.SystemID.Value, out tripTime, out tripDistance, missionByFleetId.UseDirectRoute, new float?(), new float?());
+							List<int> bestTravelPath = Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fi.ID, fi.SystemID, waypointInfo.Type == WaypointType.ReturnHome ? game.GameDatabase.GetHomeSystem(fi) : waypointInfo.SystemID.Value, out tripTime, out tripDistance, missionByFleetId.UseDirectRoute, new float?(), new float?());
 							if (game.GameDatabase.SystemHasGate(bestTravelPath.First<int>(), fi.PlayerID) && game.GameDatabase.SystemHasGate(bestTravelPath[1], playerid))
 								num += game.GameDatabase.GetFleetCruiserEquivalent(fi.ID);
 						}
