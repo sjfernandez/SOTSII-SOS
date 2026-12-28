@@ -6400,14 +6400,14 @@ namespace Kerberos.Sots.Data
 			this._dom.missions.Remove(missionID);
 		}
 
-		// Who is on board during an evacuation, by faction. Null clears it.
+		// Who is on board during an evacuation, by faction. Null clears it. No semicolons, as queries are split at those.
 		public void SetEvacuees(int missionID, Dictionary<int, double> evacuees)
 		{
 			string name = "evacuees_" + missionID.ToString(CultureInfo.InvariantCulture);
 			if (evacuees == null)
 				this.db.ExecuteNonQuery(string.Format("DELETE FROM name_value_pairs WHERE name = \"{0}\"", (object)name), false, true);
 			else
-				this.db.ExecuteNonQuery(string.Format("INSERT OR REPLACE INTO name_value_pairs (name,value) VALUES (\"{0}\",\"{1}\")", (object)name, (object)string.Join(";", evacuees.Select<KeyValuePair<int, double>, string>((Func<KeyValuePair<int, double>, string>)(x => x.Key.ToString(CultureInfo.InvariantCulture) + ":" + x.Value.ToString("R", CultureInfo.InvariantCulture))).ToArray<string>())), false, true);
+				this.db.ExecuteNonQuery(string.Format("INSERT OR REPLACE INTO name_value_pairs (name,value) VALUES (\"{0}\",\"{1}\")", (object)name, (object)string.Join(",", evacuees.Select<KeyValuePair<int, double>, string>((Func<KeyValuePair<int, double>, string>)(x => x.Key.ToString(CultureInfo.InvariantCulture) + ":" + x.Value.ToString("R", CultureInfo.InvariantCulture))).ToArray<string>())), false, true);
 		}
 
 		// Null if the save doesn't say, as with a fleet that picked people up in an older version.
@@ -6417,7 +6417,7 @@ namespace Kerberos.Sots.Data
 			if (string.IsNullOrEmpty(nameValue))
 				return (Dictionary<int, double>)null;
 			Dictionary<int, double> evacuees = new Dictionary<int, double>();
-			foreach (string str in nameValue.Split(';'))
+			foreach (string str in nameValue.Split(','))
 			{
 				string[] strArray = str.Split(':');
 				evacuees[int.Parse(strArray[0], CultureInfo.InvariantCulture)] = double.Parse(strArray[1], CultureInfo.InvariantCulture);
