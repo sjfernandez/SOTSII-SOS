@@ -74,6 +74,7 @@ namespace Kerberos.Sots.Strategy
 		private List<FleetInfo> fleetsInCombat;
 		private List<ReactionInfo> _reactions;
 		private MultiCombatCarryOverData m_MCCarryOverData;
+		private readonly EvacueesInBattle _evacueesInBattle = new EvacueesInBattle();
 		private OpenCloseSystemToggleData m_OCSystemToggleData;
 
 		private void VerifyNotTreaty(DiplomacyAction action)
@@ -1554,6 +1555,8 @@ namespace Kerberos.Sots.Strategy
 
 		public void NextTurn()
 		{
+			if (this.App.Network.IsHosting || !this.App.GameSetup.IsMultiplayer)
+				this._evacueesInBattle.Settle(this);
 			this.m_MCCarryOverData.ClearData();
 			this.m_OCSystemToggleData.ClearData();
 			this.App.GameDatabase.ClearTempMoveOrders();
@@ -4224,8 +4227,8 @@ namespace Kerberos.Sots.Strategy
 					break;
 				case WaypointType.CheckEvacuate:
 					MissionInfo missionByFleetId4 = this._db.GetMissionByFleetID(fi.ID);
-					// A recalled fleet drops people off too, but has no target to go back to.
-					if (missionByFleetId4.Type != MissionType.EVACUATE && missionByFleetId4.Type != MissionType.RETURN)
+					// Recalled and retreating fleets drop people off too, but have no target to go back to.
+					if (missionByFleetId4.Type != MissionType.EVACUATE && missionByFleetId4.Type != MissionType.RETURN && missionByFleetId4.Type != MissionType.RETREAT)
 					{
 						missionByFleetId4.Type = MissionType.EVACUATE;
 						this._db.UpdateMission(missionByFleetId4);
@@ -6183,6 +6186,7 @@ namespace Kerberos.Sots.Strategy
 		{
 			if (ScriptHost.AllowConsole && GameSession.SkipCombatHack)
 				return;
+			this._evacueesInBattle.Note(this);
 			this.CheckRandomEncounters();
 			this.CheckGMEncounters();
 			this.CheckSpecialCaseEncounters();
