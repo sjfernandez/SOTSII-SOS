@@ -128,9 +128,12 @@ and the new code and compared them.
 - After a shortage, the old trade code made 70 goods out of nothing and paid
   46% more trade income every turn until you reloaded.
 
-We haven't tried multiplayer, and nobody has played this build by hand yet.
-We haven't clicked through the Game Rules list ourselves. The check that
-stops plague weapons infecting an immune race in battle is untested too.
+This build has also been played by hand for 10 turns, 59 to 69, against 1 AI
+empire, with 6 battles. There were no crashes and no exceptions in the log.
+
+We haven't tried multiplayer or clicked through the Game Rules list by hand.
+The check that stops plague weapons infecting an immune race in battle is
+untested too.
 
 
 Known issues
