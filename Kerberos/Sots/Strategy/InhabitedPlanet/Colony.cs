@@ -1097,13 +1097,15 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 							faction.CivilianPop = Math.Max(faction.CivilianPop - num8 * (faction.CivilianPop / num20), 0.0);
 					}
 					double val2 = ((IEnumerable<ColonyFactionInfo>)ci.Factions).Sum<ColonyFactionInfo>((Func<ColonyFactionInfo, double>)(x => x.CivilianPop));
-					pi.Infrastructure = Math.Max(pi.Infrastructure - num3, 0.0f);
+					// In percent, like the Nano Plague above.
+					float infraDamage = Math.Min(num3 / 100f, pi.Infrastructure);
+					pi.Infrastructure -= infraDamage;
 					plagueInfo.InfectedPopulationImperial = Math.Min(plagueInfo.InfectedPopulationImperial, ci.ImperialPop);
 					plagueInfo.InfectedPopulationCivilian = Math.Min(plagueInfo.InfectedPopulationCivilian, val2);
 					plagueInfo.InfectionRate += num4;
 					if (!flag2)
 					{
-						TurnEventMessage turnEventMessage = num9 == 0.0 && num8 == 0.0 || (double)num3 == 0.0 ? (num9 != 0.0 || num8 != 0.0 ? TurnEventMessage.EM_PLAGUE_DAMAGE_POP : TurnEventMessage.EM_PLAGUE_DAMAGE_STRUCT) : TurnEventMessage.EM_PLAGUE_DAMAGE_POP_STRUCT;
+						TurnEventMessage turnEventMessage = num9 == 0.0 && num8 == 0.0 || (double)infraDamage == 0.0 ? (num9 != 0.0 || num8 != 0.0 ? TurnEventMessage.EM_PLAGUE_DAMAGE_POP : TurnEventMessage.EM_PLAGUE_DAMAGE_STRUCT) : TurnEventMessage.EM_PLAGUE_DAMAGE_POP_STRUCT;
 						sim.GameDatabase.InsertTurnEvent(new TurnEvent()
 						{
 							EventType = TurnEventType.EV_PLAGUE_DAMAGE,
@@ -1111,6 +1113,7 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 							PlagueType = plagueInfo.PlagueType,
 							ImperialPop = (float)num9,
 							CivilianPop = (float)num8,
+							Infrastructure = (float)Math.Round((double)infraDamage * 100.0, 1),
 							ColonyID = plagueInfo.ColonyId,
 							PlayerID = ci.PlayerID,
 							TurnNumber = sim.GameDatabase.GetTurnCount(),
