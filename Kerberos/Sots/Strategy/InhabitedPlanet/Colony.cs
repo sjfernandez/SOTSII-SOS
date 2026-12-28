@@ -1055,7 +1055,19 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 										TurnNumber = sim.GameDatabase.GetTurnCount(),
 										ShowsDialog = false
 									});
-									sim.GameDatabase.GetPlayerFactionID(ci.PlayerID);
+									// A young colony can have no civilians yet.
+									if (ci.Factions.Length == 0)
+										ci.Factions = new ColonyFactionInfo[]
+										{
+											new ColonyFactionInfo()
+											{
+												FactionID = sim.GameDatabase.GetPlayerFactionID(ci.PlayerID),
+												CivPopWeight = 1f,
+												TurnEstablished = sim.GameDatabase.GetTurnCount(),
+												OrbitalObjectID = ci.OrbitalObjectID,
+												Morale = sim.AssetDatabase.CivilianPopulationStartMoral
+											}
+										};
 									((IEnumerable<ColonyFactionInfo>)ci.Factions).First<ColonyFactionInfo>().CivilianPop += ci.ImperialPop;
 									ci.ImperialPop = 1000.0;
 									ci.PlayerID = plagueInfo.LaunchingPlayer;
