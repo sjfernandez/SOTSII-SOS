@@ -1017,8 +1017,7 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 								double num10 = plagueInfo.InfectedPopulation * 3.0;
 								double num11 = num8 + num10 * 0.949999988079071;
 								double num12 = num9 + num10 * 0.0500000007450581;
-								// More can be sick than are alive here, and a number below 0 would add people.
-								double num13 = Math.Max(Math.Floor((totalPopulation - num11 - num12 - plagueInfo.InfectedPopulation) / 100000.0), 0.0);
+								double num13 = Math.Floor((totalPopulation - num11 - num12 - plagueInfo.InfectedPopulation) / 100000.0);
 								plagueInfo.InfectedPopulationCivilian = Math.Max(plagueInfo.InfectedPopulationCivilian - Math.Floor(num13 / 2.0), 0.0);
 								plagueInfo.InfectedPopulationImperial = Math.Max(plagueInfo.InfectedPopulationImperial - Math.Floor(num13 / 2.0), 0.0);
 								num8 = num11 + Math.Floor(num13 / 2.0);
@@ -1029,7 +1028,7 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 								double num14 = plagueInfo.InfectedPopulation * 2.0;
 								double num15 = num8 + num14 * 0.75;
 								double num16 = num9 + num14 * 0.25;
-								double num17 = Math.Max(Math.Floor((totalPopulation - num15 - num16 - plagueInfo.InfectedPopulation) / 50000.0), 0.0);
+								double num17 = Math.Floor((totalPopulation - num15 - num16 - plagueInfo.InfectedPopulation) / 50000.0);
 								plagueInfo.InfectedPopulationCivilian = Math.Max(plagueInfo.InfectedPopulationCivilian - Math.Floor(num17 / 2.0), 0.0);
 								plagueInfo.InfectedPopulationImperial = Math.Max(plagueInfo.InfectedPopulationImperial - Math.Floor(num17 / 2.0), 0.0);
 								num8 = num15 + Math.Floor(num17 / 2.0);
@@ -1087,6 +1086,7 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 								double num18 = plagueInfo.InfectedPopulation * 10.0;
 								plagueInfo.InfectedPopulationCivilian += num18 * 0.75;
 								plagueInfo.InfectedPopulationImperial += num18 * 0.25;
+								// More can be sick than are alive here, and a number below 0 would add people.
 								double num19 = Math.Max(Math.Floor((totalPopulation - num8 - num9 - plagueInfo.InfectedPopulation) / 100000.0), 0.0);
 								plagueInfo.InfectedPopulationCivilian = Math.Max(plagueInfo.InfectedPopulationCivilian - Math.Floor(num19 / 2.0), 0.0);
 								plagueInfo.InfectedPopulationImperial = Math.Max(plagueInfo.InfectedPopulationImperial - Math.Floor(num19 / 2.0), 0.0);
