@@ -1074,6 +1074,15 @@ namespace Kerberos.Sots.StarFleet
 			game.InsertWaypoint(missionID, WaypointType.ReturnHome, new int?());
 		}
 
+		public static bool HasEvacuees(GameDatabase db, MissionInfo mission)
+		{
+			if (mission == null || mission.Duration == 0)
+				return false;
+			// The drop-off is still to come and the pickup isn't. The duration is 0 if nobody boarded.
+			List<WaypointInfo> waypoints = db.GetWaypointsByMissionID(mission.ID).ToList<WaypointInfo>();
+			return waypoints.Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.CheckEvacuate)) && !waypoints.Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.DoMission));
+		}
+
 		public static void CancelMission(GameSession game, FleetInfo fleetInfo, bool removeStation = true)
 		{
 			if (fleetInfo == null)
@@ -1084,9 +1093,7 @@ namespace Kerberos.Sots.StarFleet
 				return;
 			bool flag = missionByFleetId.Type == MissionType.CONSTRUCT_STN && removeStation;
 			int targetOrbitalObjectId = missionByFleetId.TargetOrbitalObjectID;
-			// The pickup is done, the drop-off isn't, and the duration says someone boarded.
-			List<WaypointInfo> waypoints = game.GameDatabase.GetWaypointsByMissionID(missionByFleetId.ID).ToList<WaypointInfo>();
-			bool evacuees = missionByFleetId.Type == MissionType.EVACUATE && missionByFleetId.Duration != 0 && waypoints.Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.CheckEvacuate)) && !waypoints.Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.DoMission));
+			bool evacuees = Kerberos.Sots.StarFleet.StarFleet.HasEvacuees(game.GameDatabase, missionByFleetId);
 			if (orderInfoByFleetId == null && fleetInfo.SystemID == fleetInfo.SupportingSystemID && !evacuees)
 			{
 				game.GameDatabase.RemoveMission(missionByFleetId.ID);
@@ -2570,7 +2577,11 @@ namespace Kerberos.Sots.StarFleet
 				switch (missionByFleetId.Type)
 				{
 					case MissionType.PATROL:
+						break;
 					case MissionType.RETURN:
+						// A new mission would lose the people on board.
+						if (Kerberos.Sots.StarFleet.StarFleet.HasEvacuees(game.GameDatabase, missionByFleetId))
+							return false;
 						break;
 					default:
 						return false;
@@ -3098,7 +3109,7 @@ namespace Kerberos.Sots.StarFleet
 					return fleetInfosByPlayerId.Where<FleetInfo>((Func<FleetInfo, bool>)(x =>
 				   {
 					   if (!Kerberos.Sots.StarFleet.StarFleet.CanDoEvacuationMissionToTarget(game, systemId, x.ID, x.SupportingSystemID, new float?(), new float?(), new float?()))
-						   return factionName == "loa";
+						   return factionName == "loa" && !Kerberos.Sots.StarFleet.StarFleet.HasEvacuees(game.GameDatabase, game.GameDatabase.GetMissionByFleetID(x.ID));
 					   return true;
 				   }));
 				case MissionType.SPECIAL_CONSTRUCT_STN:
