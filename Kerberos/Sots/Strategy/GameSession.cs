@@ -74,6 +74,7 @@ namespace Kerberos.Sots.Strategy
 		private List<FleetInfo> fleetsInCombat;
 		private List<ReactionInfo> _reactions;
 		private MultiCombatCarryOverData m_MCCarryOverData;
+		private readonly EvacueesInBattle _evacueesInBattle = new EvacueesInBattle();
 		private OpenCloseSystemToggleData m_OCSystemToggleData;
 
 		private void VerifyNotTreaty(DiplomacyAction action)
@@ -1554,6 +1555,8 @@ namespace Kerberos.Sots.Strategy
 
 		public void NextTurn()
 		{
+			if (this.App.Network.IsHosting || !this.App.GameSetup.IsMultiplayer)
+				this._evacueesInBattle.Settle(this);
 			this.m_MCCarryOverData.ClearData();
 			this.m_OCSystemToggleData.ClearData();
 			this.App.GameDatabase.ClearTempMoveOrders();
@@ -4224,8 +4227,8 @@ namespace Kerberos.Sots.Strategy
 					break;
 				case WaypointType.CheckEvacuate:
 					MissionInfo missionByFleetId4 = this._db.GetMissionByFleetID(fi.ID);
-					// A recalled fleet drops people off too, but has no target to go back to.
-					if (missionByFleetId4.Type != MissionType.EVACUATE && missionByFleetId4.Type != MissionType.RETURN)
+					// Recalled and retreating fleets drop people off too, but have no target to go back to.
+					if (missionByFleetId4.Type != MissionType.EVACUATE && missionByFleetId4.Type != MissionType.RETURN && missionByFleetId4.Type != MissionType.RETREAT)
 					{
 						missionByFleetId4.Type = MissionType.EVACUATE;
 						this._db.UpdateMission(missionByFleetId4);
@@ -6621,6 +6624,7 @@ namespace Kerberos.Sots.Strategy
 						});
 				}
 			}
+			this._evacueesInBattle.Note(this);
 			foreach (PendingCombat combat in this.m_Combats)
 			{
 				if (combat.Type != CombatType.CT_Colony_Trap)
@@ -6653,7 +6657,10 @@ namespace Kerberos.Sots.Strategy
 							{
 								MissionInfo missionByFleetId = this._db.GetMissionByFleetID(selectedFleetInfo.ID);
 								if (missionByFleetId != null)
+								{
 									Kerberos.Sots.StarFleet.StarFleet.BuildFleetFromCompositionID(this, selectedFleetInfo.ID, new int?(playerObject.GetAI().GetLoaCompositionIDByMission(missionByFleetId.Type)), MissionType.NO_MISSION);
+									this._evacueesInBattle.NoteRebuilt(this, selectedFleetInfo.ID);
+								}
 							}
 						}
 						if (this.ScriptModules != null && this.ScriptModules.IsEncounterPlayer(playerObject.ID))
@@ -6695,7 +6702,10 @@ namespace Kerberos.Sots.Strategy
 						{
 							FleetInfo fleetInfo = this.App.GameDatabase.GetFleetInfo(fleetId);
 							if (fleetInfo != null && !Kerberos.Sots.StarFleet.StarFleet.IsGardenerFleet(this, fleetInfo) && (!fleetInfo.IsAcceleratorFleet && fleetInfo.PlayerID == playerId2) && this._app.GameDatabase.GetShipInfoByFleetID(fleetInfo.ID, false).Any<ShipInfo>((Func<ShipInfo, bool>)(x => !x.ShipSystemPosition.HasValue)))
+							{
 								Kerberos.Sots.StarFleet.StarFleet.BuildFleetFromComposition(this, fleetInfo.ID, MissionType.NO_MISSION);
+								this._evacueesInBattle.NoteRebuilt(this, fleetInfo.ID);
+							}
 						}
 					}
 					if (playerObject.IsAI())

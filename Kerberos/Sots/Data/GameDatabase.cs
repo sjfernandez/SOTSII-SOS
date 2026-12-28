@@ -6385,7 +6385,7 @@ namespace Kerberos.Sots.Data
 				if (stationInfo != null && stationInfo.DesignInfo.StationLevel == 0)
 					this.RemoveStation(missionInfo.TargetOrbitalObjectID);
 			}
-			if (missionInfo != null && (missionInfo.Type == MissionType.EVACUATE || missionInfo.Type == MissionType.RETURN))
+			if (missionInfo != null && (missionInfo.Type == MissionType.EVACUATE || missionInfo.Type == MissionType.RETURN || missionInfo.Type == MissionType.RETREAT))
 				this.SetEvacuees(missionID, null);
 			this._dom.missions.Remove(missionID);
 		}

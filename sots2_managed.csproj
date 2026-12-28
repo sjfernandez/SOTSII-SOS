@@ -999,6 +999,7 @@
     <Compile Include="Kerberos\Sots\Strategy\WeaponRole.cs" />
     <Compile Include="Kerberos\Sots\Strategy\ShipPreference.cs" />
     <Compile Include="Kerberos\Sots\Strategy\DesignLab.cs" />
+    <Compile Include="Kerberos\Sots\Strategy\EvacueesInBattle.cs" />
     <Compile Include="Kerberos\Sots\Strategy\GameSession.cs" />
     <Compile Include="Kerberos\Sots\Strategy\IntelMissionDesc.cs" />
     <Compile Include="Kerberos\Sots\Strategy\IntelMissionDesc_XxxSystem.cs" />
