@@ -127,13 +127,15 @@ and the new code and compared them.
   Beast still kills the colony, and Assimilation still takes it over.
 - After a shortage, the old trade code made 70 goods out of nothing and paid
   46% more trade income every turn until you reloaded.
+- We ran a new game from turn 1 to 201 with 8 AI empires and all 7 races. There
+  were no crashes or errors. Turns 181 to 200 took about 15 seconds each. No AI
+  ran an evacuation or used a plague weapon, so it didn't test those fixes.
 
 This build has also been played by hand for 10 turns, 59 to 69, against 1 AI
 empire, with 6 battles. There were no crashes and no exceptions in the log.
 
-We haven't tried multiplayer or clicked through the Game Rules list by hand.
-The check that stops plague weapons infecting an immune race in battle is
-untested too.
+We haven't tried multiplayer. The check that stops plague weapons infecting
+an immune race in battle is untested too.
 
 
 Known issues
