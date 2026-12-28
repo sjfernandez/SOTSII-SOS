@@ -2360,8 +2360,13 @@ namespace Kerberos.Sots.Strategy
 											PlayerTechInfo pTech = playerTechInfo;
 											if ((double)(pTech.Progress / pTech.ResearchCost) < 0.5 && !stringList.Contains(pTech.TechFileID))
 											{
-												pTech.Progress += new Random().NextInclusive(this.App.AssetDatabase.AccumulatedKnowledgeWeaponPerBattleMin, this.App.AssetDatabase.AccumulatedKnowledgeWeaponPerBattleMax);
-												this.App.GameDatabase.UpdatePlayerTechInfo(pTech);
+												// Free research stops at half the cost. A salvage project can still start after that.
+												int room = pTech.ResearchCost / 2 - pTech.Progress;
+												if (room > 0)
+												{
+													pTech.Progress += Math.Min(room, new Random().NextInclusive(this.App.AssetDatabase.AccumulatedKnowledgeWeaponPerBattleMin, this.App.AssetDatabase.AccumulatedKnowledgeWeaponPerBattleMax));
+													this.App.GameDatabase.UpdatePlayerTechInfo(pTech);
+												}
 												stringList.Add(pTech.TechFileID);
 												bool flag2 = false;
 												if (!flag1 && !source.Any<SpecialProjectInfo>((Func<SpecialProjectInfo, bool>)(x => x.TechID == pTech.TechID)))
