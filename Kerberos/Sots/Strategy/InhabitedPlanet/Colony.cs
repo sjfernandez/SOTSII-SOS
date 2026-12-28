@@ -957,7 +957,21 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 							break;
 						case WeaponEnums.PlagueType.NANO:
 							++plagueInfo.InfectionRate;
-							pi.Infrastructure = Math.Max(plagueInfo.InfectionRate - plagueInfo.InfectionRate, 0.0f);
+							// The original took the rate away from itself, which left nothing standing after one turn. It's in percent, and infrastructure runs from 0 to 1.
+							float destroyed = Math.Min(plagueInfo.InfectionRate / 100f, pi.Infrastructure);
+							pi.Infrastructure -= destroyed;
+							if ((double)destroyed > 0.0)
+								sim.GameDatabase.InsertTurnEvent(new TurnEvent()
+								{
+									EventType = TurnEventType.EV_PLAGUE_DAMAGE,
+									EventMessage = TurnEventMessage.EM_PLAGUE_DAMAGE_STRUCT,
+									PlagueType = plagueInfo.PlagueType,
+									Infrastructure = (float)Math.Round((double)destroyed * 100.0, 1),
+									ColonyID = plagueInfo.ColonyId,
+									PlayerID = ci.PlayerID,
+									TurnNumber = sim.GameDatabase.GetTurnCount(),
+									ShowsDialog = false
+								});
 							if (safeRandom.CoinToss(0.200000002980232))
 							{
 								plagueInfo.InfectedPopulationImperial = 0.0;
