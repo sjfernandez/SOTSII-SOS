@@ -920,7 +920,13 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 			double totalPopulation = sim.GameDatabase.GetTotalPopulation(ci);
 			foreach (PlagueInfo plagueInfo in plagues)
 			{
-				if (!sim.AssetDatabase.GetFaction(sim.GameDatabase.GetPlayerFactionID(ci.PlayerID)).IsPlagueImmune(plagueInfo.PlagueType))
+				if (sim.AssetDatabase.GetFaction(sim.GameDatabase.GetPlayerFactionID(ci.PlayerID)).IsPlagueImmune(plagueInfo.PlagueType))
+				{
+					// An immune race can take over a sick colony. End the plague, or it stays forever and the colony never grows.
+					plagueInfo.InfectedPopulationImperial = 0.0;
+					plagueInfo.InfectedPopulationCivilian = 0.0;
+				}
+				else
 				{
 					double num1 = 0.0;
 					double num2 = 0.0;
@@ -1049,7 +1055,19 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 										TurnNumber = sim.GameDatabase.GetTurnCount(),
 										ShowsDialog = false
 									});
-									sim.GameDatabase.GetPlayerFactionID(ci.PlayerID);
+									// A young colony can have no civilians yet.
+									if (ci.Factions.Length == 0)
+										ci.Factions = new ColonyFactionInfo[]
+										{
+											new ColonyFactionInfo()
+											{
+												FactionID = sim.GameDatabase.GetPlayerFactionID(ci.PlayerID),
+												CivPopWeight = 1f,
+												TurnEstablished = sim.GameDatabase.GetTurnCount(),
+												OrbitalObjectID = ci.OrbitalObjectID,
+												Morale = sim.AssetDatabase.CivilianPopulationStartMoral
+											}
+										};
 									((IEnumerable<ColonyFactionInfo>)ci.Factions).First<ColonyFactionInfo>().CivilianPop += ci.ImperialPop;
 									ci.ImperialPop = 1000.0;
 									ci.PlayerID = plagueInfo.LaunchingPlayer;
@@ -1080,7 +1098,8 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 								double num18 = plagueInfo.InfectedPopulation * 10.0;
 								plagueInfo.InfectedPopulationCivilian += num18 * 0.75;
 								plagueInfo.InfectedPopulationImperial += num18 * 0.25;
-								double num19 = Math.Floor((totalPopulation - num8 - num9 - plagueInfo.InfectedPopulation) / 100000.0);
+								// More can be sick than are alive here, and a number below 0 would add people.
+								double num19 = Math.Max(Math.Floor((totalPopulation - num8 - num9 - plagueInfo.InfectedPopulation) / 100000.0), 0.0);
 								plagueInfo.InfectedPopulationCivilian = Math.Max(plagueInfo.InfectedPopulationCivilian - Math.Floor(num19 / 2.0), 0.0);
 								plagueInfo.InfectedPopulationImperial = Math.Max(plagueInfo.InfectedPopulationImperial - Math.Floor(num19 / 2.0), 0.0);
 								num8 += Math.Floor(num19 / 2.0);
@@ -1103,7 +1122,7 @@ namespace Kerberos.Sots.Strategy.InhabitedPlanet
 					plagueInfo.InfectedPopulationImperial = Math.Min(plagueInfo.InfectedPopulationImperial, ci.ImperialPop);
 					plagueInfo.InfectedPopulationCivilian = Math.Min(plagueInfo.InfectedPopulationCivilian, val2);
 					plagueInfo.InfectionRate += num4;
-					if (!flag2)
+					if (!flag2 && (num8 != 0.0 || num9 != 0.0 || (double)infraDamage != 0.0))
 					{
 						TurnEventMessage turnEventMessage = num9 == 0.0 && num8 == 0.0 || (double)infraDamage == 0.0 ? (num9 != 0.0 || num8 != 0.0 ? TurnEventMessage.EM_PLAGUE_DAMAGE_POP : TurnEventMessage.EM_PLAGUE_DAMAGE_STRUCT) : TurnEventMessage.EM_PLAGUE_DAMAGE_POP_STRUCT;
 						sim.GameDatabase.InsertTurnEvent(new TurnEvent()

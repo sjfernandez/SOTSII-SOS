@@ -3938,7 +3938,7 @@ namespace Kerberos.Sots.GameStates
 				{
 					WeaponEnums.PlagueType plagueType = (WeaponEnums.PlagueType)mr.ReadInteger();
 					double num6 = mr.ReadDouble();
-					if (plagueType != WeaponEnums.PlagueType.ZUUL)
+					if (plagueType != WeaponEnums.PlagueType.ZUUL && (colonyInfo == null || !base.App.AssetDatabase.GetFaction(base.App.GameDatabase.GetPlayerFactionID(colonyInfo.PlayerID)).IsPlagueImmune(plagueType)))
 					{
 						if (orbitalObjectInfo != null)
 						{
