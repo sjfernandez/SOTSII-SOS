@@ -8,6 +8,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - Game setup has a Game Rules button, where you can turn off the rule that lets AI empires make peace. It starts on Yes. With No, they weigh peace the way the original game did. The choice is saved with the game, and older saves count as Yes.
 
 **Fixed**
+- Evacuated people keep their species. They used to turn into whatever species lived at the destination. A fleet already carrying people in an older save finishes that trip the old way.
 - Von Neumann collectors no longer count each haul twice.
 - Free research from salvaged enemy weapons now stops at half the tech's cost, as intended. Before, it could pay for the whole tech.
 - The battle windows now show a picture for a group of allies or enemies. The box used to be empty.
