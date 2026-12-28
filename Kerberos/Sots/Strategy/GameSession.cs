@@ -4222,7 +4222,8 @@ namespace Kerberos.Sots.Strategy
 					break;
 				case WaypointType.CheckEvacuate:
 					MissionInfo missionByFleetId4 = this._db.GetMissionByFleetID(fi.ID);
-					if (missionByFleetId4.Type != MissionType.EVACUATE)
+					// A recalled fleet drops people off too, but has no target to go back to.
+					if (missionByFleetId4.Type != MissionType.EVACUATE && missionByFleetId4.Type != MissionType.RETURN)
 					{
 						missionByFleetId4.Type = MissionType.EVACUATE;
 						this._db.UpdateMission(missionByFleetId4);

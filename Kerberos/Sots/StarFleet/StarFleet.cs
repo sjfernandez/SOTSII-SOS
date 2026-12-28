@@ -1084,7 +1084,10 @@ namespace Kerberos.Sots.StarFleet
 				return;
 			bool flag = missionByFleetId.Type == MissionType.CONSTRUCT_STN && removeStation;
 			int targetOrbitalObjectId = missionByFleetId.TargetOrbitalObjectID;
-			if (orderInfoByFleetId == null && fleetInfo.SystemID == fleetInfo.SupportingSystemID)
+			// The pickup is done, the drop-off isn't, and the duration says someone boarded.
+			List<WaypointInfo> waypoints = game.GameDatabase.GetWaypointsByMissionID(missionByFleetId.ID).ToList<WaypointInfo>();
+			bool evacuees = missionByFleetId.Type == MissionType.EVACUATE && missionByFleetId.Duration != 0 && waypoints.Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.CheckEvacuate)) && !waypoints.Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type == WaypointType.DoMission));
+			if (orderInfoByFleetId == null && fleetInfo.SystemID == fleetInfo.SupportingSystemID && !evacuees)
 			{
 				game.GameDatabase.RemoveMission(missionByFleetId.ID);
 			}
@@ -1113,8 +1116,6 @@ namespace Kerberos.Sots.StarFleet
 						game.GameDatabase.InsertMoveOrder(fleetInfo.ID, 0, coords, home, Vector3.Zero);
 					}
 				}
-				if (missionByFleetId.Type == MissionType.EVACUATE)
-					game.GameDatabase.SetEvacuees(missionByFleetId.ID, null);
 				missionByFleetId.Type = MissionType.RETURN;
 				missionByFleetId.TargetSystemID = 0;
 				missionByFleetId.TargetOrbitalObjectID = 0;
@@ -1122,6 +1123,8 @@ namespace Kerberos.Sots.StarFleet
 				game.GameDatabase.UpdateMission(missionByFleetId);
 				game.GameDatabase.ClearWaypoints(missionByFleetId.ID);
 				game.GameDatabase.InsertWaypoint(missionByFleetId.ID, WaypointType.ReturnHome, new int?());
+				if (evacuees)
+					game.GameDatabase.InsertWaypoint(missionByFleetId.ID, WaypointType.CheckEvacuate, new int?());
 			}
 			if (!flag)
 				return;
