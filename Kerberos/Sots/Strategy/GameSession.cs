@@ -4233,6 +4233,8 @@ namespace Kerberos.Sots.Strategy
 						missionByFleetId4.Type = MissionType.EVACUATE;
 						this._db.UpdateMission(missionByFleetId4);
 					}
+					if (this.TakeEvacueesToColony(missionByFleetId4, fi))
+						return;
 					this.CompleteEvecuateMission(missionByFleetId4, fi);
 					flag = true;
 					break;
@@ -4246,6 +4248,34 @@ namespace Kerberos.Sots.Strategy
 			if (!flag)
 				return;
 			this._db.RemoveWaypoint(wi.ID);
+		}
+
+		// A naval station counts as a home, but people need a colony. Without one here, the fleet drops them off at the nearest first.
+		private bool TakeEvacueesToColony(MissionInfo mission, FleetInfo fleet)
+		{
+			if (mission.Duration == 0 || Kerberos.Sots.StarFleet.StarFleet.GetNumColonizationShips(this, fleet.ID) == 0 || this._db.GetColonyInfosForSystem(fleet.SystemID).Any<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == fleet.PlayerID)))
+				return false;
+			List<int> colonies = this._db.GetPlayerColonySystemIDs(fleet.PlayerID).Distinct<int>().OrderBy<int, float>((Func<int, float>)(x => (this._db.GetStarSystemOrigin(fleet.SystemID) - this._db.GetStarSystemOrigin(x)).Length)).ToList<int>();
+			if (colonies.Count == 0)
+				return false;
+			if (colonies.Count > 1)
+				colonies.Remove(mission.TargetSystemID);
+			else if (colonies[0] == mission.TargetSystemID)
+			{
+				// Nowhere else to go, so take them back and leave it at that. Another trip would never end.
+				mission.Type = MissionType.RETURN;
+				mission.TargetSystemID = 0;
+				mission.TargetOrbitalObjectID = 0;
+				this._db.UpdateMission(mission);
+			}
+			List<WaypointInfo> rest = this._db.GetWaypointsByMissionID(mission.ID).Where<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type != WaypointType.CheckEvacuate && x.Type != WaypointType.ReturnHome)).ToList<WaypointInfo>();
+			this._db.ClearWaypoints(mission.ID);
+			this._db.InsertWaypoint(mission.ID, WaypointType.TravelTo, new int?(colonies[0]));
+			this._db.InsertWaypoint(mission.ID, WaypointType.CheckEvacuate, new int?());
+			this._db.InsertWaypoint(mission.ID, WaypointType.ReturnHome, new int?());
+			foreach (WaypointInfo waypoint in rest)
+				this._db.InsertWaypoint(mission.ID, waypoint.Type, waypoint.SystemID);
+			return true;
 		}
 
 		// A fleet that lost its home has gone to the nearest colony. It moves in if there's room, and disbands if there isn't.
