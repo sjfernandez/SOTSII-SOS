@@ -13,7 +13,6 @@ namespace Kerberos.Sots.Strategy
 		private class Load
 		{
 			public int PlayerID;
-			public int SystemID;
 			public int Duration;
 			public Dictionary<int, double> Species;
 			public List<int> Ships;
@@ -32,12 +31,19 @@ namespace Kerberos.Sots.Strategy
 				this._loads[fleet.ID] = new Load()
 				{
 					PlayerID = fleet.PlayerID,
-					SystemID = fleet.SystemID,
 					Duration = mission.Duration,
 					Species = game.GameDatabase.GetEvacuees(mission.ID),
 					Ships = EvacueesInBattle.GetColonizers(game, fleet.ID)
 				};
 			}
+		}
+
+		// Loa ships are rebuilt for a battle, and the new ones have new IDs.
+		public void NoteRebuilt(GameSession game, int fleetId)
+		{
+			Load load;
+			if (this._loads.TryGetValue(fleetId, out load))
+				load.Ships = EvacueesInBattle.GetColonizers(game, fleetId);
 		}
 
 		public void Settle(GameSession game)
@@ -47,29 +53,29 @@ namespace Kerberos.Sots.Strategy
 			foreach (KeyValuePair<int, Load> pair in this._loads)
 			{
 				Load load = pair.Value;
-				// Loa ships are rebuilt for a battle, so look in the fleet and its retreat as well as for the ships themselves.
-				List<int> fleets = load.Ships.Select(x => db.GetShipInfo(x, false)).Where(x => x != null).Select(x => x.FleetID).ToList();
-				fleets.Add(pair.Key);
-				fleets.Add(game.MCCarryOverData.GetRetreatFleetID(load.SystemID, pair.Key));
+				if (load.Ships.Count == 0)
+					continue;
+				// How many of its transports are left, and in which fleets.
 				Dictionary<int, int> carriers = new Dictionary<int, int>();
-				foreach (int fleetId in fleets.Distinct())
+				if (db.GetFleetInfo(pair.Key) != null)
+					carriers[pair.Key] = 0;
+				foreach (ShipInfo ship in load.Ships.Select(x => db.GetShipInfo(x, false)).Where(x => x != null))
 				{
-					FleetInfo fleet = db.GetFleetInfo(fleetId);
+					FleetInfo fleet = db.GetFleetInfo(ship.FleetID);
 					if (fleet == null || !fleet.IsNormalFleet || fleet.PlayerID != load.PlayerID)
 						continue;
-					List<int> ships = EvacueesInBattle.GetColonizers(game, fleetId);
-					// Other fleets' ships can be in the same retreat.
-					int count = fleetId == pair.Key ? ships.Count : ships.Count(x => load.Ships.Contains(x));
-					carriers[fleetId] = count == 0 && !ships.Any(x => this._loads.Values.Any(y => y.Ships.Contains(x))) ? ships.Count : count;
+					int count;
+					carriers.TryGetValue(fleet.ID, out count);
+					carriers[fleet.ID] = count + 1;
 				}
 				int total = carriers.Values.Sum();
-				if (total == 0)
-					continue;
+				double room = (double)total * (double)game.AssetDatabase.EvacCivPerCol;
+				// Above 0 means an older save that didn't count who boarded, and those are taken as full.
+				double people = load.Duration > 0 ? room : Math.Min(room, -(double)load.Duration);
 				foreach (KeyValuePair<int, int> carrier in carriers)
 				{
-					double share = (double)carrier.Value / (double)total;
-					if (share > 0.0 || carrier.Key == pair.Key)
-						EvacueesInBattle.Add(after, carrier.Key, load, share);
+					double share = total == 0 ? 0.0 : people * (double)carrier.Value / (double)total;
+					EvacueesInBattle.Add(after, carrier.Key, share, load.Species == null ? null : load.Species.ToDictionary(x => x.Key, x => x.Value * share / load.Species.Values.Sum()));
 				}
 			}
 			foreach (KeyValuePair<int, Load> pair in after)
@@ -82,30 +88,28 @@ namespace Kerberos.Sots.Strategy
 			return game.GameDatabase.GetShipInfoByFleetID(fleetId, false).ToList().Where(x => Kerberos.Sots.StarFleet.StarFleet.GetNumColonizationShips(game, new ShipInfo[] { x }) > 0).Select(x => x.ID).ToList();
 		}
 
-		private static void Add(Dictionary<int, Load> after, int fleetId, Load load, double share)
+		// Ships from several fleets can end up in one.
+		private static void Add(Dictionary<int, Load> after, int fleetId, double people, Dictionary<int, double> species)
 		{
-			// Above 0 means an older save that didn't count who boarded, so there's nothing to share out.
-			int duration = load.Duration > 0 ? (share > 0.0 ? load.Duration : 0) : (int)Math.Round((double)load.Duration * share);
-			Dictionary<int, double> species = load.Species == null || share == 0.0 ? null : load.Species.ToDictionary(x => x.Key, x => x.Value * share);
 			Load there;
 			if (!after.TryGetValue(fleetId, out there) || there.Duration == 0)
 			{
-				after[fleetId] = new Load() { Duration = duration, Species = species };
+				after[fleetId] = new Load() { Duration = -(int)Math.Round(people), Species = species };
 				return;
 			}
-			if (duration == 0)
+			if (people == 0.0)
 				return;
-			there.Duration = there.Duration > 0 || duration > 0 ? 1 : there.Duration + duration;
+			there.Duration -= (int)Math.Round(people);
 			if (there.Species == null || species == null)
 			{
 				there.Species = null;
 				return;
 			}
-			foreach (KeyValuePair<int, double> people in species)
+			foreach (KeyValuePair<int, double> group in species)
 			{
 				double already;
-				there.Species.TryGetValue(people.Key, out already);
-				there.Species[people.Key] = already + people.Value;
+				there.Species.TryGetValue(group.Key, out already);
+				there.Species[group.Key] = already + group.Value;
 			}
 		}
 
@@ -125,7 +129,7 @@ namespace Kerberos.Sots.Strategy
 				return;
 			mission.Duration = load.Duration;
 			db.UpdateMission(mission);
-			db.SetEvacuees(mission.ID, load.Species);
+			db.SetEvacuees(mission.ID, load.Duration == 0 ? null : load.Species);
 			List<WaypointInfo> waypoints = db.GetWaypointsByMissionID(mission.ID).ToList();
 			if (load.Duration == 0 || waypoints.Any(x => x.Type == WaypointType.CheckEvacuate))
 				return;

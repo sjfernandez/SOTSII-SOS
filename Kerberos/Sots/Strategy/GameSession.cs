@@ -6186,7 +6186,6 @@ namespace Kerberos.Sots.Strategy
 		{
 			if (ScriptHost.AllowConsole && GameSession.SkipCombatHack)
 				return;
-			this._evacueesInBattle.Note(this);
 			this.CheckRandomEncounters();
 			this.CheckGMEncounters();
 			this.CheckSpecialCaseEncounters();
@@ -6625,6 +6624,7 @@ namespace Kerberos.Sots.Strategy
 						});
 				}
 			}
+			this._evacueesInBattle.Note(this);
 			foreach (PendingCombat combat in this.m_Combats)
 			{
 				if (combat.Type != CombatType.CT_Colony_Trap)
@@ -6657,7 +6657,10 @@ namespace Kerberos.Sots.Strategy
 							{
 								MissionInfo missionByFleetId = this._db.GetMissionByFleetID(selectedFleetInfo.ID);
 								if (missionByFleetId != null)
+								{
 									Kerberos.Sots.StarFleet.StarFleet.BuildFleetFromCompositionID(this, selectedFleetInfo.ID, new int?(playerObject.GetAI().GetLoaCompositionIDByMission(missionByFleetId.Type)), MissionType.NO_MISSION);
+									this._evacueesInBattle.NoteRebuilt(this, selectedFleetInfo.ID);
+								}
 							}
 						}
 						if (this.ScriptModules != null && this.ScriptModules.IsEncounterPlayer(playerObject.ID))
@@ -6699,7 +6702,10 @@ namespace Kerberos.Sots.Strategy
 						{
 							FleetInfo fleetInfo = this.App.GameDatabase.GetFleetInfo(fleetId);
 							if (fleetInfo != null && !Kerberos.Sots.StarFleet.StarFleet.IsGardenerFleet(this, fleetInfo) && (!fleetInfo.IsAcceleratorFleet && fleetInfo.PlayerID == playerId2) && this._app.GameDatabase.GetShipInfoByFleetID(fleetInfo.ID, false).Any<ShipInfo>((Func<ShipInfo, bool>)(x => !x.ShipSystemPosition.HasValue)))
+							{
 								Kerberos.Sots.StarFleet.StarFleet.BuildFleetFromComposition(this, fleetInfo.ID, MissionType.NO_MISSION);
+								this._evacueesInBattle.NoteRebuilt(this, fleetInfo.ID);
+							}
 						}
 					}
 					if (playerObject.IsAI())
