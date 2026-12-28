@@ -10,6 +10,9 @@ Open an [issue](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/issues) a
 - what happened and what you expected
 - how to make it happen again
 - your race, and whether it was single player or multiplayer
+- whether you've used other mods, in this install or in that save
+
+This project is meant for a clean copy of the game. If you've used other mods, check that the bug still happens on a clean install, in a new game. The [install steps](README.md#install) say how.
 
 Attach a zip with the newest log from `%LOCALAPPDATA%\Sword of the Stars II\log` and a save from just before the problem. Issues are public and logs contain your Windows username, so replace it first if you'd rather keep it private.
 
@@ -55,7 +58,7 @@ The interface scaling helper is separate. Its source is in `tools/uiscale/`.
 
 ## Try it in the game
 
-1. Install the [latest release](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases) first.
+1. Install the [latest release](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases) first, on a clean copy of the game.
 2. Close the game and its launcher.
 3. Back up `bin\x86\sots2_managed.dll` and the `assets` folder in your game folder.
 4. Copy your DLL into `bin\x86`, and the project's `assets` folder over the game's.

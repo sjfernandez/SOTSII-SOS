@@ -10,12 +10,14 @@ This community patch for **Sword of the Stars II** builds on WILLDIEH's original
 
 ## Install
 
+**Install this on a clean copy of the game, without other mods.** If you've used mods, uninstall the game in Steam, delete what's left of its folder, then reinstall it. You can install a new beta over an earlier one.
+
 Each release has one `.7z` file. That's the one you need.
 
 1. Open your Sword of the Stars II folder. Back up `bin\x86\sots2_managed.dll` and the `assets` folder.
 2. Extract the download into that folder and overwrite when asked.
 
-**Saves from the earlier betas still work.** Saves from the unpatched game haven't been tested, and neither has multiplayer with the new turn code.
+**Saves from the earlier betas still work.** Saves from a modded game may not load, so start a new game. Saves from the unpatched game haven't been tested, and neither has multiplayer with the new turn code.
 
 On 64-bit Windows you can also run the optional [4 GB patch](#4-gb-patch), which gives the game more memory.
 
