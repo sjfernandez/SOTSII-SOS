@@ -5240,6 +5240,7 @@ namespace Kerberos.Sots.Strategy
 			// An evacuation has no use for the duration, so from pickup to drop-off it holds the people on board, as a negative number.
 			mission.Duration = 0;
 			this._db.UpdateMission(mission);
+			this._db.SetEvacuees(mission.ID, null);
 			List<ColonyInfo> list = this._db.GetColonyInfosForSystem(fleet.SystemID).Where<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == fleet.PlayerID)).OrderBy<ColonyInfo, double>((Func<ColonyInfo, double>)(x => this.GameDatabase.GetCivilianPopulation(x.OrbitalObjectID, 0, false))).ToList<ColonyInfo>();
 			ColonyInfo colony1 = this._db.GetColonyInfoForPlanet(mission.TargetOrbitalObjectID);
 			if (colony1 == null && list.Count > 0)
@@ -5257,6 +5258,7 @@ namespace Kerberos.Sots.Strategy
 					mission.Duration = -(int)Math.Min(val1, (double)int.MaxValue);
 					this._db.UpdateMission(mission);
 					bool flag1 = val1 > 0.0;
+					Dictionary<int, double> evacuees = new Dictionary<int, double>();
 					int factionId = this.GameDatabase.GetPlayerFactionID(fleet.PlayerID);
 					ColonyFactionInfo civPop1 = ((IEnumerable<ColonyFactionInfo>)colony1.Factions).FirstOrDefault<ColonyFactionInfo>((Func<ColonyFactionInfo, bool>)(x => x.FactionID == factionId));
 					if (civPop1 != null)
@@ -5264,6 +5266,8 @@ namespace Kerberos.Sots.Strategy
 						double num = Math.Min(val1, civPop1.CivilianPop);
 						civPop1.CivilianPop -= num;
 						val1 -= num;
+						if (num > 0.0)
+							evacuees[civPop1.FactionID] = num;
 						this.GameDatabase.UpdateCivilianPopulation(civPop1);
 					}
 					if (val1 > 0.0)
@@ -5275,12 +5279,16 @@ namespace Kerberos.Sots.Strategy
 								double num = Math.Min(val1, faction.CivilianPop);
 								faction.CivilianPop -= num;
 								val1 -= num;
+								if (num > 0.0)
+									evacuees[faction.FactionID] = num;
 								this.GameDatabase.UpdateCivilianPopulation(faction);
 								if (val1 <= 0.0)
 									break;
 							}
 						}
 					}
+					if (evacuees.Count > 0)
+						this._db.SetEvacuees(mission.ID, evacuees);
 					if (flag1)
 					{
 						this._db.UpdateColony(colony1);
@@ -5990,6 +5998,23 @@ namespace Kerberos.Sots.Strategy
 			return true;
 		}
 
+		private void AddEvacuees(ColonyInfo colony, int factionId, double people)
+		{
+			ColonyFactionInfo civPop = this._db.GetCivilianPopulations(colony.OrbitalObjectID).FirstOrDefault<ColonyFactionInfo>((Func<ColonyFactionInfo, bool>)(x => x.FactionID == factionId));
+			if (civPop != null)
+			{
+				civPop.CivilianPop += people;
+				this._db.UpdateCivilianPopulation(civPop);
+			}
+			else
+			{
+				// Same shares as immigrants and delivered slaves start with.
+				int playerFactionId = this._db.GetPlayerFactionID(colony.PlayerID);
+				bool slaves = factionId != playerFactionId && this.AssetDatabase.GetFaction(playerFactionId).HasSlaves();
+				this._db.InsertColonyFaction(colony.OrbitalObjectID, factionId, people, slaves ? 0.0f : 1f, this._db.GetTurnCount());
+			}
+		}
+
 		public bool CompleteEvecuateMission(MissionInfo mission, FleetInfo fleet)
 		{
 			int colonizationShips = Kerberos.Sots.StarFleet.StarFleet.GetNumColonizationShips(this, fleet.ID);
@@ -6001,24 +6026,26 @@ namespace Kerberos.Sots.Strategy
 				if (list1.Count == 0)
 					return true;
 				ColonyInfo colonyInfo1 = list1.Last<ColonyInfo>();
-				if (colonyInfo1.Factions.Length == 0)
-				{
-					// A new colony has no civilians to add to yet, so these are its first.
-					this._db.InsertColonyFaction(colonyInfo1.OrbitalObjectID, this._db.GetPlayerFactionID(fleet.PlayerID), 0.0, 1f, this._db.GetTurnCount());
-					colonyInfo1 = this._db.GetColonyInfoForPlanet(colonyInfo1.OrbitalObjectID);
-				}
-				List<ColonyFactionInfo> list2 = ((IEnumerable<ColonyFactionInfo>)colonyInfo1.Factions).ToList<ColonyFactionInfo>();
-				if (list2.Count == 0)
-					return true;
 				double people = (double)colonizationShips * (double)this._app.AssetDatabase.EvacCivPerCol;
 				// Fleets already on their way home in an older save have no number, so those still count as full.
 				if (mission.Duration <= 0)
 					people = Math.Min(people, -(double)mission.Duration);
-				double num = people / (double)list2.Count;
-				foreach (ColonyFactionInfo civPop in list2)
+				Dictionary<int, double> evacuees = this._db.GetEvacuees(mission.ID);
+				this._db.SetEvacuees(mission.ID, null);
+				if (evacuees != null)
 				{
-					civPop.CivilianPop += num;
-					this._db.UpdateCivilianPopulation(civPop);
+					double onBoard = evacuees.Values.Sum();
+					foreach (KeyValuePair<int, double> evacuee in evacuees)
+						this.AddEvacuees(colonyInfo1, evacuee.Key, people * evacuee.Value / onBoard);
+				}
+				else
+				{
+					// An older save doesn't say who is on board, so share them out the old way.
+					List<int> factions = ((IEnumerable<ColonyFactionInfo>)colonyInfo1.Factions).Select<ColonyFactionInfo, int>((Func<ColonyFactionInfo, int>)(x => x.FactionID)).ToList<int>();
+					if (factions.Count == 0)
+						factions.Add(this._db.GetPlayerFactionID(fleet.PlayerID));
+					foreach (int factionId in factions)
+						this.AddEvacuees(colonyInfo1, factionId, people / (double)factions.Count);
 				}
 				if (this._db.GetCivilianPopulation(colonyInfo1.OrbitalObjectID, 0, false) >= (double)colonyInfo1.CivilianWeight * Kerberos.Sots.Strategy.InhabitedPlanet.Colony.GetMaxCivilianPop(this._db, this._db.GetPlanetInfo(colonyInfo1.OrbitalObjectID)))
 					GameSession.ApplyMoralEvent(this.App, MoralEvent.ME_EVAC_OVERPOPULATION_PLANET, colonyInfo1.PlayerID, new int?(colonyInfo1.ID), new int?(), new int?());
