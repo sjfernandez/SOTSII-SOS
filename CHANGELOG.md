@@ -8,6 +8,9 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - Game setup has a Game Rules button, where you can turn off the rule that lets AI empires make peace. It starts on Yes. With No, they weigh peace the way the original game did. The choice is saved with the game, and older saves count as Yes.
 
 **Fixed**
+- The turn no longer crashes when the Assimilation Plague takes over a colony that has no civilians yet.
+- A plague on a race that's immune to it now ends on the next turn. It used to stay forever and stop the colony growing.
+- The Xombie Plague no longer adds people to a colony once almost everyone is infected.
 - Beast, Assimilation and Xombie plagues no longer wipe out a planet's infrastructure in one go. The damage now grows with the number of people infected, and the message tells you how much was destroyed.
 - The Nano Plague wears infrastructure down instead of wiping it out on the first turn. It takes 1% the first turn, 2% the next, then 3%, until it burns out. The game now tells you how much it destroyed.
 - An evacuation fleet based at a naval station with no colony in the system now takes people on to your nearest other colony, then returns to base. They used to vanish at the station.
