@@ -1,7 +1,8 @@
 // Runs a picture through edge smoothing the way mars.exe does it, with the engine's own FXAA shader.
 // smoothtest <mars.exe> <in> <width> <height> <out> [real]
 // Pictures are bare RGBA, bytes or 16 bit floats going in and bytes coming out. The screen is as big as the picture. "real" gives FXAA the true size, not
-// the one the engine is told. Which smoothing runs is up to uiscale.ini beside the helper.
+// the one the engine is told. Which smoothing runs is up to uiscale.ini beside the helper. The engine's
+// occlusion is drawn too, only to see that nothing leaks and everything is put back.
 #define COBJMACROS
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -105,6 +106,19 @@ void __cdecl Main(void)
 		f = CreateFileA(arg[5], GENERIC_WRITE, 0, 0, CREATE_ALWAYS, 0, 0); if (f == INVALID_HANDLE_VALUE) { Say("FAIL can't write"); ExitProcess(9); }
 		for (i = 0; i < h; i++) WriteFile(f, (BYTE *)m.pData + i * m.RowPitch, w * 4, &k, 0);
 		CloseHandle(f);
+	}
+	{ // corners and gaps: the engine writes only the last channel, over what's there
+		ID3D10PixelShader *ao, *now = 0; ID3D10BlendState *only, *after = 0; ID3D10ShaderResourceView *three[3] = { 0 }, *two[2]; ID3D10RenderTargetView *t2 = 0; D3D10_BLEND_DESC bd; ID3D10Buffer *big; D3D10_BUFFER_DESC b = { 4096, D3D10_USAGE_DEFAULT, D3D10_BIND_CONSTANT_BUFFER, 0, 0 };
+		static float zeros[1024]; D3D10_SUBRESOURCE_DATA data = { zeros, 0, 0 };
+		zeros[37] = 2.4f; Must("numbers", ID3D10Device_CreateBuffer(d, &b, &data, &big)); ID3D10Device_PSSetConstantBuffers(d, 1, 1, &big);
+		Must("occlusion shader", ID3D10Device_CreatePixelShader(d, Shader(exe, exeSize, 0x3a0858, 2996), 2996, &ao));
+		ID3D10BlendState_GetDesc(bs, &bd); bd.RenderTargetWriteMask[0] = 8; Must("blend", ID3D10Device_CreateBlendState(d, &bd, &only));
+		two[0] = two[1] = sv; ID3D10Device_PSSetShaderResources(d, 0, 2, two); ID3D10Device_OMSetBlendState(d, only, f4, 0xffffffff); ID3D10Device_PSSetShader(d, ao);
+		ID3D10Device_DrawIndexed(d, 6, 0, 0); r1 = Refs(rt) + Refs(sv) + Refs(only) + Refs(ao);
+		for (i = 0; i < 100; i++) ID3D10Device_DrawIndexed(d, 6, 0, 0);
+		r2 = Refs(rt) + Refs(sv) + Refs(only) + Refs(ao); Check("occlusion: nothing leaks over 100 frames", r1 == r2);
+		ID3D10Device_PSGetShader(d, &now); ID3D10Device_PSGetShaderResources(d, 0, 3, three); ID3D10Device_OMGetBlendState(d, &after, f4, &mask); ID3D10Device_OMGetRenderTargets(d, 1, &t2, 0);
+		Check("occlusion: everything put back", now == ao && three[0] == sv && three[1] == sv && !three[2] && after == only && f4[0] == 0.5f && t2 == rt);
 	}
 	Say(bad ? "%d FAILED" : "all passed", bad); ExitProcess(bad);
 }
