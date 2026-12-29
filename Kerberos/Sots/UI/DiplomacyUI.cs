@@ -263,21 +263,33 @@ namespace Kerberos.Sots.UI
 		private static readonly byte[] NameWidths = { 4, 5, 7, 10, 10, 16, 12, 4, 6, 6, 8, 11, 5, 6, 5, 6, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 5, 5, 11, 11, 11, 8, 14, 12, 11, 11, 13, 10, 9, 12, 12, 5, 7, 11, 9, 15, 12, 13, 10, 13, 11, 10, 10, 12, 11, 16, 11, 11, 10, 6, 6, 6, 11, 9, 5, 10, 11, 8, 11, 10, 6, 11, 11, 5, 5, 10, 5, 15, 11, 10, 11, 11, 7, 8, 7, 10, 10, 14, 9, 9, 8, 6, 5, 6, 11 };
 
 		// The name, and on the pages without a portrait the badge. Text can't shrink by itself, so there's
-		// a label for the full size, one for a smaller size and one for two lines.
+		// a label for each size and one for two lines.
 		private static void SyncCardHeader(App game, string statePanel, PlayerInfo playerInfo, int nameWidth)
 		{
 			string name = playerInfo.Name ?? string.Empty;
 			int width = name.Sum<char>((Func<char, int>)(c => c >= ' ' && c <= '~' ? (int)DiplomacyUI.NameWidths[c - ' '] : 12));
-			string shown = width <= nameWidth ? "lblPlayerName" : (width * 3 / 4 <= nameWidth ? "lblPlayerNameMid" : "lblPlayerNameLong");
-			foreach (string label in new string[] { "lblPlayerName", "lblPlayerNameMid", "lblPlayerNameLong" })
+			string shown = width <= nameWidth ? "lblPlayerName" : (width * 3 / 4 <= nameWidth ? "lblPlayerNameMid" : (width * 2 / 3 <= nameWidth ? "lblPlayerNameSmall" : "lblPlayerNameLong"));
+			foreach (string label in new string[] { "lblPlayerName", "lblPlayerNameMid", "lblPlayerNameSmall", "lblPlayerNameLong" })
 			{
 				game.UI.SetText(game.UI.Path(statePanel, label), name);
 				game.UI.SetVisible(game.UI.Path(statePanel, label), label == shown);
 			}
+			foreach (string title in new string[] { DiplomacyUI.UIGovernmentType, "lblPageTitle" })
+			{
+				game.UI.SetVisible(game.UI.Path(statePanel, title), shown != "lblPlayerNameLong");
+				game.UI.SetVisible(game.UI.Path(statePanel, title + "Low"), shown == "lblPlayerNameLong");
+			}
+			// Independents have no badge, so they show their face
 			string badge = Path.GetFileNameWithoutExtension(playerInfo.BadgeAssetPath);
-			game.UI.SetVisible(game.UI.Path(statePanel, "pnlSmallBadge"), !string.IsNullOrEmpty(badge));
-			game.UI.SetPropertyString(game.UI.Path(statePanel, "imgSmallBadge"), "sprite", badge ?? string.Empty);
+			game.UI.SetVisible(game.UI.Path(statePanel, "pnlBadge"), !string.IsNullOrEmpty(badge));
+			game.UI.SetPropertyString(game.UI.Path(statePanel, "imgSmallBadge"), "sprite", string.IsNullOrEmpty(badge) ? DiplomacyUI.GetAvatarSprite(game, playerInfo) : badge);
 			DiplomacyUI.SyncPanelColor(game, statePanel, playerInfo.PrimaryColor);
+		}
+
+		private static string GetAvatarSprite(App game, PlayerInfo playerInfo)
+		{
+			string avatar = Path.GetFileNameWithoutExtension(playerInfo.AvatarAssetPath);
+			return string.IsNullOrEmpty(avatar) ? game.AssetDatabase.GetFaction(playerInfo.FactionID).SplinterAvatarPath() : avatar;
 		}
 
 		private const int StatsNameWidth = 196;
@@ -371,9 +383,7 @@ namespace Kerberos.Sots.UI
 				game.UI.SetVisible(DiplomacyUI.UIRelation, false);
 			game.UI.SetText(game.UI.Path(panelName, DiplomacyUI.UIRelationText), DiplomacyUI.GetRelationText(diplomacyInfo.State));
 			game.UI.SetPropertyColorNormalized(game.UI.Path(panelName, DiplomacyUI.UIRelationText), "color", DiplomacyUI.GetRelationColor(diplomacyInfo.State));
-			string propertyValue4 = Path.GetFileNameWithoutExtension(playerInfo.AvatarAssetPath);
-			if (propertyValue4 == "")
-				propertyValue4 = game.AssetDatabase.GetFaction(playerInfo.FactionID).SplinterAvatarPath();
+			string propertyValue4 = DiplomacyUI.GetAvatarSprite(game, playerInfo);
 			game.UI.SetVisible(game.UI.Path(panelName, "eliminated"), (playerInfo.isDefeated ? 1 : 0) != 0);
 			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIAvatar), "sprite", propertyValue4);
 			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIBadge), "sprite", Path.GetFileNameWithoutExtension(playerInfo.BadgeAssetPath));
@@ -381,20 +391,24 @@ namespace Kerberos.Sots.UI
 			game.UI.SetVisible(game.UI.Path(panelName, DiplomacyUI.UIHazardRating), (factionInfo.Name != "loa" ? 1 : 0) != 0);
 			game.UI.SetVisible(game.UI.Path(panelName, "hazardtitle"), (factionInfo.Name != "loa" ? 1 : 0) != 0);
 			game.UI.SetVisible(game.UI.Path(panelName, "imgHazardLine"), (factionInfo.Name != "loa" ? 1 : 0) != 0);
-			game.UI.SetPosition(game.UI.Path(panelName, "pnlDrive"), 118, factionInfo.Name != "loa" ? 91 : 72);
+			// Without a hazard rating the drive tech moves up, because Loa drive names take two lines
+			string drive = factionInfo.Name != "loa" ? "pnlDrive" : "pnlDriveLoa";
+			game.UI.SetVisible(game.UI.Path(panelName, "pnlDrive"), factionInfo.Name != "loa");
+			game.UI.SetVisible(game.UI.Path(panelName, "pnlDriveLoa"), factionInfo.Name == "loa");
 			if (playerInfo.isStandardPlayer)
 			{
-				game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIDriveTech), "text", enginePlantTechString);
-				game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIDriveSpecial), "text", engineTechString);
+				game.UI.SetPropertyString(game.UI.Path(panelName, drive, DiplomacyUI.UIDriveTech), "text", enginePlantTechString);
+				game.UI.SetPropertyString(game.UI.Path(panelName, drive, DiplomacyUI.UIDriveSpecial), "text", engineTechString);
 			}
 			else
 			{
-				game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIDriveTech), "text", App.Localize("@UI_DIPLOMACY_TECHLEVEL_1"));
-				game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIDriveSpecial), "text", "");
+				game.UI.SetPropertyString(game.UI.Path(panelName, drive, DiplomacyUI.UIDriveTech), "text", App.Localize("@UI_DIPLOMACY_TECHLEVEL_1"));
+				game.UI.SetPropertyString(game.UI.Path(panelName, drive, DiplomacyUI.UIDriveSpecial), "text", "");
 			}
 			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIStatRpdValue), "text", propertyValue2);
 			GovernmentInfo governmentInfo = game.GameDatabase.GetGovernmentInfo(playerInfo.ID);
-			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIGovernmentType), "text", App.Localize(string.Format("@UI_EMPIRESUMMARY_{0}", (object)governmentInfo.CurrentType.ToString().ToUpper())));
+			foreach (string label in new string[] { DiplomacyUI.UIGovernmentType, DiplomacyUI.UIGovernmentType + "Low" })
+				game.UI.SetPropertyString(game.UI.Path(panelName, label), "text", App.Localize(string.Format("@UI_EMPIRESUMMARY_{0}", (object)governmentInfo.CurrentType.ToString().ToUpper())));
 		}
 
 		private static void SyncDiplomacyActionsState(

@@ -139,6 +139,7 @@ namespace Kerberos.Sots.GameStates
 							this.App.UI.SetVisible(this.App.UI.Path(DiplomacyUI.UILobbyPanel, "imgOtherRelation"), false);
 							break;
 					}
+					DiplomacyUI.SyncPanelColor(this.App, this.App.UI.Path(DiplomacyUI.UILobbyPanel, "pnlOtherEmpire"), playerInfo.PrimaryColor);
 					this.App.UI.SetPropertyString(this.App.UI.Path(DiplomacyUI.UILobbyPanel, "imgOtherAvatar"), "sprite", Path.GetFileNameWithoutExtension(playerInfo.AvatarAssetPath));
 					this.App.UI.SetPropertyString(this.App.UI.Path(DiplomacyUI.UILobbyPanel, "imgOtherBadge"), "sprite", Path.GetFileNameWithoutExtension(playerInfo.BadgeAssetPath));
 				}

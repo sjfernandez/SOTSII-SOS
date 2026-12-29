@@ -184,6 +184,7 @@
 
   <sprite id="SystemTagEmpty"      texture="ui/skin1/System_Tags.tga" x="0" y="0" w="256" h="256"></sprite>
   <sprite id="DiploCard_Actions" texture="ui/skin1/Diplo_Cards.tga" x="864" y="764" w="404" h="176"></sprite>
+  <sprite id="DiploCard_Arrow" texture="ui/skin1/Diplo_Cards.tga" x="360" y="872" w="24" h="32"></sprite>
   <sprite id="DiploCard_Arrow_left" texture="ui/skin1/Diplo_Cards.tga" x="346" y="652" w="52" h="56"></sprite>
   <sprite id="DiploCard_Arrow_right" texture="ui/skin1/Diplo_Cards.tga" x="360" y="808" w="52" h="56"></sprite>
   <sprite id="DiploCard_BadgeFrame" texture="ui/skin1/Diplo_Cards.tga" x="260" y="868" w="92" h="92"></sprite>
@@ -199,7 +200,7 @@
   <sprite id="DiploCard_Stats" texture="ui/skin1/Diplo_Cards.tga" x="452" y="4" w="414" h="520"></sprite>
   <sprite id="DiploCard_Stripe" texture="ui/skin1/Diplo_Cards.tga" x="1096" y="652" w="404" h="18"></sprite>
   <sprite id="DiploCard_Wash" texture="ui/skin1/Diplo_Cards.tga" x="1096" y="518" w="428" h="94"></sprite>
-  <sprite id="DiploCard_Win_b" texture="ui/skin1/Diplo_Cards.tga" x="360" y="872" w="16" h="32"></sprite>
+  <sprite id="DiploCard_Win_b" texture="ui/skin1/Diplo_Cards.tga" x="360" y="912" w="16" h="32"></sprite>
   <sprite id="DiploCard_Win_bl" texture="ui/skin1/Diplo_Cards.tga" x="260" y="968" w="120" h="32"></sprite>
   <sprite id="DiploCard_Win_br" texture="ui/skin1/Diplo_Cards.tga" x="864" y="948" w="120" h="32"></sprite>
   <sprite id="DiploCard_Win_fill" texture="ui/skin1/Diplo_Cards.tga" x="264" y="732" w="16" h="24"></sprite>
@@ -21654,6 +21655,23 @@
     </panel>
   </panel_template>
 
+  <panel_template id="DiploArrow_Left">
+    <button2 width="44" height="35" clipping="false">
+      <panel id="idle" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="5" top="17" width="12" height="16" color="247,170,90" input="false" flipx="true"/></panel>
+      <panel id="mouse_over" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="5" top="17" width="12" height="16" color="255,222,170" input="false" flipx="true"/></panel>
+      <panel id="pressed" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="5" top="17" width="12" height="16" color="255,255,255" input="false" flipx="true"/></panel>
+      <panel id="disabled" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="5" top="17" width="12" height="16" color="70,82,98" input="false" flipx="true"/></panel>
+    </button2>
+  </panel_template>
+  <panel_template id="DiploArrow_Right">
+    <button2 width="44" height="35" clipping="false">
+      <panel id="idle" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="27" top="17" width="12" height="16" color="247,170,90" input="false"/></panel>
+      <panel id="mouse_over" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="27" top="17" width="12" height="16" color="255,222,170" input="false"/></panel>
+      <panel id="pressed" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="27" top="17" width="12" height="16" color="255,255,255" input="false"/></panel>
+      <panel id="disabled" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="27" top="17" width="12" height="16" color="70,82,98" input="false"/></panel>
+    </button2>
+  </panel_template>
+
   <panel_template id="DiploPortrait">
     <panel width="130" height="165" left="0" top="0" input="false" clipping="false">
       <image sprite="DiploCard_PortraitWell" left="8" top="26" width="114" height="113" input="false"/>
@@ -27679,19 +27697,14 @@ i]
   <panel_template id="DiplomacyPopup_Lobby">
     <panel clipping="false" hcenter="parent:hcenter" vcenter="parent:vcenter" width="530" height="310">
       <image sprite="SolidWhite" color="0,0,0,160" hcenter="parent:hcenter" vcenter="parent:vcenter" width="2000" height="2000" layer="-50" input="true" />
-      <panel template="Chipped_Corner_GlossPanel" width="parent:width" height="parent:height" id="pnlBackground">
-        <var id="BG_color" value="160,50,10" />
-        <var id="R_color" value="255,255,255" />
-        <var id="H_color" value="250,250,30,150" />
+      <panel width="parent:width" height="parent:height" id="pnlBackground" clipping="false">
+        <panel template="DiploWindow" left="parent:left" right="parent:right" top="parent:top-12" bottom="parent:bottom"/>
         <panel template="boxpanel_scale" left="3" right="parent:right-3" bottom="parent:bottom-20" top="22">
           <var id="box_bgcolor" value="0,0,0,150"/>
           <var id="box_olcolor" value="0,0,0" />
         </panel>
         <label id="lblPlayerName" text="PlayerName" font="StandardHeaderBold" left="15"  right="parent:right-15" />
-        <panel template="boxpanel_scale" width="120" height="120" left="5" top="25" />
-        <image id="imgAvatar" width="120" height="120" left="5" top="25"/>
-        <image id="imgBadge" top="112" width="55" height="55" />
-        <image id="imgRelation" left="105" top="125" width="32" height="32" />
+        <panel template="DiploPortrait"/>
       </panel>
 
       <text_box2 font="StandardHeaderBold" text="@UI_DIPLOMACY_LOBBY_TITLE" left="130" right="parent:right-10" top="30" bottom="80" input="false"/>
@@ -27706,28 +27719,20 @@ i]
         <var id="menuLabel" value="@UI_GENERAL_SELECT_EMPIRE"/>
       </panel>
 
-      <panel template="Chipped_Corner_GlossPanel" left="235" width="180" height="130" top="120" id="pnlOtherEmpire">
-        <var id="BG_color" value="160,50,10" />
-        <var id="R_color" value="255,255,255" />
-        <var id="H_color" value="250,250,30,150" />
-        <panel template="boxpanel_scale" width="120" height="120" left="25" top="5" />
-        <image id="imgOtherAvatar" width="120" height="120" left="25" top="5" />
-        <image id="imgOtherBadge" top="60" width="55" height="55" />
-        <image id="imgOtherRelation" right="parent:right-2" top="80" width="32" height="32" />
+      <panel left="235" width="180" height="130" top="120" id="pnlOtherEmpire" clipping="false">
+        <image sprite="DiploCard_PortraitWell" left="28" top="-1" width="114" height="113" input="false"/>
+        <image id="tintPortrait" sprite="DiploCard_PortraitFrame" left="29" top="0" width="112" height="112" input="false"/>
+        <image id="imgOtherAvatar" left="32" top="3" width="106" height="106"/>
+        <image sprite="DiploCard_BadgeSeat" left="25" top="83" width="48" height="48" input="false"/>
+        <image id="tintBadge" sprite="DiploCard_BadgeFrame" left="26" top="84" width="46" height="46" input="false"/>
+        <image id="imgOtherBadge" left="29" top="87" width="40" height="40"/>
+        <image id="imgOtherRelation" left="112" top="83" width="24" height="24"/>
       </panel>
-      <panel template="Chipped_Corner_GlossPanel" left="3" right="parent:right-3" height="40" bottom="parent:bottom-3" clipping="false">
-        <var id="BG_color" value="0,0,0" />
-        <var id="R_color" value="255,255,255,0" />
-        <var id="H_color" value="255,255,255,50" />
-        <panel template="boxpanel_scale" width="parent:width" hcenter="parent:hcenter" height="22">
-          <var id="box_bgcolor" value="0,0,0"/>
-          <var id="box_olcolor" value="0,0,0"/>
-        </panel>
-
-        <panel id="btnLobbyCancel" template="menubutton" width="180" hcenter="parent:width:25%" top="7" bottom="33">
+      <panel left="3" right="parent:right-3" height="40" bottom="parent:bottom-3" clipping="false">
+        <panel id="btnLobbyCancel" template="diplobutton" width="180" hcenter="parent:width:25%" top="7" bottom="33">
           <var id="menuLabel" value="@UI_GENERAL_CANCEL"/>
         </panel>
-        <panel id="btnLobbyOk" template="menubutton" width="180" hcenter="parent:width:75%" top="7" bottom="33">
+        <panel id="btnLobbyOk" template="diplobutton" width="180" hcenter="parent:width:75%" top="7" bottom="33">
           <var id="menuLabel" value="@UI_GENERAL_OK"/>
         </panel>
       </panel>

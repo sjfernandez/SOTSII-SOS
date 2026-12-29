@@ -4,8 +4,9 @@
     <panel_template id="DiploHeader">
       <panel id="pnlHeader" width="220" height="50" input="false" clipping="false">
         <label id="lblPlayerName" text="" font="StandardHeaderBold" justify="hcenter" left="12" top="11" width="196" color="243,246,252" input="false"/>
-        <label id="lblPlayerNameMid" text="" font="StandardMedTitle_Bold" justify="hcenter" left="12" top="14" width="196" color="243,246,252" input="false" hidden="true"/>
-        <text_box2 id="lblPlayerNameLong" text="" font="StandardMedTitle_Bold" justify="hcenter" left="12" top="8" width="196" height="28" color="243,246,252" input="false" hidden="true"/>
+        <label id="lblPlayerNameMid" text="" font="StandardMedTitle_Bold" justify="hcenter" left="12" top="13" width="196" color="243,246,252" input="false" hidden="true"/>
+        <label id="lblPlayerNameSmall" text="" font="SubTitleBold" justify="hcenter" left="12" top="14" width="196" color="243,246,252" input="false" hidden="true"/>
+        <text_box2 id="lblPlayerNameLong" text="" font="SubTitleBold" justify="hcenter" left="12" top="9" width="196" height="32" color="243,246,252" input="false" hidden="true"/>
       </panel>
     </panel_template>
     <panel_template id="DiploHeaderBadge">
@@ -16,8 +17,9 @@
           <image id="imgSmallBadge" left="13" top="16" width="28" height="28" input="false"/>
         </panel>
         <label id="lblPlayerName" text="" font="StandardHeaderBold" justify="hcenter" left="47" top="11" width="162" color="243,246,252" input="false"/>
-        <label id="lblPlayerNameMid" text="" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="14" width="162" color="243,246,252" input="false" hidden="true"/>
-        <text_box2 id="lblPlayerNameLong" text="" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="8" width="162" height="28" color="243,246,252" input="false" hidden="true"/>
+        <label id="lblPlayerNameMid" text="" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="13" width="162" color="243,246,252" input="false" hidden="true"/>
+        <label id="lblPlayerNameSmall" text="" font="SubTitleBold" justify="hcenter" left="47" top="14" width="162" color="243,246,252" input="false" hidden="true"/>
+        <text_box2 id="lblPlayerNameLong" text="" font="SubTitleBold" justify="hcenter" left="47" top="9" width="162" height="32" color="243,246,252" input="false" hidden="true"/>
       </panel>
     </panel_template>
 
@@ -27,16 +29,24 @@
         <image id="imgHazardLine" sprite="DiploCard_HazardLine" left="131" top="87" width="66" height="1" input="false"/>
         <panel template="DiploHeader"/>
         <label id="governmentType" text="" font="StandardMedTitle_Bold" justify="hcenter" left="12" top="33" width="196" color="192,206,221" input="false"/>
+        <label id="governmentTypeLow" text="" font="SubTitleBold" justify="hcenter" left="12" top="37" width="196" color="192,206,221" input="false" hidden="true"/>
         <image id="tintPortrait" sprite="DiploCard_PortraitFrame" left="6" top="53" width="112" height="112" input="false"/>
         <image id="imgAvatar" left="9" top="56" width="106" height="106"/>
         <panel id="eliminated" shape="imgAvatar" template="xboxOverlay" hidden="true"></panel>
         <image id="imgRelation" left="89" top="136" width="24" height="24" />
-        <image sprite="DiploCard_BadgeSeat" left="2" top="136" width="48" height="48" input="false"/>
-        <image id="tintBadge" sprite="DiploCard_BadgeFrame" left="3" top="137" width="46" height="46" input="false"/>
-        <image id="imgBadge" left="6" top="140" width="40" height="40" />
+        <panel id="pnlBadge" left="0" top="134" width="52" height="52" input="false" clipping="false">
+          <image sprite="DiploCard_BadgeSeat" left="2" top="2" width="48" height="48" input="false"/>
+          <image id="tintBadge" sprite="DiploCard_BadgeFrame" left="3" top="3" width="46" height="46" input="false"/>
+          <image id="imgBadge" left="6" top="6" width="40" height="40" />
+        </panel>
         <label id="hazardtitle" text="@UI_DIPLOMACY_HAZARD_RATING" font="SubTitleBold" justify="hcenter" left="118" top="54" width="94" color="172,191,212" input="false"/>
         <label id="lblHazardValue" text="" font="StandardHeaderBold" justify="hcenter" left="120" top="66" width="88" color="243,246,252" input="false"/>
         <panel id="pnlDrive" left="118" top="91" width="94" height="50" input="false" clipping="false">
+          <label text="@UI_DIPLOMACY_DRIVE_TECH" font="SubTitleBold" justify="hcenter" left="0" top="0" width="94" color="172,191,212" input="false"/>
+          <label id="lblDriveTechValue" text="" font="StandardMedTitle_Bold" justify="hcenter" left="0" top="14" width="94" color="243,246,252" input="false"/>
+          <text_box2 id="lblDriveSpecialValue" text="" font="SubTitleBold" justify="hcenter" left="0" top="30" width="94" height="30" color="243,246,252" input="false" />
+        </panel>
+        <panel id="pnlDriveLoa" left="118" top="67" width="94" height="50" input="false" clipping="false" hidden="true">
           <label text="@UI_DIPLOMACY_DRIVE_TECH" font="SubTitleBold" justify="hcenter" left="0" top="0" width="94" color="172,191,212" input="false"/>
           <label id="lblDriveTechValue" text="" font="StandardMedTitle_Bold" justify="hcenter" left="0" top="14" width="94" color="243,246,252" input="false"/>
           <text_box2 id="lblDriveSpecialValue" text="" font="SubTitleBold" justify="hcenter" left="0" top="30" width="94" height="30" color="243,246,252" input="false" />
@@ -51,7 +61,8 @@
       <panel id="stateDiplomacyActions" width="220" height="320" clipping="false" hidden="true">
         <image sprite="DiploCard_Actions" left="9" top="224" width="202" height="88" input="false"/>
         <panel template="DiploHeaderBadge"/>
-        <label text="@DIPLOMACY_DIPLOMATIC_ACTIONS" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitle" text="@DIPLOMACY_DIPLOMATIC_ACTIONS" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitleLow" text="@DIPLOMACY_DIPLOMATIC_ACTIONS" font="SubTitleBold" justify="hcenter" left="47" top="37" width="162" color="247,195,137" input="false" hidden="true"/>
         <label id="lblActionRpdValue" text="" font="StandardMedTitle_Bold" justify="hcenter" left="9" top="53" width="202" color="243,246,252" input="false"/>
         <button2 id="btnSurpriseAttack" template="diplobutton" left="12" top="73" width="196" height="19">
           <var id="menuLabel" value="@UI_DIPLOMACY_SURPRISE_ATTACK" />
@@ -83,7 +94,8 @@
       <panel id="statePlayerHistory" width="220" height="320" clipping="false" hidden="true">
         <image sprite="DiploCard_History" left="9" top="59" width="202" height="253" input="false"/>
         <panel template="DiploHeaderBadge"/>
-        <label text="@UI_DIPLOMACY_HISTORY" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitle" text="@UI_DIPLOMACY_HISTORY" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitleLow" text="@UI_DIPLOMACY_HISTORY" font="SubTitleBold" justify="hcenter" left="47" top="37" width="162" color="247,195,137" input="false" hidden="true"/>
         <label text="@UI_DIPLOMACY_RECENT_NEWS" font="StandardMedTitle_Bold" justify="left" left="17" top="61" width="186" color="243,246,252" input="false"/>
         <panel disable_selection="true" template="v3ListBox" id="lstNews" clipping="false" left="13" top="81" width="194" height="94" item_template="NewsItem" />
         <label text="@UI_DIPLOMACY_RECENT_INTERACTIONS" font="StandardMedTitle_Bold" justify="left" left="17" top="187" width="186" color="243,246,252" input="false"/>
@@ -95,7 +107,8 @@
       <panel id="stateEspionage" width="220" height="320" clipping="false" hidden="true" input="false">
         <image sprite="DiploCard_Espionage" left="9" top="75" width="202" height="237" input="false"/>
         <panel template="DiploHeaderBadge"/>
-        <label text="@UI_DIPLOMACY_ESPIONAGE" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitle" text="@UI_DIPLOMACY_ESPIONAGE" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitleLow" text="@UI_DIPLOMACY_ESPIONAGE" font="SubTitleBold" justify="hcenter" left="47" top="37" width="162" color="247,195,137" input="false" hidden="true"/>
         <button2 id="btnIntel" template="diplobutton" left="9" top="75" width="202" height="22" enabled="true">
           <var id="menuLabel" value="" />
           <label id="lblIntelLabel" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter" font="StandardMedTitle_Bold" color="243,246,252" input="false" />
@@ -120,8 +133,8 @@
         <image sprite="DiploCard_Arrow_left" left="-18" top="1" width="26" height="28" input="false"/>
         <image sprite="DiploCard_Arrow_right" left="212" top="1" width="26" height="28" input="false"/>
         <panel id="pnlCardBack" template="DiploCard_Back"/>
-        <panel id="btnPreviousState" template="Left_Cycle" right="parent:left+26"  top="parent:top-8" />
-        <panel id="btnNextState" template="Right_Cycle" left="parent:right-26" top="parent:top-8" />
+        <panel id="btnPreviousState" template="DiploArrow_Left" right="parent:left+26"  top="parent:top-8" />
+        <panel id="btnNextState" template="DiploArrow_Right" left="parent:right-26" top="parent:top-8" />
 
         <panel id="statePlayerStats" template="pnlPlayerState" width="220" height="320" input="false" clipping="false"/>
         <panel id="stateDiplomacyActions" template="pnlDipActionState" width="220" height="320" input="false" clipping="false" hidden="true"/>
