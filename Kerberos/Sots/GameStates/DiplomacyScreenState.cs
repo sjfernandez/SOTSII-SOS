@@ -18,13 +18,15 @@ namespace Kerberos.Sots.GameStates
 {
 	internal class DiplomacyScreenState : GameState, IKeyBindListener
 	{
-		private Dictionary<int, DiplomacyCardState> LastDiplomacyCardState = new Dictionary<int, DiplomacyCardState>();
-		private List<int> PlayerSlots = new List<int>();
 		private bool _lobbyimprove = true;
 		private const string UIBackButton = "btnBackButton";
 		private const string UIEmpiresButton = "btnEmpiresButton";
 		private const string UIIndependentsButton = "btnIndependentsButton";
+		private const string UIEmpireList = "empireList";
+		private const string UIIndependentList = "factionList";
+		private const string UIEmpirePanel = "Player0";
 		private int _playerId;
+		private int _selectedEmpire;
 		private int _selectedIndy;
 		private int _selectedLobbyPlayer;
 		private DiplomacyScreenState.DiplomacyMode _mode;
@@ -43,7 +45,36 @@ namespace Kerberos.Sots.GameStates
 
 		public void SyncPlayerDiplomacyCard(int playerId, bool updateButtonIds)
 		{
-			DiplomacyUI.SyncPlayerDiplomacyCard(this.App, "Player" + (object)this.PlayerSlots.IndexOf(playerId), playerId, this.LastDiplomacyCardState[playerId], updateButtonIds);
+			if (playerId == 0)
+				return;
+			DiplomacyUI.SyncPlayerDiplomacyCard(this.App, DiplomacyScreenState.UIEmpirePanel, playerId, updateButtonIds);
+			DiplomacyUI.SyncListItem(this.App, this.App.UI.GetItemGlobalID(DiplomacyScreenState.UIEmpireList, string.Empty, playerId, string.Empty), playerId);
+		}
+
+		private void SyncSelected()
+		{
+			if (this._mode == DiplomacyScreenState.DiplomacyMode.Standard)
+				this.SyncPlayerDiplomacyCard(this._selectedEmpire, false);
+			else if (this._selectedIndy != 0)
+			{
+				DiplomacyUI.SyncIndyDiplomacyCard(this.App, "pnlIndyPlayerSummary", this._selectedIndy);
+				DiplomacyUI.SyncListItem(this.App, this.App.UI.GetItemGlobalID(DiplomacyScreenState.UIIndependentList, string.Empty, this._selectedIndy, string.Empty), this._selectedIndy);
+			}
+		}
+
+		private void SelectEmpire(int playerId, bool updateButtonIds)
+		{
+			this._selectedEmpire = playerId;
+			this.SyncPlayerDiplomacyCard(playerId, updateButtonIds);
+			this.App.UI.SetVisible(DiplomacyScreenState.UIEmpirePanel, true);
+		}
+
+		private void AddListItem(string list, int playerId)
+		{
+			this.App.UI.AddItem(list, string.Empty, playerId, string.Empty);
+			string itemGlobalId = this.App.UI.GetItemGlobalID(list, string.Empty, playerId, string.Empty);
+			this.App.UI.SetEnabled(itemGlobalId, false);
+			DiplomacyUI.SyncListItem(this.App, itemGlobalId, playerId);
 		}
 
 		protected override void OnEnter()
@@ -51,36 +82,41 @@ namespace Kerberos.Sots.GameStates
 			if (this.App.LocalPlayer == null)
 				this.App.NewGame();
 			this.App.UI.SetScreen("Diplomacy");
-			this.App.UI.SetVisible("noDiploText", false);
-			this.PlayerSlots.Clear();
 			List<PlayerInfo> list = this.App.GameDatabase.GetPlayerInfos().ToList<PlayerInfo>();
 			list.RemoveAll((Predicate<PlayerInfo>)(x => x.ID == this.App.Game.LocalPlayer.ID));
-			int num = 0;
-			DiplomacyUI.HideAllPlayerDiplomacyCards(this.App);
-			this.App.UI.ClearItems("pnlIndyDiplomacy.pnlFactionsList.factionList");
+			List<int> empires = new List<int>();
+			this.App.UI.SetVisible(DiplomacyScreenState.UIEmpirePanel, false);
+			this.App.UI.ClearItems(DiplomacyScreenState.UIEmpireList);
+			this.App.UI.ClearItems(DiplomacyScreenState.UIIndependentList);
 			foreach (PlayerInfo playerInfo in list)
 			{
 				if (playerInfo.isStandardPlayer)
 				{
-					if (!this.LastDiplomacyCardState.ContainsKey(playerInfo.ID))
-						this.LastDiplomacyCardState.Add(playerInfo.ID, DiplomacyCardState.PlayerStats);
-					this.PlayerSlots.Add(playerInfo.ID);
-					this.SyncPlayerDiplomacyCard(playerInfo.ID, true);
-					bool isEncountered = this.App.GameDatabase.GetDiplomacyInfo(playerInfo.ID, this.App.LocalPlayer.ID).isEncountered;
-					this.App.UI.SetVisible("Player" + (object)this.PlayerSlots.IndexOf(playerInfo.ID), isEncountered);
-					if (isEncountered)
-						++num;
+					if (this.App.GameDatabase.GetDiplomacyInfo(playerInfo.ID, this.App.LocalPlayer.ID).isEncountered)
+					{
+						this.AddListItem(DiplomacyScreenState.UIEmpireList, playerInfo.ID);
+						empires.Add(playerInfo.ID);
+					}
 				}
 				else if (!playerInfo.isDefeated && playerInfo.includeInDiplomacy && (!this.App.AssetDatabase.GetFaction(playerInfo.FactionID).IsIndependent() || this.App.GameDatabase.GetHasPlayerStudiedIndependentRace(this.App.LocalPlayer.ID, playerInfo.ID)) && this.App.GameDatabase.GetDiplomacyInfo(playerInfo.ID, this.App.LocalPlayer.ID).isEncountered)
-				{
-					this.App.UI.AddItem("pnlIndyDiplomacy.pnlFactionsList.factionList", string.Empty, playerInfo.ID, string.Empty);
-					string itemGlobalId = this.App.UI.GetItemGlobalID("pnlIndyDiplomacy.pnlFactionsList.factionList", string.Empty, playerInfo.ID, string.Empty);
-					this.App.UI.SetEnabled(itemGlobalId, false);
-					this.App.UI.SetPropertyString(this.App.UI.Path(itemGlobalId, "txtInteraction"), "text", playerInfo.Name);
-				}
+					this.AddListItem(DiplomacyScreenState.UIIndependentList, playerInfo.ID);
 			}
-			if (num == 0)
-				this.App.UI.SetVisible("noDiploText", true);
+			this._mode = DiplomacyScreenState.DiplomacyMode.Standard;
+			this.App.UI.SetVisible("pnlStandardDiplomacy", true);
+			this.App.UI.SetVisible("pnlIndyDiplomacy", false);
+			// A hotkey can leave the screen with one of these open
+			foreach (string popup in new string[] { DiplomacyUI.UISurpriseAttackPanel, DiplomacyUI.UIDeclareWarPanel, DiplomacyUI.UILobbyPanel })
+				this.App.UI.SetVisible(popup, false);
+			this.App.UI.SetVisible("noDiploText", empires.Count == 0);
+			this.App.UI.SetVisible("pnlEmpireList", empires.Count > 0);
+			if (empires.Count == 0)
+				this._selectedEmpire = 0;
+			else
+			{
+				int first = empires.FirstOrDefault<int>((Func<int, bool>)(x => !list.Any<PlayerInfo>((Func<PlayerInfo, bool>)(y => y.ID == x && y.isDefeated))));
+				this.SelectEmpire(empires.Contains(this._selectedEmpire) ? this._selectedEmpire : (first != 0 ? first : empires[0]), true);
+				this.App.UI.SetSelection(DiplomacyScreenState.UIEmpireList, this._selectedEmpire);
+			}
 			this._selectedIndy = 0;
 			this.App.UI.SetVisible("pnlIndyPlayerSummary", false);
 			this.App.UI.ClearSelection("factionList");
@@ -92,7 +128,7 @@ namespace Kerberos.Sots.GameStates
 		{
 			if (this._mode != DiplomacyScreenState.DiplomacyMode.Standard)
 				return this._selectedIndy;
-			return this.PlayerSlots[int.Parse(panelName.Split('|')[0].Replace("Player", ""))];
+			return this._selectedEmpire;
 		}
 
 		protected override void OnExit(GameState prev, ExitReason reason)
@@ -107,18 +143,17 @@ namespace Kerberos.Sots.GameStates
 		{
 			if (msgType == "dialog_closed")
 			{
-				if (this._mode == DiplomacyScreenState.DiplomacyMode.Independent)
-					DiplomacyUI.SyncIndyDiplomacyCard(this.App, "pnlIndyPlayerSummary", this._selectedIndy);
-				else
-					this.SyncPlayerDiplomacyCard(this._playerId, false);
+				this.SyncSelected();
 			}
 			else if (msgType == "list_sel_changed")
 			{
-				if (panelName == "factionList" && !string.IsNullOrEmpty(msgParams[0]))
+				if (panelName == DiplomacyScreenState.UIEmpireList && !string.IsNullOrEmpty(msgParams[0]))
+					this.SelectEmpire(int.Parse(msgParams[0]), false);
+				else if (panelName == "factionList" && !string.IsNullOrEmpty(msgParams[0]))
 				{
 					this._selectedIndy = int.Parse(msgParams[0]);
 					this.App.UI.SetVisible("pnlIndyPlayerSummary", true);
-					DiplomacyUI.SyncIndyDiplomacyCard(this.App, "pnlIndyPlayerSummary", this._selectedIndy);
+					this.SyncSelected();
 				}
 				else if (panelName == DiplomacyUI.UILobbyPlayerList)
 				{
@@ -139,6 +174,7 @@ namespace Kerberos.Sots.GameStates
 							this.App.UI.SetVisible(this.App.UI.Path(DiplomacyUI.UILobbyPanel, "imgOtherRelation"), false);
 							break;
 					}
+					DiplomacyUI.SyncPanelColor(this.App, this.App.UI.Path(DiplomacyUI.UILobbyPanel, "pnlOtherEmpire"), playerInfo.PrimaryColor);
 					this.App.UI.SetPropertyString(this.App.UI.Path(DiplomacyUI.UILobbyPanel, "imgOtherAvatar"), "sprite", Path.GetFileNameWithoutExtension(playerInfo.AvatarAssetPath));
 					this.App.UI.SetPropertyString(this.App.UI.Path(DiplomacyUI.UILobbyPanel, "imgOtherBadge"), "sprite", Path.GetFileNameWithoutExtension(playerInfo.BadgeAssetPath));
 				}
@@ -167,10 +203,7 @@ namespace Kerberos.Sots.GameStates
 			{
 				this.App.Game.DeclareWarInformally(this.App.Game.LocalPlayer.ID, this._playerId);
 				this.App.UI.SetVisible(DiplomacyUI.UISurpriseAttackPanel, false);
-				if (this._mode == DiplomacyScreenState.DiplomacyMode.Independent)
-					DiplomacyUI.SyncIndyDiplomacyCard(this.App, "pnlIndyPlayerSummary", this._selectedIndy);
-				else
-					this.SyncPlayerDiplomacyCard(this._playerId, true);
+				this.SyncSelected();
 			}
 			else if (panelName == DiplomacyUI.UISurpriseAttackCancel)
 				this.App.UI.SetVisible(DiplomacyUI.UISurpriseAttackPanel, false);
@@ -179,10 +212,7 @@ namespace Kerberos.Sots.GameStates
 				this.App.Game.DeclareWarFormally(this.App.Game.LocalPlayer.ID, this._playerId);
 				this.App.UI.SetVisible(DiplomacyUI.UIDeclareWarPanel, false);
 				this.App.GameDatabase.SpendDiplomacyPoints(this.App.GameDatabase.GetPlayerInfo(this.App.Game.LocalPlayer.ID), this.App.GameDatabase.GetPlayerFactionID(this._playerId), this.App.Game.GetDiplomacyActionCost(DiplomacyAction.DECLARATION, new RequestType?(), new DemandType?()).Value);
-				if (this._mode == DiplomacyScreenState.DiplomacyMode.Independent)
-					DiplomacyUI.SyncIndyDiplomacyCard(this.App, "pnlIndyPlayerSummary", this._selectedIndy);
-				else
-					this.SyncPlayerDiplomacyCard(this._playerId, true);
+				this.SyncSelected();
 			}
 			else if (panelName == DiplomacyUI.UIDeclareWarCancel)
 				this.App.UI.SetVisible(DiplomacyUI.UIDeclareWarPanel, false);
@@ -219,33 +249,13 @@ namespace Kerberos.Sots.GameStates
 				this.App.UI.SetVisible(DiplomacyUI.UILobbyPanel, false);
 			else if (panelName.EndsWith(DiplomacyUI.UIIntelButton))
 			{
-				IntelMissionDialog intelMissionDialog = new IntelMissionDialog(this.App.Game, this.PlayerSlots[int.Parse(panelName.Split('|')[0].Replace("Player", ""))]);
 				this._playerId = this.GetPlayerId(panelName);
-				this.App.UI.CreateDialog((Dialog)intelMissionDialog, null);
+				this.App.UI.CreateDialog((Dialog)new IntelMissionDialog(this.App.Game, this._playerId), null);
 			}
 			else if (panelName.EndsWith(DiplomacyUI.UICounterIntelButton))
 			{
-				int playerSlot = this.PlayerSlots[int.Parse(panelName.Split('|')[0].Replace("Player", ""))];
 				this._playerId = this.GetPlayerId(panelName);
-				this.App.UI.CreateDialog((Dialog)new CounterIntelMissionDialog(this.App.Game, playerSlot), null);
-			}
-			else if (panelName.EndsWith(DiplomacyUI.UIOperationsButton))
-			{
-				int playerSlot1 = this.PlayerSlots[int.Parse(panelName.Split('|')[0].Replace("Player", ""))];
-			}
-			else if (panelName.EndsWith(DiplomacyUI.UICardPreviousState))
-			{
-				string panelName1 = panelName.Split('|')[0];
-				this._playerId = this.PlayerSlots[int.Parse(panelName1.Replace("Player", ""))];
-				this.LastDiplomacyCardState[this._playerId] = DiplomacyUI.GetPreviousDiplomacyCardState(this.LastDiplomacyCardState[this._playerId]);
-				DiplomacyUI.SyncPlayerDiplomacyCard(this.App, panelName1, this._playerId, this.LastDiplomacyCardState[this._playerId], false);
-			}
-			else if (panelName.EndsWith(DiplomacyUI.UICardNextState))
-			{
-				string panelName1 = panelName.Split('|')[0];
-				this._playerId = this.PlayerSlots[int.Parse(panelName1.Replace("Player", ""))];
-				this.LastDiplomacyCardState[this._playerId] = DiplomacyUI.GetNextDiplomacyCardState(this.LastDiplomacyCardState[this._playerId]);
-				DiplomacyUI.SyncPlayerDiplomacyCard(this.App, panelName1, this._playerId, this.LastDiplomacyCardState[this._playerId], false);
+				this.App.UI.CreateDialog((Dialog)new CounterIntelMissionDialog(this.App.Game, this._playerId), null);
 			}
 			else if (panelName.EndsWith(DiplomacyUI.UISurpriseAttackButton))
 			{

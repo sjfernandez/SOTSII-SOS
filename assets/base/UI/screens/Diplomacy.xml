@@ -1,165 +1,152 @@
 <gui>
   <skin>
+    <!-- The art is in Diplo_Cards.tga. The empire's color goes on the parts named tint. -->
+    <panel_template id="DiploHeader">
+      <panel id="pnlHeader" width="220" height="50" input="false" clipping="false">
+        <label id="lblPlayerName" text="" font="StandardHeaderBold" justify="hcenter" left="12" top="11" width="196" color="243,246,252" input="false"/>
+        <label id="lblPlayerNameMid" text="" font="StandardMedTitle_Bold" justify="hcenter" left="12" top="13" width="196" color="243,246,252" input="false" hidden="true"/>
+        <label id="lblPlayerNameSmall" text="" font="SubTitleBold" justify="hcenter" left="12" top="14" width="196" color="243,246,252" input="false" hidden="true"/>
+        <text_box2 id="lblPlayerNameLong" text="" font="SubTitleBold" justify="hcenter" left="12" top="9" width="196" height="32" color="243,246,252" input="false" hidden="true"/>
+      </panel>
+    </panel_template>
+    <panel_template id="DiploHeaderBadge">
+      <panel id="pnlHeader" width="220" height="50" input="false" clipping="false">
+        <panel id="pnlSmallBadge" width="50" height="50" input="false" clipping="false">
+          <image sprite="DiploCard_SmallBadgeSeat" left="9" top="12" width="37" height="36" input="false"/>
+          <image id="tintSmallBadge" sprite="DiploCard_SmallBadgeFrame" left="10" top="13" width="34" height="34" input="false"/>
+          <image id="imgSmallBadge" left="13" top="16" width="28" height="28" input="false"/>
+        </panel>
+        <label id="lblPlayerName" text="" font="StandardHeaderBold" justify="hcenter" left="47" top="11" width="162" color="243,246,252" input="false"/>
+        <label id="lblPlayerNameMid" text="" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="13" width="162" color="243,246,252" input="false" hidden="true"/>
+        <label id="lblPlayerNameSmall" text="" font="SubTitleBold" justify="hcenter" left="47" top="14" width="162" color="243,246,252" input="false" hidden="true"/>
+        <text_box2 id="lblPlayerNameLong" text="" font="SubTitleBold" justify="hcenter" left="47" top="9" width="162" height="32" color="243,246,252" input="false" hidden="true"/>
+      </panel>
+    </panel_template>
+
     <panel_template id="pnlPlayerState">
       <panel id="statePlayerStats" width="220" height="320" clipping="false">
-        <label id="governmentType" font="StandardMedTitle_Bold" text="" width="parent:width" top="25" justify="hcenter"/>
-        <panel template="boxpanel_scale" width="120" height="120" left="5" top="45" />
-        <image id="imgAvatar" width="120" height="120" left="5" top="45"/>
+        <image sprite="DiploCard_Stats" left="5" top="52" width="207" height="250" input="false"/>
+        <image id="imgHazardLine" sprite="DiploCard_HazardLine" left="131" top="87" width="66" height="1" input="false"/>
+        <panel template="DiploHeader"/>
+        <label id="governmentType" text="" font="StandardMedTitle_Bold" justify="hcenter" left="12" top="33" width="196" color="192,206,221" input="false"/>
+        <label id="governmentTypeLow" text="" font="SubTitleBold" justify="hcenter" left="12" top="37" width="196" color="192,206,221" input="false" hidden="true"/>
+        <image id="tintPortrait" sprite="DiploCard_PortraitFrame" left="6" top="53" width="112" height="112" input="false"/>
+        <image id="imgAvatar" left="9" top="56" width="106" height="106"/>
         <panel id="eliminated" shape="imgAvatar" template="xboxOverlay" hidden="true"></panel>
-        <image id="imgBadge" top="132" width="55" height="55" />
-        <image id="imgRelation" left="90" top="131" width="32" height="32" />
-        <image id="imgMood" left="4" top="49" width="40" height="40"/>
-        <label id="hazardtitle" text="@UI_DIPLOMACY_HAZARD_RATING" font="StandardMedTitle_Bold" justify="hcenter" left="125" top="45" right="parent:right-5" />
-        <label id="lblHazardValue" text="+200" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="62" right="parent:right-5" />
-        <label text="@UI_DIPLOMACY_DRIVE_TECH" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="90" right="parent:right-5" />
-        <label id="lblDriveTechValue" text="@UI_DIPLOMACY_ANTIMATTER" font="StandardMedTitle_Bold" justify="hcenter" left="120" top="107" right="parent:right-5" />
-        <text_box2 id="lblDriveSpecialValue" text="@UI_DIPLOMACY_NODE_PATHING" font="StandardMedTitle_Bold" justify="hcenter" left="117" top="122" right="parent:right" height="32" input="false" />
-
-        <label id="lblPlayerRelation" text="Peace" font="StandardHeaderBold" justify="hcenter" left="125" top="154" right="parent:right-5" />
-
-        <panel width="parent:width" top="170" height="20" >
-          <label id="lblStatRpdText" text="@DIPLOMACY_RDP" font="StandardMedTitle_Bold" justify="left" left="74" top="0" />
-          <label id="lblStatRpdValue" text="955 555" font="StandardMedTitle_Bold" justify="left" left="lblStatRpdText:right+10" top="0" right="parent:right-10" />
+        <image id="imgRelation" left="89" top="136" width="24" height="24" />
+        <panel id="pnlBadge" left="0" top="134" width="52" height="52" input="false" clipping="false">
+          <image sprite="DiploCard_BadgeSeat" left="2" top="2" width="48" height="48" input="false"/>
+          <image id="tintBadge" sprite="DiploCard_BadgeFrame" left="3" top="3" width="46" height="46" input="false"/>
+          <image id="imgBadge" left="6" top="6" width="40" height="40" />
         </panel>
-
-        <panel template="boxpanel_scale" right="parent:right-5" left="5" top="190" bottom="300">
-          <var id="box_bgcolor" value="220,225,230" />
-          <var id="box_olcolor" value="25,25,25" />
-          <relations_graph id="grphRelation" shape="parent" />
+        <label id="hazardtitle" text="@UI_DIPLOMACY_HAZARD_RATING" font="SubTitleBold" justify="hcenter" left="118" top="54" width="94" color="172,191,212" input="false"/>
+        <label id="lblHazardValue" text="" font="StandardHeaderBold" justify="hcenter" left="120" top="66" width="88" color="243,246,252" input="false"/>
+        <panel id="pnlDrive" left="118" top="91" width="94" height="50" input="false" clipping="false">
+          <label text="@UI_DIPLOMACY_DRIVE_TECH" font="SubTitleBold" justify="hcenter" left="0" top="0" width="94" color="172,191,212" input="false"/>
+          <label id="lblDriveTechValue" text="" font="StandardMedTitle_Bold" justify="hcenter" left="0" top="14" width="94" color="243,246,252" input="false"/>
+          <text_box2 id="lblDriveSpecialValue" text="" font="SubTitleBold" justify="hcenter" left="0" top="30" width="94" height="30" color="243,246,252" input="false" />
         </panel>
+        <panel id="pnlDriveLoa" left="118" top="67" width="94" height="50" input="false" clipping="false" hidden="true">
+          <label text="@UI_DIPLOMACY_DRIVE_TECH" font="SubTitleBold" justify="hcenter" left="0" top="0" width="94" color="172,191,212" input="false"/>
+          <label id="lblDriveTechValue" text="" font="StandardMedTitle_Bold" justify="hcenter" left="0" top="14" width="94" color="243,246,252" input="false"/>
+          <text_box2 id="lblDriveSpecialValue" text="" font="SubTitleBold" justify="hcenter" left="0" top="30" width="94" height="30" color="243,246,252" input="false" />
+        </panel>
+        <label id="lblPlayerRelation" text="" font="StandardHeaderBold" justify="hcenter" left="120" top="142" width="88" color="243,246,252" input="false"/>
+        <label id="lblStatRpdValue" text="" font="StandardMedTitle_Bold" justify="hcenter" left="52" top="171" width="160" color="243,246,252" input="false"/>
+        <relations_graph id="grphRelation" left="9" top="195" width="202" height="105" />
       </panel>
     </panel_template>
+
     <panel_template id="pnlDipActionState">
-      <panel id="stateDiplomacyActions" width="220" height="320" clipping="false" hidden="true">
-        <panel   shape="parent" clipping="false" input="false">
-          <panel width="parent:width" top="25" height="50" input="false">
-            <label text="@DIPLOMACY_DIPLOMATIC_ACTIONS" font="StandardHeaderBold" justify="hcenter" left="15"  right="parent:right-15" top="0" />
-            <label id="lblActionRpdText" text="@DIPLOMACY_RDP" font="StandardMedTitle_Bold" justify="left" left="10" top="25" />
-            <label id="lblActionRpdValue" text="955 555" font="StandardMedTitle_Bold" justify="left" left="lblActionRpdText:right+10" top="25" right="parent:right-10" />
-          </panel>
-          <column left="15" top="65"  right="parent:right-15" input="false">
-            <button2 id="btnSurpriseAttack" template="menubutton" height="20">
-              <var id="menuLabel" value="@UI_DIPLOMACY_SURPRISE_ATTACK" />
-            </button2>
-            <button2 id="btnDeclare" template="menubutton" height="20">
-              <var id="menuLabel" value="@UI_DIPLOMACY_DECLARE" />
-            </button2>
-            <button2 id="btnRequest" template="menubutton" height="20">
-              <var id="menuLabel" value="@UI_DIPLOMACY_REQUEST" />
-            </button2>
-            <button2 id="btnDemand" template="menubutton" height="20">
-              <var id="menuLabel" value="@UI_DIPLOMACY_DEMAND" />
-            </button2>
-            <button2 id="btnTreaty" template="menubutton" height="20">
-              <var id="menuLabel" value="@UI_DIPLOMACY_TREATY" />
-            </button2>
-            <button2 id="btnLobby" template="menubutton" height="20" enabled="false">
-              <var id="menuLabel" value="@UI_DIPLOMACY_LOBBY" />
-            </button2>
-            <button2 id="btnGive" template="menubutton" height="20" enabled="true">
-              <var id="menuLabel" value="@UI_DIPLOMACY_GIVE" />
-            </button2>
-          </column>
-          <panel template="boxpanel_scale" width="parent:width-10" height="90" hcenter="parent:hcenter" top="parent:bottom-110" input="false">
-            <label text="@UI_DIPLOMACY_ITEMS_PENDING" font="Standard_NO" left="10"/>
-            <panel disable_selection="true" template="v3ListBox" id="lstPendingActions" clipping="false" left="parent:left+4" right="parent:right-4" top="20" bottom="parent:bottom-4" item_template="InteractionItem" />
-          </panel>
-        </panel>
+      <panel id="stateDiplomacyActions" width="220" height="320" clipping="false">
+        <image sprite="DiploCard_Actions" left="9" top="224" width="202" height="78" input="false"/>
+        <panel template="DiploHeaderBadge"/>
+        <label id="lblPageTitle" text="@DIPLOMACY_DIPLOMATIC_ACTIONS" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitleLow" text="@DIPLOMACY_DIPLOMATIC_ACTIONS" font="SubTitleBold" justify="hcenter" left="47" top="37" width="162" color="247,195,137" input="false" hidden="true"/>
+        <label id="lblActionRpdValue" text="" font="StandardMedTitle_Bold" justify="hcenter" left="9" top="53" width="202" color="243,246,252" input="false"/>
+        <button2 id="btnSurpriseAttack" template="diplobutton" left="12" top="73" width="196" height="19">
+          <var id="menuLabel" value="@UI_DIPLOMACY_SURPRISE_ATTACK" />
+        </button2>
+        <button2 id="btnDeclare" template="diplobutton" left="12" top="94" width="196" height="19">
+          <var id="menuLabel" value="@UI_DIPLOMACY_DECLARE" />
+        </button2>
+        <button2 id="btnRequest" template="diplobutton" left="12" top="115" width="196" height="19">
+          <var id="menuLabel" value="@UI_DIPLOMACY_REQUEST" />
+        </button2>
+        <button2 id="btnDemand" template="diplobutton" left="12" top="136" width="196" height="19">
+          <var id="menuLabel" value="@UI_DIPLOMACY_DEMAND" />
+        </button2>
+        <button2 id="btnTreaty" template="diplobutton" left="12" top="157" width="196" height="19">
+          <var id="menuLabel" value="@UI_DIPLOMACY_TREATY" />
+        </button2>
+        <button2 id="btnLobby" template="diplobutton" left="12" top="178" width="196" height="19" enabled="false">
+          <var id="menuLabel" value="@UI_DIPLOMACY_LOBBY" />
+        </button2>
+        <button2 id="btnGive" template="diplobutton" left="12" top="199" width="196" height="19" enabled="true">
+          <var id="menuLabel" value="@UI_DIPLOMACY_GIVE" />
+        </button2>
+        <label text="@UI_DIPLOMACY_ITEMS_PENDING" font="StandardMedTitle_Bold" justify="left" left="17" top="226" width="186" color="243,246,252" input="false"/>
+        <panel disable_selection="true" template="v3ListBox" id="lstPendingActions" clipping="false" left="13" top="247" width="194" height="51" item_template="InteractionItem" />
       </panel>
     </panel_template>
+
     <panel_template id="pnlHistoryState">
-      <panel id="statePlayerHistory" width="220" height="320" clipping="false" hidden="true">
-        <panel   shape="parent" clipping="false" input="false">
-          <label text="@UI_DIPLOMACY_HISTORY" font="StandardHeaderBold" left="15" top="25"  right="parent:right-15" justify="hcenter" />
-          <column top="40" bottom="parent:bottom-10" width="parent:width-10" hcenter="parent:hcenter" item_spacing="even">
-            <panel template="boxpanel_scale" width="parent:width-10" height="120" hcenter="parent:hcenter" >
-              <label text="@UI_DIPLOMACY_RECENT_NEWS" font="Standard_NO" left="10" />
-              <panel disable_selection="true" template="v3ListBox" id="lstNews" clipping="false" left="parent:left+4" right="parent:right-4" top="20" bottom="parent:bottom-4" item_template="NewsItem" />
-            </panel>
-            <panel template="boxpanel_scale" width="parent:width-10" height="120" hcenter="parent:hcenter">
-              <label text="@UI_DIPLOMACY_RECENT_INTERACTIONS" font="Standard_NO" left="10" />
-              <panel disable_selection="true" template="v3ListBox" id="lstInteractions" clipping="false" left="parent:left+4" right="parent:right-4" top="20" bottom="parent:bottom-4" item_template="InteractionItem" />
-            </panel>
-          </column>
-        </panel>
+      <panel id="statePlayerHistory" width="220" height="320" clipping="false">
+        <image sprite="DiploCard_History" left="9" top="59" width="202" height="243" input="false"/>
+        <panel template="DiploHeaderBadge"/>
+        <label id="lblPageTitle" text="@UI_DIPLOMACY_HISTORY" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitleLow" text="@UI_DIPLOMACY_HISTORY" font="SubTitleBold" justify="hcenter" left="47" top="37" width="162" color="247,195,137" input="false" hidden="true"/>
+        <label text="@UI_DIPLOMACY_RECENT_NEWS" font="StandardMedTitle_Bold" justify="left" left="17" top="61" width="186" color="243,246,252" input="false"/>
+        <panel disable_selection="true" template="v3ListBox" id="lstNews" clipping="false" left="13" top="81" width="194" height="94" item_template="NewsItem" />
+        <label text="@UI_DIPLOMACY_RECENT_INTERACTIONS" font="StandardMedTitle_Bold" justify="left" left="17" top="187" width="186" color="243,246,252" input="false"/>
+        <panel disable_selection="true" template="v3ListBox" id="lstInteractions" clipping="false" left="13" top="208" width="194" height="91" item_template="InteractionItem" />
       </panel>
     </panel_template>
+
     <panel_template id="pnlEspionageState">
-      <panel id="stateEspionage" width="220" height="320" clipping="false" hidden="true" input="false">
-        <panel id="pnlEspionage" shape="parent" clipping="false" input="false">
-          <label text="@UI_DIPLOMACY_ESPIONAGE" font="StandardHeaderBold" left="15" top="25"  right="parent:right-15" justify="hcenter" />
-          <column top="40" bottom="parent:bottom-10" width="parent:width-10" hcenter="parent:hcenter" item_spacing="even" input="false">
-            <panel height="80" width="parent:width-10" input="false">
-              <panel template="boxpanel_scale"  hcenter="parent:hcenter" input="false" />
-              <button2 id="btnIntel" template="menubutton" height="20" top="2" width="parent:width-5" hcenter="parent:hcenter" enabled="true">
-                <label id="lblIntelLabel" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter" input="false" />
-              </button2>
-              <panel width="68" height="55" right="parent:right-2"   top="parent:top+22" >
-                <panel left="parent:left+3" right="parent:right-3" top="parent:top+3" bottom="parent:bottom-3">
-                  <image sprite="Intel_Icon" width="64" height="64" bottom="parent:bottom"/>
-                  <image sprite="Shade_Overlay" shape="parent" color="25,25,25"/>
-                  <image sprite="GradientHorizontal" shape="parent" color="25,25,25" flipx="true" />
-                </panel>
-              </panel>
-              <panel id="listIntel" template="v3ListBox" top="23" bottom="parent:bottom-3" left="3" right="parent:right-70" debug="false"/>
-            </panel>
-            <panel height="80" width="parent:width-10" input="false">
-              <panel template="boxpanel_scale"  hcenter="parent:hcenter" input="false"/>
-              <button2 id="btnCounterIntel" template="menubutton" height="20" top="2" width="parent:width-5" hcenter="parent:hcenter" enabled="true">
-                <label id="lblCounterIntelLabel" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter" input="false" />
-              </button2>
-              <panel width="68" height="55" right="parent:right-2"   top="parent:top+22" >
-                <panel left="parent:left+3" right="parent:right-3" top="parent:top+3" bottom="parent:bottom-3">
-                  <image sprite="CounterIntel_Icon" width="64" height="64" bottom="parent:bottom"/>
-                  <image sprite="Shade_Overlay" shape="parent" color="25,25,25"/>
-                  <image sprite="GradientHorizontal" shape="parent" color="25,25,25" flipx="true" />
-                </panel>
-              </panel>
-              <panel id="listCounterIntel" template="v3ListBox" top="23" bottom="parent:bottom-3" left="3" right="parent:right-70" />
-            </panel>
-            <!--<panel height="80" width="parent:width-10" input="false">
-              <panel template="boxpanel_scale"  hcenter="parent:hcenter" input="false"/>
-              <button2 id="btnOperations" template="menubutton" height="20" top="2" width="parent:width-5" hcenter="parent:hcenter" enabled="false">
-                <label id="lblOperationsLabel" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter" input="false" />
-              </button2>
-              <panel width="68" height="55" right="parent:right-2"   top="parent:top+22" >
-                <panel left="parent:left+3" right="parent:right-3" top="parent:top+3" bottom="parent:bottom-3">
-                  <image sprite="Operations_Icon" width="64" height="64" bottom="parent:bottom"/>
-                  <image sprite="Shade_Overlay" shape="parent" color="25,25,25"/>
-                  <image sprite="GradientHorizontal" shape="parent" color="25,25,25" flipx="true" />
-                </panel>
-              </panel>
-              <panel id="listOperations" template="v3ListBox" top="23" bottom="parent:bottom-3" left="3" right="parent:right-70" />
-            </panel>-->
-          </column>
-        </panel>
-      </panel>
-    </panel_template>
-    
-    <panel_template id="PlayerCard">
-      <panel width="220" clipping="false">
-        <panel id="btnPreviousState" template="Left_Cycle" right="parent:left+26"  top="parent:top-8" />
-        <panel id="btnNextState" template="Right_Cycle" left="parent:right-26" top="parent:top-8" />
-        <panel template="Chipped_Corner_GlossPanel" shape="parent" id="pnlBackground" input="false">
-          <var id="BG_color" value="160,50,10" />
-          <var id="R_color" value="255,255,255" />
-          <var id="H_color" value="250,250,30,150" />
-        </panel>
-        <label id="lblPlayerName" font="StandardHeaderBold" left="15"  right="parent:right-15"  input="false"/>
-
-        <!-- PLAYER STAT STATE -->
-        <panel id="statePlayerStats" template="pnlPlayerState" width="220" height="320" input="false" clipping="false"/>
-
-        <!-- DIPLOMACY ACTIONS STATE -->
-        <panel id="stateDiplomacyActions" template="pnlDipActionState" width="220" height="320" input="false" clipping="false" hidden="true"/>
-        <!-- PLAYER HISTORY STATE -->
-        <panel id="statePlayerHistory" template="pnlHistoryState" width="220" height="320" input="false" clipping="false" hidden="true"/>
-        <!-- ESPIONAGE STATE -->
-        <panel id="stateEspionage" template="pnlEspionageState" width="220" height="320" clipping="false" hidden="true" input="false"/>
+      <panel id="stateEspionage" width="220" height="320" clipping="false" input="false">
+        <image sprite="DiploCard_Espionage" left="9" top="75" width="202" height="227" input="false"/>
+        <panel template="DiploHeaderBadge"/>
+        <label id="lblPageTitle" text="@UI_DIPLOMACY_ESPIONAGE" font="StandardMedTitle_Bold" justify="hcenter" left="47" top="33" width="162" color="247,195,137" input="false"/>
+        <label id="lblPageTitleLow" text="@UI_DIPLOMACY_ESPIONAGE" font="SubTitleBold" justify="hcenter" left="47" top="37" width="162" color="247,195,137" input="false" hidden="true"/>
+        <button2 id="btnIntel" template="diplobutton" left="9" top="75" width="202" height="22" enabled="true">
+          <var id="menuLabel" value="" />
+          <label id="lblIntelLabel" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter" font="StandardMedTitle_Bold" color="243,246,252" input="false" />
+        </button2>
+        <image sprite="Intel_Icon" left="145" top="98" width="64" height="64" input="false"/>
+        <image sprite="Shade_Overlay" left="145" top="98" width="64" height="64" color="8,15,25" input="false"/>
+        <image sprite="GradientHorizontal" left="145" top="98" width="64" height="64" color="8,15,25" flipx="true" input="false"/>
+        <panel id="listIntel" template="v3ListBox" left="12" top="98" width="131" height="63"/>
+        <button2 id="btnCounterIntel" template="diplobutton" left="9" top="193" width="202" height="22" enabled="true">
+          <var id="menuLabel" value="" />
+          <label id="lblCounterIntelLabel" width="parent:width" justify="hcenter" hcenter="parent:hcenter" vcenter="parent:vcenter" font="StandardMedTitle_Bold" color="243,246,252" input="false" />
+        </button2>
+        <image sprite="CounterIntel_Icon" left="145" top="216" width="64" height="64" input="false"/>
+        <image sprite="Shade_Overlay" left="145" top="216" width="64" height="64" color="8,15,25" input="false"/>
+        <image sprite="GradientHorizontal" left="145" top="216" width="64" height="64" color="8,15,25" flipx="true" input="false"/>
+        <panel id="listCounterIntel" template="v3ListBox" left="12" top="216" width="131" height="63"/>
       </panel>
     </panel_template>
 
-    
+    <panel_template id="DiploList">
+      <panel width="300" clipping="false" input="false">
+        <var id="title" value=""/>
+        <panel template="Chipped_Corner_Panel" input="false" left="parent:left-5" right="parent:right+5" top="20" bottom="parent:bottom+5">
+          <var id="BG_color" value="0,0,0,200"></var>
+        </panel>
+        <panel template="Chipped_Corner_Panel" input="false" left="parent:left+4" right="parent:right-4" top="2" >
+          <var id="BG_color" value="0,0,0,200"></var>
+        </panel>
+        <panel template="Frame_Right_Clickable" right="parent:right" left="parent:hcenter-154" height="parent:height"></panel>
+        <panel template="Frame_Left_Clickable" left="0" right="parent:hcenter+72" height="parent:height"></panel>
+        <panel template="Tab_Divider" left="parent:left+30" right="parent:right" input="false"/>
+        <label text="var:title" font="StandardHeaderBold" hcenter="parent:hcenter" top="parent:top+1"/>
+        <panel template="boxpanel_scale" left="parent:left+10" right="parent:right-10" top="parent:top+30" bottom="parent:bottom-7">
+          <var id="box_bgcolor" value="8,14,23"/>
+          <var id="box_olcolor" value="84,100,126"/>
+        </panel>
+      </panel>
+    </panel_template>
   </skin>
   <panel id="Diplomacy" shape="parent" input="false">
 
@@ -173,36 +160,26 @@
     </anim_image>
 
     <panel id="pnlIndyDiplomacy" shape="parent" hidden="true">
-      <panel id="pnlFactionsList" right="parent:width:34.4%" hidden ="false" width="340" vcenter="parent:vcenter" height="parent:height:80%" input="false">
-        <panel hidden="false" template="Chipped_Corner_Panel" input="false" left="parent:left-5" right="parent:right+5" top="20" bottom="parent:bottom+5">
-          <var id="BG_color" value="0,0,0,200"></var>
+      <panel id="pnlFactionsList" template="DiploList" left="parent:hcenter-614" top="parent:vcenter-255" width="300" height="520">
+        <var id="title" value="@UI_DIPLOMACY_INDEPENDENT_FACTIONS"/>
+        <panel id="factionList" template="v3ListBox" left="parent:left+12" right="parent:right-12" top="parent:top+33" bottom="parent:bottom-10" item_template="DiploListItem">
+          <var id="selection_color" value="52,80,118"/>
         </panel>
-        <panel hidden="false" template="Chipped_Corner_Panel" input="false" left="parent:left+4" right="parent:right-4" top="2" >
-          <var id="BG_color" value="0,0,0,200"></var>
-        </panel>
-        <panel id="dragFrame" template="Frame_Right_Clickable" right="parent:right" left="parent:hcenter-174" height="parent:height"></panel>
-        <panel id="dragFrame" template="Frame_Left_Clickable" left="0" right="parent:hcenter+72" height="parent:height"></panel>
-        <panel id="topBar" template="Tab_Divider" left="parent:left+30" right="parent:right" input="false"/>
-
-        <label id="admiralManagerHeader" text="@UI_DIPLOMACY_INDEPENDENT_FACTIONS" font="StandardHeaderBold" hcenter="parent:hcenter" top="parent:top+1"/>
-        <panel template="boxpanel_scale" left="parent:left+10" right="parent:right-10" top="parent:top+30" bottom="parent:bottom-7">
-          <var id="box_bgcolor" value="0,0,0"/>
-          <var id="box_olcolor" value="84,100,126"/>
-          <panel id="factionList" template="v3ListBox" left="parent:left+4" right="parent:right-4" top="parent:top+4" bottom="parent:bottom-4" item_template="Independent_Faction_Item"/>
-
-        </panel>
-        
       </panel>
-      <panel id="pnlIndyPlayerSummary" left="parent:width:20%+155" right="parent:right" vcenter="parent:vcenter" height="320">
-        <panel template="boxpanel_scale" vcenter="parent:vcenter" hcenter="parent:hcenter" height="320" width="660">
-          <var id="box_bgcolor" value="0,0,0"/>
-          <var id="box_olcolor" value="84,100,126"/>
-        </panel>
-        <label id="lblPlayerName" left="10" width="parent:width" top="5" font="StandardHeaderBold" />
-        <row hcenter="parent:hcenter" height="320" width="660" top="10" >
-          <panel template="pnlPlayerState" height="320" hidden="false" />
-          <panel template="pnlDipActionState" height="320" hidden="false" />
-          <panel template="pnlHistoryState" height="320" hidden="false" />
+      <panel id="pnlIndyPlayerSummary" left="parent:hcenter-302" top="parent:vcenter-255" width="916" height="320" clipping="false">
+        <row left="0" height="320" width="684" item_spacing="12">
+          <panel width="220" height="320" clipping="false" input="false">
+            <panel id="pnlCardBack" template="DiploCard_Back"/>
+            <panel template="pnlPlayerState" height="320" hidden="false" />
+          </panel>
+          <panel width="220" height="320" clipping="false" input="false">
+            <panel id="pnlCardBack2" template="DiploCard_Back"/>
+            <panel template="pnlDipActionState" height="320" hidden="false" />
+          </panel>
+          <panel width="220" height="320" clipping="false" input="false">
+            <panel id="pnlCardBack3" template="DiploCard_Back"/>
+            <panel template="pnlHistoryState" height="320" hidden="false" />
+          </panel>
         </row>
       </panel>
     </panel>
@@ -210,17 +187,32 @@
     <panel id="pnlStandardDiplomacy" shape="parent" >
       <label id="noDiploText" text="@UI_DIPLOMACY_NO_ENCOUNTER_MESSAGE" hidden="true" hcenter="parent:hcenter" vcenter="parent:vcenter"></label>
 
-      <row input="false" width="parent:width" height="320" top="60" item_spacing="even">
-        <panel template="PlayerCard" id="Player6" hidden="true" />
-        <panel template="PlayerCard" id="Player0" hidden="true" />
-        <panel template="PlayerCard" id="Player1" hidden="true" />
-        <panel template="PlayerCard" id="Player4" hidden="true" />
-      </row>
-      <row input="false" width="parent:width" height="320" top="390" item_spacing="even">
-        <panel template="PlayerCard" id="Player5" hidden="true" />
-        <panel template="PlayerCard" id="Player2" hidden="true" />
-        <panel template="PlayerCard" id="Player3" hidden="true" />
-      </row>
+      <panel id="pnlEmpireList" template="DiploList" left="parent:hcenter-614" top="parent:vcenter-255" width="300" height="520">
+        <var id="title" value="@UI_DIPLOMACY_EMPIRES_LIST"/>
+        <!-- Lists keep 15 free on the left for a scroll bar. Seven empires always fit, so that part goes under the frame. -->
+        <panel id="empireList" template="v3ListBox" left="parent:left-4" right="parent:right-12" top="parent:top+33" bottom="parent:bottom-10" item_template="DiploListItem">
+          <var id="selection_color" value="52,80,118"/>
+        </panel>
+      </panel>
+      <!-- The code puts this panel's id in front of the ids of its buttons -->
+      <panel id="Player0" left="parent:hcenter-302" top="parent:vcenter-255" width="916" height="320" input="false" clipping="false" hidden="true">
+        <panel left="0" width="220" height="320" input="false" clipping="false">
+          <panel id="pnlCardBack" template="DiploCard_Back"/>
+          <panel id="statePlayerStats" template="pnlPlayerState" width="220" height="320" input="false" clipping="false"/>
+        </panel>
+        <panel left="232" width="220" height="320" input="false" clipping="false">
+          <panel id="pnlCardBack2" template="DiploCard_Back"/>
+          <panel id="stateDiplomacyActions" template="pnlDipActionState" width="220" height="320" input="false" clipping="false"/>
+        </panel>
+        <panel left="464" width="220" height="320" input="false" clipping="false">
+          <panel id="pnlCardBack3" template="DiploCard_Back"/>
+          <panel id="statePlayerHistory" template="pnlHistoryState" width="220" height="320" input="false" clipping="false"/>
+        </panel>
+        <panel left="696" width="220" height="320" input="false" clipping="false">
+          <panel id="pnlCardBack4" template="DiploCard_Back"/>
+          <panel id="stateEspionage" template="pnlEspionageState" width="220" height="320" input="false" clipping="false"/>
+        </panel>
+      </panel>
     </panel>
     
     <panel id="gameTutorialButton" template="IconButton" tooltip="@UI_TOOLTIP_TUTORIAL" left="parent:right-182" top="parent:bottom-40">
@@ -255,11 +247,12 @@
     <panel template="DiplomacyPopup" id="pnlSurpriseAttack" width="500" height="185" hcenter="parent:hcenter" vcenter="parent:vcenter" hidden="true">
       <panel template="boxpanel_scale" top="24" left="125" height="123"  right="parent:right-2"  draw_layer="0">
         <var id="box_bgcolor" value="0,0,0,200" />
+        <var id="box_olcolor" value="70,88,112" />
       </panel>
-      <button2 id="btnSurpriseAttackOk" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" left="parent:hcenter-102">
+      <button2 id="btnSurpriseAttackOk" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" left="parent:hcenter-102">
         <var id="menuLabel" value="@UI_GENERAL_OK" />
       </button2>
-      <button2 id="btnSurpriseAttackCancel" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" left="parent:hcenter+2">
+      <button2 id="btnSurpriseAttackCancel" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" left="parent:hcenter+2">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL" />
       </button2>
       <text_box2 id="txtDescriptionTextBox" height="50" bottom="btnSurpriseAttackOk:top - 10" left="130" right="parent:right" font="Standard_NO" text="@UI_DIPLOMACY_SURPRISE_ATTACK_DESC" />
@@ -270,11 +263,12 @@
     <panel template="DiplomacyPopup" id="pnlDeclareWar" width="300" height="185" hcenter="parent:hcenter" vcenter="parent:vcenter" hidden="true">
       <panel template="boxpanel_scale" top="24" left="125" height="123"  right="parent:right-2"  draw_layer="0">
         <var id="box_bgcolor" value="0,0,0,200" />
+        <var id="box_olcolor" value="70,88,112" />
       </panel>
-      <button2 id="btnDeclareWarOk" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" left="80">
+      <button2 id="btnDeclareWarOk" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" left="80">
         <var id="menuLabel" value="@UI_GENERAL_OK" />
       </button2>
-      <button2 id="btnDeclareWarCancel" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" left="180">
+      <button2 id="btnDeclareWarCancel" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" left="180">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL" />
       </button2>
       <text_box2 id="txtDescriptionTextBox" height="50" bottom="btnDeclareWarOk:top - 10" left="130" right="parent:right" font="Standard_NO" text="@UI_DIPLOMACY_DECLARE_WAR" />
@@ -285,6 +279,7 @@
     <panel template="DiplomacyPopup" id="pnlNAP" width="420" height="240" hcenter="parent:hcenter" vcenter="parent:vcenter" hidden="true">
       <panel template="boxpanel_scale" top="24" left="125"  right="parent:right-2" height="190" draw_layer="0">
         <var id="box_bgcolor" value="0,0,0,200" />
+        <var id="box_olcolor" value="70,88,112" />
       </panel>
       <text_box2 id="txtDescriptionTextBox" height="50" top="25" left="130" right="parent:right" font="Standard_NO" text="@UI_DIPLOMACY_NON_AGRO_MESSAGE" />
 
@@ -310,10 +305,10 @@
       </edit_box>
       
       
-      <button2 id="btnNAPCancel" template="menubutton" height="20" bottom="parent:bottom - 5" width="100" right="parent:right-15">
+      <button2 id="btnNAPCancel" template="diplobutton" height="20" bottom="parent:bottom - 5" width="100" right="parent:right-15">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL" />
       </button2>
-      <button2 id="btnNAPOk" template="menubutton" height="20" bottom="parent:bottom - 5" width="100" right="btnNAPCancel:left-2">
+      <button2 id="btnNAPOk" template="diplobutton" height="20" bottom="parent:bottom - 5" width="100" right="btnNAPCancel:left-2">
         <var id="menuLabel" value="@UI_GENERAL_OK" />
       </button2>
 
@@ -323,6 +318,7 @@
     <panel template="DiplomacyPopup" id="pnlPeace" width="420" height="240" hcenter="parent:hcenter" vcenter="parent:vcenter" hidden="true">
       <panel template="boxpanel_scale" top="24" left="125"  right="parent:right-2" height="190" draw_layer="0">
         <var id="box_bgcolor" value="0,0,0,200" />
+        <var id="box_olcolor" value="70,88,112" />
       </panel>
       <text_box2 id="txtDescriptionTextBox" height="50" top="25" left="130" right="parent:right" font="Standard_NO" text="@UI_DIPLOMACY_PEACE_OFFERING_MESSAGE" />
 
@@ -348,10 +344,10 @@
       </edit_box>
 
 
-      <button2 id="btnPeaceCancel" template="menubutton" height="20" bottom="parent:bottom - 5" width="100" right="parent:right-15">
+      <button2 id="btnPeaceCancel" template="diplobutton" height="20" bottom="parent:bottom - 5" width="100" right="parent:right-15">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL" />
       </button2>
-      <button2 id="btnPeaceOk" template="menubutton" height="20" bottom="parent:bottom - 5" width="100" right="btnPeaceCancel:left-2">
+      <button2 id="btnPeaceOk" template="diplobutton" height="20" bottom="parent:bottom - 5" width="100" right="btnPeaceCancel:left-2">
         <var id="menuLabel" value="@UI_GENERAL_OK" />
       </button2>
 
@@ -361,6 +357,7 @@
     <panel template="DiplomacyPopup" id="pnlAlliance" width="420" height="240" hcenter="parent:hcenter" vcenter="parent:vcenter" hidden="true">
       <panel template="boxpanel_scale" top="24" left="125"  right="parent:right-2" height="190" draw_layer="0">
         <var id="box_bgcolor" value="0,0,0,200" />
+        <var id="box_olcolor" value="70,88,112" />
       </panel>
       <text_box2 id="txtDescriptionTextBox" height="50" top="25" left="130" right="parent:right" font="Standard_NO" text="Invite this Player to an Alliance offering the following items:" />
 
@@ -386,10 +383,10 @@
       </edit_box>
 
 
-      <button2 id="btnAllianceCancel" template="menubutton" height="20" bottom="parent:bottom - 5" width="100" right="parent:right-15">
+      <button2 id="btnAllianceCancel" template="diplobutton" height="20" bottom="parent:bottom - 5" width="100" right="parent:right-15">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL" />
       </button2>
-      <button2 id="btnAllianceOk" template="menubutton" height="20" bottom="parent:bottom - 5" width="100" right="btnAllianceCancel:left-2">
+      <button2 id="btnAllianceOk" template="diplobutton" height="20" bottom="parent:bottom - 5" width="100" right="btnAllianceCancel:left-2">
         <var id="menuLabel" value="@UI_GENERAL_OK" />
       </button2>
 
@@ -398,6 +395,7 @@
     <panel template="DiplomacyPopup" id="pnlDemand" width="420" height="220" hcenter="parent:hcenter" vcenter="parent:vcenter" hidden="true">
       <panel template="boxpanel_scale" top="24" left="125"  right="parent:right-2" height="155" draw_layer="0">
         <var id="box_bgcolor" value="0,0,0,200" />
+        <var id="box_olcolor" value="70,88,112" />
       </panel>
       <text_box2 id="txtDescriptionTextBox" height="50" top="25" left="130" right="parent:right" font="Standard_NO" text="@UI_DIPLOMACY_DEMAND_ITEMS" />
 
@@ -415,30 +413,30 @@
       <panel template="tiny_spinner" left="TechDemandValue:right" top="TechDemandValue:top" height="18" />
       <label text="@UI_DIPLOMACY_TECH_POINTS" font="Standard_NO"  left="130" right="TechDemandValue:left" top="TechDemandValue:top+1" height="18"></label>
 
-      <button2 id="btnDemandSystemdata" template="menubutton" height="20" top="100" width="130" left="140">
+      <button2 id="btnDemandSystemdata" template="diplobutton" height="20" top="100" width="130" left="140">
         <var id="menuLabel" value="@UI_DIPLOMACY_SYS_DATA" />
       </button2>
-      <button2 id="btnDemandSlaves" template="menubutton" height="20" top="100" width="130" left="275">
+      <button2 id="btnDemandSlaves" template="diplobutton" height="20" top="100" width="130" left="275">
         <var id="menuLabel" value="@UI_DIPLOMACY_SLAVES" />
       </button2>
 
 
-      <button2 id="btnDemandWorld" template="menubutton" height="20" top="125" width="130" left="140">
+      <button2 id="btnDemandWorld" template="diplobutton" height="20" top="125" width="130" left="140">
         <var id="menuLabel" value="@UI_DIPLOMACY_WORLD" />
       </button2>
-      <button2 id="btnDemandProvince" template="menubutton" height="20" top="125" width="130" left="275">
+      <button2 id="btnDemandProvince" template="diplobutton" height="20" top="125" width="130" left="275">
         <var id="menuLabel" value="@UI_DIPLOMACY_PROVINCE" />
       </button2>
-      <button2 id="btnDemandSurrender" template="menubutton" height="20" top="151" width="130" hcenter="275">
+      <button2 id="btnDemandSurrender" template="diplobutton" height="20" top="151" width="130" hcenter="275">
         <var id="menuLabel" value="@UI_DIPLOMACY_SURRENDER" />
       </button2>
 
 
 
-      <button2 id="btnDemandCancel" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" right="parent:right-15">
+      <button2 id="btnDemandCancel" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" right="parent:right-15">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL" />
       </button2>
-      <button2 id="btnDemandOk" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" right="btnDemandCancel:left-2">
+      <button2 id="btnDemandOk" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" right="btnDemandCancel:left-2">
         <var id="menuLabel" value="@UI_GENERAL_OK" />
       </button2>
 
@@ -450,22 +448,22 @@
         <image sprite="SolidWhite" color="0,0,0,200" input="true" hcenter="parent:hcenter" vcenter="parent:vcenter"    width="3000" height="3000"></image>
         <panel template="boxpanel_scale" shape="parent" input="false"></panel>
         <column id="TreatyList" width="parent:width-5" hcenter="parent:hcenter" top="3" item_spacing="5" input="false">
-          <panel id="Armistice-Neutral" template="menubutton" height="25">
+          <panel id="Armistice-Neutral" template="diplobutton" height="25">
             <var id="menuLabel" value="@UI_DIPLOMACY_NEUTRAL"></var>
           </panel>
-          <panel id="Armistice-NAP" template="menubutton" height="25">
+          <panel id="Armistice-NAP" template="diplobutton" height="25">
             <var id="menuLabel" value="@UI_DIPLOMACY_NO_AGRO_PACT"></var>
           </panel>
-          <panel id="Armistice-Peace" template="menubutton" height="25">
+          <panel id="Armistice-Peace" template="diplobutton" height="25">
             <var id="menuLabel" value="@UI_DIPLOMACY_PEACE_TREATY"></var>
           </panel>
-          <panel id="Armistice-Alliance" template="menubutton" height="25">
+          <panel id="Armistice-Alliance" template="diplobutton" height="25">
             <var id="menuLabel" value="@UI_DIPLOMACY_ALLIANCE_TREATY"></var>
           </panel>
-          <panel id="Limitation" template="menubutton" height="25">
+          <panel id="Limitation" template="diplobutton" height="25">
             <var id="menuLabel" value="@UI_DIPLOMACY_LIMITATION_TREATY"></var>
           </panel>
-          <panel id="Trade" template="menubutton" height="25">
+          <panel id="Trade" template="diplobutton" height="25">
             <var id="menuLabel" value="@UI_DIPLOMACY_TRADE_TREATY"></var>
           </panel>
         </column>
@@ -475,29 +473,31 @@
     <panel template="DiplomacyPopup" id="pnlTreaty" width="450" height="300" hcenter="parent:hcenter" vcenter="parent:vcenter" hidden="true">
       <panel template="boxpanel_scale" top="24" bottom="parent:bottom-35" left="125"  right="parent:right-2"  draw_layer="0">
         <var id="box_bgcolor" value="0,0,0,200" />
+        <var id="box_olcolor" value="70,88,112" />
         <label id="title" text="@UI_DIPLOMACY_TREATIES" font="Standard_NO" top="4" left="4"></label>
         <panel template="boxpanel_scale"  left="4"  right="parent:right-4" top="25" bottom="parent:bottom-28" draw_layer="0">
           <var id="box_bgcolor" value="0,0,0,200" />
+          <var id="box_olcolor" value="70,88,112" />
         </panel>
         <row height="20" bottom="parent:bottom-6" width="parent:width" item_spacing="even">
-          <button2 id="btnTradeAdd" template="menubutton" height="20" width="100"  >
+          <button2 id="btnTradeAdd" template="diplobutton" height="20" width="100"  >
             <var id="menuLabel" value="@UI_DIPLOMACY_ADD" />
           </button2>
-          <button2 id="btnTradeEdit" template="menubutton" height="20" width="100" >
+          <button2 id="btnTradeEdit" template="diplobutton" height="20" width="100" >
             <var id="menuLabel" value="@UI_DIPLOMACY_EDIT" />
           </button2>
-          <button2 id="btnTradeRemove" template="menubutton" height="20"  width="100"  >
+          <button2 id="btnTradeRemove" template="diplobutton" height="20"  width="100"  >
             <var id="menuLabel" value="@UI_DIPLOMACY_REMOVE" />
           </button2>
         </row>
       </panel>
 
 
-      <button2 id="btnTreatyCancel" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" right="parent:right-15">
+      <button2 id="btnTreatyCancel" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" right="parent:right-15">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL" />
       </button2>
 
-      <button2 id="btnTreatyOk" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" right="btnTreatyCancel:left-2">
+      <button2 id="btnTreatyOk" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" right="btnTreatyCancel:left-2">
         <var id="menuLabel" value="@UI_GENERAL_OK" />
       </button2>
 
@@ -508,19 +508,22 @@
 
       <panel template="boxpanel_scale" top="24" left="125"  right="parent:right-2" bottom="parent:bottom-35" draw_layer="0">
         <var id="box_bgcolor" value="0,0,0,200" />
+        <var id="box_olcolor" value="70,88,112" />
         <label id="title" text="@UI_DIPLOMACY_LIMITATION_TREATY" font="Standard_NO" top="2" left="4"></label>
         
         
         <panel id="exclusion_zones" template="boxpanel_scale" input="false"  top="20" width="400" left="4" height="150" >
           <label id="title" text="@UI_DIPLOMACY_EXCLUSION_ZONES" color="100,100,100" font="SubTitleBold" top="4" left="4"></label>
           <var id="box_bgcolor" value="0,0,0,50" />
+          <var id="box_olcolor" value="70,88,112" />
           <panel height="parent:height-5" width="200">
             <label id="title" text="@UI_DIPLOMACY_EXCLUDED_COLONIES" font="SubTitleBold" top="26" left="8"></label>
-            <button2 id="btnColonyZone" template="menubutton" height="20"  width="80" top="25" right="parent:right-7">
+            <button2 id="btnColonyZone" template="diplobutton" height="20"  width="80" top="25" right="parent:right-7">
               <var id="menuLabel" value="@UI_DIPLOMACY_ADD_ZONE" />
             </button2>
             <panel id="exclude_colonies" template="boxpanel_scale" input="false" height="parent:height-22" top="20" width="parent:width-5" left="4">
               <var id="box_bgcolor" value="0,0,0,50" />
+              <var id="box_olcolor" value="70,88,112" />
             </panel>
             <panel template="v3ListBox" id="exclude_colonies_list" top="46" bottom="parent:bottom-5" width="parent:width-12" left="8" debug="true" >
 
@@ -528,11 +531,12 @@
           </panel>
           <panel height="parent:height-5" width="200" left="200">
             <label id="title" text="@UI_DIPLOMACY_EXCLUDE_FLEETS" font="SubTitleBold" top="26" left="6"></label>
-            <button2 id="btnFleetZone" template="menubutton" height="20" top="25"  width="80" right="parent:right-7">
+            <button2 id="btnFleetZone" template="diplobutton" height="20" top="25"  width="80" right="parent:right-7">
               <var id="menuLabel" value="UI_DIPLOMACY_ADD_ZONE" />
             </button2>
             <panel id="exclude_fleets" template="boxpanel_scale" input="false" height="parent:height-22" top="20" width="parent:width-5" left="2">
               <var id="box_bgcolor" value="0,0,0,50" />
+              <var id="box_olcolor" value="70,88,112" />
             </panel>
             <panel template="v3ListBox" id="exclude_fleets_list" top="46" bottom="parent:bottom-5" width="parent:width-12" left="6" debug="true" >
 
@@ -543,6 +547,7 @@
         <panel template="boxpanel_scale" input="false"  top="exclusion_zones:bottom+5" width="200" left="4" height="limits:height+25" >
           <label id="limit_instructions" text="@UI_DIPLOMACY_LIMIT_MAXIMUM" color="100,100,100" font="SubTitleBold" top="4" left="4"></label>
           <var id="box_bgcolor" value="0,0,0,100" />
+          <var id="box_olcolor" value="70,88,112" />
             <column id="limits" width="parent:width-5" hcenter="parent:hcenter" top="20" input="false" item_spacing="2">
                <panel width="parent:width" height="20" input="false">
                   <edit_box id="CruisersLimitValue"  width="60" right="parent:right-20" height="20" font="Standard_NO">
@@ -614,12 +619,14 @@
         <panel id="prohibit_weapons" template="boxpanel_scale" input="false" top="exclusion_zones:bottom+5" height="prohibit:height+25"  width="200" left="205">
           <label id="prohibit_instructions" text="@UI_DIPLOMACY_PROHIBIT_ITEMS" color="100,100,100" font="SubTitleBold" top="4" left="4"></label>
            <var id="box_bgcolor" value="0,0,0,50" />
+           <var id="box_olcolor" value="70,88,112" />
 
             <column id="prohibit" width="parent:width-7" hcenter="parent:hcenter" top="20" input="false" item_spacing="2">
               <panel height="prohibit_weapons_list:height+25">
                       <label id="title" text="@UI_DIPLOMACY_WEAPONS" font="SubTitleBold" top="0" left="6"></label>
                       <panel id="prohibit_weapons" template="boxpanel_scale" input="false" height="parent:height"  width="parent:width-5" hcenter="parent:hcenter">
                           <var id="box_bgcolor" value="0,0,0,50" />
+                          <var id="box_olcolor" value="70,88,112" />
                       </panel>
                    <column id="prohibit_weapons_list" top="20" width="parent:width-10" hcenter="parent:hcenter">
                       <panel height="20" input="false">
@@ -637,6 +644,7 @@
                 <label id="title" text="@UI_DIPLOMACY_RESEARCH" font="SubTitleBold" top="0" left="6"></label>
                 <panel id="prohibit_research" template="boxpanel_scale" input="false" height="parent:height"  width="parent:width-5" hcenter="parent:hcenter">
                   <var id="box_bgcolor" value="0,0,0,50" />
+                  <var id="box_olcolor" value="70,88,112" />
                 </panel>
                 <column id="prohibit_research_list" top="20" width="parent:width-10" hcenter="parent:hcenter">
                   <panel height="20" input="false">
@@ -658,6 +666,7 @@
                 <label id="title" text="@UI_DIPLOMACY_CONQUEST" font="SubTitleBold" top="0" left="6"></label>
                 <panel id="prohibit_conquest" template="boxpanel_scale" input="false" height="parent:height"  width="parent:width-5" hcenter="parent:hcenter">
                   <var id="box_bgcolor" value="0,0,0,50" />
+                  <var id="box_olcolor" value="70,88,112" />
                 </panel>
                 <column id="prohibit_conquest_list" top="20" width="parent:width-10" hcenter="parent:hcenter">
                   <panel height="20" input="false">
@@ -676,10 +685,10 @@
         
       </panel>
 
-      <button2 id="btnTreatyCancel" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" right="parent:right-15">
+      <button2 id="btnTreatyCancel" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" right="parent:right-15">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL" />
       </button2>
-      <button2 id="btnTreatyOk" template="menubutton" height="20" bottom="parent:bottom - 10" width="100" right="btnTreatyCancel:left-2">
+      <button2 id="btnTreatyOk" template="diplobutton" height="20" bottom="parent:bottom - 10" width="100" right="btnTreatyCancel:left-2">
         <var id="menuLabel" value="@UI_GENERAL_OK" />
       </button2>
 
