@@ -175,11 +175,12 @@ namespace Kerberos.Sots.Strategy
 
 		private bool CanAffordDiplomacyAction(
 		  PlayerInfo self,
+		  PlayerInfo target,
 		  DiplomacyAction action,
 		  RequestType? request,
 		  DemandType? demand)
 		{
-			int totalDiplomacyPoints = self.GetTotalDiplomacyPoints(self.FactionID);
+			int totalDiplomacyPoints = self.GetTotalDiplomacyPoints(target.FactionID);
 			int? diplomacyActionCost = this.GetDiplomacyActionCost(action, request, demand);
 			if (!diplomacyActionCost.HasValue)
 				return false;
@@ -252,7 +253,7 @@ namespace Kerberos.Sots.Strategy
 		  DemandType? demand)
 		{
 			this.VerifyDiplomacyActionContext(action, request, demand);
-			if (self.ID == target.ID || !this.CanAffordDiplomacyAction(self, action, request, demand) || target.isDefeated)
+			if (self.ID == target.ID || !this.CanAffordDiplomacyAction(self, target, action, request, demand) || target.isDefeated)
 				return false;
 			switch (action)
 			{
