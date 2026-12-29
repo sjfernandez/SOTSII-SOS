@@ -5,11 +5,13 @@ The main changes in each beta, newest first. The patch notes in each download ha
 ## Unreleased
 
 **New**
-- The diplomacy cards and their windows have the same slate look as the other screens. Each empire's color is a stripe along the top and a frame around its portrait, so you can tell two empires of the same race apart. The actions, history and espionage pages show the empire's badge.
+- The diplomacy screen has a list of the empires you've met. Pick one to see its status, actions, history and espionage side by side. They used to be behind small arrows on each card that were easy to miss.
+- The diplomacy cards and their windows have the same slate look as the other screens. Each empire's color is a stripe along the top and a frame around its portrait, so you can tell two empires of the same race apart.
 - The window for offering a new relationship tells you when an AI empire is unlikely to agree. It means the chance is under 25% as things stand.
 
 **Fixed**
 - The diplomacy cards show how many points you can really spend on an empire, like "RDP 0 (140 to spend)". They only counted the points for that race and left out your general points, which are worth half.
+- The crossed rifles that mark an empire that hates you now show in the Declare War, Surprise Attack and Lobby windows too.
 - The weapon list for limitation treaties shows proper names in alphabetical order. It used to show file names like Bal_APHvy_Driver, and it listed ammunition and monster weapons no empire can use.
 
 ## v2.0.0-beta11 (2026-12-29)

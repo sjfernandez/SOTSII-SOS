@@ -91,7 +91,8 @@ namespace Kerberos.Sots.GameStates
 				else if (!playerInfo.isDefeated && playerInfo.includeInDiplomacy && isEncountered && (!this.App.AssetDatabase.GetFaction(playerInfo.FactionID).IsIndependent() || this.App.GameDatabase.GetHasPlayerStudiedIndependentRace(this.App.LocalPlayer.ID, playerInfo.ID)))
 					this.AddListItem(DiplomacyScreenState.UIIndependentList, playerInfo.ID);
 			}
-			this._mode = DiplomacyScreenState.DiplomacyMode.Standard;
+			this.App.UI.SetVisible("pnlStandardDiplomacy", this._mode == DiplomacyScreenState.DiplomacyMode.Standard);
+			this.App.UI.SetVisible("pnlIndyDiplomacy", this._mode == DiplomacyScreenState.DiplomacyMode.Independent);
 			this.App.UI.SetVisible("noDiploText", empires.Count == 0);
 			this.App.UI.SetVisible("pnlEmpireList", empires.Count > 0);
 			if (empires.Count == 0)

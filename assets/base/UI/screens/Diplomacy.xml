@@ -163,7 +163,7 @@
     </anim_image>
 
     <panel id="pnlIndyDiplomacy" shape="parent" hidden="true">
-      <panel id="pnlFactionsList" template="DiploList" left="parent:hcenter-614" top="parent:vcenter-255" width="300" height="505">
+      <panel id="pnlFactionsList" template="DiploList" left="parent:hcenter-614" top="parent:vcenter-255" width="300" height="520">
         <var id="title" value="@UI_DIPLOMACY_INDEPENDENT_FACTIONS"/>
         <var id="list" value="factionList"/>
       </panel>
@@ -188,7 +188,7 @@
     <panel id="pnlStandardDiplomacy" shape="parent" >
       <label id="noDiploText" text="@UI_DIPLOMACY_NO_ENCOUNTER_MESSAGE" hidden="true" hcenter="parent:hcenter" vcenter="parent:vcenter"></label>
 
-      <panel id="pnlEmpireList" template="DiploList" left="parent:hcenter-614" top="parent:vcenter-255" width="300" height="505">
+      <panel id="pnlEmpireList" template="DiploList" left="parent:hcenter-614" top="parent:vcenter-255" width="300" height="520">
         <var id="title" value="@UI_DIPLOMACY_EMPIRES_LIST"/>
         <var id="list" value="empireList"/>
       </panel>
