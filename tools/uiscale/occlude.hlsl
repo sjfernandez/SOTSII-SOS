@@ -14,8 +14,9 @@ static const float Pi = 3.14159265;
 
 float Ring(float2 pixel, float3 p, float3 n, float away, float reach, float scale, float turn, float start, int count, int2 size)
 {
-	// The look-around never gets smaller than a pixel or bigger than an eighth of the picture.
-	float wide = min(reach * scale / away, size.y * 0.125);
+	// The look-around never gets smaller than a pixel or bigger than a twentieth of the
+	// picture, which would be slow with a ship filling the screen.
+	float wide = min(reach * scale / away, size.y * 0.05);
 	if (wide < 1) return 0;
 	reach = wide * away / scale;
 	// Positions are half floats: this far away, anything closer is only rounding.
@@ -43,8 +44,8 @@ float Occlude(float4 pos : SV_Position) : SV_Target
 	uint2 cell = uint2(pos.xy) & 3;
 	uint order = ((cell.x ^ cell.y) & 1) * 8 + (cell.y & 1) * 4 + (((cell.x ^ cell.y) >> 1) & 1) * 2 + (cell.y >> 1);
 	float turn = order * (2 * Pi / 16), start = (order * 7 % 16 + 0.5) / 16;
-	float close = Ring(pos.xy, p, n, away, Near, scale, turn, start, 10, int2(w, h));
-	float wide = Ring(pos.xy, p, n, away, Far, scale, turn + 1, start, 14, int2(w, h));
+	float close = Ring(pos.xy, p, n, away, Near, scale, turn, start, 8, int2(w, h));
+	float wide = Ring(pos.xy, p, n, away, Far, scale, turn + 1, start, 8, int2(w, h));
 	return saturate(1 - DarkNear * close) * saturate(1 - DarkFar * wide);
 }
 
