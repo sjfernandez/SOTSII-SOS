@@ -364,8 +364,21 @@ namespace Kerberos.Sots.Strategy
 		  DiplomacyState current,
 		  double relation)
 		{
-			DiplomacyState diplomacyState1 = current;
-			DiplomacyState diplomacyState2 = current;
+			DiplomacyState diplomacyState1;
+			DiplomacyState diplomacyState2;
+			double odds = StrategicAI.GetPreferredDiplomacyStates(current, relation, out diplomacyState1, out diplomacyState2);
+			return this._random.CoinToss(odds) ? diplomacyState2 : diplomacyState1;
+		}
+
+		// The two states it may prefer, and the odds of the second one.
+		private static double GetPreferredDiplomacyStates(
+		  DiplomacyState current,
+		  double relation,
+		  out DiplomacyState diplomacyState1,
+		  out DiplomacyState diplomacyState2)
+		{
+			diplomacyState1 = current;
+			diplomacyState2 = current;
 			double odds;
 			if (relation >= 0.0 && relation < 300.0)
 			{
@@ -424,9 +437,7 @@ namespace Kerberos.Sots.Strategy
 			}
 			else
 				odds = 0.0;
-			if (this._random.CoinToss(odds))
-				diplomacyState1 = diplomacyState2;
-			return diplomacyState1;
+			return odds;
 		}
 
 		private DiplomacyState GetPreferredDiplomacyState(
@@ -1683,6 +1694,40 @@ namespace Kerberos.Sots.Strategy
 			return this._db.GetAIPeace() && this.GetHistoryWith(otherPlayerID, StrategicAI.TruceTurns + 1).Any<DiplomacyActionHistoryEntryInfo>(x => x.Action == DiplomacyAction.TREATY && x.ActionSubType == (int)TreatyType.Armistice && x.ActionData.HasValue);
 		}
 
+		// How likely it is to say yes to a new relationship as things stand. HandleTreatyOffer gives the real answer.
+		public double GetArmisticeOdds(ArmisticeTreatyInfo ti)
+		{
+			DiplomacyInfo diplomacyInfo = this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId);
+			DiplomacyState state1, state2;
+			double odds2 = Math.Max(0.0, Math.Min(StrategicAI.GetPreferredDiplomacyStates(diplomacyInfo.State, (double)diplomacyInfo.Relations, out state1, out state2), 1.0));
+			int rank = StrategicAI.GetDiplomacyStateRank(diplomacyInfo.State);
+			double willing = (StrategicAI.GetDiplomacyStateRank(state1) > rank ? 1.0 - odds2 : 0.0) + (StrategicAI.GetDiplomacyStateRank(state2) > rank ? odds2 : 0.0);
+			return willing + (1.0 - willing) * Math.Max(0.0, Math.Min(this.GetArmisticeOfferOdds(ti, diplomacyInfo), 1.0));
+		}
+
+		private double GetArmisticeOfferOdds(ArmisticeTreatyInfo ti, DiplomacyInfo diplomacyInfo)
+		{
+			float num1 = this.AssessOwnStrength();
+			double num2 = (double)this.AssessPlayerStrength(ti.InitiatingPlayerId) * 1.20000004768372 / (double)num1;
+			float num3 = (float)this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId).Relations / 2000f;
+			float num4 = Math.Abs(this._game.GameDatabase.GetStratModifier<float>(StratModifiers.DiplomacyDemandWeight, ti.ReceivingPlayerId) - this._game.GameDatabase.GetStratModifier<float>(StratModifiers.DiplomacyRequestWeight, ti.ReceivingPlayerId));
+			float num5 = (float)((this._db.GetPlayerFaction(ti.InitiatingPlayerId).Name == "morrigi" ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") * 0.5 : 0.0) + (this._db.PlayerHasTech(ti.InitiatingPlayerId, "PSI_Lesser_Glamour") ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") : 0.0));
+			double num6 = (double)num3;
+			double odds = num2 * num6 * ((double)num4 + (double)num5);
+			DiplomacyState suggested = ti.SuggestedDiplomacyState;
+			if (diplomacyInfo.State == DiplomacyState.WAR && suggested != DiplomacyState.ALLIED)
+			{
+				double truce = this.GetTruceOdds(ti.InitiatingPlayerId);
+				if (truce > 0.0)
+					truce += (double)num5;
+				// Stopping the fighting is one thing, a pact with the enemy is another.
+				if (suggested != DiplomacyState.NEUTRAL && suggested != DiplomacyState.CEASE_FIRE)
+					truce *= 0.5;
+				odds = Math.Max(odds, truce);
+			}
+			return odds;
+		}
+
 		public bool HandleTreatyOffer(TreatyInfo ti)
 		{
 			foreach (TreatyIncentiveInfo incentive in ti.Incentives)
@@ -1691,27 +1736,7 @@ namespace Kerberos.Sots.Strategy
 			if (ti.Type == TreatyType.Armistice)
 			{
 				bool flag = StrategicAI.GetDiplomacyStateRank(this.GetPreferredDiplomacyState(this._db.GetAIInfo(ti.InitiatingPlayerId), new StrategicAI.UpdatePlayerInfo(this._db, this._db.GetPlayerInfos(), this._db.GetPlayerInfo(ti.InitiatingPlayerId)), diplomacyInfo)) > StrategicAI.GetDiplomacyStateRank(diplomacyInfo.State);
-				if (flag)
-					return flag;
-				float num1 = this.AssessOwnStrength();
-				double num2 = (double)this.AssessPlayerStrength(ti.InitiatingPlayerId) * 1.20000004768372 / (double)num1;
-				float num3 = (float)this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId).Relations / 2000f;
-				float num4 = Math.Abs(this._game.GameDatabase.GetStratModifier<float>(StratModifiers.DiplomacyDemandWeight, ti.ReceivingPlayerId) - this._game.GameDatabase.GetStratModifier<float>(StratModifiers.DiplomacyRequestWeight, ti.ReceivingPlayerId));
-				float num5 = (float)((this._db.GetPlayerFaction(ti.InitiatingPlayerId).Name == "morrigi" ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") * 0.5 : 0.0) + (this._db.PlayerHasTech(ti.InitiatingPlayerId, "PSI_Lesser_Glamour") ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") : 0.0));
-				double num6 = (double)num3;
-				double odds = num2 * num6 * ((double)num4 + (double)num5);
-				DiplomacyState suggested = ((ArmisticeTreatyInfo)ti).SuggestedDiplomacyState;
-				if (diplomacyInfo.State == DiplomacyState.WAR && suggested != DiplomacyState.ALLIED)
-				{
-					double truce = this.GetTruceOdds(ti.InitiatingPlayerId);
-					if (truce > 0.0)
-						truce += (double)num5;
-					// Stopping the fighting is one thing, a pact with the enemy is another.
-					if (suggested != DiplomacyState.NEUTRAL && suggested != DiplomacyState.CEASE_FIRE)
-						truce *= 0.5;
-					odds = Math.Max(odds, truce);
-				}
-				return this._random.CoinToss(odds);
+				return flag || this._random.CoinToss(this.GetArmisticeOfferOdds((ArmisticeTreatyInfo)ti, diplomacyInfo));
 			}
 			if (ti.Type != TreatyType.Trade)
 				return this._random.CoinToss(0.5);

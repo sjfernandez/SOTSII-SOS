@@ -357,18 +357,22 @@ namespace Kerberos.Sots.UI
 			});
 		}
 
-		// General points only count for half, so say what's really there to spend. Also warn when an AI is bound to refuse.
+		// Below this chance the window says an AI is unlikely to agree.
+		private const double UnlikelyOdds = 0.25;
+
+		// General points only count for half, so say what's really there to spend. Also warn when an AI will probably refuse.
 		private string GetArmisticeNote()
 		{
 			int me = this._editedTreaty.InitiatingPlayerId;
 			int them = this._editedTreaty.ReceivingPlayerId;
 			string note = string.Format(App.Localize("@UI_TREATY_RDP_TO_SPEND"), (object)this._app.GameDatabase.GetPlayerInfo(me).GetTotalDiplomacyPoints(this._app.GameDatabase.GetPlayerFactionID(them)));
 			StrategicAI ai = this._app.Game.GetPlayerObject(them).GetAI();
-			if (ai == null || !this._app.GameDatabase.GetAIPeace() || this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(me, them) != DiplomacyState.WAR)
+			ArmisticeTreatyInfo offer = this._editedTreaty as ArmisticeTreatyInfo;
+			if (ai == null || offer == null || offer.SuggestedDiplomacyState < DiplomacyState.CEASE_FIRE || ai.GetArmisticeOdds(offer) >= TreatyEditDialog.UnlikelyOdds)
 				return note;
 			int length = ai.GetWarLength(me);
-			if (length >= StrategicAI.TruceTurns)
-				return note;
+			if (!this._app.GameDatabase.GetAIPeace() || this._app.GameDatabase.GetDiplomacyStateBetweenPlayers(me, them) != DiplomacyState.WAR || length >= StrategicAI.TruceTurns)
+				return note + "\n" + App.Localize("@UI_TREATY_UNLIKELY");
 			int started = this._app.GameDatabase.GetTurnCount() - length;
 			return note + "\n" + string.Format(App.Localize("@UI_TREATY_WAR_TOO_NEW"), (object)started, (object)(started + StrategicAI.TruceTurns));
 		}
@@ -514,12 +518,13 @@ namespace Kerberos.Sots.UI
 						break;
 					}
 				case LimitationTreatyType.Weapon:
-					using (IEnumerator<LogicalWeapon> enumerator = this._app.AssetDatabase.Weapons.GetEnumerator())
+					// The hidden ones are ammunition and monster weapons that no empire can fit.
+					using (IEnumerator<LogicalWeapon> enumerator = this._app.AssetDatabase.Weapons.Where<LogicalWeapon>(x => x.IsVisible).OrderBy<LogicalWeapon, string>(x => x.Name).GetEnumerator())
 					{
 						while (enumerator.MoveNext())
 						{
 							LogicalWeapon current = enumerator.Current;
-							this._app.UI.AddItem("lstLimitationGroup", string.Empty, current.UniqueWeaponID, current.WeaponName);
+							this._app.UI.AddItem("lstLimitationGroup", string.Empty, current.UniqueWeaponID, current.Name);
 						}
 						break;
 					}
@@ -643,6 +648,7 @@ namespace Kerberos.Sots.UI
 				{
 					ArmisticeTreatyInfo editedTreaty = (ArmisticeTreatyInfo)this._editedTreaty;
 					editedTreaty.SuggestedDiplomacyState = (DiplomacyState)int.Parse(msgParams[0]);
+					this._app.UI.SetText("lblArmisticeNote", this.GetArmisticeNote());
 					this.SyncRDPCost((TreatyInfo)editedTreaty);
 				}
 				else if (panelId == "lstLimitationGroup")

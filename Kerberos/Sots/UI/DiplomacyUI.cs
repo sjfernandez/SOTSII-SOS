@@ -281,6 +281,15 @@ namespace Kerberos.Sots.UI
 			}
 		}
 
+		// General points can be spent on anyone for half their value, so a race with 0 points may still leave plenty to spend.
+		private static string GetPointsText(App game, int factionID)
+		{
+			PlayerInfo me = game.GameDatabase.GetPlayerInfo(game.Game.LocalPlayer.ID);
+			int own = me.FactionDiplomacyPoints[factionID];
+			int total = me.GetTotalDiplomacyPoints(factionID);
+			return total == own ? own.ToString() : string.Format(App.Localize("@UI_DIPLOMACY_RDP_TO_SPEND"), (object)own, (object)total);
+		}
+
 		private static void SyncPlayerStatsState(
 		  App game,
 		  string panelName,
@@ -291,7 +300,7 @@ namespace Kerberos.Sots.UI
 			string propertyValue1 = string.Format("{0:000}", (object)Math.Abs(game.GameDatabase.GetFactionInfo(game.GameDatabase.GetPlayerFactionID(game.Game.LocalPlayer.ID)).IdealSuitability - factionInfo.IdealSuitability));
 			string enginePlantTechString = GameSession.GetBestEnginePlantTechString(game, playerInfo.ID);
 			string engineTechString = GameSession.GetBestEngineTechString(game, playerInfo.ID);
-			string propertyValue2 = game.GameDatabase.GetPlayerInfo(game.Game.LocalPlayer.ID).FactionDiplomacyPoints[factionInfo.ID].ToString();
+			string propertyValue2 = DiplomacyUI.GetPointsText(game, factionInfo.ID);
 			DiplomacyInfo diplomacyInfo = game.GameDatabase.GetDiplomacyInfo(playerInfo.ID, game.Game.LocalPlayer.ID);
 			int numHistoryTurns = 10;
 			int currentTurn = game.GameDatabase.GetTurnCount();
@@ -353,7 +362,7 @@ namespace Kerberos.Sots.UI
 		{
 			int turnCount = game.GameDatabase.GetTurnCount();
 			FactionInfo factionInfo = game.GameDatabase.GetFactionInfo(playerInfo.FactionID);
-			string propertyValue = game.GameDatabase.GetPlayerInfo(game.Game.LocalPlayer.ID).FactionDiplomacyPoints[factionInfo.ID].ToString();
+			string propertyValue = DiplomacyUI.GetPointsText(game, factionInfo.ID);
 			List<DiplomacyActionHistoryEntryInfo> list = game.GameDatabase.GetDiplomacyActionHistory(game.Game.LocalPlayer.ID, playerInfo.ID, turnCount, 1).ToList<DiplomacyActionHistoryEntryInfo>();
 			game.UI.ClearItems(game.UI.Path(panelName, DiplomacyUI.UIPendingActions));
 			foreach (DiplomacyActionHistoryEntryInfo actionInfo in list)

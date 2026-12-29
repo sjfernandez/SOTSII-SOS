@@ -2,6 +2,15 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
+## Unreleased
+
+**New**
+- The window for offering a new relationship tells you when an AI empire is unlikely to agree. It means the chance is under 25% as things stand.
+
+**Fixed**
+- The diplomacy cards show how many points you can really spend on an empire, like "RDP 0 (140 to spend)". They only counted the points for that race and left out your general points, which are worth half.
+- The weapon list for limitation treaties shows proper names in alphabetical order. It used to show file names like Bal_APHvy_Driver, and it listed ammunition and monster weapons no empire can use.
+
 ## v2.0.0-beta11 (2026-12-29)
 
 **3D picture**
