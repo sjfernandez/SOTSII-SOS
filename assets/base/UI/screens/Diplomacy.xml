@@ -18,8 +18,8 @@
         <label id="lblPlayerRelation" text="Peace" font="StandardHeaderBold" justify="hcenter" left="125" top="154" right="parent:right-5" />
 
         <panel width="parent:width" top="170" height="20" >
-          <label id="lblStatRpdText" text="@DIPLOMACY_RDP" font="StandardMedTitle_Bold" justify="left" left="60" top="0" />
-          <label id="lblStatRpdValue" text="955 555" font="StandardMedTitle_Bold" justify="left" left="lblStatRpdText:right+6" top="0" right="parent:right-4" />
+          <label id="lblStatRpdText" text="@DIPLOMACY_RDP" font="StandardMedTitle_Bold" justify="left" left="55" top="0" />
+          <label id="lblStatRpdValue" text="955 555" font="StandardMedTitle_Bold" justify="left" left="lblStatRpdText:right+4" top="0" right="parent:right-4" />
         </panel>
 
         <panel template="boxpanel_scale" right="parent:right-5" left="5" top="190" bottom="300">
