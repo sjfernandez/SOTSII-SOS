@@ -604,8 +604,8 @@ namespace Kerberos.Sots.UI
 			}
 			foreach (string label in new string[] { "lblStatus", "lblStatusLow" })
 			{
-				game.UI.SetText(game.UI.Path(itemId, label), DiplomacyUI.GetRelationText(state));
-				game.UI.SetPropertyColorNormalized(game.UI.Path(itemId, label), "color", DiplomacyUI.GetRelationColor(state));
+				game.UI.SetText(game.UI.Path(itemId, label), playerInfo.isDefeated ? App.Localize("@PLAYER_STATUS_DEFEATED") : DiplomacyUI.GetRelationText(state));
+				game.UI.SetPropertyColorNormalized(game.UI.Path(itemId, label), "color", playerInfo.isDefeated ? new Vector3(0.6f, 0.66f, 0.74f) : DiplomacyUI.GetRelationColor(state));
 				game.UI.SetVisible(game.UI.Path(itemId, label), (label == "lblStatusLow") == (shown == "lblNameLong"));
 			}
 			game.UI.SetPropertyString(game.UI.Path(itemId, DiplomacyUI.UIAvatar), "sprite", DiplomacyUI.GetAvatarSprite(game, playerInfo));

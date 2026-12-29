@@ -10592,7 +10592,7 @@
       <image id="tintStripe" sprite="SolidWhite" left="4" top="4" width="4" height="58" input="false"/>
       <image id="tintPortrait" sprite="DiploCard_PortraitFrame" left="13" top="4" width="58" height="58" input="false"/>
       <image id="imgAvatar" left="15" top="6" width="54" height="54" input="false"/>
-      <panel id="eliminated" shape="imgAvatar" template="xboxOverlay" hidden="true"/>
+      <panel id="eliminated" shape="imgAvatar" template="xboxOverlay" input="false" hidden="true"/>
       <label id="lblName" font="StandardMedTitle_Bold" left="80" top="14" width="142" color="243,246,252" input="false"/>
       <label id="lblNameSmall" font="SubTitleBold" left="80" top="15" width="142" color="243,246,252" input="false" hidden="true"/>
       <text_box2 id="lblNameLong" font="SubTitleBold" left="80" top="6" width="142" height="32" color="243,246,252" input="false" hidden="true"/>
