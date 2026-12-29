@@ -296,7 +296,7 @@ namespace Kerberos.Sots.UI
 
 		private const int StatsNameWidth = 196;
 		private const int PageNameWidth = 162;
-		private const int ListNameWidth = 180;
+		private const int ListNameWidth = 190;
 
 		private static Vector3 GetRelationColor(DiplomacyState state)
 		{
