@@ -247,15 +247,55 @@ namespace Kerberos.Sots.UI
 		{
 			foreach (string str in new List<string>()
 	  {
-		"TLC",
-		"TRC",
-		"BLC",
-		"BRC",
-		"TC",
-		"BC",
-		"FILL"
+		"tintWash",
+		"tintStripe",
+		"tintStripeL",
+		"tintStripeM",
+		"tintStripeR",
+		"tintPortrait",
+		"tintBadge",
+		"tintSmallBadge"
 	  })
 				game.UI.SetPropertyColorNormalized(game.UI.Path(panelName, str), nameof(color), color);
+		}
+
+		// Advances of the bold 18 font for the characters from space to ~. The 14 font is 3/4 of that.
+		private static readonly byte[] NameWidths = { 4, 5, 7, 10, 10, 16, 12, 4, 6, 6, 8, 11, 5, 6, 5, 6, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 5, 5, 11, 11, 11, 8, 14, 12, 11, 11, 13, 10, 9, 12, 12, 5, 7, 11, 9, 15, 12, 13, 10, 13, 11, 10, 10, 12, 11, 16, 11, 11, 10, 6, 6, 6, 11, 9, 5, 10, 11, 8, 11, 10, 6, 11, 11, 5, 5, 10, 5, 15, 11, 10, 11, 11, 7, 8, 7, 10, 10, 14, 9, 9, 8, 6, 5, 6, 11 };
+
+		// The name, and on the pages without a portrait the badge. Text can't shrink by itself, so there's
+		// a label for the full size, one for a smaller size and one for two lines.
+		private static void SyncCardHeader(App game, string statePanel, PlayerInfo playerInfo, int nameWidth)
+		{
+			string name = playerInfo.Name ?? string.Empty;
+			int width = name.Sum<char>((Func<char, int>)(c => c >= ' ' && c <= '~' ? (int)DiplomacyUI.NameWidths[c - ' '] : 12));
+			string shown = width <= nameWidth ? "lblPlayerName" : (width * 3 / 4 <= nameWidth ? "lblPlayerNameMid" : "lblPlayerNameLong");
+			foreach (string label in new string[] { "lblPlayerName", "lblPlayerNameMid", "lblPlayerNameLong" })
+			{
+				game.UI.SetText(game.UI.Path(statePanel, label), name);
+				game.UI.SetVisible(game.UI.Path(statePanel, label), label == shown);
+			}
+			string badge = Path.GetFileNameWithoutExtension(playerInfo.BadgeAssetPath);
+			game.UI.SetVisible(game.UI.Path(statePanel, "pnlSmallBadge"), !string.IsNullOrEmpty(badge));
+			game.UI.SetPropertyString(game.UI.Path(statePanel, "imgSmallBadge"), "sprite", badge ?? string.Empty);
+			DiplomacyUI.SyncPanelColor(game, statePanel, playerInfo.PrimaryColor);
+		}
+
+		private const int StatsNameWidth = 196;
+		private const int PageNameWidth = 162;
+
+		private static Vector3 GetRelationColor(DiplomacyState state)
+		{
+			switch (state)
+			{
+				case DiplomacyState.WAR:
+					return new Vector3(1f, 0.57f, 0.52f);
+				case DiplomacyState.PEACE:
+				case DiplomacyState.ALLIED:
+				case DiplomacyState.NON_AGGRESSION:
+					return new Vector3(0.51f, 0.83f, 0.67f);
+				default:
+					return new Vector3(0.92f, 0.83f, 0.68f);
+			}
 		}
 
 		private static string GetRelationText(DiplomacyState state)
@@ -287,7 +327,7 @@ namespace Kerberos.Sots.UI
 			PlayerInfo me = game.GameDatabase.GetPlayerInfo(game.Game.LocalPlayer.ID);
 			int own = me.FactionDiplomacyPoints[factionID];
 			int total = me.GetTotalDiplomacyPoints(factionID);
-			return total == own ? own.ToString() : string.Format(App.Localize("@UI_DIPLOMACY_RDP_TO_SPEND"), (object)own, (object)total);
+			return App.Localize("@DIPLOMACY_RDP") + " " + (total == own ? own.ToString() : string.Format(App.Localize("@UI_DIPLOMACY_RDP_TO_SPEND"), (object)own, (object)total));
 		}
 
 		private static void SyncPlayerStatsState(
@@ -330,6 +370,7 @@ namespace Kerberos.Sots.UI
 			else
 				game.UI.SetVisible(DiplomacyUI.UIRelation, false);
 			game.UI.SetText(game.UI.Path(panelName, DiplomacyUI.UIRelationText), DiplomacyUI.GetRelationText(diplomacyInfo.State));
+			game.UI.SetPropertyColorNormalized(game.UI.Path(panelName, DiplomacyUI.UIRelationText), "color", DiplomacyUI.GetRelationColor(diplomacyInfo.State));
 			string propertyValue4 = Path.GetFileNameWithoutExtension(playerInfo.AvatarAssetPath);
 			if (propertyValue4 == "")
 				propertyValue4 = game.AssetDatabase.GetFaction(playerInfo.FactionID).SplinterAvatarPath();
@@ -339,6 +380,8 @@ namespace Kerberos.Sots.UI
 			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIHazardRating), "text", propertyValue1);
 			game.UI.SetVisible(game.UI.Path(panelName, DiplomacyUI.UIHazardRating), (factionInfo.Name != "loa" ? 1 : 0) != 0);
 			game.UI.SetVisible(game.UI.Path(panelName, "hazardtitle"), (factionInfo.Name != "loa" ? 1 : 0) != 0);
+			game.UI.SetVisible(game.UI.Path(panelName, "imgHazardLine"), (factionInfo.Name != "loa" ? 1 : 0) != 0);
+			game.UI.SetPosition(game.UI.Path(panelName, "pnlDrive"), 118, factionInfo.Name != "loa" ? 91 : 72);
 			if (playerInfo.isStandardPlayer)
 			{
 				game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIDriveTech), "text", enginePlantTechString);
@@ -435,8 +478,8 @@ namespace Kerberos.Sots.UI
 			int turnCount = game.GameDatabase.GetTurnCount();
 			game.UI.ClearItems(DiplomacyUI.UINewsList);
 			List<DiplomacyReactionHistoryEntryInfo> list = game.GameDatabase.GetDiplomacyReactionHistory(playerInfo.ID, game.Game.LocalPlayer.ID, turnCount, 10).ToList<DiplomacyReactionHistoryEntryInfo>();
-			Vector3 vector3_1 = new Vector3(0.2f, 0.8f, 0.2f);
-			Vector3 vector3_2 = new Vector3(0.8f, 0.2f, 0.2f);
+			Vector3 vector3_1 = new Vector3(0.51f, 0.83f, 0.67f);
+			Vector3 vector3_2 = new Vector3(0.98f, 0.51f, 0.48f);
 			foreach (DiplomacyReactionHistoryEntryInfo historyEntryInfo in list)
 			{
 				Vector3 vector3_3 = historyEntryInfo.Difference > 0 ? vector3_1 : vector3_2;
@@ -566,8 +609,11 @@ namespace Kerberos.Sots.UI
 		public static void SyncIndyDiplomacyCard(App game, string panelName, int playerId)
 		{
 			PlayerInfo playerInfo = game.GameDatabase.GetPlayerInfo(playerId);
-			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UICardPlayerName), "text", playerInfo.Name);
-			DiplomacyUI.SyncPanelColor(game, game.UI.Path(panelName, DiplomacyUI.UIPanelBackground), playerInfo.PrimaryColor);
+			foreach (string back in new string[] { "pnlCardBack", "pnlCardBack2", "pnlCardBack3" })
+				DiplomacyUI.SyncPanelColor(game, game.UI.Path(panelName, back), playerInfo.PrimaryColor);
+			DiplomacyUI.SyncCardHeader(game, game.UI.Path(panelName, "statePlayerStats"), playerInfo, DiplomacyUI.StatsNameWidth);
+			DiplomacyUI.SyncCardHeader(game, game.UI.Path(panelName, "stateDiplomacyActions"), playerInfo, DiplomacyUI.PageNameWidth);
+			DiplomacyUI.SyncCardHeader(game, game.UI.Path(panelName, "statePlayerHistory"), playerInfo, DiplomacyUI.PageNameWidth);
 			DiplomacyUI.CardStateFunctionMap[DiplomacyCardState.DiplomacyActions](game, game.UI.Path(panelName, "stateDiplomacyActions"), playerInfo, false);
 			DiplomacyUI.CardStateFunctionMap[DiplomacyCardState.PlayerHistory](game, game.UI.Path(panelName, "statePlayerHistory"), playerInfo, false);
 			DiplomacyUI.CardStateFunctionMap[DiplomacyCardState.PlayerStats](game, game.UI.Path(panelName, "statePlayerStats"), playerInfo, false);
@@ -612,9 +658,10 @@ namespace Kerberos.Sots.UI
 			game.UI.SetEnabled(game.UI.Path(panelName, "stateEspionage", string.Format("{0}|{1}", (object)panelName, (object)DiplomacyUI.UIOperationsButton)), (playerInfo.isDefeated ? 0 : (flag ? 1 : 0)) != 0);
 			foreach (DiplomacyCardState diplomacyCardState in Enum.GetValues(typeof(DiplomacyCardState)))
 				game.UI.SetVisible(game.UI.Path(panelName, string.Format("state{0}", (object)diplomacyCardState.ToString())), (playerInfo.isDefeated ? (diplomacyCardState == DiplomacyCardState.PlayerStats ? 1 : 0) : (diplomacyCardState == cardState ? 1 : 0)) != 0);
-			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UICardPlayerName), "text", playerInfo.Name);
+			DiplomacyCardState shownState = playerInfo.isDefeated ? DiplomacyCardState.PlayerStats : cardState;
+			DiplomacyUI.SyncCardHeader(game, game.UI.Path(panelName, string.Format("state{0}", (object)shownState.ToString())), playerInfo, shownState == DiplomacyCardState.PlayerStats ? DiplomacyUI.StatsNameWidth : DiplomacyUI.PageNameWidth);
 			DiplomacyUI.SyncEspionageState(game, panelName, playerInfo, updateButtonIds);
-			DiplomacyUI.SyncPanelColor(game, game.UI.Path(panelName, DiplomacyUI.UIPanelBackground), playerInfo.PrimaryColor);
+			DiplomacyUI.SyncPanelColor(game, game.UI.Path(panelName, "pnlCardBack"), playerInfo.PrimaryColor);
 			DiplomacyUI.CardStateFunctionMap[cardState](game, game.UI.Path(panelName, string.Format("state{0}", (object)cardState.ToString())), playerInfo, (updateButtonIds ? 1 : 0) != 0);
 		}
 

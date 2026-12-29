@@ -303,7 +303,7 @@ namespace Kerberos.Sots.UI
 		{
 			this.InitializePanel();
 			this._receivingPlayer = this._app.GameDatabase.GetPlayerInfo(this._editedTreaty.ReceivingPlayerId);
-			DiplomacyUI.SyncPanelColor(this._app, "pnlBackground", this._receivingPlayer.PrimaryColor);
+			DiplomacyUI.SyncPanelColor(this._app, this._app.UI.Path(this.ID, "pnlBackground"), this._receivingPlayer.PrimaryColor);
 			this.hasTreaty = true;
 			this.SyncTreatyEditor();
 			this._durationSpinner = new ValueBoundSpinner(this.UI, "spnDuration", 1.0, 500.0, 1.0, 1.0);
