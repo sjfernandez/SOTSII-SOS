@@ -183,21 +183,18 @@
   <sprite id="SystemTag_Surveyed_RightR" texture="ui/skin1/System_Tags.tga" x="300" y="256" w="560" h="192"></sprite>
 
   <sprite id="SystemTagEmpty"      texture="ui/skin1/System_Tags.tga" x="0" y="0" w="256" h="256"></sprite>
-  <sprite id="DiploCard_Actions" texture="ui/skin1/Diplo_Cards.tga" x="864" y="764" w="404" h="176"></sprite>
-  <sprite id="DiploCard_Arrow" texture="ui/skin1/Diplo_Cards.tga" x="360" y="872" w="24" h="32"></sprite>
-  <sprite id="DiploCard_Arrow_left" texture="ui/skin1/Diplo_Cards.tga" x="346" y="652" w="52" h="56"></sprite>
-  <sprite id="DiploCard_Arrow_right" texture="ui/skin1/Diplo_Cards.tga" x="360" y="808" w="52" h="56"></sprite>
+  <sprite id="DiploCard_Actions" texture="ui/skin1/Diplo_Cards.tga" x="864" y="764" w="404" h="156"></sprite>
   <sprite id="DiploCard_BadgeFrame" texture="ui/skin1/Diplo_Cards.tga" x="260" y="868" w="92" h="92"></sprite>
   <sprite id="DiploCard_BadgeSeat" texture="ui/skin1/Diplo_Cards.tga" x="240" y="764" w="96" h="96"></sprite>
   <sprite id="DiploCard_Base" texture="ui/skin1/Diplo_Cards.tga" x="4" y="4" w="440" h="640"></sprite>
-  <sprite id="DiploCard_Espionage" texture="ui/skin1/Diplo_Cards.tga" x="452" y="532" w="404" h="474"></sprite>
+  <sprite id="DiploCard_Espionage" texture="ui/skin1/Diplo_Cards.tga" x="452" y="532" w="404" h="454"></sprite>
   <sprite id="DiploCard_HazardLine" texture="ui/skin1/Diplo_Cards.tga" x="4" y="998" w="132" h="2"></sprite>
-  <sprite id="DiploCard_History" texture="ui/skin1/Diplo_Cards.tga" x="874" y="4" w="404" h="506"></sprite>
+  <sprite id="DiploCard_History" texture="ui/skin1/Diplo_Cards.tga" x="874" y="4" w="404" h="486"></sprite>
   <sprite id="DiploCard_PortraitFrame" texture="ui/skin1/Diplo_Cards.tga" x="864" y="532" w="224" h="224"></sprite>
   <sprite id="DiploCard_PortraitWell" texture="ui/skin1/Diplo_Cards.tga" x="4" y="652" w="228" h="226"></sprite>
   <sprite id="DiploCard_SmallBadgeFrame" texture="ui/skin1/Diplo_Cards.tga" x="344" y="732" w="68" h="68"></sprite>
   <sprite id="DiploCard_SmallBadgeSeat" texture="ui/skin1/Diplo_Cards.tga" x="264" y="652" w="74" h="72"></sprite>
-  <sprite id="DiploCard_Stats" texture="ui/skin1/Diplo_Cards.tga" x="452" y="4" w="414" h="520"></sprite>
+  <sprite id="DiploCard_Stats" texture="ui/skin1/Diplo_Cards.tga" x="452" y="4" w="414" h="500"></sprite>
   <sprite id="DiploCard_Stripe" texture="ui/skin1/Diplo_Cards.tga" x="1096" y="652" w="404" h="18"></sprite>
   <sprite id="DiploCard_Wash" texture="ui/skin1/Diplo_Cards.tga" x="1096" y="518" w="428" h="94"></sprite>
   <sprite id="DiploCard_Win_b" texture="ui/skin1/Diplo_Cards.tga" x="360" y="912" w="16" h="32"></sprite>
@@ -10588,9 +10585,24 @@
 
 
 
-  <panel_template id="Independent_Faction_Item">
-    <panel width="parent:width" height="20" input="false" clipping="false">
-      <label left="txtTurn:right" width="parent:width:100%" id="txtInteraction" font="Standard_NO" input="false"/>
+  <!-- An empire or independent race in the list on the diplomacy screen -->
+  <panel_template id="DiploListItem">
+    <panel width="parent:width" height="66" input="false" clipping="false">
+      <image sprite="SolidWhite" left="4" right="parent:right-4" top="65" height="1" color="44,60,84" input="false"/>
+      <image id="tintStripe" sprite="SolidWhite" left="4" top="4" width="4" height="58" input="false"/>
+      <image id="tintPortrait" sprite="DiploCard_PortraitFrame" left="13" top="4" width="58" height="58" input="false"/>
+      <image id="imgAvatar" left="15" top="6" width="54" height="54" input="false"/>
+      <panel id="eliminated" shape="imgAvatar" template="xboxOverlay" hidden="true"/>
+      <label id="lblName" font="StandardMedTitle_Bold" left="80" top="14" width="142" color="243,246,252" input="false"/>
+      <label id="lblNameSmall" font="SubTitleBold" left="80" top="15" width="142" color="243,246,252" input="false" hidden="true"/>
+      <text_box2 id="lblNameLong" font="SubTitleBold" left="80" top="6" width="142" height="32" color="243,246,252" input="false" hidden="true"/>
+      <label id="lblStatus" font="SubTitleBold" left="80" top="35" width="142" input="false"/>
+      <label id="lblStatusLow" font="SubTitleBold" left="80" top="42" width="142" input="false" hidden="true"/>
+      <panel id="pnlBadge" left="224" top="14" width="40" height="40" input="false" clipping="false">
+        <image sprite="DiploCard_SmallBadgeSeat" left="0" top="0" width="39" height="38" input="false"/>
+        <image id="tintBadge" sprite="DiploCard_SmallBadgeFrame" left="1" top="1" width="36" height="36" input="false"/>
+        <image id="imgBadge" left="4" top="4" width="30" height="30" input="false"/>
+      </panel>
     </panel>
   </panel_template>
 
@@ -21653,23 +21665,6 @@
       <image id="tintStripeM" sprite="DiploCard_Win_stripe_m" left="parent:left+60" right="parent:right-60" top="parent:top" height="12" color="150,166,186" input="false"/>
       <image id="tintStripeR" sprite="DiploCard_Win_stripe_r" right="parent:right" top="parent:top" width="60" height="12" color="150,166,186" input="false"/>
     </panel>
-  </panel_template>
-
-  <panel_template id="DiploArrow_Left">
-    <button2 width="44" height="35" clipping="false">
-      <panel id="idle" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="5" top="17" width="12" height="16" color="247,170,90" input="false" flipx="true"/></panel>
-      <panel id="mouse_over" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="5" top="17" width="12" height="16" color="255,222,170" input="false" flipx="true"/></panel>
-      <panel id="pressed" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="5" top="17" width="12" height="16" color="255,255,255" input="false" flipx="true"/></panel>
-      <panel id="disabled" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="5" top="17" width="12" height="16" color="70,82,98" input="false" flipx="true"/></panel>
-    </button2>
-  </panel_template>
-  <panel_template id="DiploArrow_Right">
-    <button2 width="44" height="35" clipping="false">
-      <panel id="idle" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="27" top="17" width="12" height="16" color="247,170,90" input="false"/></panel>
-      <panel id="mouse_over" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="27" top="17" width="12" height="16" color="255,222,170" input="false"/></panel>
-      <panel id="pressed" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="27" top="17" width="12" height="16" color="255,255,255" input="false"/></panel>
-      <panel id="disabled" input="false" shape="parent"><image sprite="DiploCard_Arrow" left="27" top="17" width="12" height="16" color="70,82,98" input="false"/></panel>
-    </button2>
   </panel_template>
 
   <panel_template id="DiploPortrait">
