@@ -144,9 +144,6 @@
         <panel template="boxpanel_scale" left="parent:left+10" right="parent:right-10" top="parent:top+30" bottom="parent:bottom-7">
           <var id="box_bgcolor" value="8,14,23"/>
           <var id="box_olcolor" value="84,100,126"/>
-          <panel id="var:list" template="v3ListBox" left="parent:left+2" right="parent:right-2" top="parent:top+3" bottom="parent:bottom-3" item_template="DiploListItem">
-            <var id="selection_color" value="52,80,118"/>
-          </panel>
         </panel>
       </panel>
     </panel_template>
@@ -165,7 +162,9 @@
     <panel id="pnlIndyDiplomacy" shape="parent" hidden="true">
       <panel id="pnlFactionsList" template="DiploList" left="parent:hcenter-614" top="parent:vcenter-255" width="300" height="520">
         <var id="title" value="@UI_DIPLOMACY_INDEPENDENT_FACTIONS"/>
-        <var id="list" value="factionList"/>
+        <panel id="factionList" template="v3ListBox" left="parent:left+12" right="parent:right-12" top="parent:top+33" bottom="parent:bottom-10" item_template="DiploListItem">
+          <var id="selection_color" value="52,80,118"/>
+        </panel>
       </panel>
       <panel id="pnlIndyPlayerSummary" left="parent:hcenter-302" top="parent:vcenter-255" width="916" height="320" clipping="false">
         <row left="0" height="320" width="684" item_spacing="12">
@@ -190,7 +189,10 @@
 
       <panel id="pnlEmpireList" template="DiploList" left="parent:hcenter-614" top="parent:vcenter-255" width="300" height="520">
         <var id="title" value="@UI_DIPLOMACY_EMPIRES_LIST"/>
-        <var id="list" value="empireList"/>
+        <!-- Lists keep 15 free on the left for a scroll bar. Seven empires always fit, so that part goes under the frame. -->
+        <panel id="empireList" template="v3ListBox" left="parent:left-4" right="parent:right-12" top="parent:top+33" bottom="parent:bottom-10" item_template="DiploListItem">
+          <var id="selection_color" value="52,80,118"/>
+        </panel>
       </panel>
       <!-- The code puts this panel's id in front of the ids of its buttons -->
       <panel id="Player0" left="parent:hcenter-302" top="parent:vcenter-255" width="916" height="320" input="false" clipping="false" hidden="true">

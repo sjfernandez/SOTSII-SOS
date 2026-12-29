@@ -296,7 +296,7 @@ namespace Kerberos.Sots.UI
 
 		private const int StatsNameWidth = 196;
 		private const int PageNameWidth = 162;
-		private const int ListNameWidth = 142;
+		private const int ListNameWidth = 180;
 
 		private static Vector3 GetRelationColor(DiplomacyState state)
 		{
@@ -610,9 +610,6 @@ namespace Kerberos.Sots.UI
 			}
 			game.UI.SetPropertyString(game.UI.Path(itemId, DiplomacyUI.UIAvatar), "sprite", DiplomacyUI.GetAvatarSprite(game, playerInfo));
 			game.UI.SetVisible(game.UI.Path(itemId, "eliminated"), playerInfo.isDefeated);
-			string badge = Path.GetFileNameWithoutExtension(playerInfo.BadgeAssetPath);
-			game.UI.SetVisible(game.UI.Path(itemId, "pnlBadge"), !string.IsNullOrEmpty(badge));
-			game.UI.SetPropertyString(game.UI.Path(itemId, DiplomacyUI.UIBadge), "sprite", badge ?? string.Empty);
 			DiplomacyUI.SyncPanelColor(game, itemId, playerInfo.PrimaryColor);
 		}
 

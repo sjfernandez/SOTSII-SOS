@@ -10593,16 +10593,11 @@
       <image id="tintPortrait" sprite="DiploCard_PortraitFrame" left="13" top="4" width="58" height="58" input="false"/>
       <image id="imgAvatar" left="15" top="6" width="54" height="54" input="false"/>
       <panel id="eliminated" shape="imgAvatar" template="xboxOverlay" input="false" hidden="true"/>
-      <label id="lblName" font="StandardMedTitle_Bold" left="80" top="14" width="142" color="243,246,252" input="false"/>
-      <label id="lblNameSmall" font="SubTitleBold" left="80" top="15" width="142" color="243,246,252" input="false" hidden="true"/>
-      <text_box2 id="lblNameLong" font="SubTitleBold" left="80" top="6" width="142" height="32" color="243,246,252" input="false" hidden="true"/>
-      <label id="lblStatus" font="SubTitleBold" left="80" top="35" width="142" input="false"/>
-      <label id="lblStatusLow" font="SubTitleBold" left="80" top="42" width="142" input="false" hidden="true"/>
-      <panel id="pnlBadge" left="224" top="14" width="40" height="40" input="false" clipping="false">
-        <image sprite="DiploCard_SmallBadgeSeat" left="0" top="0" width="39" height="38" input="false"/>
-        <image id="tintBadge" sprite="DiploCard_SmallBadgeFrame" left="1" top="1" width="36" height="36" input="false"/>
-        <image id="imgBadge" left="4" top="4" width="30" height="30" input="false"/>
-      </panel>
+      <label id="lblName" font="StandardMedTitle_Bold" left="80" top="14" width="180" color="243,246,252" input="false"/>
+      <label id="lblNameSmall" font="SubTitleBold" left="80" top="15" width="180" color="243,246,252" input="false" hidden="true"/>
+      <text_box2 id="lblNameLong" font="SubTitleBold" left="80" top="6" width="180" height="32" color="243,246,252" input="false" hidden="true"/>
+      <label id="lblStatus" font="SubTitleBold" left="80" top="35" width="180" input="false"/>
+      <label id="lblStatusLow" font="SubTitleBold" left="80" top="42" width="180" input="false" hidden="true"/>
     </panel>
   </panel_template>
 
