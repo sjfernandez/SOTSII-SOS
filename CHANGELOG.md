@@ -5,6 +5,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 ## Unreleased
 
 **New**
+- The diplomacy cards and their windows have the same slate look as the other screens. Each empire's color is a stripe along the top and a frame around its portrait, so you can tell two empires of the same race apart. The actions, history and espionage pages show the empire's badge.
 - The window for offering a new relationship tells you when an AI empire is unlikely to agree. It means the chance is under 25% as things stand.
 
 **Fixed**
