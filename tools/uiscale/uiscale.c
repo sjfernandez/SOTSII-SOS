@@ -12,19 +12,22 @@
 // It gives empty station slots on the star map a picture of their own (see EmptySlots) and keeps
 // fleet paths and node lines behind the icons and name plates (see PathsBehind).
 //
-// Last, it smooths jagged edges in the 3D better than the engine does (see Smooth).
+// Last, it draws parts of the 3D better than the engine does: smoother edges (see Smooth) and softer
+// shading in corners and gaps (see Occlude).
 //
-// uiscale.ini beside the DLL: [UI] Height=1080 and SharpScaling=1, [Picture] EdgeSmoothing=1. 0 turns
-// any of them off. Delete the DLL to remove it.
+// uiscale.ini beside the DLL: [UI] Height=1080 and SharpScaling=1, [Picture] EdgeSmoothing=1 and
+// Occlusion=1. 0 turns any of them off. Delete the DLL to remove it.
 #define COBJMACROS
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <d3d10.h>
 #include "smaa/AreaTex.h"
 #include "smaa/SearchTex.h"
-#include "Edges.h" // these three are made from smooth.hlsl by build.sh
+#include "Edges.h" // these are made from smooth.hlsl and occlude.hlsl by build.sh
 #include "Weights.h"
 #include "Blend.h"
+#include "Occlude.h"
+#include "Soften.h"
 
 static int g_target = 1080;
 static int g_rw, g_rh, g_vw, g_vh; // real size, and the size the engine is told
@@ -145,7 +148,7 @@ static BOOL MakeStandIn(StandIn *s, void *real, int slots, BYTE *code)
 }
 #define SLOT(T, F) (FIELD_OFFSET(T, F) / sizeof(void *))
 
-static BOOL g_smoothing; // the engine's edge smoothing shader is the current one
+static BOOL g_smoothing, g_occluding; // the engine's shader for that is the current one
 static BOOL g_big; // the current target is one we enlarged
 static UINT g_nvp, g_nsc;
 static D3D10_VIEWPORT g_vp[16];
@@ -279,7 +282,7 @@ static void STDMETHODCALLTYPE h_RSGetScissorRects(ID3D10Device *d, UINT *n, D3D1
 }
 static void STDMETHODCALLTYPE h_ClearState(ID3D10Device *d)
 {
-	g_nvp = g_nsc = 0; g_big = FALSE; g_smoothing = FALSE;
+	g_nvp = g_nsc = 0; g_big = FALSE; g_smoothing = g_occluding = FALSE;
 	ID3D10Device_ClearState(DEV(d));
 }
 
@@ -452,9 +455,82 @@ static BOOL Smooth(ID3D10Device *r, const Square *q)
 	return ok;
 }
 
+// ---- corners and gaps ----
+// The engine darkens places that less light gets into, but with hard lines beside every edge and stripes on
+// flat hulls. This does the same job in two steps, a rough one and one that evens it out (see occlude.hlsl).
+// It runs in the same place and only when the launcher's ambient occlusion is on.
+static BOOL g_occlude;
+static ID3D10PixelShader *g_crease, *g_rough, *g_soften;
+static ID3D10ShaderResourceView *g_roughView;
+static ID3D10RenderTargetView *g_roughStep;
+static UINT g_roughW, g_roughH;
+
+static BOOL OccludeReady(ID3D10Device *r, UINT w, UINT h)
+{
+	if (!g_soften && (FAILED(ID3D10Device_CreatePixelShader(r, c_Occlude, sizeof c_Occlude, &g_rough))
+		|| FAILED(ID3D10Device_CreatePixelShader(r, c_Soften, sizeof c_Soften, &g_soften)))) return FALSE;
+	if (w == g_roughW && h == g_roughH) return TRUE;
+	FREE(g_roughView); FREE(g_roughStep);
+	g_roughW = g_roughH = 0;
+	if (!Picture(r, w, h, DXGI_FORMAT_R8_UNORM, 0, 0, &g_roughView, &g_roughStep)) return FALSE;
+	g_roughW = w; g_roughH = h;
+	return TRUE;
+}
+
+// The engine has the surface directions and positions in the first two slots, and only lets the last step
+// write the one channel it keeps this in. Everything is put back at the end.
+static BOOL Occlude(ID3D10Device *r, const Square *q)
+{
+	enum { RT = D3D10_SIMULTANEOUS_RENDER_TARGET_COUNT };
+	static const float none[4], open[4] = { 1, 1, 1, 1 };
+	ID3D10ShaderResourceView *in[3] = { 0 }; ID3D10RenderTargetView *rt[RT] = { 0 }; ID3D10DepthStencilView *ds = 0; ID3D10BlendState *bs = 0;
+	ID3D10Resource *res = 0; ID3D10Texture2D *t = 0; D3D10_TEXTURE2D_DESC d; float factor[4]; UINT mask; int i; BOOL ok = FALSE;
+
+	ID3D10Device_PSGetShaderResources(r, 0, 3, in);
+	if (in[1]) ID3D10ShaderResourceView_GetResource(in[1], &res);
+	if (res && SUCCEEDED(ID3D10Resource_QueryInterface(res, &IID_ID3D10Texture2D, (void **)&t)))
+	{
+		ID3D10Texture2D_GetDesc(t, &d);
+		ok = d.SampleDesc.Count == 1 && OccludeReady(r, d.Width, d.Height);
+	}
+	FREE(t); FREE(res);
+	if (ok)
+	{
+		ID3D10Device_OMGetRenderTargets(r, RT, rt, &ds);
+		ID3D10Device_OMGetBlendState(r, &bs, factor, &mask);
+		ID3D10Device_OMSetBlendState(r, 0, none, 0xffffffff);
+		ID3D10Device_OMSetRenderTargets(r, 1, &g_roughStep, 0);
+		ID3D10Device_ClearRenderTargetView(r, g_roughStep, open);
+		ID3D10Device_PSSetShader(r, g_rough);
+		DrawSquare(r, q);
+
+		ID3D10Device_OMSetRenderTargets(r, RT, rt, ds);
+		ID3D10Device_OMSetBlendState(r, bs, factor, mask);
+		ID3D10Device_PSSetShaderResources(r, 2, 1, &g_roughView);
+		ID3D10Device_PSSetShader(r, g_soften);
+		DrawSquare(r, q);
+
+		ID3D10Device_PSSetShader(r, g_crease);
+		ID3D10Device_PSSetShaderResources(r, 2, 1, &in[2]);
+		{ static BOOL said; if (!said) { said = TRUE; Log("softer corners and gaps, picture %ux%u", d.Width, d.Height); } }
+	}
+	else { g_occlude = g_occluding = FALSE; Log("COULD NOT SOFTEN CORNERS, the engine's own way stays"); }
+	for (i = 0; i < 3; i++) FREE(in[i]);
+	for (i = 0; i < RT; i++) FREE(rt[i]);
+	FREE(ds); FREE(bs);
+	return ok;
+}
+
+// True when one of the engine's squares has been drawn a better way.
+static BOOL Better(ID3D10Device *r, const Square *q)
+{
+	return (g_smoothing && Smooth(r, q)) || (g_occluding && Occlude(r, q));
+}
+
 static HRESULT STDMETHODCALLTYPE h_CreatePixelShader(ID3D10Device *d, const void *code, SIZE_T len, ID3D10PixelShader **out)
 {
-	// The compiler's own checksum of the engine's FXAA shader.
+	// The compiler's own checksums of the engine's shaders.
+	static const BYTE crease[16] = { 0x36, 0xf9, 0x43, 0x17, 0x3c, 0x02, 0xd7, 0x9e, 0x1a, 0x3c, 0x19, 0xc3, 0x86, 0x7c, 0xfa, 0xf6 };
 	static const BYTE fxaa[16] = { 0x55, 0x34, 0x87, 0x9c, 0xe2, 0x0d, 0x19, 0x48, 0x57, 0xf4, 0x8f, 0xd0, 0x54, 0x7f, 0xf6, 0x3a };
 	HRESULT hr = ID3D10Device_CreatePixelShader(DEV(d), code, len, out);
 	if (g_smooth && SUCCEEDED(hr) && out && len == 11180 && !memcmp((const BYTE *)code + 4, fxaa, 16))
@@ -463,22 +539,28 @@ static HRESULT STDMETHODCALLTYPE h_CreatePixelShader(ID3D10Device *d, const void
 		FREE(g_fxaa); g_fxaa = *out; ID3D10PixelShader_AddRef(g_fxaa);
 		Log("found the engine's edge smoothing");
 	}
+	if (g_occlude && SUCCEEDED(hr) && out && len == 2996 && !memcmp((const BYTE *)code + 4, crease, 16))
+	{
+		FREE(g_crease); g_crease = *out; ID3D10PixelShader_AddRef(g_crease);
+		Log("found the engine's occlusion");
+	}
 	return hr;
 }
 static void STDMETHODCALLTYPE h_PSSetShader(ID3D10Device *d, ID3D10PixelShader *p)
 {
 	g_smoothing = g_smooth && p && p == g_fxaa;
+	g_occluding = g_occlude && p && p == g_crease;
 	ID3D10Device_PSSetShader(DEV(d), p);
 }
 static void STDMETHODCALLTYPE h_Draw(ID3D10Device *d, UINT n, UINT start)
 {
 	Square q = { FALSE, n, start, 0 };
-	if (!g_smoothing || !Smooth(DEV(d), &q)) ID3D10Device_Draw(DEV(d), n, start);
+	if (!Better(DEV(d), &q)) ID3D10Device_Draw(DEV(d), n, start);
 }
 static void STDMETHODCALLTYPE h_DrawIndexed(ID3D10Device *d, UINT n, UINT start, INT base)
 {
 	Square q = { TRUE, n, start, base };
-	if (!g_smoothing || !Smooth(DEV(d), &q)) ID3D10Device_DrawIndexed(DEV(d), n, start, base);
+	if (!Better(DEV(d), &q)) ID3D10Device_DrawIndexed(DEV(d), n, start, base);
 }
 
 // Asking the stand-in for the device again must give the stand-in, not the real one.
@@ -517,7 +599,7 @@ static HRESULT WINAPI h_Create(IDXGIAdapter *a, D3D10_DRIVER_TYPE t, HMODULE sw,
 #define S(F, N) g_chain.table[SLOT(IDXGISwapChainVtbl, F)] = (void *)N
 	D(OMSetRenderTargets); D(RSSetViewports); D(RSSetScissorRects); D(RSGetViewports); D(RSGetScissorRects);
 	D(ClearState); D(CreateTexture2D); D(CopySubresourceRegion); D(CreateSamplerState);
-	if (g_smooth) { D(CreatePixelShader); D(PSSetShader); D(Draw); D(DrawIndexed); }
+	if (g_smooth || g_occlude) { D(CreatePixelShader); D(PSSetShader); D(Draw); D(DrawIndexed); }
 	g_dev.table[0] = (void *)h_DevQuery;
 	S(QueryInterface, h_ScQuery); S(GetDesc, h_ScGetDesc); S(ResizeBuffers, h_ResizeBuffers); S(ResizeTarget, h_ResizeTarget);
 	*dev = (ID3D10Device *)&g_dev; *sc = (IDXGISwapChain *)&g_chain;
@@ -835,14 +917,15 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 	g_target = (int)GetPrivateProfileIntW(L"UI", L"Height", 1080, p);
 	sharp = (int)GetPrivateProfileIntW(L"UI", L"SharpScaling", 1, p);
 	g_smooth = GetPrivateProfileIntW(L"Picture", L"EdgeSmoothing", 1, p) != 0;
+	g_occlude = GetPrivateProfileIntW(L"Picture", L"Occlusion", 1, p) != 0;
 	lstrcpyW(p, g_dir); lstrcatW(p, L"uiscale.log");
 	g_log = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
 	Log("SOS UI scaling, target height %d", g_target);
 	if (sharp) SharpScaling(); else Log("sharp scaling off");
 	EmptySlots();
 	PathsBehind();
-	Log("edge smoothing %s", g_smooth ? "on" : "off");
-	if (g_target <= 0 && !g_smooth) return TRUE;
+	Log("edge smoothing %s, softer corners %s", g_smooth ? "on" : "off", g_occlude ? "on" : "off");
+	if (g_target <= 0 && !g_smooth && !g_occlude) return TRUE;
 	ok = HookImport("d3d10.dll", "D3D10CreateDeviceAndSwapChain", h_Create, (void **)&o_Create);
 	Log(ok ? "drawing hook on" : "DRAWING HOOK FAILED");
 	if (g_target <= 0) return TRUE;
