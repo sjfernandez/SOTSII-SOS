@@ -376,11 +376,11 @@ namespace Kerberos.Sots.UI
 			string diplomaticMoodSprite = diplomacyInfo.GetDiplomaticMoodSprite();
 			if (!string.IsNullOrEmpty(diplomaticMoodSprite))
 			{
-				game.UI.SetVisible(DiplomacyUI.UIRelation, true);
-				game.UI.SetPropertyString(DiplomacyUI.UIRelation, "sprite", diplomaticMoodSprite);
+				game.UI.SetVisible(game.UI.Path(panelName, DiplomacyUI.UIRelation), true);
+				game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIRelation), "sprite", diplomaticMoodSprite);
 			}
 			else
-				game.UI.SetVisible(DiplomacyUI.UIRelation, false);
+				game.UI.SetVisible(game.UI.Path(panelName, DiplomacyUI.UIRelation), false);
 			game.UI.SetText(game.UI.Path(panelName, DiplomacyUI.UIRelationText), DiplomacyUI.GetRelationText(diplomacyInfo.State));
 			game.UI.SetPropertyColorNormalized(game.UI.Path(panelName, DiplomacyUI.UIRelationText), "color", DiplomacyUI.GetRelationColor(diplomacyInfo.State));
 			string propertyValue4 = DiplomacyUI.GetAvatarSprite(game, playerInfo);
@@ -490,7 +490,7 @@ namespace Kerberos.Sots.UI
 		  bool updateButtonIds)
 		{
 			int turnCount = game.GameDatabase.GetTurnCount();
-			game.UI.ClearItems(DiplomacyUI.UINewsList);
+			game.UI.ClearItems(game.UI.Path(panelName, DiplomacyUI.UINewsList));
 			List<DiplomacyReactionHistoryEntryInfo> list = game.GameDatabase.GetDiplomacyReactionHistory(playerInfo.ID, game.Game.LocalPlayer.ID, turnCount, 10).ToList<DiplomacyReactionHistoryEntryInfo>();
 			Vector3 vector3_1 = new Vector3(0.51f, 0.83f, 0.67f);
 			Vector3 vector3_2 = new Vector3(0.98f, 0.51f, 0.48f);
@@ -505,7 +505,7 @@ namespace Kerberos.Sots.UI
 				game.UI.SetPropertyString(game.UI.Path(itemGlobalId, "txtChange"), "text", historyEntryInfo.Difference > 0 ? string.Format("+{0}", (object)historyEntryInfo.Difference) : historyEntryInfo.Difference.ToString());
 				game.UI.SetPropertyColorNormalized(game.UI.Path(itemGlobalId, "txtChange"), "color", vector3_3);
 			}
-			game.UI.ClearItems(DiplomacyUI.UIInteractionsList);
+			game.UI.ClearItems(game.UI.Path(panelName, DiplomacyUI.UIInteractionsList));
 			foreach (DiplomacyActionHistoryEntryInfo actionInfo in game.GameDatabase.GetDiplomacyActionHistory(playerInfo.ID, game.Game.LocalPlayer.ID, turnCount - 1, 10).ToList<DiplomacyActionHistoryEntryInfo>())
 			{
 				game.UI.AddItem(game.UI.Path(panelName, DiplomacyUI.UIInteractionsList), string.Empty, actionInfo.ID, string.Empty);
@@ -582,22 +582,13 @@ namespace Kerberos.Sots.UI
 		public static void SyncDiplomacyPopup(App game, string panelName, int playerId)
 		{
 			PlayerInfo playerInfo = game.GameDatabase.GetPlayerInfo(playerId);
-			DiplomaticMood diplomaticMood = game.GameDatabase.GetDiplomacyInfo(playerInfo.ID, game.Game.LocalPlayer.ID).GetDiplomaticMood();
-			game.UI.SetVisible(DiplomacyUI.UIRelation, true);
-			switch (diplomaticMood)
-			{
-				case DiplomaticMood.Hatred:
-					game.UI.SetPropertyString(DiplomacyUI.UIRelation, "sprite", "Hate");
-					break;
-				case DiplomaticMood.Love:
-					game.UI.SetPropertyString(DiplomacyUI.UIRelation, "sprite", "Love");
-					break;
-				default:
-					game.UI.SetVisible(DiplomacyUI.UIRelation, false);
-					break;
-			}
+			string moodSprite = game.GameDatabase.GetDiplomacyInfo(playerInfo.ID, game.Game.LocalPlayer.ID).GetDiplomaticMoodSprite();
+			game.UI.SetVisible(game.UI.Path(panelName, DiplomacyUI.UIRelation), moodSprite != null);
+			if (moodSprite != null)
+				game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIRelation), "sprite", moodSprite);
 			DiplomacyUI.SyncPanelColor(game, game.UI.Path(panelName, DiplomacyUI.UIPanelBackground), playerInfo.PrimaryColor);
-			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIAvatar), "sprite", Path.GetFileNameWithoutExtension(playerInfo.AvatarAssetPath));
+			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIAvatar), "sprite", DiplomacyUI.GetAvatarSprite(game, playerInfo));
+			game.UI.SetVisible(game.UI.Path(panelName, "pnlBadge"), !string.IsNullOrEmpty(playerInfo.BadgeAssetPath));
 			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UIBadge), "sprite", Path.GetFileNameWithoutExtension(playerInfo.BadgeAssetPath));
 			game.UI.SetPropertyString(game.UI.Path(panelName, DiplomacyUI.UICardPlayerName), "text", playerInfo.Name);
 			if (!(panelName == DiplomacyUI.UILobbyPanel))
@@ -676,7 +667,7 @@ namespace Kerberos.Sots.UI
 			DiplomacyUI.SyncCardHeader(game, game.UI.Path(panelName, string.Format("state{0}", (object)shownState.ToString())), playerInfo, shownState == DiplomacyCardState.PlayerStats ? DiplomacyUI.StatsNameWidth : DiplomacyUI.PageNameWidth);
 			DiplomacyUI.SyncEspionageState(game, panelName, playerInfo, updateButtonIds);
 			DiplomacyUI.SyncPanelColor(game, game.UI.Path(panelName, "pnlCardBack"), playerInfo.PrimaryColor);
-			DiplomacyUI.CardStateFunctionMap[cardState](game, game.UI.Path(panelName, string.Format("state{0}", (object)cardState.ToString())), playerInfo, (updateButtonIds ? 1 : 0) != 0);
+			DiplomacyUI.CardStateFunctionMap[shownState](game, game.UI.Path(panelName, string.Format("state{0}", (object)shownState.ToString())), playerInfo, (updateButtonIds ? 1 : 0) != 0);
 		}
 
 		internal delegate void SyncCardStateDelegate(
