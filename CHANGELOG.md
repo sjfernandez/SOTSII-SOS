@@ -12,6 +12,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 **Fixed**
 - The diplomacy cards show how many points you can really spend on an empire, like "RDP 0 (140 to spend)". They only counted the points for that race and left out your general points, which are worth half.
 - The crossed rifles that mark an empire that hates you now show in the Declare War, Surprise Attack and Lobby windows too.
+- Declaring war, lobbying, requests and demands check the points you have for the empire you're dealing with. They used to check your points for your own race, so you could be stopped from using points you had, or go below zero by using ones you didn't. AI empires had the same mistake when declaring war or lobbying.
 - The weapon list for limitation treaties shows proper names in alphabetical order. It used to show file names like Bal_APHvy_Driver, and it listed ammunition and monster weapons no empire can use.
 
 ## v2.0.0-beta11 (2026-12-29)
