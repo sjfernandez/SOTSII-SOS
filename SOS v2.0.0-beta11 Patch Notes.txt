@@ -24,8 +24,9 @@ can install beta11 over an earlier beta.
    replaces that file.
 3. Extract the whole archive into the Sword of the Stars II folder that
    contains bin and assets. Overwrite when asked.
-4. In the game's launcher, tick Antialiasing (FXAA) and Ambient Occlusion.
-   The new edge smoothing and shading only work with them on.
+4. In the game's launcher, check that Antialiasing (FXAA) and Ambient
+   Occlusion are ticked. They are unless you've changed them. Without them
+   you won't get the new edge smoothing and shading. Everything else works.
 5. For the optional 4 GB patch, follow the README in "SOS 4GB Patch".
 
 Saves from earlier betas load in beta11.
@@ -86,6 +87,8 @@ Testing
 - This build has been played by hand for 4 turns, 49 to 53, at 2560x1440 in a
   borderless window, with one battle and a visit to the ship design screen.
   There were no crashes and no exceptions in the log.
+- We also ran it with Antialiasing and Ambient Occlusion both unticked, and with
+  Focal Blur ticked. Both worked.
 
 We haven't tried it at 4K, in exclusive fullscreen or in multiplayer. The game
 rules, AI and turn code are the same as in beta10.
