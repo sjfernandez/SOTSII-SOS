@@ -2,6 +2,16 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
+## v2.0.0-beta11 (2026-12-29)
+
+**3D picture**
+
+You'll see these most on ships up close in a battle. Each has an off switch in `bin\x86\uiscale.ini`.
+- Edges are smoother, thin lines don't break up, and the rest of the picture isn't blurred. This needs Antialiasing (FXAA) ticked in the launcher.
+- Corners and gaps on ships darken smoothly. The original drew near-black lines beside edges and stripes across flat hulls. This needs Ambient Occlusion ticked in the launcher.
+- The shadows ships cast have soft edges. Thin ones used to come out as zigzags.
+- Bright fins and engine flames keep their color. They used to turn into flat yellow and white, with a glow that was mostly red.
+
 ## v2.0.0-beta10 (2026-12-28)
 
 **New**
