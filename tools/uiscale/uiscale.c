@@ -13,10 +13,11 @@
 // fleet paths and node lines behind the icons and name plates (see PathsBehind).
 //
 // Last, it draws parts of the 3D better than the engine does: smoother edges (see Smooth) and softer
-// shading in corners and gaps (see Occlude).
+// shading in corners and gaps (see Occlude). Some of the engine's shaders it swaps for its own (see g_swaps):
+// that gives soft shadow edges.
 //
-// uiscale.ini beside the DLL: [UI] Height=1080 and SharpScaling=1, [Picture] EdgeSmoothing=1 and
-// Occlusion=1. 0 turns any of them off. Delete the DLL to remove it.
+// uiscale.ini beside the DLL: [UI] Height=1080 and SharpScaling=1, [Picture] EdgeSmoothing=1,
+// Occlusion=1 and SoftShadows=1. 0 turns any of them off. Delete the DLL to remove it.
 #define COBJMACROS
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -28,6 +29,7 @@
 #include "Blend.h"
 #include "Occlude.h"
 #include "Soften.h"
+#include "Light.h" // from light.hlsl
 
 static int g_target = 1080;
 static int g_rw, g_rh, g_vw, g_vh; // real size, and the size the engine is told
@@ -527,12 +529,35 @@ static BOOL Better(ID3D10Device *r, const Square *q)
 	return (g_smoothing && Smooth(r, q)) || (g_occluding && Occlude(r, q));
 }
 
+// ---- shaders swapped for our own ----
+// These take the same inputs as the engine's and give the same kind of output, so the engine can go on using
+// them as if they were its own. Each is told by its length and the compiler's checksum.
+static BOOL g_shadows;
+static const struct { const char *what; BOOL *on; SIZE_T len; BYTE sum[16]; const BYTE *code; SIZE_T size; } g_swaps[] =
+{
+	{ "sunlight", &g_shadows, 5100, { 0x2a, 0xf3, 0x43, 0xcb, 0x13, 0xce, 0x5b, 0x2a, 0x5b, 0x12, 0x45, 0x24, 0xae, 0xf8, 0x64, 0x93 }, c_Light, sizeof c_Light },
+};
+static BOOL Swap(ID3D10Device *r, const void *code, SIZE_T len, ID3D10PixelShader **out)
+{
+	int i;
+	for (i = 0; i < sizeof g_swaps / sizeof *g_swaps; i++)
+		if (*g_swaps[i].on && len == g_swaps[i].len && !memcmp((const BYTE *)code + 4, g_swaps[i].sum, 16))
+		{
+			BOOL ok = SUCCEEDED(ID3D10Device_CreatePixelShader(r, g_swaps[i].code, g_swaps[i].size, out));
+			Log("%s %s", g_swaps[i].what, ok ? "swapped" : "COULD NOT BE SWAPPED, the engine's own stays");
+			return ok;
+		}
+	return FALSE;
+}
+
 static HRESULT STDMETHODCALLTYPE h_CreatePixelShader(ID3D10Device *d, const void *code, SIZE_T len, ID3D10PixelShader **out)
 {
 	// The compiler's own checksums of the engine's shaders.
 	static const BYTE crease[16] = { 0x36, 0xf9, 0x43, 0x17, 0x3c, 0x02, 0xd7, 0x9e, 0x1a, 0x3c, 0x19, 0xc3, 0x86, 0x7c, 0xfa, 0xf6 };
 	static const BYTE fxaa[16] = { 0x55, 0x34, 0x87, 0x9c, 0xe2, 0x0d, 0x19, 0x48, 0x57, 0xf4, 0x8f, 0xd0, 0x54, 0x7f, 0xf6, 0x3a };
-	HRESULT hr = ID3D10Device_CreatePixelShader(DEV(d), code, len, out);
+	HRESULT hr;
+	if (code && out && Swap(DEV(d), code, len, out)) return S_OK;
+	hr = ID3D10Device_CreatePixelShader(DEV(d), code, len, out);
 	if (g_smooth && SUCCEEDED(hr) && out && len == 11180 && !memcmp((const BYTE *)code + 4, fxaa, 16))
 	{
 		// Held on to, so that no other shader can turn up at the same address.
@@ -599,7 +624,7 @@ static HRESULT WINAPI h_Create(IDXGIAdapter *a, D3D10_DRIVER_TYPE t, HMODULE sw,
 #define S(F, N) g_chain.table[SLOT(IDXGISwapChainVtbl, F)] = (void *)N
 	D(OMSetRenderTargets); D(RSSetViewports); D(RSSetScissorRects); D(RSGetViewports); D(RSGetScissorRects);
 	D(ClearState); D(CreateTexture2D); D(CopySubresourceRegion); D(CreateSamplerState);
-	if (g_smooth || g_occlude) { D(CreatePixelShader); D(PSSetShader); D(Draw); D(DrawIndexed); }
+	if (g_smooth || g_occlude || g_shadows) { D(CreatePixelShader); D(PSSetShader); D(Draw); D(DrawIndexed); }
 	g_dev.table[0] = (void *)h_DevQuery;
 	S(QueryInterface, h_ScQuery); S(GetDesc, h_ScGetDesc); S(ResizeBuffers, h_ResizeBuffers); S(ResizeTarget, h_ResizeTarget);
 	*dev = (ID3D10Device *)&g_dev; *sc = (IDXGISwapChain *)&g_chain;
@@ -918,14 +943,15 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 	sharp = (int)GetPrivateProfileIntW(L"UI", L"SharpScaling", 1, p);
 	g_smooth = GetPrivateProfileIntW(L"Picture", L"EdgeSmoothing", 1, p) != 0;
 	g_occlude = GetPrivateProfileIntW(L"Picture", L"Occlusion", 1, p) != 0;
+	g_shadows = GetPrivateProfileIntW(L"Picture", L"SoftShadows", 1, p) != 0;
 	lstrcpyW(p, g_dir); lstrcatW(p, L"uiscale.log");
 	g_log = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
 	Log("SOS UI scaling, target height %d", g_target);
 	if (sharp) SharpScaling(); else Log("sharp scaling off");
 	EmptySlots();
 	PathsBehind();
-	Log("edge smoothing %s, softer corners %s", g_smooth ? "on" : "off", g_occlude ? "on" : "off");
-	if (g_target <= 0 && !g_smooth && !g_occlude) return TRUE;
+	Log("edge smoothing %s, softer corners %s, soft shadows %s", g_smooth ? "on" : "off", g_occlude ? "on" : "off", g_shadows ? "on" : "off");
+	if (g_target <= 0 && !g_smooth && !g_occlude && !g_shadows) return TRUE;
 	ok = HookImport("d3d10.dll", "D3D10CreateDeviceAndSwapChain", h_Create, (void **)&o_Create);
 	Log(ok ? "drawing hook on" : "DRAWING HOOK FAILED");
 	if (g_target <= 0) return TRUE;
