@@ -17,14 +17,40 @@ static float4 Metrics;
 #define SMAA_CUSTOM_SL
 #define SMAATexture2D(tex) Texture2D tex
 #define SMAATexturePass2D(tex) tex
+#ifdef PASS_Blend
+#define SMAASampleLevelZero(tex, coord) Mix(tex, coord)
+#else
 #define SMAASampleLevelZero(tex, coord) tex.SampleLevel(LinearSampler, coord, 0)
+#endif
 #define SMAASampleLevelZeroPoint(tex, coord) tex.SampleLevel(PointSampler, coord, 0)
 #define SMAASampleLevelZeroOffset(tex, coord, offset) tex.SampleLevel(LinearSampler, coord, 0, offset)
 #define SMAASample(tex, coord) tex.Sample(LinearSampler, coord)
+#ifdef PASS_Edges
+#define SMAASamplePoint(tex, coord) saturate(tex.Sample(PointSampler, coord))
+#else
 #define SMAASamplePoint(tex, coord) tex.Sample(PointSampler, coord)
+#endif
 #define SMAASampleOffset(tex, coord, offset) tex.Sample(LinearSampler, coord, offset)
 #define SMAA_FLATTEN [flatten]
 #define SMAA_BRANCH [branch]
+
+// The engine's lights and explosions go far above white. Half of 5 is still white on the screen, so mixing
+// them as they are leaves their edges jagged. This is the same mix, with every pixel cut off at white first.
+// A pixel that isn't mixed keeps its full brightness.
+float4 Mix(Texture2D tex, float2 coord)
+{
+	float2 p = coord * Metrics.zw - 0.5, whole = floor(p + 0.001), part = saturate(p - whole);
+	float2 a = (whole + 0.5) * Metrics.xy, b = a + Metrics.xy;
+	float4 color = tex.SampleLevel(PointSampler, a, 0);
+	if (any(part > 0.002))
+	{
+		float4 top = lerp(saturate(color), saturate(tex.SampleLevel(PointSampler, float2(b.x, a.y), 0)), part.x);
+		float4 low = lerp(saturate(tex.SampleLevel(PointSampler, float2(a.x, b.y), 0)), saturate(tex.SampleLevel(PointSampler, b, 0)), part.x);
+		color = lerp(top, low, part.y);
+	}
+	return color;
+}
+
 #include "smaa/SMAA.hlsl"
 
 void Measure()

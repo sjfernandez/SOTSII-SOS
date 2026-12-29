@@ -1,6 +1,6 @@
 // Runs a picture through edge smoothing the way mars.exe does it, with the engine's own FXAA shader.
 // smoothtest <mars.exe> <in> <width> <height> <out> [real]
-// Pictures are bare RGBA bytes. The screen is as big as the picture. "real" gives FXAA the true size, not
+// Pictures are bare RGBA, bytes or 16 bit floats going in and bytes coming out. The screen is as big as the picture. "real" gives FXAA the true size, not
 // the one the engine is told. Which smoothing runs is up to uiscale.ini beside the helper.
 #define COBJMACROS
 #define WIN32_LEAN_AND_MEAN
@@ -30,7 +30,7 @@ static ULONG Refs(void *p) { IUnknown_AddRef((IUnknown *)p); return IUnknown_Rel
 
 void __cdecl Main(void)
 {
-	static char line[2048]; char *arg[8] = { 0 }, *s = line; int argc = 0, w, h, i;
+	static char line[2048]; char *arg[8] = { 0 }, *s = line; int argc = 0, w, h, i, wide;
 	WNDCLASSEXW c = { sizeof c }; HWND wnd; RECT r; DXGI_SWAP_CHAIN_DESC sd = { 0 }; IDXGISwapChain *sc; ID3D10Device *d;
 	DWORD exeSize, picSize, n, busy = 0; BYTE *exe, *pic, hd[20];
 	ID3D10VertexShader *vs; ID3D10PixelShader *ps, *ps2 = 0; ID3D10InputLayout *il; ID3D10Buffer *vb, *ib, *cb; ID3D10Texture2D *in, *out, *st; ID3D10ShaderResourceView *sv, *sv4[4] = { 0 };
@@ -44,7 +44,8 @@ void __cdecl Main(void)
 	if (argc < 6) { Say("smoothtest <mars.exe> <in> <width> <height> <out> [real]"); ExitProcess(9); }
 	memset(hd, 0, 20); X3DAudioInitialize(3, 343.5f, hd); // loads the helper
 	exe = Load(arg[1], &exeSize); pic = Load(arg[2], &picSize); w = Num(arg[3]); h = Num(arg[4]);
-	if ((DWORD)(w * h * 4) != picSize) { Say("FAIL picture isn't %dx%d", w, h); ExitProcess(9); }
+	wide = (DWORD)(w * h * 8) == picSize;
+	if (!wide && (DWORD)(w * h * 4) != picSize) { Say("FAIL picture isn't %dx%d", w, h); ExitProcess(9); }
 
 	c.lpfnWndProc = DefWindowProcW; c.hInstance = GetModuleHandleW(0); c.lpszClassName = L"smoothtest"; RegisterClassExW(&c);
 	wnd = CreateWindowExW(0, L"smoothtest", L"", WS_POPUP, 0, 0, w, h, 0, 0, c.hInstance, 0); GetClientRect(wnd, &r);
@@ -60,9 +61,10 @@ void __cdecl Main(void)
 		D3D10_BUFFER_DESC b = { sizeof quad, D3D10_USAGE_DEFAULT, D3D10_BIND_VERTEX_BUFFER, 0, 0 }; D3D10_SUBRESOURCE_DATA data = { quad, 0, 0 };
 		D3D10_SAMPLER_DESC smd = { D3D10_FILTER_MIN_MAG_LINEAR_MIP_POINT, D3D10_TEXTURE_ADDRESS_CLAMP, D3D10_TEXTURE_ADDRESS_CLAMP, D3D10_TEXTURE_ADDRESS_CLAMP, 0, 1, D3D10_COMPARISON_NEVER, { 0 }, 0, D3D10_FLOAT32_MAX };
 		D3D10_BLEND_DESC bd; D3D10_RASTERIZER_DESC rd = { D3D10_FILL_SOLID, D3D10_CULL_NONE, 0, 0, 0, 0, 1, 0, 0, 0 };
-		Must("in", ID3D10Device_CreateTexture2D(d, &t, 0, &in)); Must("out", ID3D10Device_CreateTexture2D(d, &t, 0, &out));
+		if (wide) t.Format = DXGI_FORMAT_R16G16B16A16_FLOAT;
+		Must("in", ID3D10Device_CreateTexture2D(d, &t, 0, &in)); t.Format = DXGI_FORMAT_R8G8B8A8_UNORM; Must("out", ID3D10Device_CreateTexture2D(d, &t, 0, &out));
 		t.BindFlags = 0; t.Usage = D3D10_USAGE_STAGING; t.CPUAccessFlags = D3D10_CPU_ACCESS_READ; Must("copy", ID3D10Device_CreateTexture2D(d, &t, 0, &st));
-		ID3D10Device_UpdateSubresource(d, (ID3D10Resource *)in, 0, 0, pic, w * 4, 0);
+		ID3D10Device_UpdateSubresource(d, (ID3D10Resource *)in, 0, 0, pic, w * (wide ? 8 : 4), 0);
 		Must("view", ID3D10Device_CreateShaderResourceView(d, (ID3D10Resource *)in, 0, &sv)); Must("target", ID3D10Device_CreateRenderTargetView(d, (ID3D10Resource *)out, 0, &rt));
 		Must("vb", ID3D10Device_CreateBuffer(d, &b, &data, &vb)); b.ByteWidth = sizeof idx; b.BindFlags = D3D10_BIND_INDEX_BUFFER; data.pSysMem = idx; Must("ib", ID3D10Device_CreateBuffer(d, &b, &data, &ib));
 		n = argc > 6 ? 1 : 0; step[0] = 1.0f / (n ? w : r.right); step[1] = 1.0f / (n ? h : r.bottom);
