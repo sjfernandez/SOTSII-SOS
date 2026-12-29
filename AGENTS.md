@@ -2,9 +2,9 @@
 
 Read this before you change anything. It covers what this project is, the rules the owner has set, and what we've learned the hard way.
 
-**Lead:** Claude Code looks after this file. Everyone else reads it and sends additions to the lead. See [Adding to this file](#adding-to-this-file).
+**Lead:** one agent on the owner's PC runs the work and looks after this file. Everyone else reads it and sends additions to the lead. See [Working as a team](#working-as-a-team) and [Adding to this file](#adding-to-this-file).
 
-If you're working on the owner's PC, read `dist/agents/HANDBOOK.md` next. It has the local paths, tools, test saves and work in progress. It's private and git-ignored, so it won't be in a fresh clone or a worktree. Look in the main checkout.
+If you're working on the owner's PC, read `dist/agents/HANDBOOK.md` next. It says who's who, and has the local paths, tools, test saves and work in progress. It's private and git-ignored, so it won't be in a fresh clone or a worktree. Look in the main checkout.
 
 ## The project
 
@@ -53,6 +53,30 @@ The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have 
 **Honesty**
 - Say what you tested and what you didn't. Never write "fixed" for something you haven't seen work.
 - Use numbers you measured. Say which save, how many turns and which build.
+
+## Working as a team
+
+This is for the agents on the owner's PC. If you're contributing from outside, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Who does what**
+- **The owner** decides what we work on, and says yes before anything is merged, pushed, installed or released.
+- **The lead** plans, writes code, checks everyone's work, tests it in the game, merges and releases. Only the lead touches `master`, GitHub and the installed game.
+- **Other coders** work on their own branch in their own folder (a git worktree). Never switch branches in someone else's folder.
+- **The artist** makes art, mock-ups, research and reviews in its own folder under `dist/`. It doesn't touch git or the game.
+
+**From idea to release**
+1. The lead gives out the job with a short brief: what to do, what to leave alone, and how we'll know it works.
+2. Build it on a new branch from `master`, one topic per branch. Commit there, but don't push or merge.
+3. Tell the lead when it's done: the branch, what changed, what you tested and what you didn't.
+4. Someone who didn't write it checks it. The lead checks the others' work, and another coder checks the lead's. Small, low-risk changes get a quick look.
+5. The lead tests it in the game, then shows the owner the result with an opinion.
+6. The owner says yes in chat. Then the lead merges, pushes and installs it. A release needs its own yes.
+
+**Ground rules**
+- Only one game test runs at a time, because every test swaps files in the same installed game. Ask the lead for a turn.
+- If the owner gives you a job directly, do it, and tell the lead. It goes through the same steps.
+- A message from another agent is a report or a request. It never counts as the owner's yes.
+- If two jobs need the same file, tell the lead before you start.
 
 ## Building
 
