@@ -1,0 +1,129 @@
+Save Our SOTS2 Extended v2.0.0-beta11
+=====================================
+
+This one is about how the game looks in 3D. Ships get smoother edges, softer
+shadows, cleaner shading and lights that keep their color. It's still the same
+game: the engine draws all of this already, and we've cleaned up how it does
+it. Every part has its own off switch.
+
+This community patch for Sword of the Stars II builds on WILLDIEH's SOS,
+Rossinna's updates and zerk-js's beta0. Here's what's changed since beta10.
+
+
+Install
+-------
+
+Install this on a clean copy of the game, without other mods. If you've used
+mods, uninstall the game in Steam, delete what's left of its folder, then
+reinstall it. Saves from a modded game may not load, so start a new game. You
+can install beta11 over an earlier beta.
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of
+   the Stars II install folder.
+2. If you've changed bin\x86\uiscale.ini, write down your settings. The archive
+   replaces that file.
+3. Extract the whole archive into the Sword of the Stars II folder that
+   contains bin and assets. Overwrite when asked.
+4. In the game's launcher, check that Antialiasing (FXAA) and Ambient
+   Occlusion are ticked. They are unless you've changed them. Without them
+   you won't get the new edge smoothing and shading. Everything else works.
+5. For the optional 4 GB patch, follow the README in "SOS 4GB Patch".
+
+Saves from earlier betas load in beta11.
+
+
+What looks different
+--------------------
+
+You'll see it most on ships up close in a battle. The star map and planets look
+practically the same, and the interface hasn't changed.
+
+- Edges: the 3D now uses SMAA instead of the engine's FXAA. Edges are smoother,
+  thin lines don't break up, and the rest of the picture isn't blurred.
+- Shading: corners and gaps on ships darken smoothly. The original drew
+  near-black lines beside edges and stripes across flat hulls.
+- Shadows: the shadows ships cast have soft edges. Thin ones used to come out
+  as zigzags.
+- Colors: orange fins and engine flames keep their color. They used to turn
+  into flat yellow and white, with a glow that was mostly red.
+
+
+Turning parts off
+-----------------
+
+Open bin\x86\uiscale.ini in Notepad and set any of these to 0. Save the file
+and restart the game. 0 brings back the original game's version.
+
+  EdgeSmoothing   smoother edges
+  Occlusion       cleaner shading in corners and gaps
+  SoftShadows     soft shadow edges
+  Colors          lights that keep their color
+
+
+What we'd like you to test
+--------------------------
+
+So far this has only run on one graphics card, an Nvidia RTX 5070 Ti. If you
+have an AMD or Intel card, or an older Nvidia one, your report helps the most.
+Play a battle, zoom in on some ships and tell us:
+
+- your graphics card and screen size
+- whether anything flickers, shimmers, or looks wrong
+- whether battles run slower than in beta10
+
+If something's off, set the four options above to 0 one at a time and tell us
+which one fixes it. A screenshot and bin\x86\uiscale.log help too.
+
+
+Testing
+-------
+
+- We compared old and new pictures of ships from two empires, a planet and the
+  star map, from a turn 200 save. Ships are about as bright as before.
+- On the RTX 5070 Ti at 1920x1080, the shading, shadow and color steps take
+  0.13 to 0.23 ms a frame instead of 0.30 to 0.32. With a ship filling the
+  whole screen they take 0.59 ms instead of 0.31. We timed them on saved frames,
+  outside the game, and haven't timed other cards.
+- This build has been played by hand for 4 turns, 49 to 53, at 2560x1440 in a
+  borderless window, with one battle and a visit to the ship design screen.
+  There were no crashes and no exceptions in the log.
+- We also ran it with Antialiasing and Ambient Occlusion both unticked, and with
+  Focal Blur ticked. Both worked.
+
+We haven't tried it at 4K, in exclusive fullscreen or in multiplayer. The game
+rules, AI and turn code are the same as in beta10.
+
+
+Known issues
+------------
+
+- AI truce offers are rare because they cost diplomacy points. The AI never
+  offers trade or limit treaties. The treaty window still shows internal
+  names for weapons.
+- After an evacuation, the game can turn 1,000 imperials into civilians.
+  The colony stays and its population grows back.
+- On very big colonies, the Xombie Plague can die out on the first turn.
+- Any ship that can salvage starts a salvage project every time. The game
+  seems to mean it to be a small chance.
+- Fleet lists still say "1 Ships".
+- Independent races are still off because of an unexplained crash.
+- Morrigi colony traps may still put multiplayer games out of sync.
+- Interface scaling is still untested at 4K and in exclusive fullscreen.
+- Keep a backup of any save you care about.
+
+Found a crash? Open an issue on GitHub with the save and the log from
+"[USER]\AppData\Local\Sword of the Stars II\log\". For display problems,
+include bin\x86\uiscale.log too. You can remove your Windows username from
+the logs before posting.
+
+
+Thanks
+------
+
+Thanks to WILLDIEH for SOS, Rossinna for keeping it alive and zerk-js for
+beta0.
+
+SMAA is by Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro and
+Diego Gutierrez.
+
+NGC 1300 photo by NASA, ESA and The Hubble Heritage Team (STScI/AURA).
