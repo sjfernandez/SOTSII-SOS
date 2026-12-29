@@ -14,10 +14,10 @@
 //
 // Last, it draws parts of the 3D better than the engine does: smoother edges (see Smooth) and softer
 // shading in corners and gaps (see Occlude). Some of the engine's shaders it swaps for its own (see g_swaps):
-// that gives soft shadow edges.
+// that gives soft shadow edges, and glows and bright lights that keep their color.
 //
 // uiscale.ini beside the DLL: [UI] Height=1080 and SharpScaling=1, [Picture] EdgeSmoothing=1,
-// Occlusion=1 and SoftShadows=1. 0 turns any of them off. Delete the DLL to remove it.
+// Occlusion=1, SoftShadows=1 and Colors=1. 0 turns any of them off. Delete the DLL to remove it.
 #define COBJMACROS
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -30,6 +30,8 @@
 #include "Occlude.h"
 #include "Soften.h"
 #include "Light.h" // from light.hlsl
+#include "Bright.h" // from color.hlsl
+#include "Final.h"
 
 static int g_target = 1080;
 static int g_rw, g_rh, g_vw, g_vh; // real size, and the size the engine is told
@@ -532,10 +534,12 @@ static BOOL Better(ID3D10Device *r, const Square *q)
 // ---- shaders swapped for our own ----
 // These take the same inputs as the engine's and give the same kind of output, so the engine can go on using
 // them as if they were its own. Each is told by its length and the compiler's checksum.
-static BOOL g_shadows;
+static BOOL g_shadows, g_colors;
 static const struct { const char *what; BOOL *on; SIZE_T len; BYTE sum[16]; const BYTE *code; SIZE_T size; } g_swaps[] =
 {
 	{ "sunlight", &g_shadows, 5100, { 0x2a, 0xf3, 0x43, 0xcb, 0x13, 0xce, 0x5b, 0x2a, 0x5b, 0x12, 0x45, 0x24, 0xae, 0xf8, 0x64, 0x93 }, c_Light, sizeof c_Light },
+	{ "glow", &g_colors, 2412, { 0xfc, 0x68, 0xfe, 0x17, 0xa4, 0xd8, 0x48, 0x3f, 0x52, 0x77, 0x4e, 0x9d, 0x40, 0xac, 0x83, 0xdb }, c_Bright, sizeof c_Bright },
+	{ "last step", &g_colors, 3224, { 0x6f, 0xbf, 0xdb, 0xbe, 0xa2, 0x7c, 0xbd, 0xc8, 0xb2, 0xfe, 0x25, 0x1d, 0xaa, 0xe2, 0xee, 0xb0 }, c_Final, sizeof c_Final },
 };
 static BOOL Swap(ID3D10Device *r, const void *code, SIZE_T len, ID3D10PixelShader **out)
 {
@@ -624,7 +628,7 @@ static HRESULT WINAPI h_Create(IDXGIAdapter *a, D3D10_DRIVER_TYPE t, HMODULE sw,
 #define S(F, N) g_chain.table[SLOT(IDXGISwapChainVtbl, F)] = (void *)N
 	D(OMSetRenderTargets); D(RSSetViewports); D(RSSetScissorRects); D(RSGetViewports); D(RSGetScissorRects);
 	D(ClearState); D(CreateTexture2D); D(CopySubresourceRegion); D(CreateSamplerState);
-	if (g_smooth || g_occlude || g_shadows) { D(CreatePixelShader); D(PSSetShader); D(Draw); D(DrawIndexed); }
+	if (g_smooth || g_occlude || g_shadows || g_colors) { D(CreatePixelShader); D(PSSetShader); D(Draw); D(DrawIndexed); }
 	g_dev.table[0] = (void *)h_DevQuery;
 	S(QueryInterface, h_ScQuery); S(GetDesc, h_ScGetDesc); S(ResizeBuffers, h_ResizeBuffers); S(ResizeTarget, h_ResizeTarget);
 	*dev = (ID3D10Device *)&g_dev; *sc = (IDXGISwapChain *)&g_chain;
@@ -944,14 +948,15 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 	g_smooth = GetPrivateProfileIntW(L"Picture", L"EdgeSmoothing", 1, p) != 0;
 	g_occlude = GetPrivateProfileIntW(L"Picture", L"Occlusion", 1, p) != 0;
 	g_shadows = GetPrivateProfileIntW(L"Picture", L"SoftShadows", 1, p) != 0;
+	g_colors = GetPrivateProfileIntW(L"Picture", L"Colors", 1, p) != 0;
 	lstrcpyW(p, g_dir); lstrcatW(p, L"uiscale.log");
 	g_log = CreateFileW(p, GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
 	Log("SOS UI scaling, target height %d", g_target);
 	if (sharp) SharpScaling(); else Log("sharp scaling off");
 	EmptySlots();
 	PathsBehind();
-	Log("edge smoothing %s, softer corners %s, soft shadows %s", g_smooth ? "on" : "off", g_occlude ? "on" : "off", g_shadows ? "on" : "off");
-	if (g_target <= 0 && !g_smooth && !g_occlude && !g_shadows) return TRUE;
+	Log("edge smoothing %s, softer corners %s, soft shadows %s, colors %s", g_smooth ? "on" : "off", g_occlude ? "on" : "off", g_shadows ? "on" : "off", g_colors ? "on" : "off");
+	if (g_target <= 0 && !g_smooth && !g_occlude && !g_shadows && !g_colors) return TRUE;
 	ok = HookImport("d3d10.dll", "D3D10CreateDeviceAndSwapChain", h_Create, (void **)&o_Create);
 	Log(ok ? "drawing hook on" : "DRAWING HOOK FAILED");
 	if (g_target <= 0) return TRUE;
