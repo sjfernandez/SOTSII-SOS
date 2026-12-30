@@ -6,6 +6,7 @@
 
 using Kerberos.Sots.Data;
 using Kerberos.Sots.Framework;
+using System;
 using System.Collections.Generic;
 
 namespace Kerberos.Sots.UI
@@ -39,16 +40,31 @@ namespace Kerberos.Sots.UI
 		private TreatyIncentiveInfo _editedIncentive;
 		private Vector3 _panelColor;
 		private ValueBoundSpinner _valueSpinner;
+		private double _money;
 
 		public IncentiveEditDialog(
 		  App game,
 		  ref TreatyIncentiveInfo tci,
 		  Vector3 panelColor,
+		  double money,
 		  string template = "TreatyConsequencePopup")
 		  : base(game, template)
 		{
 			this._editedIncentive = tci;
 			this._panelColor = panelColor;
+			this._money = money;
+		}
+
+		// You can't promise more than you have, like in the window for giving money.
+		private SpinnerValueDescriptor GetLimits()
+		{
+			SpinnerValueDescriptor limits = IncentiveEditDialog.IncentiveTypeSpinnerDescriptors[this._editedIncentive.Type];
+			if (this._editedIncentive.Type == IncentiveType.Savings)
+			{
+				limits.max = Math.Max(1.0, Math.Min(limits.max, Math.Floor(this._money)));
+				limits.min = Math.Min(limits.min, limits.max);
+			}
+			return limits;
 		}
 
 		public override void Initialize()
@@ -58,9 +74,9 @@ namespace Kerberos.Sots.UI
 			foreach (KeyValuePair<IncentiveType, string> incentiveTypeLoc in TreatyEditDialog.IncentiveTypeLocMap)
 				this._app.UI.AddItem("lstType", string.Empty, (int)incentiveTypeLoc.Key, App.Localize(incentiveTypeLoc.Value));
 			this._app.UI.SetSelection("lstType", (int)this._editedIncentive.Type);
-			SpinnerValueDescriptor limits = IncentiveEditDialog.IncentiveTypeSpinnerDescriptors[this._editedIncentive.Type];
+			SpinnerValueDescriptor limits = this.GetLimits();
 			this._editedIncentive.IncentiveValue = (float)limits.Clamp((double)this._editedIncentive.IncentiveValue);
-			this._app.UI.SetPropertyString("txtValue", "text", this._editedIncentive.IncentiveValue.ToString());
+			this._app.UI.SetPropertyString("txtValue", "text", ((double)this._editedIncentive.IncentiveValue).ToString("0"));
 			this._valueSpinner = new ValueBoundSpinner(this.UI, "spnValue", limits, (double)this._editedIncentive.IncentiveValue);
 			this._valueSpinner.ValueChanged += new ValueChangedEventHandler(this._valueSpinner_ValueChanged);
 		}
@@ -68,12 +84,12 @@ namespace Kerberos.Sots.UI
 		private void _valueSpinner_ValueChanged(object sender, ValueChangedEventArgs e)
 		{
 			this.KeepValue(e.NewValue);
-			this._app.UI.SetText("txtValue", this._editedIncentive.IncentiveValue.ToString());
+			this._app.UI.SetText("txtValue", ((double)this._editedIncentive.IncentiveValue).ToString("0"));
 		}
 
 		private void KeepValue(double value)
 		{
-			value = IncentiveEditDialog.IncentiveTypeSpinnerDescriptors[this._editedIncentive.Type].Clamp(value);
+			value = this.GetLimits().Clamp(value);
 			this._editedIncentive.IncentiveValue = (float)value;
 			this._valueSpinner.FollowValue(value);
 		}
@@ -91,9 +107,9 @@ namespace Kerberos.Sots.UI
 				if (type == this._editedIncentive.Type)
 					return;
 				this._editedIncentive.Type = type;
-				this._valueSpinner.SetValueDescriptor(IncentiveEditDialog.IncentiveTypeSpinnerDescriptors[this._editedIncentive.Type]);
+				this._valueSpinner.SetValueDescriptor(this.GetLimits());
 				this._editedIncentive.IncentiveValue = (float)this._valueSpinner.Value;
-				this._app.UI.SetPropertyString("txtValue", "text", this._editedIncentive.IncentiveValue.ToString());
+				this._app.UI.SetPropertyString("txtValue", "text", ((double)this._editedIncentive.IncentiveValue).ToString("0"));
 			}
 			else if (msgType == "button_clicked")
 			{
@@ -108,8 +124,10 @@ namespace Kerberos.Sots.UI
 				float result = 0.0f;
 				if (!float.TryParse(msgParams[0], out result))
 					return;
-				// The box stays as typed, or you couldn't type a 2 on the way to 200,000.
+				// Too low stays as typed, or you couldn't type a 2 on the way to 200,000.
 				this.KeepValue((double)result);
+				if (result > this._editedIncentive.IncentiveValue)
+					this._app.UI.SetText("txtValue", ((double)this._editedIncentive.IncentiveValue).ToString("0"));
 			}
 		}
 
