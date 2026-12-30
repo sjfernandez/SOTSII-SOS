@@ -7708,6 +7708,25 @@ namespace Kerberos.Sots.Data
 				yield return this.ParseDiplomacyActionHistoryEntry(row);
 		}
 
+		// How much more or less they'd like someone for it, bonuses included.
+		private int GetDiplomacyReaction(int playerID, int towardsPlayerID, int reactionAmount, int reactionMultiplier)
+		{
+			int num1 = 0;
+			if (reactionAmount >= 0)
+				num1 = (int)((double)this.GetStratModifierFloatToApply(StratModifiers.DiplomaticReactionBonus, playerID) * (double)reactionAmount);
+			int num2 = 0;
+			if (reactionAmount < 0)
+				num2 = (int)((double)this.GetStratModifierFloatToApply(StratModifiers.NegativeRelationsModifier, playerID) * (double)reactionAmount);
+			int num3;
+			int num4 = (int)((double)(num3 = num1 + num2) * (double)this.assetdb.GovEffects.GetDiplomacyBonus(this, this.assetdb, this.GetPlayerInfo(playerID), this.GetPlayerInfo(towardsPlayerID)));
+			return (num3 + num4) * reactionMultiplier;
+		}
+
+		public int GetDiplomacyReaction(int playerID, int towardsPlayerID, StratModifiers reactionValue, int reactionMultiplier)
+		{
+			return this.GetDiplomacyReaction(playerID, towardsPlayerID, this.GetStratModifierIntToApply(reactionValue, towardsPlayerID), reactionMultiplier);
+		}
+
 		public void ApplyDiplomacyReaction(
 		  int playerID,
 		  int towardsPlayerID,
@@ -7717,15 +7736,7 @@ namespace Kerberos.Sots.Data
 		{
 			if (reactionAmount == 0)
 				return;
-			int num1 = 0;
-			if (reactionAmount >= 0)
-				num1 = (int)((double)this.GetStratModifierFloatToApply(StratModifiers.DiplomaticReactionBonus, playerID) * (double)reactionAmount);
-			int num2 = 0;
-			if (reactionAmount < 0)
-				num2 = (int)((double)this.GetStratModifierFloatToApply(StratModifiers.NegativeRelationsModifier, playerID) * (double)reactionAmount);
-			int num3;
-			int num4 = (int)((double)(num3 = num1 + num2) * (double)this.assetdb.GovEffects.GetDiplomacyBonus(this, this.assetdb, this.GetPlayerInfo(playerID), this.GetPlayerInfo(towardsPlayerID)));
-			reactionAmount = (num3 + num4) * reactionMultiplier;
+			reactionAmount = this.GetDiplomacyReaction(playerID, towardsPlayerID, reactionAmount, reactionMultiplier);
 			if (reactionValueHintToRecord.HasValue)
 				this.InsertDiplomacyReactionHistoryEntry(playerID, towardsPlayerID, this.GetTurnCount(), reactionAmount, reactionValueHintToRecord.Value);
 			DiplomacyInfo diplomacyInfo = this.GetDiplomacyInfo(playerID, towardsPlayerID);

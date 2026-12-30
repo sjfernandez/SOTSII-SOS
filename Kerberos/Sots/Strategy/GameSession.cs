@@ -3612,6 +3612,13 @@ namespace Kerberos.Sots.Strategy
 			}
 		}
 
+		// How much more the receiver will like the sender for a gift.
+		public int GetIncentiveReaction(int sender, int receiver, TreatyIncentiveInfo tii)
+		{
+			StratModifiers reaction = tii.Type == IncentiveType.Savings ? StratModifiers.DiplomacyReactionMoney : StratModifiers.DiplomacyReactionResearch;
+			return this._db.GetDiplomacyReaction(receiver, sender, reaction, (int)Math.Min(tii.IncentiveValue / 20000f, 100f));
+		}
+
 		public void AcceptIncentive(int sender, int receiver, TreatyIncentiveInfo tii)
 		{
 			PlayerInfo playerInfo1 = this._db.GetPlayerInfo(sender);
