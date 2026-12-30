@@ -39,7 +39,7 @@ namespace Kerberos.Sots.UI
 			if (this._treatyInfo != null)
 			{
 				foreach (TreatyConsequenceInfo consequence in this._treatyInfo.Consequences)
-					this._app.UI.AddItem("lstConsequences", string.Empty, consequence.ID, string.Format("{0} {1}", (object)App.Localize(TreatyEditDialog.ConsequenceTypeLocMap[consequence.Type]), (object)consequence.ConsequenceValue));
+					TreatyEditDialog.AddLine(this._app, "lstConsequences", consequence.ID, consequence);
 			}
 			if (this._isVictim)
 				return;

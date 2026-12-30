@@ -58,15 +58,15 @@ namespace Kerberos.Sots.UI
 			foreach (KeyValuePair<ConsequenceType, string> consequenceTypeLoc in TreatyEditDialog.ConsequenceTypeLocMap)
 				this._app.UI.AddItem("lstType", string.Empty, (int)consequenceTypeLoc.Key, App.Localize(consequenceTypeLoc.Value));
 			this._app.UI.SetSelection("lstType", (int)this._editedConsequence.Type);
-			this._app.UI.SetPropertyString("txtValue", "text", this._editedConsequence.ConsequenceValue.ToString());
+			this._app.UI.SetPropertyString("txtValue", "text", ((double)this._editedConsequence.ConsequenceValue).ToString("0"));
 			float amount = this._editedConsequence.ConsequenceValue;
 			this._valueSpinner = new ValueBoundSpinner(this.UI, "spnValue", 0.0, 1.0, 1.0, 1.0);
 			this._valueSpinner.ValueChanged += new ValueChangedEventHandler(this._valueSpinner_ValueChanged);
 			if (ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors.ContainsKey(this._editedConsequence.Type))
 			{
 				this._valueSpinner.SetValueDescriptor(ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors[this._editedConsequence.Type]);
-				this.KeepValue((double)amount);
-				this._app.UI.SetPropertyString("txtValue", "text", this._editedConsequence.ConsequenceValue.ToString());
+				this.KeepValue(amount == 0f ? this._valueSpinner.Value : (double)amount);
+				this._app.UI.SetPropertyString("txtValue", "text", ((double)this._editedConsequence.ConsequenceValue).ToString("0"));
 				this._valueSpinner.SetVisible(true);
 				this._app.UI.SetVisible("txtValue", true);
 			}
@@ -80,7 +80,7 @@ namespace Kerberos.Sots.UI
 		private void _valueSpinner_ValueChanged(object sender, ValueChangedEventArgs e)
 		{
 			this.KeepValue(e.NewValue);
-			this._app.UI.SetText("txtValue", this._editedConsequence.ConsequenceValue.ToString());
+			this._app.UI.SetText("txtValue", ((double)this._editedConsequence.ConsequenceValue).ToString("0"));
 		}
 
 		private void KeepValue(double value)
@@ -88,6 +88,8 @@ namespace Kerberos.Sots.UI
 			SpinnerValueDescriptor limits;
 			if (!ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors.TryGetValue(this._editedConsequence.Type, out limits))
 				return;
+			// The arrows go in steps of 50,000, but you can type less.
+			limits.min = 1.0;
 			value = limits.Clamp(value);
 			this._editedConsequence.ConsequenceValue = (float)value;
 			this._valueSpinner.FollowValue(value);
@@ -110,7 +112,7 @@ namespace Kerberos.Sots.UI
 				{
 					this._valueSpinner.SetValueDescriptor(ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors[this._editedConsequence.Type]);
 					this._editedConsequence.ConsequenceValue = (float)this._valueSpinner.Value;
-					this._app.UI.SetPropertyString("txtValue", "text", this._editedConsequence.ConsequenceValue.ToString());
+					this._app.UI.SetPropertyString("txtValue", "text", ((double)this._editedConsequence.ConsequenceValue).ToString("0"));
 					this._valueSpinner.SetVisible(true);
 					this._app.UI.SetVisible("txtValue", true);
 				}
@@ -133,8 +135,9 @@ namespace Kerberos.Sots.UI
 				float result = 0.0f;
 				if (!float.TryParse(msgParams[0], out result))
 					return;
-				// The box stays as typed, or you couldn't type a 2 on the way to 200,000.
 				this.KeepValue((double)result);
+				if (result > this._editedConsequence.ConsequenceValue)
+					this._app.UI.SetText("txtValue", ((double)this._editedConsequence.ConsequenceValue).ToString("0"));
 			}
 		}
 

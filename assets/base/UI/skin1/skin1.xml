@@ -24433,7 +24433,7 @@
         <panel template="boxpanel_scale"  bottom="btnAccept:top-25" top="btnAccept:top-100" hcenter="parent:hcenter" width="parent:width-10" input="false">
           <var id="box_bgcolor" value="0,0,0,150"/>
         </panel>
-        <panel id="lstIncentives" bottom="btnAccept:top-28" template="v3ListBox" height="69" hcenter="parent:hcenter" width="parent:width-10" />
+        <panel id="lstIncentives" bottom="btnAccept:top-28" template="v3ListBox" item_template="treatyListItem" selection_template="" height="69" hcenter="parent:hcenter" width="parent:width-10" />
         <panel id="btnAccept" template="menubutton"  height="20" left="parent:left+20" bottom="parent:bottom-15" right="parent:hcenter-5">
           <var id="menuLabel" value="Accept"/>
         </panel>
@@ -24456,7 +24456,7 @@
             <panel template="boxpanel_scale"  top="65" height="80" hcenter="parent:hcenter" width="parent:width-10" input="false">
               <var id="box_bgcolor" value="0,0,0,150"/>
             </panel>
-            <panel id="lstLimitationTreatyConsequences" top="lblLimitationTreatyConsequences:bottom+5" template="v3ListBox" height="75" hcenter="parent:hcenter" width="parent:width" />
+            <panel id="lstLimitationTreatyConsequences" top="lblLimitationTreatyConsequences:bottom+5" template="v3ListBox" item_template="treatyListItem" selection_template="" height="75" hcenter="parent:hcenter" width="parent:width" />
           </panel>
         </panel>
         <panel id="playerdiplocard1" template="dipoCard" hcenter="parent:hcenter" top="50"/>
@@ -24482,7 +24482,7 @@
         <panel template="boxpanel_scale"  bottom="btnAccept:top-125" top="btnAccept:top-200" hcenter="parent:hcenter" width="parent:width-10" input="false">
           <var id="box_bgcolor" value="0,0,0,150"/>
         </panel>
-        <panel id="lstIncentives" bottom="btnAccept:top-128" template="v3ListBox" height="69" hcenter="parent:hcenter" width="parent:width-12" />
+        <panel id="lstIncentives" bottom="btnAccept:top-128" template="v3ListBox" item_template="treatyListItem" selection_template="" height="69" hcenter="parent:hcenter" width="parent:width-12" />
         <panel id="btnAccept" template="menubutton"  height="20" left="parent:left+20" bottom="parent:bottom-15" right="parent:hcenter-5">
           <var id="menuLabel" value="Accept"/>
         </panel>
@@ -24497,7 +24497,7 @@
             <panel template="boxpanel_scale"  top="lblLimitationTreatyConsequences:bottom+5" height="80" hcenter="parent:hcenter" width="parent:width-10" input="false">
               <var id="box_bgcolor" value="0,0,0,150"/>
             </panel>
-            <panel id="lstLimitationTreatyConsequences" top="lblLimitationTreatyConsequences:bottom+8" template="v3ListBox" height="75" hcenter="parent:hcenter" width="parent:width-12"  />
+            <panel id="lstLimitationTreatyConsequences" top="lblLimitationTreatyConsequences:bottom+8" template="v3ListBox" item_template="treatyListItem" selection_template="" height="75" hcenter="parent:hcenter" width="parent:width-12"  />
           </panel>
         </panel>
         <panel id="playerdiplocard1" template="dipoCard" hcenter="parent:hcenter" top="50"/>
@@ -24530,7 +24530,7 @@
             <panel template="boxpanel_scale"  top="lblLimitationTreatyConsequences:bottom+5" height="80" hcenter="parent:hcenter" width="parent:width-10" input="false">
               <var id="box_bgcolor" value="0,0,0,150"/>
             </panel>
-            <panel id="lstLimitationTreatyConsequences" top="lblLimitationTreatyConsequences:bottom+8" template="v3ListBox" height="75" hcenter="parent:hcenter" width="parent:width-12"  />
+            <panel id="lstLimitationTreatyConsequences" top="lblLimitationTreatyConsequences:bottom+8" template="v3ListBox" item_template="treatyListItem" selection_template="" height="75" hcenter="parent:hcenter" width="parent:width-12"  />
           </panel>
         </panel>
         <panel id="playerdiplocard1" template="dipoCard" hcenter="parent:hcenter" top="50"/>
@@ -24674,7 +24674,7 @@
         <panel template="boxpanel_scale"  width="parent:width-10" left="5" top="lblDesc:top+5" height="40" draw_layer="0" >
           <var id="box_bgcolor" value="0,0,0,200" />
           <var id="box_olcolor" value="70,88,112" />
-          <panel template="v3ListBox" id="lstConsequences" shape="parent" />
+          <panel template="v3ListBox" item_template="treatyListItem" selection_template="" id="lstConsequences" shape="parent" />
         </panel>
         <panel id="btnDone" template="diplobutton" height="20" width="75" bottom="parent:bottom-5" hcenter="150">
           <var id="menuLabel" value="Done"/>

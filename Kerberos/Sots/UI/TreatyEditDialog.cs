@@ -306,7 +306,7 @@ namespace Kerberos.Sots.UI
 			DiplomacyUI.SyncPanelColor(this._app, this._app.UI.Path(this.ID, "pnlBackground"), this._receivingPlayer.PrimaryColor);
 			this.hasTreaty = true;
 			this.SyncTreatyEditor();
-			this._durationSpinner = new ValueBoundSpinner(this.UI, "spnDuration", 1.0, 500.0, 1.0, 1.0);
+			this._durationSpinner = new ValueBoundSpinner(this.UI, "spnDuration", 0.0, 500.0, 0.0, 1.0);
 			this._limitationValueSpinner = new ValueBoundSpinner(this.UI, "spnLimitationValue", 1.0, (double)int.MaxValue, 1.0, 1.0);
 			this._durationSpinner.ValueChanged += new ValueChangedEventHandler(this._durationSpinner_ValueChanged);
 			this._limitationValueSpinner.ValueChanged += new ValueChangedEventHandler(this._limitationValueSpinner_ValueChanged);
@@ -325,8 +325,25 @@ namespace Kerberos.Sots.UI
 
 		private void _durationSpinner_ValueChanged(object sender, ValueChangedEventArgs e)
 		{
-			this._editedTreaty.Duration = (int)e.NewValue;
+			this.SetDuration((int)e.NewValue);
 			this._app.UI.SetText("txtDuration", this._editedTreaty.Duration.ToString());
+		}
+
+		// 0 means it never runs out. The length is part of the price, so a negative one would pay you.
+		private void SetDuration(int turns)
+		{
+			this._editedTreaty.Duration = Math.Max(0, Math.Min(turns, (int)this._durationSpinner.MaxValue));
+			this._durationSpinner.FollowValue((double)this._editedTreaty.Duration);
+			this.SyncRDPCost(this._editedTreaty);
+		}
+
+		// What's left after everything else you've offered and they haven't answered yet.
+		private double GetMoneyToGive(TreatyIncentiveInfo gift)
+		{
+			int me = this._editedTreaty.InitiatingPlayerId;
+			IEnumerable<TreatyInfo> waiting = this._app.GameDatabase.GetTreatyInfos().Where<TreatyInfo>(x => x.InitiatingPlayerId == me && !x.Active && !x.Removed && x.ID != this._editedTreaty.ID);
+			double promised = waiting.SelectMany<TreatyInfo, TreatyIncentiveInfo>(x => x.Incentives).Concat<TreatyIncentiveInfo>(this._editedTreaty.Incentives.Where<TreatyIncentiveInfo>(x => x != gift)).Sum<TreatyIncentiveInfo>(x => Math.Max(0.0, (double)x.IncentiveValue));
+			return this._app.GameDatabase.GetPlayerInfo(me).Savings - promised;
 		}
 
 		public void InitializePanel()
@@ -448,7 +465,8 @@ namespace Kerberos.Sots.UI
 				int id = this._editedTreaty.ID;
 				if (!typeof(ArmisticeTreatyInfo).IsAssignableFrom(this._editedTreaty.GetType()))
 				{
-					ArmisticeTreatyInfo armistice = new ArmisticeTreatyInfo();
+					ArmisticeTreatyInfo armistice = new ArmisticeTreatyInfo() { Duration = this._editedTreaty.Duration };
+					armistice.Incentives.AddRange(this._editedTreaty.Incentives);
 					this._editedTreaty = (TreatyInfo)armistice;
 					this._editedTreaty.ID = id;
 					this._editedTreaty.InitiatingPlayerId = this._app.Game.LocalPlayer.ID;
@@ -468,8 +486,9 @@ namespace Kerberos.Sots.UI
 				this._app.UI.SetVisible("pnlArmisticePanel", false);
 				this._app.UI.SetVisible("lblArmisticeNote", false);
 				this._app.UI.SetVisible("pnlDurationPanel", true);
+				// SetValue would ask for the cost before the treaty below matches its type.
 				if (this._durationSpinner != null)
-					this._durationSpinner.SetValue((double)this._editedTreaty.Duration);
+					this._durationSpinner.FollowValue((double)this._editedTreaty.Duration);
 				this._app.UI.SetPropertyString("txtDuration", "text", this._editedTreaty.Duration.ToString());
 				bool flag = this._editedTreaty.Type == TreatyType.Limitation;
 				this._app.UI.SetVisible("pnlLimitationPanel", flag);
@@ -479,7 +498,9 @@ namespace Kerberos.Sots.UI
 				int id = this._editedTreaty.ID;
 				if (!typeof(LimitationTreatyInfo).IsAssignableFrom(this._editedTreaty.GetType()))
 				{
-					this._editedTreaty = (TreatyInfo)new LimitationTreatyInfo();
+					LimitationTreatyInfo limitation = new LimitationTreatyInfo() { Duration = this._editedTreaty.Duration };
+					limitation.Incentives.AddRange(this._editedTreaty.Incentives);
+					this._editedTreaty = (TreatyInfo)limitation;
 					this._editedTreaty.ID = id;
 					this._editedTreaty.InitiatingPlayerId = this._app.Game.LocalPlayer.ID;
 					this._editedTreaty.ReceivingPlayerId = receivingPlayerId;
@@ -578,15 +599,33 @@ namespace Kerberos.Sots.UI
 			}
 		}
 
+		// The lists these go in use treatyListItem, with the amount on the right.
+		public static void AddLine(App app, string list, int id, TreatyIncentiveInfo gift)
+		{
+			TreatyEditDialog.AddLine(app, list, id, TreatyEditDialog.IncentiveTypeLocMap[gift.Type], ((double)gift.IncentiveValue).ToString("0"));
+		}
+
+		public static void AddLine(App app, string list, int id, TreatyConsequenceInfo penalty)
+		{
+			// War and the like have no amount.
+			bool hasAmount = ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors.ContainsKey(penalty.Type);
+			TreatyEditDialog.AddLine(app, list, id, TreatyEditDialog.ConsequenceTypeLocMap[penalty.Type], hasAmount ? ((double)penalty.ConsequenceValue).ToString("0") : string.Empty);
+		}
+
+		private static void AddLine(App app, string list, int id, string name, string amount)
+		{
+			app.UI.AddItem(list, string.Empty, id, string.Empty);
+			string item = app.UI.GetItemGlobalID(list, string.Empty, id, string.Empty);
+			app.UI.SetText(app.UI.Path(item, "lblHeader"), App.Localize(name));
+			app.UI.SetText(app.UI.Path(item, "lblValue"), amount);
+		}
+
 		private void SyncConsequences()
 		{
 			this._app.UI.ClearItems("lstConsequences");
 			for (int userItemId = 0; userItemId < this._editedTreaty.Consequences.Count; ++userItemId)
 			{
-				this._app.UI.AddItem("lstConsequences", string.Empty, userItemId, string.Empty);
-				string itemGlobalId = this._app.UI.GetItemGlobalID("lstConsequences", string.Empty, userItemId, string.Empty);
-				this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblHeader"), App.Localize(TreatyEditDialog.ConsequenceTypeLocMap[this._editedTreaty.Consequences[userItemId].Type]));
-				this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblValue"), this._editedTreaty.Consequences[userItemId].ConsequenceValue.ToString());
+				TreatyEditDialog.AddLine(this._app, "lstConsequences", userItemId, this._editedTreaty.Consequences[userItemId]);
 			}
 			if (!this._selectedConsequence.HasValue)
 				return;
@@ -600,12 +639,10 @@ namespace Kerberos.Sots.UI
 			{
 				if (this._editedTreaty.Incentives[userItemId].Type != IncentiveType.Savings || this._app.LocalPlayer.PlayerInfo.CanDebtSpend(this._app.AssetDatabase))
 				{
-					this._app.UI.AddItem("lstIncentives", string.Empty, userItemId, string.Empty);
-					string itemGlobalId = this._app.UI.GetItemGlobalID("lstIncentives", string.Empty, userItemId, string.Empty);
-					this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblHeader"), App.Localize(TreatyEditDialog.IncentiveTypeLocMap[this._editedTreaty.Incentives[userItemId].Type]));
-					this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblValue"), this._editedTreaty.Incentives[userItemId].IncentiveValue.ToString());
+					TreatyEditDialog.AddLine(this._app, "lstIncentives", userItemId, this._editedTreaty.Incentives[userItemId]);
 				}
 			}
+			this._app.UI.SetEnabled("btnAddIncentive", this.GetMoneyToGive(null) >= 1.0);
 			// A gift can change how likely they are to agree.
 			if (this._editedTreaty is ArmisticeTreatyInfo)
 				this._app.UI.SetText("lblArmisticeNote", this.GetArmisticeNote());
@@ -710,7 +747,7 @@ namespace Kerberos.Sots.UI
 				}
 				else if (panelId == "btnRemoveConsequence")
 				{
-					if (this._selectedConsequence.HasValue)
+					if (this._selectedConsequence.HasValue && this._selectedConsequence.Value < this._editedTreaty.Consequences.Count)
 					{
 						this._editedTreaty.Consequences.RemoveAt(this._selectedConsequence.Value);
 						this.SyncConsequences();
@@ -718,7 +755,7 @@ namespace Kerberos.Sots.UI
 				}
 				else if (panelId == "btnEditConsequence")
 				{
-					if (this._selectedConsequence.HasValue)
+					if (this._selectedConsequence.HasValue && this._selectedConsequence.Value < this._editedTreaty.Consequences.Count)
 					{
 						TreatyConsequenceInfo consequence = this._editedTreaty.Consequences[this._selectedConsequence.Value];
 						this._consequenceDialogId = this._app.UI.CreateDialog((Dialog)new ConsequenceEditDialog(this._app, ref consequence, this._receivingPlayer.PrimaryColor, "TreatyConsequencePopup"), null);
@@ -733,7 +770,7 @@ namespace Kerberos.Sots.UI
 				}
 				else if (panelId == "btnRemoveIncentive")
 				{
-					if (this._selectedIncentive.HasValue)
+					if (this._selectedIncentive.HasValue && this._selectedIncentive.Value < this._editedTreaty.Incentives.Count)
 					{
 						this._editedTreaty.Incentives.RemoveAt(this._selectedIncentive.Value);
 						this.SyncIncentives();
@@ -741,20 +778,20 @@ namespace Kerberos.Sots.UI
 				}
 				else if (panelId == "btnEditIncentive")
 				{
-					if (this._selectedIncentive.HasValue)
+					if (this._selectedIncentive.HasValue && this._selectedIncentive.Value < this._editedTreaty.Incentives.Count)
 					{
 						TreatyIncentiveInfo incentive = this._editedTreaty.Incentives[this._selectedIncentive.Value];
-						this._incentiveDialogId = this._app.UI.CreateDialog((Dialog)new IncentiveEditDialog(this._app, ref incentive, this._receivingPlayer.PrimaryColor, "TreatyConsequencePopup"), null);
+						this._incentiveDialogId = this._app.UI.CreateDialog((Dialog)new IncentiveEditDialog(this._app, ref incentive, this._receivingPlayer.PrimaryColor, this.GetMoneyToGive(incentive), "TreatyConsequencePopup"), null);
 					}
 				}
-				else if (panelId == "btnAddIncentive")
+				else if (panelId == "btnAddIncentive" && this.GetMoneyToGive(null) >= 1.0)
 				{
 					TreatyIncentiveInfo tci = new TreatyIncentiveInfo();
 					// The only kind on the list.
 					tci.Type = IncentiveType.Savings;
 					tci.TreatyId = this._editedTreaty.ID;
 					this._editedTreaty.Incentives.Add(tci);
-					this._incentiveDialogId = this._app.UI.CreateDialog((Dialog)new IncentiveEditDialog(this._app, ref tci, this._receivingPlayer.PrimaryColor, "TreatyConsequencePopup"), null);
+					this._incentiveDialogId = this._app.UI.CreateDialog((Dialog)new IncentiveEditDialog(this._app, ref tci, this._receivingPlayer.PrimaryColor, this.GetMoneyToGive(tci), "TreatyConsequencePopup"), null);
 				}
 			}
 			else if (msgType == "dialog_closed")
@@ -770,7 +807,11 @@ namespace Kerberos.Sots.UI
 				{
 					int result = 0;
 					if (int.TryParse(msgParams[0], out result))
-						this._editedTreaty.Duration = result;
+					{
+						this.SetDuration(result);
+						if (this._editedTreaty.Duration != result)
+							this._app.UI.SetText("txtDuration", this._editedTreaty.Duration.ToString());
+					}
 				}
 				else if (panelId == "txtLimitationValue")
 				{

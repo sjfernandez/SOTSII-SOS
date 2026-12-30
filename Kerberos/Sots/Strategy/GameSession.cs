@@ -2934,8 +2934,10 @@ namespace Kerberos.Sots.Strategy
 				switch (consequence.Type)
 				{
 					case ConsequenceType.Fine:
-						db.UpdatePlayerSavings(offendingPlayer, playerInfo1.Savings - (double)consequence.ConsequenceValue);
-						db.UpdatePlayerSavings(receivingPlayer, playerInfo2.Savings + (double)consequence.ConsequenceValue);
+						// Treaties from older versions can have a negative one, which paid whoever broke it.
+						double fine = Math.Max(0.0, (double)consequence.ConsequenceValue);
+						db.UpdatePlayerSavings(offendingPlayer, playerInfo1.Savings - fine);
+						db.UpdatePlayerSavings(receivingPlayer, playerInfo2.Savings + fine);
 						continue;
 					case ConsequenceType.DiplomaticStatusPenalty:
 						DiplomacyState state = db.GetDiplomacyStateBetweenPlayers(offendingPlayer, receivingPlayer);

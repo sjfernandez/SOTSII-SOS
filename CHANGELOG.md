@@ -16,6 +16,10 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - The weapon list for limitation treaties shows proper names in alphabetical order. It used to show file names like Bal_APHvy_Driver, and it listed ammunition and monster weapons no empire can use.
 - An AI empire only takes the money you offer with a treaty if it says yes. It used to take it first and keep it even if it said no.
 - Gifts and fines in a treaty can't be negative anymore. An AI could say yes to one and pay you.
+- You can't offer more money with treaties than you have. That counts your other offers that are still waiting for an answer.
+- A treaty can't last a negative number of turns. That earned you diplomacy points, even if the other side said no. The cost on the Done button now changes with the length.
+- Changing the type of treaty keeps the length and the gift you added. The gift stayed on the list but was never sent.
+- Gifts and fines of 10,000,000 or more show the full number in all the treaty windows. It used to say 1E+07. Long penalty names aren't cut off anymore either.
 - Opening a gift or a fine to edit it keeps its amount. It used to go back to 50,000.
 - The note that says an empire is unlikely to agree now takes your gift into account.
 - AI empires turn down a limitation treaty if they already break the limit or can't afford the fine. They used to toss a coin without looking, so you could ask for a tiny fleet with a huge fine and collect the money next turn.
