@@ -15,6 +15,9 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - Declaring war, lobbying, requests and demands check the points you have for the empire you're dealing with. They used to check your points for your own race, so you could be stopped from using points you had, or go below zero by using ones you didn't. AI empires had the same mistake when declaring war or lobbying.
 - The weapon list for limitation treaties shows proper names in alphabetical order. It used to show file names like Bal_APHvy_Driver, and it listed ammunition and monster weapons no empire can use.
 - An AI empire only takes the money you offer with a treaty if it says yes. It used to take it first and keep it even if it said no.
+- Gifts and fines in a treaty can't be negative anymore. An AI could say yes to one and pay you.
+- Opening a gift or a fine to edit it keeps its amount. It used to go back to 50,000.
+- The note that says an empire is unlikely to agree now takes your gift into account.
 - AI empires turn down a limitation treaty if they already break the limit or can't afford the fine. They used to toss a coin without looking, so you could ask for a tiny fleet with a huge fine and collect the money next turn.
 - Weapon limitation treaties work. They never caught anyone before. Now an empire breaks one if any ship in its fleets carries the weapon. Reserve ships, defense ships and Suul'ka don't count, and drones, boarding pods, shuttles and bio missiles are off the list. The treaty window tells you how many of your own ships have it, and an AI that signs stops designing ships with it. Weapon treaties signed before this version run out without being checked.
 

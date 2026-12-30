@@ -606,6 +606,9 @@ namespace Kerberos.Sots.UI
 					this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblValue"), this._editedTreaty.Incentives[userItemId].IncentiveValue.ToString());
 				}
 			}
+			// A gift can change how likely they are to agree.
+			if (this._editedTreaty is ArmisticeTreatyInfo)
+				this._app.UI.SetText("lblArmisticeNote", this.GetArmisticeNote());
 			if (!this._selectedIncentive.HasValue)
 				return;
 			this._app.UI.SetSelection("lstIncentives", this._selectedIncentive.Value);
@@ -747,6 +750,8 @@ namespace Kerberos.Sots.UI
 				else if (panelId == "btnAddIncentive")
 				{
 					TreatyIncentiveInfo tci = new TreatyIncentiveInfo();
+					// The only kind on the list.
+					tci.Type = IncentiveType.Savings;
 					tci.TreatyId = this._editedTreaty.ID;
 					this._editedTreaty.Incentives.Add(tci);
 					this._incentiveDialogId = this._app.UI.CreateDialog((Dialog)new IncentiveEditDialog(this._app, ref tci, this._receivingPlayer.PrimaryColor, "TreatyConsequencePopup"), null);

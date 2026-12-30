@@ -58,15 +58,24 @@ namespace Kerberos.Sots.UI
 			foreach (KeyValuePair<IncentiveType, string> incentiveTypeLoc in TreatyEditDialog.IncentiveTypeLocMap)
 				this._app.UI.AddItem("lstType", string.Empty, (int)incentiveTypeLoc.Key, App.Localize(incentiveTypeLoc.Value));
 			this._app.UI.SetSelection("lstType", (int)this._editedIncentive.Type);
+			SpinnerValueDescriptor limits = IncentiveEditDialog.IncentiveTypeSpinnerDescriptors[this._editedIncentive.Type];
+			this._editedIncentive.IncentiveValue = (float)limits.Clamp((double)this._editedIncentive.IncentiveValue);
 			this._app.UI.SetPropertyString("txtValue", "text", this._editedIncentive.IncentiveValue.ToString());
-			this._valueSpinner = new ValueBoundSpinner(this.UI, "spnValue", IncentiveEditDialog.IncentiveTypeSpinnerDescriptors[this._editedIncentive.Type]);
+			this._valueSpinner = new ValueBoundSpinner(this.UI, "spnValue", limits, (double)this._editedIncentive.IncentiveValue);
 			this._valueSpinner.ValueChanged += new ValueChangedEventHandler(this._valueSpinner_ValueChanged);
 		}
 
 		private void _valueSpinner_ValueChanged(object sender, ValueChangedEventArgs e)
 		{
-			this._editedIncentive.IncentiveValue = (float)e.NewValue;
+			this.KeepValue(e.NewValue);
 			this._app.UI.SetText("txtValue", this._editedIncentive.IncentiveValue.ToString());
+		}
+
+		private void KeepValue(double value)
+		{
+			value = IncentiveEditDialog.IncentiveTypeSpinnerDescriptors[this._editedIncentive.Type].Clamp(value);
+			this._editedIncentive.IncentiveValue = (float)value;
+			this._valueSpinner.FollowValue(value);
 		}
 
 		protected override void OnPanelMessage(string panelName, string msgType, string[] msgParams)
@@ -77,7 +86,11 @@ namespace Kerberos.Sots.UI
 			{
 				if (!(panelName == "lstType"))
 					return;
-				this._editedIncentive.Type = (IncentiveType)int.Parse(msgParams[0]);
+				IncentiveType type = (IncentiveType)int.Parse(msgParams[0]);
+				// Opening the window picks the type too, and that mustn't reset the amount.
+				if (type == this._editedIncentive.Type)
+					return;
+				this._editedIncentive.Type = type;
 				this._valueSpinner.SetValueDescriptor(IncentiveEditDialog.IncentiveTypeSpinnerDescriptors[this._editedIncentive.Type]);
 				this._editedIncentive.IncentiveValue = (float)this._valueSpinner.Value;
 				this._app.UI.SetPropertyString("txtValue", "text", this._editedIncentive.IncentiveValue.ToString());
@@ -95,7 +108,8 @@ namespace Kerberos.Sots.UI
 				float result = 0.0f;
 				if (!float.TryParse(msgParams[0], out result))
 					return;
-				this._editedIncentive.IncentiveValue = result;
+				// The box stays as typed, or you couldn't type a 2 on the way to 200,000.
+				this.KeepValue((double)result);
 			}
 		}
 

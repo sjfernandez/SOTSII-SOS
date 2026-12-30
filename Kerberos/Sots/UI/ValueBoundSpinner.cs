@@ -43,6 +43,12 @@ namespace Kerberos.Sots.UI
 				this.Value = svd.min;
 		}
 
+		// For a number typed into the box, so the arrows carry on from there.
+		public void FollowValue(double value)
+		{
+			this.Value = value;
+		}
+
 		public void SetValue(double value)
 		{
 			if (Math.Max(Math.Min(value, this.MaxValue), this.MinValue) == this.Value)

@@ -1697,6 +1697,11 @@ namespace Kerberos.Sots.Strategy
 		// How likely it is to say yes to a new relationship as things stand. HandleTreatyOffer gives the real answer.
 		public double GetArmisticeOdds(ArmisticeTreatyInfo ti)
 		{
+			return this.WithGifts<double>(ti, () => this.GetArmisticeOddsNow(ti));
+		}
+
+		private double GetArmisticeOddsNow(ArmisticeTreatyInfo ti)
+		{
 			DiplomacyInfo diplomacyInfo = this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId);
 			DiplomacyState state1, state2;
 			double odds2 = Math.Max(0.0, Math.Min(StrategicAI.GetPreferredDiplomacyStates(diplomacyInfo.State, (double)diplomacyInfo.Relations, out state1, out state2), 1.0));
@@ -1730,26 +1735,34 @@ namespace Kerberos.Sots.Strategy
 
 		public bool HandleTreatyOffer(TreatyInfo ti)
 		{
-			// A gift makes it like them more, and that helps with the answer. It only keeps the gift and the liking if it says yes.
-			DiplomacyInfo feelings = this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId);
-			int before = feelings.Relations;
-			bool agrees;
-			try
-			{
-				int liking = ti.Incentives.Sum<TreatyIncentiveInfo>(x => this._game.GetIncentiveReaction(ti.InitiatingPlayerId, ti.ReceivingPlayerId, x));
-				feelings.Relations = Math.Max(DiplomacyInfo.MinDeplomacyRelations, Math.Min(before + liking, DiplomacyInfo.MaxDeplomacyRelations));
-				agrees = this.WouldAcceptTreaty(ti);
-			}
-			finally
-			{
-				feelings.Relations = before;
-			}
+			// A negative gift or fine would take money from us.
+			if (ti.Incentives.Any<TreatyIncentiveInfo>(x => x.IncentiveValue < 0f) || ti.Consequences.Any<TreatyConsequenceInfo>(x => x.ConsequenceValue < 0f))
+				return false;
+			// It only keeps the gift and the liking if it says yes.
+			bool agrees = this.WithGifts<bool>(ti, () => this.WouldAcceptTreaty(ti));
 			if (agrees)
 			{
 				foreach (TreatyIncentiveInfo incentive in ti.Incentives)
 					this._game.AcceptIncentive(ti.InitiatingPlayerId, ti.ReceivingPlayerId, incentive);
 			}
 			return agrees;
+		}
+
+		// A gift makes it like them more, and that helps with the answer.
+		private T WithGifts<T>(TreatyInfo ti, Func<T> answer)
+		{
+			DiplomacyInfo feelings = this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId);
+			int before = feelings.Relations;
+			try
+			{
+				int liking = ti.Incentives.Sum<TreatyIncentiveInfo>(x => this._game.GetIncentiveReaction(ti.InitiatingPlayerId, ti.ReceivingPlayerId, x));
+				feelings.Relations = Math.Max(DiplomacyInfo.MinDeplomacyRelations, Math.Min(before + liking, DiplomacyInfo.MaxDeplomacyRelations));
+				return answer();
+			}
+			finally
+			{
+				feelings.Relations = before;
+			}
 		}
 
 		private bool WouldAcceptTreaty(TreatyInfo ti)

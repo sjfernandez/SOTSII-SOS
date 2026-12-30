@@ -59,12 +59,13 @@ namespace Kerberos.Sots.UI
 				this._app.UI.AddItem("lstType", string.Empty, (int)consequenceTypeLoc.Key, App.Localize(consequenceTypeLoc.Value));
 			this._app.UI.SetSelection("lstType", (int)this._editedConsequence.Type);
 			this._app.UI.SetPropertyString("txtValue", "text", this._editedConsequence.ConsequenceValue.ToString());
+			float amount = this._editedConsequence.ConsequenceValue;
 			this._valueSpinner = new ValueBoundSpinner(this.UI, "spnValue", 0.0, 1.0, 1.0, 1.0);
 			this._valueSpinner.ValueChanged += new ValueChangedEventHandler(this._valueSpinner_ValueChanged);
 			if (ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors.ContainsKey(this._editedConsequence.Type))
 			{
 				this._valueSpinner.SetValueDescriptor(ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors[this._editedConsequence.Type]);
-				this._editedConsequence.ConsequenceValue = (float)this._valueSpinner.Value;
+				this.KeepValue((double)amount);
 				this._app.UI.SetPropertyString("txtValue", "text", this._editedConsequence.ConsequenceValue.ToString());
 				this._valueSpinner.SetVisible(true);
 				this._app.UI.SetVisible("txtValue", true);
@@ -78,8 +79,18 @@ namespace Kerberos.Sots.UI
 
 		private void _valueSpinner_ValueChanged(object sender, ValueChangedEventArgs e)
 		{
-			this._editedConsequence.ConsequenceValue = (float)e.NewValue;
+			this.KeepValue(e.NewValue);
 			this._app.UI.SetText("txtValue", this._editedConsequence.ConsequenceValue.ToString());
+		}
+
+		private void KeepValue(double value)
+		{
+			SpinnerValueDescriptor limits;
+			if (!ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors.TryGetValue(this._editedConsequence.Type, out limits))
+				return;
+			value = limits.Clamp(value);
+			this._editedConsequence.ConsequenceValue = (float)value;
+			this._valueSpinner.FollowValue(value);
 		}
 
 		protected override void OnPanelMessage(string panelName, string msgType, string[] msgParams)
@@ -90,7 +101,11 @@ namespace Kerberos.Sots.UI
 			{
 				if (!(panelName == "lstType"))
 					return;
-				this._editedConsequence.Type = (ConsequenceType)int.Parse(msgParams[0]);
+				ConsequenceType type = (ConsequenceType)int.Parse(msgParams[0]);
+				// Opening the window picks the type too, and that mustn't reset the amount.
+				if (type == this._editedConsequence.Type)
+					return;
+				this._editedConsequence.Type = type;
 				if (ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors.ContainsKey(this._editedConsequence.Type))
 				{
 					this._valueSpinner.SetValueDescriptor(ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors[this._editedConsequence.Type]);
@@ -118,7 +133,8 @@ namespace Kerberos.Sots.UI
 				float result = 0.0f;
 				if (!float.TryParse(msgParams[0], out result))
 					return;
-				this._editedConsequence.ConsequenceValue = result;
+				// The box stays as typed, or you couldn't type a 2 on the way to 200,000.
+				this.KeepValue((double)result);
 			}
 		}
 
