@@ -182,6 +182,18 @@ namespace Kerberos.Sots.Strategy
 			DesignLab.InitDefaultShipWeaponRoles();
 		}
 
+		// An AI that signed a treaty against a weapon stops putting it on new ships. People decide that for themselves.
+		private static List<LogicalWeapon> GetWeaponsForNewDesign(GameSession game, int playerId)
+		{
+			List<LogicalWeapon> weapons = game.GameDatabase.GetAvailableWeapons(game.AssetDatabase, playerId).ToList<LogicalWeapon>();
+			Player player = game.GetPlayerObject(playerId);
+			if (player == null || !player.IsAI())
+				return weapons;
+			foreach (LimitationTreatyInfo limit in game.GameDatabase.GetTreatyInfos().OfType<LimitationTreatyInfo>().Where<LimitationTreatyInfo>(x => x.LimitationType == LimitationTreatyType.Weapon && x.Active && !x.Removed && (x.InitiatingPlayerId == playerId || x.ReceivingPlayerId == playerId)))
+				weapons.RemoveAll(x => x.FileName == limit.LimitationGroup);
+			return weapons;
+		}
+
 		public static DesignInfo SetDefaultDesign(
 		  GameSession game,
 		  ShipRole role,
@@ -343,7 +355,7 @@ namespace Kerberos.Sots.Strategy
 				DesignLab.TraceVerbose("  Command: n/a");
 			DesignInfo design = new DesignInfo();
 			List<DesignSectionInfo> designSectionInfoList = new List<DesignSectionInfo>();
-			List<LogicalWeapon> list1 = game.GameDatabase.GetAvailableWeapons(game.AssetDatabase, playerID).ToList<LogicalWeapon>();
+			List<LogicalWeapon> list1 = DesignLab.GetWeaponsForNewDesign(game, playerID);
 			List<LogicalPsionic> list2 = game.AssetDatabase.Psionics.Where<LogicalPsionic>((Func<LogicalPsionic, bool>)(x => x.IsAvailable(game.GameDatabase, playerID, false))).ToList<LogicalPsionic>();
 			foreach (ShipSectionAsset shipSectionAsset2 in sections)
 			{
@@ -480,7 +492,7 @@ namespace Kerberos.Sots.Strategy
 			}
 			DesignInfo design = new DesignInfo();
 			List<DesignSectionInfo> designSectionInfoList = new List<DesignSectionInfo>();
-			List<LogicalWeapon> list = game.GameDatabase.GetAvailableWeapons(game.AssetDatabase, playerId).ToList<LogicalWeapon>();
+			List<LogicalWeapon> list = DesignLab.GetWeaponsForNewDesign(game, playerId);
 			game.AssetDatabase.Psionics.Where<LogicalPsionic>((Func<LogicalPsionic, bool>)(x => x.IsAvailable(game.GameDatabase, playerId, false))).ToList<LogicalPsionic>();
 			if (shipSections[ShipSectionType.Mission] != null && shipSections[ShipSectionType.Command] != null && !DesignLab.AreSectionsCompatible(shipSections[ShipSectionType.Mission], shipSections[ShipSectionType.Command]))
 				shipSections[ShipSectionType.Command] = (ShipSectionAsset)null;

@@ -24580,6 +24580,7 @@
                   </panel>
                 </panel>
                 <panel height="20">
+                  <label id="lblWeaponNote" left="4" top="2" width="parent:width:48%" text="" font="StandardMedTitle_Bold" color="225,225,225" input="false"/>
                   <panel id="lstLimitationGroup" template="menubuttondropdown" top="0" left="parent:width:50%" width="parent:width:50%" />
                 </panel>
                 <panel height="parent:height" hcenter="parent:hcenter">

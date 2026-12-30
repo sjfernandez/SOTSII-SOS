@@ -4,6 +4,9 @@
 // MVID: 7BEBB796-D765-47D7-AFD1-D31EAC2170CD
 // Assembly location: D:\Games\Sword of the Stars II Enhanced Edition\bin\x86\sots2_managed.dll
 
+using Kerberos.Sots.ShipFramework;
+using System.Linq;
+
 namespace Kerberos.Sots.Data
 {
 	internal class LimitationTreatyInfo : TreatyInfo
@@ -11,5 +14,14 @@ namespace Kerberos.Sots.Data
 		public LimitationTreatyType LimitationType;
 		public float LimitationAmount;
 		public string LimitationGroup;
+
+		// Weapon limits go by the weapon's file. Older saves have its place in the weapon list instead. Those were never checked, so they still aren't.
+		public LogicalWeapon GetWeapon(AssetDatabase assetdb)
+		{
+			int number;
+			if (int.TryParse(this.LimitationGroup, out number))
+				return assetdb.Weapons.FirstOrDefault<LogicalWeapon>(x => x.UniqueWeaponID == number);
+			return assetdb.Weapons.FirstOrDefault<LogicalWeapon>(x => x.FileName == this.LimitationGroup);
+		}
 	}
 }
