@@ -502,8 +502,19 @@ namespace Kerberos.Sots.UI
 			}
 		}
 
+		// You have to keep to it too.
+		private void SyncWeaponNote()
+		{
+			LimitationTreatyInfo limitation = this._editedTreaty as LimitationTreatyInfo;
+			string note = string.Empty;
+			if (limitation != null && limitation.LimitationType == LimitationTreatyType.Weapon && !string.IsNullOrEmpty(limitation.LimitationGroup))
+				note = string.Format(App.Localize("@UI_TREATY_WEAPON_YOUR_SHIPS"), (object)GameSession.CountShipsWithWeapon(this._app.GameDatabase, limitation.InitiatingPlayerId, limitation.LimitationGroup));
+			this._app.UI.SetText("lblWeaponNote", note);
+		}
+
 		private void SyncLimitationGroup(LimitationTreatyType ltt)
 		{
+			this.SyncWeaponNote();
 			this._app.UI.ClearItems("lstLimitationGroup");
 			switch (ltt)
 			{
@@ -518,8 +529,8 @@ namespace Kerberos.Sots.UI
 						break;
 					}
 				case LimitationTreatyType.Weapon:
-					// The hidden ones are ammunition and monster weapons that no empire can fit.
-					using (IEnumerator<LogicalWeapon> enumerator = this._app.AssetDatabase.Weapons.Where<LogicalWeapon>(x => x.IsVisible).OrderBy<LogicalWeapon, string>(x => x.Name).GetEnumerator())
+					// The hidden ones are ammunition and monster weapons that no empire can fit. Drones, pods and shuttles are little ships, and designs don't always say they're weapons.
+					using (IEnumerator<LogicalWeapon> enumerator = this._app.AssetDatabase.Weapons.Where<LogicalWeapon>(x => x.IsVisible && x.PayloadType != Kerberos.Sots.Data.WeaponFramework.WeaponEnums.PayloadTypes.BattleRider).OrderBy<LogicalWeapon, string>(x => x.Name).GetEnumerator())
 					{
 						while (enumerator.MoveNext())
 						{
@@ -662,7 +673,8 @@ namespace Kerberos.Sots.UI
 							editedTreaty.LimitationGroup = msgParams[0];
 							break;
 						case LimitationTreatyType.Weapon:
-							editedTreaty.LimitationGroup = msgParams[0];
+							int weaponId = int.Parse(msgParams[0]);
+							editedTreaty.LimitationGroup = this._app.AssetDatabase.Weapons.First<LogicalWeapon>(x => x.UniqueWeaponID == weaponId).FileName;
 							break;
 						case LimitationTreatyType.ResearchTree:
 							editedTreaty.LimitationGroup = this._app.AssetDatabase.MasterTechTree.TechFamilies[int.Parse(msgParams[0])].Id;
@@ -674,6 +686,7 @@ namespace Kerberos.Sots.UI
 							editedTreaty.LimitationGroup = msgParams[0];
 							break;
 					}
+					this.SyncWeaponNote();
 					this.SyncRDPCost((TreatyInfo)editedTreaty);
 				}
 				else if (panelId == "lstConsequences")

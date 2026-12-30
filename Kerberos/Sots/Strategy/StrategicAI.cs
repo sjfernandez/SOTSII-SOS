@@ -1730,6 +1730,9 @@ namespace Kerberos.Sots.Strategy
 
 		public bool HandleTreatyOffer(TreatyInfo ti)
 		{
+			// Before it takes anything they offer with it.
+			if (ti.Type == TreatyType.Limitation && !this.CanKeepLimit((LimitationTreatyInfo)ti))
+				return false;
 			foreach (TreatyIncentiveInfo incentive in ti.Incentives)
 				this._game.AcceptIncentive(ti.InitiatingPlayerId, ti.ReceivingPlayerId, incentive);
 			DiplomacyInfo diplomacyInfo = this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId);
@@ -1742,6 +1745,18 @@ namespace Kerberos.Sots.Strategy
 				return this._random.CoinToss(0.5);
 			float num = (float)((double)this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId).Relations / 2000.0 + ((this._db.GetPlayerFaction(ti.InitiatingPlayerId).Name == "morrigi" ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") * 0.5 : 0.0) + (this._db.PlayerHasTech(ti.InitiatingPlayerId, "PSI_Lesser_Glamour") ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") : 0.0)));
 			return this._random.CoinToss((double)(StrategicAI.GetDiplomacyStateRank(diplomacyInfo.State) - StrategicAI.GetDiplomacyStateRank(DiplomacyState.NEUTRAL)) * (double)num);
+		}
+
+		// Saying yes to a limit it already breaks would only hand over the fine.
+		private bool CanKeepLimit(LimitationTreatyInfo lti)
+		{
+			if (GameSession.BreaksLimit(this._db, lti, this._player.ID))
+				return false;
+			// It builds from its old designs too.
+			if (lti.LimitationType == LimitationTreatyType.Weapon && this._db.GetDesignInfosForPlayer(this._player.ID).Any<DesignInfo>(x => x.Class != ShipClass.Station && GameSession.DesignHasWeapon(this._db, x, lti.LimitationGroup)))
+				return false;
+			double fine = lti.Consequences.Where<TreatyConsequenceInfo>(x => x.Type == ConsequenceType.Fine).Sum<TreatyConsequenceInfo>(x => (double)x.ConsequenceValue);
+			return fine <= 0.0 || fine <= this._db.GetPlayerInfo(this._player.ID).Savings;
 		}
 
 		public void HandleGive(GiveInfo gi)

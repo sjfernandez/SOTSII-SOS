@@ -172,7 +172,7 @@ namespace Kerberos.Sots.UI
 							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_SHIPCLASS"), (object)lti.Duration, (object)str, (object)lti.LimitationAmount, (object)playerInfo.Name));
 							return;
 						case LimitationTreatyType.Weapon:
-							str = this._app.AssetDatabase.Weapons.First<LogicalWeapon>((Func<LogicalWeapon, bool>)(x => x.UniqueWeaponID == int.Parse(lti.LimitationGroup))).Name;
+							str = lti.GetWeaponName(this._app.AssetDatabase);
 							this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblLimitationTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_LIMITATION_WEAPON"), (object)lti.Duration, (object)str, (object)playerInfo.Name));
 							return;
 						case LimitationTreatyType.ResearchTree:

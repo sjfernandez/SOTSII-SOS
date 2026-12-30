@@ -3004,161 +3004,77 @@ namespace Kerberos.Sots.Strategy
 			}
 		}
 
+		// Says who broke it. Both sides have to keep to a limit.
 		public static bool CheckLimitationTreaty(
 		  GameDatabase db,
 		  LimitationTreatyInfo lti,
 		  out int playerId)
 		{
-			playerId = 0;
+			bool initiatorFirst = lti.LimitationType == LimitationTreatyType.EmpireSize || lti.LimitationType == LimitationTreatyType.ForgeGemWorlds;
+			int first = initiatorFirst ? lti.InitiatingPlayerId : lti.ReceivingPlayerId;
+			int second = initiatorFirst ? lti.ReceivingPlayerId : lti.InitiatingPlayerId;
+			playerId = GameSession.BreaksLimit(db, lti, first) ? first : GameSession.BreaksLimit(db, lti, second) ? second : 0;
+			return playerId == 0;
+		}
+
+		public static bool BreaksLimit(GameDatabase db, LimitationTreatyInfo lti, int playerId)
+		{
 			// The treaty window used to accept these with nothing picked, or with the pick from another kind of limit.
-			int group;
-			if (TreatyEditDialog.EnableGroupList.Contains(lti.LimitationType) && lti.LimitationType != LimitationTreatyType.ResearchTree && !int.TryParse(lti.LimitationGroup, out group))
-				return true;
+			int group = 0;
+			if ((lti.LimitationType == LimitationTreatyType.ShipClass || lti.LimitationType == LimitationTreatyType.StationType || lti.LimitationType == LimitationTreatyType.ResearchTech) && !int.TryParse(lti.LimitationGroup, out group))
+				return false;
 			switch (lti.LimitationType)
 			{
 				case LimitationTreatyType.FleetSize:
-					List<FleetInfo> list1 = db.GetFleetInfos(FleetType.FL_NORMAL).ToList<FleetInfo>();
-					if ((double)list1.Where<FleetInfo>((Func<FleetInfo, bool>)(x => x.PlayerID == lti.ReceivingPlayerId)).ToList<FleetInfo>().Sum<FleetInfo>((Func<FleetInfo, int>)(x => db.GetFleetCruiserEquivalent(x.ID))) > (double)lti.LimitationAmount)
-					{
-						playerId = lti.ReceivingPlayerId;
-						return false;
-					}
-					if ((double)list1.Where<FleetInfo>((Func<FleetInfo, bool>)(x => x.PlayerID == lti.InitiatingPlayerId)).ToList<FleetInfo>().Sum<FleetInfo>((Func<FleetInfo, int>)(x => db.GetFleetCruiserEquivalent(x.ID))) <= (double)lti.LimitationAmount)
-						return true;
-					playerId = lti.InitiatingPlayerId;
-					return false;
+					return (double)db.GetFleetInfosByPlayerID(playerId, FleetType.FL_NORMAL).ToList<FleetInfo>().Sum<FleetInfo>(x => db.GetFleetCruiserEquivalent(x.ID)) > (double)lti.LimitationAmount;
 				case LimitationTreatyType.ShipClass:
-					List<FleetInfo> list2 = db.GetFleetInfos(FleetType.FL_NORMAL).ToList<FleetInfo>();
-					List<FleetInfo> list3 = list2.Where<FleetInfo>((Func<FleetInfo, bool>)(x => x.PlayerID == lti.ReceivingPlayerId)).ToList<FleetInfo>();
-					int num1 = 0;
-					foreach (FleetInfo fleetInfo in list3)
-					{
-						foreach (ShipInfo shipInfo in db.GetShipInfoByFleetID(fleetInfo.ID, true).ToList<ShipInfo>())
-						{
-							if (shipInfo.DesignInfo.Class == (ShipClass)int.Parse(lti.LimitationGroup))
-								++num1;
-						}
-					}
-					if ((double)num1 > (double)lti.LimitationAmount)
-					{
-						playerId = lti.ReceivingPlayerId;
-						return false;
-					}
-					List<FleetInfo> list4 = list2.Where<FleetInfo>((Func<FleetInfo, bool>)(x => x.PlayerID == lti.InitiatingPlayerId)).ToList<FleetInfo>();
-					int num2 = 0;
-					foreach (FleetInfo fleetInfo in list4)
-					{
-						foreach (ShipInfo shipInfo in db.GetShipInfoByFleetID(fleetInfo.ID, true).ToList<ShipInfo>())
-						{
-							if (shipInfo.DesignInfo.Class == (ShipClass)int.Parse(lti.LimitationGroup))
-								++num2;
-						}
-					}
-					if ((double)num2 <= (double)lti.LimitationAmount)
-						return true;
-					playerId = lti.InitiatingPlayerId;
-					return false;
+					return (double)GameSession.GetShipsInFleets(db, playerId).Count<ShipInfo>(x => x.DesignInfo.Class == (ShipClass)group) > (double)lti.LimitationAmount;
 				case LimitationTreatyType.Weapon:
-					foreach (DesignInfo designInfo in db.GetDesignInfosForPlayer(lti.ReceivingPlayerId).ToList<DesignInfo>())
-					{
-						foreach (DesignSectionInfo designSection in designInfo.DesignSections)
-						{
-							foreach (WeaponBankInfo weaponBank in designSection.WeaponBanks)
-							{
-								int? weaponId = weaponBank.WeaponID;
-								int num3 = int.Parse(lti.LimitationGroup);
-								if ((weaponId.GetValueOrDefault() != num3 ? 0 : (weaponId.HasValue ? 1 : 0)) != 0)
-								{
-									playerId = lti.ReceivingPlayerId;
-									return false;
-								}
-							}
-						}
-					}
-					foreach (DesignInfo designInfo in db.GetDesignInfosForPlayer(lti.InitiatingPlayerId).ToList<DesignInfo>())
-					{
-						foreach (DesignSectionInfo designSection in designInfo.DesignSections)
-						{
-							foreach (WeaponBankInfo weaponBank in designSection.WeaponBanks)
-							{
-								int? weaponId = weaponBank.WeaponID;
-								int num3 = int.Parse(lti.LimitationGroup);
-								if ((weaponId.GetValueOrDefault() != num3 ? 0 : (weaponId.HasValue ? 1 : 0)) != 0)
-								{
-									playerId = lti.InitiatingPlayerId;
-									return false;
-								}
-							}
-						}
-					}
-					return true;
+					return GameSession.CountShipsWithWeapon(db, playerId, lti.LimitationGroup) > 0;
 				case LimitationTreatyType.ResearchTree:
-					foreach (int id in new int[2] { lti.ReceivingPlayerId, lti.InitiatingPlayerId })
-					{
-						string fileId = db.GetTechFileID(db.GetPlayerResearchingTechID(id));
-						if (db.AssetDatabase.MasterTechTree.Technologies.Any(x => x.Id == fileId && x.Family == lti.LimitationGroup))
-						{
-							playerId = id;
-							return false;
-						}
-					}
-					return true;
+					string fileId = db.GetTechFileID(db.GetPlayerResearchingTechID(playerId));
+					return db.AssetDatabase.MasterTechTree.Technologies.Any(x => x.Id == fileId && x.Family == lti.LimitationGroup);
 				case LimitationTreatyType.ResearchTech:
-					if (db.GetPlayerResearchingTechID(lti.ReceivingPlayerId) == int.Parse(lti.LimitationGroup))
-					{
-						playerId = lti.ReceivingPlayerId;
-						return false;
-					}
-					if (db.GetPlayerResearchingTechID(lti.InitiatingPlayerId) != int.Parse(lti.LimitationGroup))
-						return true;
-					playerId = lti.InitiatingPlayerId;
-					return false;
+					return db.GetPlayerResearchingTechID(playerId) == group;
 				case LimitationTreatyType.EmpireSize:
-					List<ColonyInfo> list5 = db.GetColonyInfos().ToList<ColonyInfo>();
-					if (list5.Where<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == lti.InitiatingPlayerId)).Count<ColonyInfo>() > (int)lti.LimitationAmount)
-					{
-						playerId = lti.InitiatingPlayerId;
-						return false;
-					}
-					if (list5.Where<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == lti.ReceivingPlayerId)).Count<ColonyInfo>() <= (int)lti.LimitationAmount)
-						return true;
-					playerId = lti.ReceivingPlayerId;
-					return false;
+					return db.GetColonyInfos().Count<ColonyInfo>(x => x.PlayerID == playerId) > (int)lti.LimitationAmount;
 				case LimitationTreatyType.ForgeGemWorlds:
-					List<ColonyInfo> list6 = db.GetColonyInfos().ToList<ColonyInfo>();
-					if (list6.Where<ColonyInfo>((Func<ColonyInfo, bool>)(x =>
-				   {
-					   if (x.CurrentStage == Kerberos.Sots.Data.ColonyStage.GemWorld || x.CurrentStage == Kerberos.Sots.Data.ColonyStage.ForgeWorld)
-						   return x.PlayerID == lti.InitiatingPlayerId;
-					   return false;
-				   })).Count<ColonyInfo>() > (int)lti.LimitationAmount)
-					{
-						playerId = lti.InitiatingPlayerId;
-						return false;
-					}
-					if (list6.Where<ColonyInfo>((Func<ColonyInfo, bool>)(x =>
-				   {
-					   if (x.CurrentStage == Kerberos.Sots.Data.ColonyStage.GemWorld || x.CurrentStage == Kerberos.Sots.Data.ColonyStage.ForgeWorld)
-						   return x.PlayerID == lti.ReceivingPlayerId;
-					   return false;
-				   })).Count<ColonyInfo>() <= (int)lti.LimitationAmount)
-						return true;
-					playerId = lti.ReceivingPlayerId;
-					return false;
+					return db.GetColonyInfos().Count<ColonyInfo>(x => x.PlayerID == playerId && (x.CurrentStage == Kerberos.Sots.Data.ColonyStage.GemWorld || x.CurrentStage == Kerberos.Sots.Data.ColonyStage.ForgeWorld)) > (int)lti.LimitationAmount;
 				case LimitationTreatyType.StationType:
-					List<StationInfo> list7 = db.GetStationInfos().ToList<StationInfo>();
-					if ((double)list7.Where<StationInfo>((Func<StationInfo, bool>)(x => x.PlayerID == lti.ReceivingPlayerId)).ToList<StationInfo>().Count<StationInfo>((Func<StationInfo, bool>)(x => x.DesignInfo.StationType == (StationType)int.Parse(lti.LimitationGroup))) > (double)lti.LimitationAmount)
-					{
-						playerId = lti.ReceivingPlayerId;
-						return false;
-					}
-					if ((double)list7.Where<StationInfo>((Func<StationInfo, bool>)(x => x.PlayerID == lti.InitiatingPlayerId)).ToList<StationInfo>().Count<StationInfo>((Func<StationInfo, bool>)(x => x.DesignInfo.StationType == (StationType)int.Parse(lti.LimitationGroup))) <= (double)lti.LimitationAmount)
-						return true;
-					playerId = lti.InitiatingPlayerId;
-					return false;
+					return (double)db.GetStationInfos().Count<StationInfo>(x => x.PlayerID == playerId && x.DesignInfo.StationType == (StationType)group) > (double)lti.LimitationAmount;
 				default:
-					return true;
+					return false;
 			}
+		}
+
+		private static List<ShipInfo> GetShipsInFleets(GameDatabase db, int playerId)
+		{
+			return db.GetFleetInfosByPlayerID(playerId, FleetType.FL_NORMAL).ToList<FleetInfo>().SelectMany<FleetInfo, ShipInfo>(x => db.GetShipInfoByFleetID(x.ID, true).ToList<ShipInfo>()).ToList<ShipInfo>();
+		}
+
+		public static int CountShipsWithWeapon(GameDatabase db, int playerId, string weaponFile)
+		{
+			List<int> designs = new List<int>();
+			foreach (FleetInfo fleet in db.GetFleetInfosByPlayerID(playerId, FleetType.FL_NORMAL).ToList<FleetInfo>())
+			{
+				List<ShipInfo> ships = db.GetShipInfoByFleetID(fleet.ID, true).ToList<ShipInfo>();
+				LoaFleetComposition composition = null;
+				// A Loa fleet on the move is only cubes. What it turns back into is what counts.
+				if (fleet.FleetConfigID.HasValue && ships.Count > 0 && ships.All<ShipInfo>(x => x.DesignInfo.IsLoaCube()))
+					composition = db.GetLoaFleetCompositions().FirstOrDefault<LoaFleetComposition>(x => x.ID == fleet.FleetConfigID.Value);
+				designs.AddRange(composition != null ? composition.designs.Select<LoaFleetShipDef, int>(x => x.DesignID) : ships.Select<ShipInfo, int>(x => x.DesignID));
+			}
+			return designs.GroupBy<int, int>(x => x).Where(x => GameSession.DesignHasWeapon(db, db.GetDesignInfo(x.Key), weaponFile)).Sum(x => x.Count<int>());
+		}
+
+		// Weapons have a different number in the save for every empire, so go by the file.
+		public static bool DesignHasWeapon(GameDatabase db, DesignInfo design, string weaponFile)
+		{
+			// The game arms a Suul'ka, nobody gets to choose.
+			if (design == null || design.IsSuulka())
+				return false;
+			int? weaponId = db.GetWeaponID(weaponFile, design.PlayerID);
+			return weaponId.HasValue && ((IEnumerable<DesignSectionInfo>)design.DesignSections).Any<DesignSectionInfo>(x => x.WeaponBanks != null && x.WeaponBanks.Any<WeaponBankInfo>(y => y.WeaponID == weaponId) || x.Modules != null && x.Modules.Any<DesignModuleInfo>(y => y.WeaponID == weaponId));
 		}
 
 		public void UpdateRequests(GameDatabase db)
