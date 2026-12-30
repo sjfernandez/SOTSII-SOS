@@ -1730,11 +1730,32 @@ namespace Kerberos.Sots.Strategy
 
 		public bool HandleTreatyOffer(TreatyInfo ti)
 		{
-			// Before it takes anything they offer with it.
+			// A gift makes it like them more, and that helps with the answer. It only keeps the gift and the liking if it says yes.
+			DiplomacyInfo feelings = this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId);
+			int before = feelings.Relations;
+			bool agrees;
+			try
+			{
+				int liking = ti.Incentives.Sum<TreatyIncentiveInfo>(x => this._game.GetIncentiveReaction(ti.InitiatingPlayerId, ti.ReceivingPlayerId, x));
+				feelings.Relations = Math.Max(DiplomacyInfo.MinDeplomacyRelations, Math.Min(before + liking, DiplomacyInfo.MaxDeplomacyRelations));
+				agrees = this.WouldAcceptTreaty(ti);
+			}
+			finally
+			{
+				feelings.Relations = before;
+			}
+			if (agrees)
+			{
+				foreach (TreatyIncentiveInfo incentive in ti.Incentives)
+					this._game.AcceptIncentive(ti.InitiatingPlayerId, ti.ReceivingPlayerId, incentive);
+			}
+			return agrees;
+		}
+
+		private bool WouldAcceptTreaty(TreatyInfo ti)
+		{
 			if (ti.Type == TreatyType.Limitation && !this.CanKeepLimit((LimitationTreatyInfo)ti))
 				return false;
-			foreach (TreatyIncentiveInfo incentive in ti.Incentives)
-				this._game.AcceptIncentive(ti.InitiatingPlayerId, ti.ReceivingPlayerId, incentive);
 			DiplomacyInfo diplomacyInfo = this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId);
 			if (ti.Type == TreatyType.Armistice)
 			{
