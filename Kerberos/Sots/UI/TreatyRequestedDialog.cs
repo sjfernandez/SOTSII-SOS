@@ -142,7 +142,7 @@ namespace Kerberos.Sots.UI
 			new DiplomacyCard(this._app, playerInfo.ID, this.UI, "playerdiplocard1").Initialize();
 			this._app.UI.ClearItems("lstIncentives");
 			foreach (TreatyIncentiveInfo incentive in this._treatyInfo.Incentives)
-				this._app.UI.AddItem("lstIncentives", string.Empty, incentive.ID, string.Format("{0} {1}", (object)App.Localize(TreatyEditDialog.IncentiveTypeLocMap[incentive.Type]), (object)incentive.IncentiveValue));
+				this._app.UI.AddItem("lstIncentives", string.Empty, incentive.ID, string.Format("{0} {1}", (object)App.Localize(TreatyEditDialog.IncentiveTypeLocMap[incentive.Type]), (object)((double)incentive.IncentiveValue).ToString("0")));
 			switch (this._treatyInfo.Type)
 			{
 				case TreatyType.Armistice:
@@ -160,7 +160,7 @@ namespace Kerberos.Sots.UI
 					LimitationTreatyInfo lti = (LimitationTreatyInfo)this._treatyInfo;
 					this._app.UI.ClearItems("lstConsequence");
 					foreach (TreatyConsequenceInfo consequence in lti.Consequences)
-						this._app.UI.AddItem("lstConsequence", string.Empty, consequence.ID, string.Format("{0} {1}", (object)App.Localize(TreatyEditDialog.ConsequenceTypeLocMap[consequence.Type]), (object)consequence.ConsequenceValue));
+						this._app.UI.AddItem("lstConsequence", string.Empty, consequence.ID, string.Format("{0} {1}", (object)App.Localize(TreatyEditDialog.ConsequenceTypeLocMap[consequence.Type]), (object)((double)consequence.ConsequenceValue).ToString("0")));
 					string str;
 					switch (lti.LimitationType)
 					{

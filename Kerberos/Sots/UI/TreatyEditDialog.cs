@@ -306,7 +306,7 @@ namespace Kerberos.Sots.UI
 			DiplomacyUI.SyncPanelColor(this._app, this._app.UI.Path(this.ID, "pnlBackground"), this._receivingPlayer.PrimaryColor);
 			this.hasTreaty = true;
 			this.SyncTreatyEditor();
-			this._durationSpinner = new ValueBoundSpinner(this.UI, "spnDuration", 1.0, 500.0, 1.0, 1.0);
+			this._durationSpinner = new ValueBoundSpinner(this.UI, "spnDuration", 0.0, 500.0, 0.0, 1.0);
 			this._limitationValueSpinner = new ValueBoundSpinner(this.UI, "spnLimitationValue", 1.0, (double)int.MaxValue, 1.0, 1.0);
 			this._durationSpinner.ValueChanged += new ValueChangedEventHandler(this._durationSpinner_ValueChanged);
 			this._limitationValueSpinner.ValueChanged += new ValueChangedEventHandler(this._limitationValueSpinner_ValueChanged);
@@ -342,7 +342,7 @@ namespace Kerberos.Sots.UI
 		{
 			int me = this._editedTreaty.InitiatingPlayerId;
 			IEnumerable<TreatyInfo> waiting = this._app.GameDatabase.GetTreatyInfos().Where<TreatyInfo>(x => x.InitiatingPlayerId == me && !x.Active && !x.Removed && x.ID != this._editedTreaty.ID);
-			double promised = waiting.SelectMany<TreatyInfo, TreatyIncentiveInfo>(x => x.Incentives).Concat<TreatyIncentiveInfo>(this._editedTreaty.Incentives.Where<TreatyIncentiveInfo>(x => x != gift)).Sum<TreatyIncentiveInfo>(x => (double)x.IncentiveValue);
+			double promised = waiting.SelectMany<TreatyInfo, TreatyIncentiveInfo>(x => x.Incentives).Concat<TreatyIncentiveInfo>(this._editedTreaty.Incentives.Where<TreatyIncentiveInfo>(x => x != gift)).Sum<TreatyIncentiveInfo>(x => Math.Max(0.0, (double)x.IncentiveValue));
 			return this._app.GameDatabase.GetPlayerInfo(me).Savings - promised;
 		}
 
@@ -465,7 +465,7 @@ namespace Kerberos.Sots.UI
 				int id = this._editedTreaty.ID;
 				if (!typeof(ArmisticeTreatyInfo).IsAssignableFrom(this._editedTreaty.GetType()))
 				{
-					ArmisticeTreatyInfo armistice = new ArmisticeTreatyInfo();
+					ArmisticeTreatyInfo armistice = new ArmisticeTreatyInfo() { Duration = this._editedTreaty.Duration };
 					armistice.Incentives.AddRange(this._editedTreaty.Incentives);
 					this._editedTreaty = (TreatyInfo)armistice;
 					this._editedTreaty.ID = id;
@@ -486,6 +486,7 @@ namespace Kerberos.Sots.UI
 				this._app.UI.SetVisible("pnlArmisticePanel", false);
 				this._app.UI.SetVisible("lblArmisticeNote", false);
 				this._app.UI.SetVisible("pnlDurationPanel", true);
+				// SetValue would ask for the cost before the treaty below matches its type.
 				if (this._durationSpinner != null)
 					this._durationSpinner.FollowValue((double)this._editedTreaty.Duration);
 				this._app.UI.SetPropertyString("txtDuration", "text", this._editedTreaty.Duration.ToString());
@@ -731,7 +732,7 @@ namespace Kerberos.Sots.UI
 				}
 				else if (panelId == "btnRemoveConsequence")
 				{
-					if (this._selectedConsequence.HasValue)
+					if (this._selectedConsequence.HasValue && this._selectedConsequence.Value < this._editedTreaty.Consequences.Count)
 					{
 						this._editedTreaty.Consequences.RemoveAt(this._selectedConsequence.Value);
 						this.SyncConsequences();
@@ -739,7 +740,7 @@ namespace Kerberos.Sots.UI
 				}
 				else if (panelId == "btnEditConsequence")
 				{
-					if (this._selectedConsequence.HasValue)
+					if (this._selectedConsequence.HasValue && this._selectedConsequence.Value < this._editedTreaty.Consequences.Count)
 					{
 						TreatyConsequenceInfo consequence = this._editedTreaty.Consequences[this._selectedConsequence.Value];
 						this._consequenceDialogId = this._app.UI.CreateDialog((Dialog)new ConsequenceEditDialog(this._app, ref consequence, this._receivingPlayer.PrimaryColor, "TreatyConsequencePopup"), null);
@@ -754,7 +755,7 @@ namespace Kerberos.Sots.UI
 				}
 				else if (panelId == "btnRemoveIncentive")
 				{
-					if (this._selectedIncentive.HasValue)
+					if (this._selectedIncentive.HasValue && this._selectedIncentive.Value < this._editedTreaty.Incentives.Count)
 					{
 						this._editedTreaty.Incentives.RemoveAt(this._selectedIncentive.Value);
 						this.SyncIncentives();
@@ -762,7 +763,7 @@ namespace Kerberos.Sots.UI
 				}
 				else if (panelId == "btnEditIncentive")
 				{
-					if (this._selectedIncentive.HasValue)
+					if (this._selectedIncentive.HasValue && this._selectedIncentive.Value < this._editedTreaty.Incentives.Count)
 					{
 						TreatyIncentiveInfo incentive = this._editedTreaty.Incentives[this._selectedIncentive.Value];
 						this._incentiveDialogId = this._app.UI.CreateDialog((Dialog)new IncentiveEditDialog(this._app, ref incentive, this._receivingPlayer.PrimaryColor, this.GetMoneyToGive(incentive), "TreatyConsequencePopup"), null);

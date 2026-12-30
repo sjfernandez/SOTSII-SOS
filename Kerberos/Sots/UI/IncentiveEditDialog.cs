@@ -75,9 +75,12 @@ namespace Kerberos.Sots.UI
 				this._app.UI.AddItem("lstType", string.Empty, (int)incentiveTypeLoc.Key, App.Localize(incentiveTypeLoc.Value));
 			this._app.UI.SetSelection("lstType", (int)this._editedIncentive.Type);
 			SpinnerValueDescriptor limits = this.GetLimits();
-			this._editedIncentive.IncentiveValue = (float)limits.Clamp((double)this._editedIncentive.IncentiveValue);
+			// A new gift starts where the arrows do.
+			double amount = this._editedIncentive.IncentiveValue == 0f ? limits.min : (double)this._editedIncentive.IncentiveValue;
+			limits.min = 1.0;
+			this._editedIncentive.IncentiveValue = (float)limits.Clamp(amount);
 			this._app.UI.SetPropertyString("txtValue", "text", ((double)this._editedIncentive.IncentiveValue).ToString("0"));
-			this._valueSpinner = new ValueBoundSpinner(this.UI, "spnValue", limits, (double)this._editedIncentive.IncentiveValue);
+			this._valueSpinner = new ValueBoundSpinner(this.UI, "spnValue", this.GetLimits(), (double)this._editedIncentive.IncentiveValue);
 			this._valueSpinner.ValueChanged += new ValueChangedEventHandler(this._valueSpinner_ValueChanged);
 		}
 
@@ -89,7 +92,10 @@ namespace Kerberos.Sots.UI
 
 		private void KeepValue(double value)
 		{
-			value = this.GetLimits().Clamp(value);
+			// The arrows go in steps of 50,000, but you can type less.
+			SpinnerValueDescriptor limits = this.GetLimits();
+			limits.min = 1.0;
+			value = limits.Clamp(value);
 			this._editedIncentive.IncentiveValue = (float)value;
 			this._valueSpinner.FollowValue(value);
 		}
@@ -124,7 +130,6 @@ namespace Kerberos.Sots.UI
 				float result = 0.0f;
 				if (!float.TryParse(msgParams[0], out result))
 					return;
-				// Too low stays as typed, or you couldn't type a 2 on the way to 200,000.
 				this.KeepValue((double)result);
 				if (result > this._editedIncentive.IncentiveValue)
 					this._app.UI.SetText("txtValue", ((double)this._editedIncentive.IncentiveValue).ToString("0"));
