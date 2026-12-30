@@ -529,8 +529,8 @@ namespace Kerberos.Sots.UI
 						break;
 					}
 				case LimitationTreatyType.Weapon:
-					// The hidden ones are ammunition and monster weapons that no empire can fit.
-					using (IEnumerator<LogicalWeapon> enumerator = this._app.AssetDatabase.Weapons.Where<LogicalWeapon>(x => x.IsVisible).OrderBy<LogicalWeapon, string>(x => x.Name).GetEnumerator())
+					// The hidden ones are ammunition and monster weapons that no empire can fit. Drones, pods and shuttles are little ships, and designs don't always say they're weapons.
+					using (IEnumerator<LogicalWeapon> enumerator = this._app.AssetDatabase.Weapons.Where<LogicalWeapon>(x => x.IsVisible && x.PayloadType != Kerberos.Sots.Data.WeaponFramework.WeaponEnums.PayloadTypes.BattleRider).OrderBy<LogicalWeapon, string>(x => x.Name).GetEnumerator())
 					{
 						while (enumerator.MoveNext())
 						{

@@ -3054,12 +3054,25 @@ namespace Kerberos.Sots.Strategy
 
 		public static int CountShipsWithWeapon(GameDatabase db, int playerId, string weaponFile)
 		{
-			return GameSession.GetShipsInFleets(db, playerId).GroupBy<ShipInfo, int>(x => x.DesignID).Where(x => GameSession.DesignHasWeapon(db, x.First<ShipInfo>().DesignInfo, weaponFile)).Sum(x => x.Count<ShipInfo>());
+			List<int> designs = new List<int>();
+			foreach (FleetInfo fleet in db.GetFleetInfosByPlayerID(playerId, FleetType.FL_NORMAL).ToList<FleetInfo>())
+			{
+				List<ShipInfo> ships = db.GetShipInfoByFleetID(fleet.ID, true).ToList<ShipInfo>();
+				LoaFleetComposition composition = null;
+				// A Loa fleet on the move is only cubes. What it turns back into is what counts.
+				if (fleet.FleetConfigID.HasValue && ships.Count > 0 && ships.All<ShipInfo>(x => x.DesignInfo.IsLoaCube()))
+					composition = db.GetLoaFleetCompositions().FirstOrDefault<LoaFleetComposition>(x => x.ID == fleet.FleetConfigID.Value);
+				designs.AddRange(composition != null ? composition.designs.Select<LoaFleetShipDef, int>(x => x.DesignID) : ships.Select<ShipInfo, int>(x => x.DesignID));
+			}
+			return designs.GroupBy<int, int>(x => x).Where(x => GameSession.DesignHasWeapon(db, db.GetDesignInfo(x.Key), weaponFile)).Sum(x => x.Count<int>());
 		}
 
 		// Weapons have a different number in the save for every empire, so go by the file.
 		public static bool DesignHasWeapon(GameDatabase db, DesignInfo design, string weaponFile)
 		{
+			// The game arms a Suul'ka, nobody gets to choose.
+			if (design == null || design.IsSuulka())
+				return false;
 			int? weaponId = db.GetWeaponID(weaponFile, design.PlayerID);
 			return weaponId.HasValue && ((IEnumerable<DesignSectionInfo>)design.DesignSections).Any<DesignSectionInfo>(x => x.WeaponBanks != null && x.WeaponBanks.Any<WeaponBankInfo>(y => y.WeaponID == weaponId) || x.Modules != null && x.Modules.Any<DesignModuleInfo>(y => y.WeaponID == weaponId));
 		}

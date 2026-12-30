@@ -1730,6 +1730,9 @@ namespace Kerberos.Sots.Strategy
 
 		public bool HandleTreatyOffer(TreatyInfo ti)
 		{
+			// Before it takes anything they offer with it.
+			if (ti.Type == TreatyType.Limitation && !this.CanKeepLimit((LimitationTreatyInfo)ti))
+				return false;
 			foreach (TreatyIncentiveInfo incentive in ti.Incentives)
 				this._game.AcceptIncentive(ti.InitiatingPlayerId, ti.ReceivingPlayerId, incentive);
 			DiplomacyInfo diplomacyInfo = this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId);
@@ -1738,8 +1741,6 @@ namespace Kerberos.Sots.Strategy
 				bool flag = StrategicAI.GetDiplomacyStateRank(this.GetPreferredDiplomacyState(this._db.GetAIInfo(ti.InitiatingPlayerId), new StrategicAI.UpdatePlayerInfo(this._db, this._db.GetPlayerInfos(), this._db.GetPlayerInfo(ti.InitiatingPlayerId)), diplomacyInfo)) > StrategicAI.GetDiplomacyStateRank(diplomacyInfo.State);
 				return flag || this._random.CoinToss(this.GetArmisticeOfferOdds((ArmisticeTreatyInfo)ti, diplomacyInfo));
 			}
-			if (ti.Type == TreatyType.Limitation && !this.CanKeepLimit((LimitationTreatyInfo)ti))
-				return false;
 			if (ti.Type != TreatyType.Trade)
 				return this._random.CoinToss(0.5);
 			float num = (float)((double)this._db.GetDiplomacyInfo(ti.ReceivingPlayerId, ti.InitiatingPlayerId).Relations / 2000.0 + ((this._db.GetPlayerFaction(ti.InitiatingPlayerId).Name == "morrigi" ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") * 0.5 : 0.0) + (this._db.PlayerHasTech(ti.InitiatingPlayerId, "PSI_Lesser_Glamour") ? (double)this._db.AssetDatabase.GetTechBonus<float>("PSI_Lesser_Glamour", "diplomaticoffering") : 0.0)));

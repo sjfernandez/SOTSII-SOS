@@ -23,5 +23,11 @@ namespace Kerberos.Sots.Data
 				return assetdb.Weapons.FirstOrDefault<LogicalWeapon>(x => x.UniqueWeaponID == number);
 			return assetdb.Weapons.FirstOrDefault<LogicalWeapon>(x => x.FileName == this.LimitationGroup);
 		}
+
+		public string GetWeaponName(AssetDatabase assetdb)
+		{
+			LogicalWeapon weapon = this.GetWeapon(assetdb);
+			return weapon != null ? weapon.Name : "?";
+		}
 	}
 }
