@@ -599,15 +599,33 @@ namespace Kerberos.Sots.UI
 			}
 		}
 
+		// The lists these go in use treatyListItem, with the amount on the right.
+		public static void AddLine(App app, string list, int id, TreatyIncentiveInfo gift)
+		{
+			TreatyEditDialog.AddLine(app, list, id, TreatyEditDialog.IncentiveTypeLocMap[gift.Type], ((double)gift.IncentiveValue).ToString("0"));
+		}
+
+		public static void AddLine(App app, string list, int id, TreatyConsequenceInfo penalty)
+		{
+			// War and the like have no amount.
+			bool hasAmount = ConsequenceEditDialog.ConsequenceTypeSpinnerDescriptors.ContainsKey(penalty.Type);
+			TreatyEditDialog.AddLine(app, list, id, TreatyEditDialog.ConsequenceTypeLocMap[penalty.Type], hasAmount ? ((double)penalty.ConsequenceValue).ToString("0") : string.Empty);
+		}
+
+		private static void AddLine(App app, string list, int id, string name, string amount)
+		{
+			app.UI.AddItem(list, string.Empty, id, string.Empty);
+			string item = app.UI.GetItemGlobalID(list, string.Empty, id, string.Empty);
+			app.UI.SetText(app.UI.Path(item, "lblHeader"), App.Localize(name));
+			app.UI.SetText(app.UI.Path(item, "lblValue"), amount);
+		}
+
 		private void SyncConsequences()
 		{
 			this._app.UI.ClearItems("lstConsequences");
 			for (int userItemId = 0; userItemId < this._editedTreaty.Consequences.Count; ++userItemId)
 			{
-				this._app.UI.AddItem("lstConsequences", string.Empty, userItemId, string.Empty);
-				string itemGlobalId = this._app.UI.GetItemGlobalID("lstConsequences", string.Empty, userItemId, string.Empty);
-				this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblHeader"), App.Localize(TreatyEditDialog.ConsequenceTypeLocMap[this._editedTreaty.Consequences[userItemId].Type]));
-				this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblValue"), ((double)this._editedTreaty.Consequences[userItemId].ConsequenceValue).ToString("0"));
+				TreatyEditDialog.AddLine(this._app, "lstConsequences", userItemId, this._editedTreaty.Consequences[userItemId]);
 			}
 			if (!this._selectedConsequence.HasValue)
 				return;
@@ -621,10 +639,7 @@ namespace Kerberos.Sots.UI
 			{
 				if (this._editedTreaty.Incentives[userItemId].Type != IncentiveType.Savings || this._app.LocalPlayer.PlayerInfo.CanDebtSpend(this._app.AssetDatabase))
 				{
-					this._app.UI.AddItem("lstIncentives", string.Empty, userItemId, string.Empty);
-					string itemGlobalId = this._app.UI.GetItemGlobalID("lstIncentives", string.Empty, userItemId, string.Empty);
-					this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblHeader"), App.Localize(TreatyEditDialog.IncentiveTypeLocMap[this._editedTreaty.Incentives[userItemId].Type]));
-					this._app.UI.SetText(this._app.UI.Path(itemGlobalId, "lblValue"), ((double)this._editedTreaty.Incentives[userItemId].IncentiveValue).ToString("0"));
+					TreatyEditDialog.AddLine(this._app, "lstIncentives", userItemId, this._editedTreaty.Incentives[userItemId]);
 				}
 			}
 			this._app.UI.SetEnabled("btnAddIncentive", this.GetMoneyToGive(null) >= 1.0);
