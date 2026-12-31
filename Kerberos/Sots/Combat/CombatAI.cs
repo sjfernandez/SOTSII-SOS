@@ -2437,7 +2437,8 @@ namespace Kerberos.Sots.Combat
 				this.m_ShipWeaponControls.Add((SpecWeaponControl)new MineLayerControl(this.m_Game, this, ship, WeaponEnums.TurretClasses.Minelayer));
 			if (ship.WeaponBanks.Any<WeaponBank>((Func<WeaponBank, bool>)(x => x.LogicalBank.TurretClass == WeaponEnums.TurretClasses.Siege)))
 				this.m_ShipWeaponControls.Add((SpecWeaponControl)new AttackPlanetControl(this.m_Game, this, ship, WeaponEnums.TurretClasses.Siege));
-			if (ship.CurrentPsiPower <= 0 || ship.Psionics.Count<Psionic>() <= 0)
+			// A fake ship has every power of the real one, so it could make more fakes.
+			if (ship.IsMirage || ship.CurrentPsiPower <= 0 || ship.Psionics.Count<Psionic>() <= 0)
 				return;
 			this.m_ShipPsionicControls.Add(new ShipPsionicControl(this.m_Game, this, ship));
 		}

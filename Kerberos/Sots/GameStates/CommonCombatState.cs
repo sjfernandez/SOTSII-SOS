@@ -3536,7 +3536,8 @@ namespace Kerberos.Sots.GameStates
 					if (crit is Ship)
 					{
 						Ship ship = crit as Ship;
-						if (ship.IsDestroyed)
+						// Nobody lost anything when a fake one goes.
+						if (ship.IsDestroyed && !ship.IsMirage)
 						{
 							foreach (Player player in array)
 							{
@@ -5248,6 +5249,7 @@ namespace Kerberos.Sots.GameStates
 						ShipName = string.Empty
 					};
 					state1 = (IGameObject)Ship.CreateShip(this.App.Game, world, shipInfo, parentId, this._input.ObjectID, playerId, this._starSystemObjects.IsDeepSpace, (IEnumerable<Player>)this._playersInCombat);
+					((Ship)state1).IsMirage = flag;
 					state1.PostSetProp("IsMirage", flag);
 				}
 			}

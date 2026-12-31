@@ -143,6 +143,11 @@ namespace Kerberos.Sots.GameObjects
 			}
 		}
 
+		/// <summary>
+		/// A fake ship made by Mirage or FalseFriend.
+		/// </summary>
+		public bool IsMirage { get; set; }
+
 		public bool IsSuulka
 		{
 			get
