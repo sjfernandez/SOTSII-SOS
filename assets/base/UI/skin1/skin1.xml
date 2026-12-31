@@ -7403,13 +7403,13 @@
       <panel left="0" width="parent:width" top="1" height="17" input="false">
         <label id="missionListHeading" font="MissionListCompact" color="238,144,33" left="4" right="parent:right-24" vcenter="parent:vcenter" justify="left" input="false"/>
         <button2 id="missionListHelp" right="parent:right-4" top="1" width="14" height="14" tooltip="@UI_MISSIONLIST_HINT_HEADING">
-          <image id="idle"       shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
+          <image id="idle"       shape="parent" input="false" sprite="MissionHelp" color="140,152,170"></image>
           <image id="mouse_over" shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
           <image id="pressed"    shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
-          <image id="disabled"   shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
+          <image id="disabled"   shape="parent" input="false" sprite="MissionHelp" color="140,152,170"></image>
         </button2>
       </panel>
-      <image sprite="SolidWhite" color="120,76,22" left="4" right="parent:right-4" top="18" height="1" input="false"/>
+      <image sprite="SolidWhite" color="70,84,104" left="4" right="parent:right-4" top="18" height="1" input="false"/>
       <panel id="missionRow0" template="MissionListCompactRow" top="20"/>
       <panel id="missionRow1" template="MissionListCompactRow" top="38"/>
     </panel>
@@ -7423,7 +7423,7 @@
         <image id="pressed"    shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
         <image id="disabled"   shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
       </button2>
-      <label id="missionRowLabel" font="MissionListCompact" color="186,178,160" left="4" width="140" vcenter="parent:vcenter" justify="left" input="false"/>
+      <label id="missionRowLabel" font="MissionListCompact" color="176,186,200" left="4" width="140" vcenter="parent:vcenter" justify="left" input="false"/>
       <label id="missionRowValue" font="MissionListCompact" color="236,236,232" left="50" right="parent:right-4" vcenter="parent:vcenter" justify="right" input="false"/>
     </panel>
   </panel_template>
@@ -7434,13 +7434,13 @@
         <label id="missionListHeading" font="MissionListHeading" color="238,144,33" left="6" right="parent:right-30" vcenter="parent:vcenter" justify="left" input="false"/>
         <!-- Shows new players that the lines have help. -->
         <button2 id="missionListHelp" right="parent:right-6" top="3" width="18" height="18" tooltip="@UI_MISSIONLIST_HINT_HEADING">
-          <image id="idle"       shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
+          <image id="idle"       shape="parent" input="false" sprite="MissionHelp" color="140,152,170"></image>
           <image id="mouse_over" shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
           <image id="pressed"    shape="parent" input="false" sprite="MissionHelp" color="238,144,33"></image>
-          <image id="disabled"   shape="parent" input="false" sprite="MissionHelp" color="150,144,130"></image>
+          <image id="disabled"   shape="parent" input="false" sprite="MissionHelp" color="140,152,170"></image>
         </button2>
       </panel>
-      <image sprite="SolidWhite" color="120,76,22" left="6" right="parent:right-6" top="31" height="1" input="false"/>
+      <image sprite="SolidWhite" color="70,84,104" left="6" right="parent:right-6" top="31" height="1" input="false"/>
       <panel id="missionRow0" template="MissionListRow" top="36"/>
       <panel id="missionRow1" template="MissionListRow" top="60"/>
     </panel>
@@ -7454,7 +7454,7 @@
         <image id="pressed"    shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
         <image id="disabled"   shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
       </button2>
-      <label id="missionRowLabel" font="MissionListText" color="186,178,160" left="6" width="170" vcenter="parent:vcenter" justify="left" input="false"/>
+      <label id="missionRowLabel" font="MissionListText" color="176,186,200" left="6" width="170" vcenter="parent:vcenter" justify="left" input="false"/>
       <label id="missionRowValue" font="MissionListText" color="236,236,232" left="110" right="parent:right-6" vcenter="parent:vcenter" justify="right" input="false"/>
     </panel>
   </panel_template>
@@ -25227,7 +25227,8 @@
     <fade_panel id="SurveyMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
       <panel id="stage1" input="false" shape="parent">
 
 
@@ -25243,19 +25244,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -25291,25 +25292,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-85" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="520" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-85" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="520" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-215" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="1" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-215" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="1" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -25327,13 +25328,13 @@
       </panel>
 
       <panel id="2B_Background" template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-50" right="parent:right" left="parent:right-300" hidden="true">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
 
       <panel id="3B_Background" template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-78" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
       
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-13" width="100" height="25" right="parent:right-5">
@@ -25386,7 +25387,8 @@
     <fade_panel id="SurveyMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
       <panel id="stage1" input="false" shape="parent">
 
 
@@ -25402,19 +25404,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -25445,25 +25447,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-85" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="520" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-85" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="520" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-215" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="1" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-215" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="1" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -25481,13 +25483,13 @@
       </panel>
 
       <panel id="2B_Background" template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-50" right="parent:right" left="parent:right-300" hidden="true">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
 
       <panel id="3B_Background" template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-78" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
 
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-13" width="100" height="25" right="parent:right-5">
@@ -25541,7 +25543,8 @@
     <fade_panel id="SurveyMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
       <panel id="stage1" input="false" shape="parent">
 
 
@@ -25557,19 +25560,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -25616,25 +25619,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-85" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="520" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-85" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="520" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-215" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="1" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-215" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="1" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -25655,13 +25658,13 @@
       </panel>
 
       <panel id="2B_Background" template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-50" right="parent:right" left="parent:right-300" hidden="true">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
 
       <panel id="3B_Background" template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-78" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
 
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-13" width="100" height="25" right="parent:right-5">
@@ -25689,7 +25692,8 @@
     <fade_panel id="ColonizeMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
 
       <panel id="stage1" input="false" shape="parent">
         <!--top border detail-->
@@ -25704,19 +25708,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -25746,25 +25750,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-100" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="670" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-100" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="670" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-215" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="1" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-215" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="1" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -25782,8 +25786,8 @@
 
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-75" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-10" width="100" height="25" right="parent:right-5">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL"></var>
@@ -25811,8 +25815,8 @@
 
 
       <panel  template="boxpanel_scale" bottom="tripsAmount:bottom+3" top="tripsAmount:bottom-25" left="tripsAmount:right-210" right="tripsAmount:right+10">
-        <var id="box_bgcolor" value="25,25,25"></var>
-        <var id="box_olcolor" value="220,130,30"></var>
+        <var id="box_bgcolor" value="22,31,44"></var>
+        <var id="box_olcolor" value="120,140,165"></var>
       </panel>
       <panel template="boxpanel_scale" bottom="tripsAmount:bottom+2" top="tripsAmount:bottom-23" left="tripsAmount:right-30" right="tripsAmount:right+8">
         <var id="box_bgcolor" value="0,0,0"></var>
@@ -25830,7 +25834,8 @@
     <fade_panel id="ColonizeMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
 
       <panel id="stage1" input="false" shape="parent">
         <!--top border detail-->
@@ -25845,19 +25850,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -25888,25 +25893,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-100" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="670" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-100" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="670" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-215" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="1" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-215" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="1" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -25926,8 +25931,8 @@
       </panel>-->
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-75" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-10" width="100" height="25" right="parent:right-5">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL"></var>
@@ -25960,7 +25965,8 @@
     <fade_panel id="ColonizeMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
 
       <panel id="stage1" input="false" shape="parent">
         <!--top border detail-->
@@ -25975,19 +25981,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -26017,25 +26023,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-100" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="670" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-100" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="670" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-215" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="1" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-215" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="1" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -26055,8 +26061,8 @@
       </panel>-->
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-75" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-10" width="100" height="25" right="parent:right-5">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL"></var>
@@ -26089,7 +26095,8 @@
     <fade_panel id="ColonizeMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="true" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
 
       <panel id="stage1" input="false" shape="parent">
         <!--top border detail-->
@@ -26104,19 +26111,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -26141,25 +26148,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-100" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="670" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-100" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="670" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-215" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="1" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-215" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="1" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -26173,8 +26180,8 @@
       </panel>
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-75" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-10" width="100" height="25" right="parent:right-5">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL"></var>
@@ -26195,7 +26202,8 @@
     <fade_panel id="StationMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
 
       <panel id="stage1" input="false" shape="parent">
         <!--top border detail-->
@@ -26210,19 +26218,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -26247,25 +26255,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-100" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="670" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-100" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="670" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-255" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="-7" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-255" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="-7" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -26329,8 +26337,8 @@
 
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-75" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-10" width="100" height="25" right="parent:right-5">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL"></var>
@@ -26363,7 +26371,8 @@
     <fade_panel id="StationMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
 
       <panel id="stage1" input="false" shape="parent">
         <!--top border detail-->
@@ -26378,19 +26387,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -26415,25 +26424,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="225" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-100" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="670" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="225" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-100" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="670" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-255" />
-          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="-7" top="linedetail_7:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
+          <image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-255" />
+          <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="-7" top="linedetail_7:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+          <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>
 
 
         </panel>
@@ -26497,8 +26506,8 @@
 
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-75" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-10" width="100" height="25" right="parent:right-5">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL"></var>
@@ -26515,7 +26524,8 @@
     <fade_panel id="StationMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
       <var id="M_Orange" value="238,144,33"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="M_Line" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
 
       <panel id="stage1" input="false" shape="parent">
         <!--top border detail-->
@@ -26530,19 +26540,19 @@
           <image sprite="45_fill" color="var:BorderBG" right="linedetail_2:right-4" top="linedetail_2:top+1"/>
           <image sprite="45_Lfill"  color="var:BorderBG" left="linedetail_5:left+2" top="linedetail_5:top+1" />
 
-          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Orange" left="260" top="43" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
-          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Orange"  left="linedetail_1:right-2" top="109" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
-          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Orange"  left="linedetail_2:right+50" top="linedetail_3:top" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
-          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Orange"  left="720" bottom="linedetail_4:top+3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Orange"  left="parent:right-250" top="linedetail_5:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
+          <image id="linedetail_1" sprite="BRC_45"  flipy="true" color="var:M_Line" left="260" top="43" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" top="linedetail_1:top" />
+          <image id="linedetail_2" sprite="TLC_45"  flipy="true" color="var:M_Line"  left="linedetail_1:right-2" top="109" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_1:bottom" right="linedetail_1:right" bottom="linedetail_2:top"/>
+          <image id="linedetail_3" sprite="Hsplit"  flipy="true" color="var:M_Line"  left="linedetail_2:right+10" bottom="linedetail_2:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_4" sprite="Hsplit_openend"  flipy="true" color="var:M_Line"  left="linedetail_2:right+50" top="linedetail_3:top" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" bottom="linedetail_3:bottom" />
+          <image id="linedetail_5" sprite="TRC_45"  flipy="true" color="var:M_Line"  left="720" bottom="linedetail_4:top+3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" top="linedetail_4:top" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"  flipy="true" color="var:M_Line"  left="parent:right-250" top="linedetail_5:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" top="linedetail_6:top" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" top="linedetail_6:top" />
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="@MISSIONTITLE_CONSTRUCTION_MISSION" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
@@ -26571,25 +26581,25 @@
           <image sprite="45_Lfill"  color="var:BorderBG" flipy="true" left="linedetail_5:left" top="linedetail_5:top+2" />
 
 
-          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Orange" left="425" bottom="parent:bottom-5" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
-          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Orange"  left="linedetail_1:right-2" top="parent:bottom-100" />
-          <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
-          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Orange"  left="linedetail_2:right" top="linedetail_2:top" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
-          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Orange"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
-          <image sprite="Hsplit_lines" color="var:M_Orange"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
-          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Orange"  left="670" top="linedetail_4:bottom-3" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
-          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Orange"  left="parent:right-250" bottom="linedetail_5:bottom" />
-          <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
-          <image sprite="Hsplit_tall_lines" color="var:M_Orange"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
+          <image id="linedetail_1" sprite="BRC_45"   color="var:M_Line" left="425" bottom="parent:bottom-5" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="parent:left" right="linedetail_1:left" bottom="linedetail_1:bottom" />
+          <image id="linedetail_2" sprite="TLC_45"   color="var:M_Line"  left="linedetail_1:right-2" top="parent:bottom-100" />
+          <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_2:bottom" right="linedetail_1:right" bottom="linedetail_1:top"/>
+          <image id="linedetail_3" sprite="Hsplit"   color="var:M_Line"  left="linedetail_2:right" top="linedetail_2:top" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_2:right" right="linedetail_3:left" top="linedetail_3:top" />
+          <image id="linedetail_4" sprite="Hsplit_openend"   color="var:M_Line"  left="linedetail_2:right+200" bottom="linedetail_3:bottom" />
+          <image sprite="Hsplit_lines" color="var:M_Line"  left="linedetail_3:right" right="linedetail_4:left" top="linedetail_3:top" />
+          <image id="linedetail_5" sprite="TRC_45"   color="var:M_Line"  left="670" top="linedetail_4:bottom-3" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_4:right" right="linedetail_5:left" bottom="linedetail_4:bottom" />
+          <image id="linedetail_6" sprite="Hsplit_tall_openend"   color="var:M_Line"  left="parent:right-250" bottom="linedetail_5:bottom" />
+          <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_5:right-3" right="linedetail_6:left" bottom="linedetail_6:bottom" />
+          <image sprite="Hsplit_tall_lines" color="var:M_Line"  left="linedetail_6:right" right="parent:right" bottom="linedetail_6:bottom" />
 
-          <!--<image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Orange"  left="225" top="parent:bottom-255" />
-            <image id="linedetail_8" sprite="TLC_45"   color="var:M_Orange"  left="-7" top="linedetail_7:top" />
-            <image sprite="SolidWhite" color="var:M_Orange" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
-            <image id="linedetail_9" sprite="BRC_45"   color="var:M_Orange" right="linedetail_8:left+2" bottom="parent:bottom+10" />
-            <image sprite="SolidWhite" color="var:M_Orange" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>-->
+          <!--<image id="linedetail_7" sprite="TLC_45" flipx="true" color="var:M_Line"  left="225" top="parent:bottom-255" />
+            <image id="linedetail_8" sprite="TLC_45"   color="var:M_Line"  left="-7" top="linedetail_7:top" />
+            <image sprite="SolidWhite" color="var:M_Line" height="2" left="linedetail_8:right" right="linedetail_7:left" top="linedetail_7:top" />
+            <image id="linedetail_9" sprite="BRC_45"   color="var:M_Line" right="linedetail_8:left+2" bottom="parent:bottom+10" />
+            <image sprite="SolidWhite" color="var:M_Line" width="2"  top="linedetail_8:bottom" left="linedetail_8:left" bottom="linedetail_9:top"/>-->
 
 
         </panel>
@@ -26606,8 +26616,8 @@
       </panel>
 
       <panel template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-50" right="parent:right" left="parent:right-300">
-        <var id="box_bgcolor" value="5,5,5"></var>
-        <var id="box_olcolor" value="var:M_Orange"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
+        <var id="box_olcolor" value="var:M_Line"></var>
       </panel>
       <panel id="gameCancelMissionButton" template="menubutton" bottom="parent:bottom-13" width="100" height="25" right="parent:right-5">
         <var id="menuLabel" value="@UI_GENERAL_CANCEL"></var>
@@ -26635,7 +26645,7 @@
   <panel_template id="fleet_reactionItem">
     <panel  height="37" width="260">
       <panel shape="parent" template="boxpanel_scale">
-        <var id="box_bgcolor" value="5,5,5"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
         <var id="box_olcolor" value="150,150,150"></var>
       </panel>
       <panel id="reaction_button" template="menubutton" id="clickable" shape="parent"/>
@@ -26655,8 +26665,8 @@
   <panel_template id="OverlayReaction">
     <fade_panel id="SurveyMission" shape="parent" fade_time="0.2" color="255,255,255,255" fade_color="255,255,255,0" hidden="false" input="false">
       <var id="ShadeColor" value="0,0,0"></var>
-      <var id="B_Lines" value="20,144,233"></var>
-      <var id="BorderBG" value="15,11,2,230"></var>
+      <var id="B_Lines" value="120,140,165"></var>
+      <var id="BorderBG" value="12,18,27,235"></var>
       <panel id="stage1" input="false" shape="parent">
 
 
@@ -26755,12 +26765,12 @@
       </panel>
 
       <panel id="2B_Background" template="boxpanel_scale" bottom="parent:bottom" top="parent:bottom-50" right="parent:right" left="parent:right-205" hidden="false">
-        <var id="box_bgcolor" value="5,5,5"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
         <var id="box_olcolor" value="var:B_Lines"></var>
       </panel>
 
       <panel id="fleetlist_Background" template="boxpanel_scale" height="60" top="40" right="parent:right-5" left="5">
-        <var id="box_bgcolor" value="5,5,5"></var>
+        <var id="box_bgcolor" value="12,18,27"></var>
         <var id="box_olcolor" value="var:B_Lines"></var>
       </panel>
       <panel id="ReactionList_Panel" template="v3ListBox" left="fleetlist_Background:left+4" right="fleetlist_Background:right-4" top="fleetlist_Background:top+4" bottom="fleetlist_Background:bottom-4" item_template="fleet_reactionItem" hscroll_enabled="true" orientation="horizontal">
@@ -26773,6 +26783,8 @@
 
   <panel_template id="AdmiralCard">
     <panel template="boxpanel_scale" height="160" width="parent:width-10" input="false">
+      <var id="box_olcolor" value="120,140,165,150"/>
+      <var id="box_bgcolor" value="22,31,44"/>
       <image id="admiralImage" sprite="admiral_human" left="parent:left+10" top="parent:top+10"/>
       <label id="admiralName" font="Standard_NO" text="Select a fleet for the mission" left="admiralImage:right+10" width="400" top="parent:top+10"/>
       <label id="admiralLocation" font="Standard_NO"  width="parent:width" left="admiralImage:right+10" top="admiralName:top+16"/>

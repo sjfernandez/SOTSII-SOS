@@ -14,6 +14,10 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 - The news about recycled ships names the system when you recycle a whole fleet. It used to say "Ships have been recycled in ."
 - The game doesn't crash anymore when a Loa fleet has too few battle riders to fill a wing. That could happen when you picked the fleet's composition, or when it ran out of cubes partway through a wing.
 
+**Looks**
+- The mission screens have slate frames like the other main screens. They were orange and brown. The titles and list headings are still orange.
+- So does the window where you react to a fleet. Its frame was bright blue and brown.
+
 ## v2.0.0-beta13 (2026-12-31)
 
 **Fixed**
