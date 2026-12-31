@@ -19,6 +19,8 @@ Each release has one `.7z` file. That's the one you need.
 
 **Saves from the earlier betas still work.** Saves from a modded game may not load, so start a new game. Saves from the unpatched game haven't been tested, and neither has multiplayer with the new turn code.
 
+On Windows 10 and 11, the game may try to install an old .NET Framework the first time you start it, and fail. You can ignore that. Windows already has a newer one.
+
 On 64-bit Windows you can also run the optional [4 GB patch](#4-gb-patch), which gives the game more memory.
 
 ## What's changed
