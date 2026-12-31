@@ -1,0 +1,100 @@
+Save Our SOTS2 Extended v2.0.0-beta13
+=====================================
+
+A small beta with one crash fix. The reflect shield some Suul'ka can raise in
+battle could crash the game.
+
+This community patch for Sword of the Stars II builds on WILLDIEH's SOS,
+Rossinna's updates and zerk-js's beta0. Here's what's changed since beta12.
+
+
+Install
+-------
+
+Install this on a clean copy of the game, without other mods. If you've used
+mods, uninstall the game in Steam, delete what's left of its folder, then
+reinstall it. Saves from a modded game may not load, so start a new game. You
+can install beta13 over an earlier beta.
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of
+   the Stars II install folder.
+2. If you've changed bin\x86\uiscale.ini, write down your settings. The archive
+   replaces that file.
+3. Extract the whole archive into the Sword of the Stars II folder that
+   contains bin and assets. Overwrite when asked.
+4. For the optional 4 GB patch, follow the README in "SOS 4GB Patch".
+
+Saves from earlier betas load in beta13. In multiplayer, everyone needs the
+same version.
+
+
+Fixed
+-----
+
+- A Suul'ka's reflect shield doesn't crash the game anymore if a ship or
+  missile it's blocking is destroyed at the wrong moment. The shield puts a
+  plate in front of each of them, and a plate could keep following one that
+  was gone. Now it checks first, and lets go. The shield works the same as
+  before.
+
+
+If you've had this crash
+------------------------
+
+We'd like to hear how it goes, even if it's all good. After the battle, send us
+bin\x86\uiscale.log. If the fix stepped in, it says "let go of something that
+was gone". The game writes a new log each time it starts, so copy it before you
+play again.
+
+
+What we tested
+--------------
+
+- We made the crash happen on purpose, by stopping the shield from hearing that
+  its targets were gone. The old build crashed 2 times out of 2, in the same
+  part of the code as a player's crash report. This one kept playing 2 times
+  out of 2.
+- In a normal battle with missiles, torpedoes and ships dying around the
+  shield, it checked over 13,000 targets and didn't ignore a single good one.
+- We couldn't get the crash in a normal battle, so we don't know what set it
+  off in that player's game.
+
+We haven't tried it in multiplayer.
+
+
+Known issues
+------------
+
+- In multiplayer, money offered to another player with a treaty never reaches
+  them, even if they accept. Use the normal window for giving money.
+- AI truce offers are rare because they cost diplomacy points. The AI never
+  offers trade or limitation treaties.
+- The ? button on the diplomacy screen does nothing.
+- After an evacuation, the game can turn 1,000 imperials into civilians.
+  The colony stays and its population grows back.
+- On very big colonies, the Xombie Plague can die out on the first turn.
+- Any ship that can salvage starts a salvage project every time. The game
+  seems to mean it to be a small chance.
+- Fleet lists still say "1 Ships".
+- Independent races are still off because of an unexplained crash.
+- Morrigi colony traps may still put multiplayer games out of sync.
+- The 3D picture has still only been tried on one graphics card, an Nvidia RTX
+  5070 Ti.
+- Interface scaling is still untested at 4K and in exclusive fullscreen.
+- Keep a backup of any save you care about.
+
+Found a crash? Open an issue on GitHub with the save and the log from
+"[USER]\AppData\Local\Sword of the Stars II\log\". For display problems,
+include bin\x86\uiscale.log too. You can remove your Windows username from
+the logs before posting.
+
+
+Thanks
+------
+
+Thanks to WILLDIEH for SOS, Rossinna for keeping it alive and zerk-js for
+beta0.
+
+NGC 1300 photo by NASA, ESA and The Hubble Heritage Team (STScI/AURA).
+SMAA is by Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro and
+Diego Gutierrez.
