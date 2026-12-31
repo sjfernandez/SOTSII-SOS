@@ -24,14 +24,17 @@ On 64-bit Windows you can also run the optional [4 GB patch](#4-gb-patch), which
 ## What's changed
 
 - **[Faster late-game turns](#faster-late-game-turns):** a turn 200 save went from 133 seconds a turn to 12.
-- **[Clearer mission screens](#mission-screens):** see when your fleet arrives and what extra ships cost before you send it.
+- **AI empires can make peace:** they can agree to end a war, or offer you a truce when they're losing or tired of fighting.
+- **New diplomacy screen:** pick an empire and see its status, actions, history and espionage side by side.
+- **Fixed treaties:** weapon limits are enforced, and an AI empire only takes your money if it says yes.
+- **[Clearer mission screens](#mission-screens):** see when your fleet arrives, and order extra ships before you send it.
+- **Fixed missions:** evacuations bring people home, even after a recall or a retreat. Interdict missions stop an enemy's trade station from exporting.
+- **Calmer look:** dark slate panels, softer empire colors, and a star map with clearer icons and a new nebula sky.
+- **Better 3D picture:** ships have softer shadows, engine flames keep their color, and edges are smoother with antialiasing on.
 - **[Readable on big screens](#interface-size):** text and buttons no longer shrink above 1080p.
 - **[Battle speed dial](#battle-speed-dial):** pause or speed up a battle with the mouse, up to 100x.
-- **Calmer look:** dark slate panels, softer empire colors, and a star map with clearer icons and sharper stars.
-- **Fixed missions:** evacuations bring people home, and you can add extra colonizers to a fleet.
-- **Fewer crashes:** a damaged autosave no longer crashes the game when a battle starts, and the Von Neumann crash is fixed.
-- **Smaller saves:** old battle records and unused AI ship designs get cleared out as you play.
-- **Smarter AI:** WILLDIEH reworked how it handles budgets, colonies and fleets, and each AI empire now makes its own choices.
+- **Fewer crashes:** fixes include damaged autosaves, the Von Neumann, and Tempest Arrays hitting a Suul'ka's reflect shield.
+- **Earlier work:** WILLDIEH reworked how the AI handles budgets, colonies and fleets, and Rossinna turned AI trade back on.
 
 The [release notes](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases) have the full list of changes.
 
@@ -78,7 +81,7 @@ To adjust the size, open `bin\x86\uiscale.ini` in Notepad. Change `Height`, save
 
 I've played it at 1440p in a borderless window. It hasn't been tried on a 4K screen or in real fullscreen yet, so if you do, please [tell me how it goes](https://forums.kerberos-productions.com/phpBB3/viewtopic.php?t=58002).
 
-It works through a small helper, `bin\x86\X3DAudio1_7.dll`, that sits beside `mars.exe` and never edits it. Delete it to remove the feature.
+It works through a small helper, `bin\x86\X3DAudio1_7.dll`, that sits beside `mars.exe` and never edits it. Keep it even if you turn scaling off, because the better 3D picture and a crash fix are in there too.
 
 ## Battle speed dial
 
