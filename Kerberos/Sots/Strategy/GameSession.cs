@@ -5754,6 +5754,10 @@ namespace Kerberos.Sots.Strategy
 			MissionInfo mission = this._db.GetMissionByFleetID(fleetId);
 			if (fleet == null || fleet.SystemID == 0 || (mission == null || mission.ID != missionId))
 				return;
+			// Some things later in the turn still need the mission: the window for a self-sufficient colony,
+			// the fight with a blockade, and AI Loa turning cubes back into ships before a battle.
+			if (done != null && done.Type == WaypointType.CheckSupportColony || mission.Type == MissionType.DEPLOY_NPG || this.IsFleetInterdicted(fleet))
+				return;
 			List<WaypointInfo> rest = this._db.GetWaypointsByMissionID(missionId).ToList<WaypointInfo>();
 			if (rest.Count == 0 && (done == null || done.Type != WaypointType.ReBase))
 				return;
