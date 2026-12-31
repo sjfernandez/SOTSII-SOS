@@ -933,6 +933,116 @@ static void PathsBehind(void)
 	Log(i ? "fleet paths and node lines behind the icons" : "COULD NOT MOVE THE FLEET PATHS AND NODE LINES");
 }
 
+// ---- the Suul'ka reflect shield ----
+// The shield puts a plate in front of each ship and missile aimed at the Suul'ka, and the plate follows it
+// by a bare pointer. If that object is destroyed and the plate isn't told, the next move reads freed memory
+// and the game can crash. The engine takes an object off its list of live ones as soon as it's removed,
+// whatever removed it, so look there first: plates let go of what's gone, and never pick it up.
+static void *p_ship, *p_shipSkip, *p_missile, *p_missileSkip, *p_plate, *p_plateSkip, *p_letGo;
+static int g_gone;
+
+static BOOL __cdecl StillThere(BYTE *scene, BYTE *o)
+{
+	BYTE *n = *(BYTE **)(*(BYTE **)(scene + 0x2c) + 4); int id = *(int *)(o + 8);
+	while (!n[0x15])
+	{
+		int is = *(int *)(n + 0xc);
+		if (is == id) return *(BYTE **)(n + 0x10) == o;
+		n = *(BYTE **)(n + (is < id ? 8 : 0));
+	}
+	return FALSE;
+}
+
+static void __cdecl WasGone(int plate)
+{
+	if (g_gone++ < 10) Log("reflect shield: plate %d let go of something that was gone", plate);
+}
+
+static __declspec(naked) void ShieldShip(void)
+{
+	__asm {
+		push dword ptr [ebx]
+		push dword ptr [ebp + 0x3c]
+		call StillThere
+		add esp, 8
+		test eax, eax
+		jz gone
+		mov ecx, [ebx]
+		mov eax, [ecx]
+		mov edx, [eax + 0x1c]
+		jmp dword ptr [p_ship]
+	gone:
+		jmp dword ptr [p_shipSkip]
+	}
+}
+
+static __declspec(naked) void ShieldMissile(void)
+{
+	__asm {
+		push dword ptr [ebx]
+		push dword ptr [ebp + 0x3c]
+		call StillThere
+		add esp, 8
+		test eax, eax
+		jz gone
+		mov ecx, [ebx]
+		mov edx, [ecx]
+		mov eax, [edx + 0x1c]
+		jmp dword ptr [p_missile]
+	gone:
+		jmp dword ptr [p_missileSkip]
+	}
+}
+
+static __declspec(naked) void ShieldPlate(void)
+{
+	__asm {
+		mov ecx, [edi + 4]
+		test ecx, ecx
+		jz done
+		push ecx
+		push dword ptr [ebx + 0x3c]
+		call StillThere
+		add esp, 8
+		test eax, eax
+		jz gone
+		mov ecx, [edi + 4]
+		jmp dword ptr [p_plate]
+	gone:
+		push dword ptr [edi + 0x1c]
+		call WasGone
+		add esp, 4
+		push edi
+		call dword ptr [p_letGo]
+	done:
+		jmp dword ptr [p_plateSkip]
+	}
+}
+
+static void ReflectShield(void)
+{
+	static const Code code[] = {
+		{ 0x124b51, 10, "\x8b\x0b\x8b\x01\x8b\x50\x1c\x8b\x75\x3c" },
+		{ 0x124c98, 11, "\x8b\x6c\x24\x10\x83\xc3\x04\x3b\x5c\x24\x34" },
+		{ 0x124cfc, 10, "\x8b\x0b\x8b\x11\x8b\x42\x1c\x8b\x75\x3c" },
+		{ 0x124e76, 7, "\x83\xc3\x04\x3b\x5c\x24\x20" },
+		{ 0x12494e, 11, "\x8b\x4f\x04\x85\xc9\x0f\x84\xec\x00\x00\x00" },
+		{ 0x124959, 8, "\x8b\x11\x8b\x42\x1c\x8b\x73\x3c" },
+		{ 0x124a45, 7, "\x8b\x4c\x24\x7c\x5e\x5d\x5b" },
+		{ 0x1250b0, 12, "\x51\x55\x8b\x6c\x24\x0c\x56\x8b\x75\x00\xc6\x45" }, // a plate lets go
+		{ 0xaafce, 9, "\x8d\x44\x24\x14\x8d\x77\x04\x50\x8d" },               // an object leaves the list
+		{ 0x1ad57c, 7, "\x8b\x4a\x04\x80\x79\x15\x00" },                     // the search in that list
+		{ 0x1ad588, 3, "\x39\x79\x0c" },
+	};
+	BYTE *b = (BYTE *)GetModuleHandleW(0); int i;
+	if (!Known(code, sizeof(code) / sizeof(code[0]))) { Log("not the mars.exe we know, reflect shield left alone"); return; }
+	p_ship = b + 0x124b58; p_shipSkip = b + 0x124c98; p_missile = b + 0x124d03; p_missileSkip = b + 0x124e76;
+	p_plate = b + 0x124959; p_plateSkip = b + 0x124a45; p_letGo = b + 0x1250b0;
+	i = PatchCode(b + 0x124b51, "\xe9", 1, ShieldShip, 7) && PatchCode(b + 0x124cfc, "\xe9", 1, ShieldMissile, 7)
+		&& PatchCode(b + 0x12494e, "\xe9", 1, ShieldPlate, 5);
+	Log(i ? "reflect shield only follows what's still there" : "COULD NOT CHANGE THE REFLECT SHIELD");
+}
+
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 {
 	wchar_t p[MAX_PATH]; int n, ok, sharp;
@@ -955,6 +1065,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 	if (sharp) SharpScaling(); else Log("sharp scaling off");
 	EmptySlots();
 	PathsBehind();
+	ReflectShield();
 	Log("edge smoothing %s, softer corners %s, soft shadows %s, colors %s", g_smooth ? "on" : "off", g_occlude ? "on" : "off", g_shadows ? "on" : "off", g_colors ? "on" : "off");
 	if (g_target <= 0 && !g_smooth && !g_occlude && !g_shadows && !g_colors) return TRUE;
 	ok = HookImport("d3d10.dll", "D3D10CreateDeviceAndSwapChain", h_Create, (void **)&o_Create);

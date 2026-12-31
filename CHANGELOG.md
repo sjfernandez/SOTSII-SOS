@@ -2,6 +2,11 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
+## Unreleased
+
+**Fixed**
+- A Suul'ka's reflect shield doesn't crash the game anymore if a ship or missile it's blocking is destroyed at the wrong moment.
+
 ## v2.0.0-beta12 (2026-12-31)
 
 **New**
