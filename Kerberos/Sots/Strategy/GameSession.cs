@@ -2960,7 +2960,12 @@ namespace Kerberos.Sots.Strategy
 								state = DiplomacyState.NON_AGGRESSION;
 								break;
 						}
+						int victimLiking = db.GetDiplomacyInfo(receivingPlayer, offendingPlayer).Relations;
 						db.ChangeDiplomacyState(offendingPlayer, receivingPlayer, state);
+						// Changing the state copies the offender's liking to the victim.
+						DiplomacyInfo victimInfo = db.GetDiplomacyInfo(receivingPlayer, offendingPlayer);
+						victimInfo.Relations = victimLiking;
+						db.UpdateDiplomacyInfo(victimInfo);
 						continue;
 					case ConsequenceType.Trade:
 						using (List<TreatyInfo>.Enumerator enumerator = db.GetTreatyInfos().ToList<TreatyInfo>().GetEnumerator())
