@@ -157,10 +157,7 @@ namespace Kerberos.Sots.UI
 																select x).ToList<DesignInfo>();
 								if (classriders.Any<DesignInfo>() && wd.SlotIndexes.Any<int>())
 								{
-									BattleRiderTypes SelectedType = (from x in classriders
-																	 where classriders.Count((DesignInfo j) => j.ID == x.ID) >= wd.SlotIndexes.Count
-																	 select x).First<DesignInfo>().GetMissionSectionAsset().BattleRiderType;
-									DesignInfo designInfo2 = classriders.FirstOrDefault((DesignInfo x) => x.GetMissionSectionAsset().BattleRiderType == SelectedType && classriders.Count((DesignInfo j) => j.ID == x.ID) >= wd.SlotIndexes.Count);
+									DesignInfo designInfo2 = classriders.FirstOrDefault((DesignInfo x) => classriders.Count((DesignInfo j) => j.ID == x.ID) >= wd.SlotIndexes.Count);
 									foreach (int num2 in wd.SlotIndexes)
 									{
 										if (designInfo2 != null)
