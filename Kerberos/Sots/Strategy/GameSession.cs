@@ -1570,8 +1570,8 @@ namespace Kerberos.Sots.Strategy
 			if (this.App.Network.IsHosting || !this.App.GameSetup.IsMultiplayer)
 			{
 				this.Phase5_Results();
-				this.FinishRebases();
 				this.Phase6_EndOfTurnBookKeeping();
+				this.FinishRebases();
 			}
 			this.PullTradeIncome();
 			this.UpdatePlayerViews();
@@ -5756,7 +5756,7 @@ namespace Kerberos.Sots.Strategy
 
 		// Taking on a new base takes no time once the fleet is there, same as a plain relocation.
 		// Without this, the fleet sat at its new base for up to two turns with nothing left to do.
-		// It waits until reactions and battles are over, because those depend on who still has a mission.
+		// It waits until the rest of the turn is over, because reactions, battles and some of the bookkeeping depend on who still has a mission.
 		private void FinishRebases()
 		{
 			foreach (KeyValuePair<int, WaypointInfo> atWork in this._missionsAtWork.ToList<KeyValuePair<int, WaypointInfo>>())
