@@ -12,6 +12,7 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 - A battle no longer replaces an empire's opinion of you with your opinion of them. The same goes for a broken treaty that lowers your relationship.
 - A fleet that takes on a new base after a mission is ready for orders 1 or 2 turns sooner. It used to sit at its new base with nothing left to do. This helps AI fleets too.
 - The news about recycled ships names the system when you recycle a whole fleet. It used to say "Ships have been recycled in ."
+- The game doesn't crash anymore when a Loa fleet has too few battle riders to fill a wing on its command ship. That could happen when you picked the fleet's composition, or when it ran out of cubes partway through a wing. The wing now stays empty.
 
 ## v2.0.0-beta13 (2026-12-31)
 
