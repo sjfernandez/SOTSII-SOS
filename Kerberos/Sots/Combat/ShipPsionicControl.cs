@@ -360,9 +360,7 @@ namespace Kerberos.Sots.Combat
 						case SectionEnumerations.PsionicAbility.Repair:
 						case SectionEnumerations.PsionicAbility.Inspiration:
 						case SectionEnumerations.PsionicAbility.Block:
-							// Block doesn't work on drones, pods and other riders.
-							List<Ship> friends = this.m_CommanderAI.GetFriendlyShips().Where<Ship>(x => !x.IsBattleRider && !x.IsMirage && Ship.IsActiveShip(x)).ToList<Ship>();
-							psionic1.PostSetProp("SetTarget", friends.Count > 0 ? friends[this.m_CommanderAI.AIRandom.Next(friends.Count)] : this.m_Ship);
+							psionic1.PostSetProp("SetTarget", (IGameObject)this.m_CommanderAI.GetFriendlyShips()[this.m_CommanderAI.AIRandom.Next(this.m_CommanderAI.GetFriendlyShips().Count)]);
 							break;
 						default:
 							psionic1.PostSetProp("SetTarget", this.m_Ship.Target.ObjectID);
