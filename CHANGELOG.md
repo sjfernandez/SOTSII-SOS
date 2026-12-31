@@ -1,6 +1,6 @@
 # Changelog
 
-The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
+The main changes in each beta, newest first. The [patch notes](docs/patch-notes) for each one have more detail, including what was tested and what wasn't.
 
 ## Unreleased
 

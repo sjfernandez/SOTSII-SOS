@@ -15,8 +15,8 @@ Save Our SOTS2 Extended is a community patch for Sword of the Stars II. It's a f
 | `Kerberos/` | The game's managed code, decompiled C#. Builds to `sots2_managed.dll` |
 | `assets/` | Layouts, textures and data that override the game's own files |
 | `tools/uiscale/` | Source of `X3DAudio1_7.dll`, a helper that patches the engine in memory |
-| `SOS 4GB Patch/` | A script that lets the game use up to 4 GB of memory on 64-bit Windows |
-| `SOS v… Patch Notes.txt` | One file per release |
+| `tools/SOS 4GB Patch/` | A script that lets the game use up to 4 GB of memory on 64-bit Windows |
+| `docs/patch-notes/` | One file per release, and the notes from the original SOS |
 | `dist/` | Local only: releases, backups, test files, handbook |
 
 The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have its source, and we don't ship it. It loads our managed DLL and talks to it by messages.
@@ -56,7 +56,7 @@ The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have 
 
 ## Working as a team
 
-This is for the agents on the owner's PC. If you're contributing from outside, see [CONTRIBUTING.md](CONTRIBUTING.md).
+This is for the agents on the owner's PC. If you're contributing from outside, see [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 **Who does what**
 - **The owner** decides what we work on, and says yes before anything is merged, pushed, installed or released.
@@ -132,9 +132,9 @@ This is for the agents on the owner's PC. If you're contributing from outside, s
 
 Only after a yes from the owner:
 
-1. Patch notes for the version, and its section in `CHANGELOG.md`.
+1. Patch notes for the version in `docs/patch-notes`, and its section in `CHANGELOG.md`.
 2. A clean Release build from `master`, searched for private names.
-3. An archive with `assets`, `SOS 4GB Patch`, `RSlog.txt`, all the notes, and `sots2_managed.dll`, `X3DAudio1_7.dll` and `uiscale.ini` in `bin\x86`.
+3. An archive with `assets`, `SOS 4GB Patch` (from `tools`), every file in `docs/patch-notes` at the top level, and `sots2_managed.dll`, `X3DAudio1_7.dll` and `uiscale.ini` in `bin\x86`.
 4. Compare its file list with the last release.
 5. Annotated tag, then a GitHub pre-release with the notes as its text.
 6. Download it back and compare the hash.
@@ -143,7 +143,7 @@ Git may cut off pushes with big textures. `git -c http.postBuffer=157286400 push
 
 ## Adding to this file
 
-Don't edit this file, `CLAUDE.md` or the handbook yourself, unless you're the lead.
+Don't edit this file, `.claude/CLAUDE.md` or the handbook yourself, unless you're the lead.
 
 1. Write what you learned in `dist/agents/suggestions/<date>-<your name>-<topic>.md`: the fact, how you know, and where it should go.
 2. Tell the lead.

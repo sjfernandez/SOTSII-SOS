@@ -12,7 +12,7 @@ Open an [issue](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/issues) a
 - your race, and whether it was single player or multiplayer
 - whether you've used other mods, in this install or in that save
 
-This project is meant for a clean copy of the game. If you've used other mods, check that the bug still happens on a clean install, in a new game. The [install steps](README.md#install) say how.
+This project is meant for a clean copy of the game. If you've used other mods, check that the bug still happens on a clean install, in a new game. The [install steps](../README.md#install) say how.
 
 Attach a zip with the newest log from `%LOCALAPPDATA%\Sword of the Stars II\log` and a save from just before the problem. Issues are public and logs contain your Windows username, so replace it first if you'd rather keep it private.
 
@@ -71,7 +71,7 @@ Test on a copy of your save.
 - Don't reformat or rename code you aren't fixing.
 - Old saves have to keep loading.
 - Don't add `mars.exe`, built DLLs, logs or saves.
-- Add a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md) if players will notice the change.
+- Add a line under "Unreleased" in [CHANGELOG.md](../CHANGELOG.md) if players will notice the change.
 - Commits show your name and email to everyone. GitHub can give you a [private address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address) for that.
 
-[AGENTS.md](AGENTS.md) has more about the code and the traps in it. If you use an AI tool, have it read that file first, and check its work yourself before you send it.
+[AGENTS.md](../AGENTS.md) has more about the code and the traps in it. If you use an AI tool, have it read that file first, and check its work yourself before you send it.

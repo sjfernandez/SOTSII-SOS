@@ -1340,7 +1340,7 @@
     <Compile Include="Meebey\SmartIrc4net\WriteLineEventArgs.cs" />
     <Compile Include="Meebey\SmartIrc4net\AutoConnectErrorEventArgs.cs" />
     <Compile Include="Meebey\SmartIrc4net\IrcTcpClient.cs" />
-    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="Kerberos\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Kerberos\Sots\Console\Console.resx" />
@@ -1378,8 +1378,8 @@
     <Content Include="assets\eof\factions\loa\diplomacyWeights.xml" />
     <Content Include="assets\eof\factions\loa\faction.xml" />
     <Content Include="assets\eof\factions\loa\Sections\_sections.xml" />
-    <Content Include="RSlog.txt" />
-    <Content Include="SOS Patch Release Notes.txt" />
+    <Content Include="docs\patch-notes\RSlog.txt" />
+    <Content Include="docs\patch-notes\SOS Patch Release Notes.txt" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\base\factions\fleet_templates.xml.orig" />
