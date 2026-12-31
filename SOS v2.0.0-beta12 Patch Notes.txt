@@ -65,12 +65,21 @@ defense ships and Suul'ka don't count. Drones, boarding pods, shuttles and bio
 missiles are off the list. An AI that signs stops designing ships with that
 weapon.
 
+Trade treaties with a length of 0 turns work now. 0 means the treaty never
+runs out, and it's what the window starts with, but no trade ever happened
+under one. If you have one in an old save, it starts trading.
+
 The treaty window:
 
 - It tells you when an AI empire is unlikely to agree to a new relationship,
   and counts your gift. "Unlikely" means a chance under 25%.
 - Weapons have proper names in alphabetical order, and it says how many of
   your own ships carry the one you pick.
+- It warns you if you'd break a limitation treaty right away. You have to keep
+  to the limit too.
+- You can scroll the long lists. They ran off the bottom of the screen, so you
+  couldn't pick most weapons or technologies.
+- Long names of limits, weapons and technologies aren't cut off.
 - You can't offer more money than you have. Your other offers that are still
   waiting for an answer count too.
 - A treaty can't last a negative number of turns. That earned you diplomacy
@@ -104,6 +113,8 @@ Testing
   2,954 times and kept none.
 - The other limitation treaties are checked by the same rules as before. We
   compared 23,856 cases and got the same answers.
+- We ran trade between all eight empires under treaties of different lengths.
+  A length of 0 now trades the same as 20 turns. In the old build it was none.
 - We checked the diplomacy screen at 2560x1440 and 1920x1080.
 - The longest run with treaties in place was 12 turns, with no errors.
 - We played 5 turns by hand and sent 2 treaties. One was signed and broken,
