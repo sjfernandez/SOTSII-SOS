@@ -154,7 +154,7 @@ namespace Kerberos.Sots.UI
 					this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblArmisticeTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_ARMISTICE_DESC"), (object)App.Localize(this._diplomacyTypeLocMap[((ArmisticeTreatyInfo)this._treatyInfo).SuggestedDiplomacyState]), (object)playerInfo.Name));
 					break;
 				case TreatyType.Trade:
-					this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblTradeTreatyDesc"), "text", string.Format(App.Localize("@UI_TREATY_REQUEST_TRADE_DESC"), (object)this._treatyInfo.Duration, (object)playerInfo.Name));
+					this._app.UI.SetPropertyString(this.UI.Path(this.ID, "lblTradeTreatyDesc"), "text", string.Format(App.Localize(this._treatyInfo.Duration == 0 ? "@UI_TREATY_REQUEST_TRADE_NOLIMIT" : "@UI_TREATY_REQUEST_TRADE_DESC"), (object)this._treatyInfo.Duration, (object)playerInfo.Name));
 					break;
 				case TreatyType.Limitation:
 					LimitationTreatyInfo lti = (LimitationTreatyInfo)this._treatyInfo;
