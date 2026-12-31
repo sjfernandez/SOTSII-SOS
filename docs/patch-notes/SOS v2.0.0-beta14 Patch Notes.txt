@@ -31,36 +31,37 @@ same version.
 Suul'ka are tougher
 -------------------
 
-AI Suul'ka now use all the psionic powers they pick. Eight of them never went
-off before: Reflector, Invisibility, False Friend, Inspiration, Reveal, Block,
-Mirage and Wildfire. The AI chose them, but never gave the final order. That
-mistake was in the original game.
+AI Suul'ka now use 8 psionic powers that never went off before: Reflector,
+Invisibility, False Friend, Inspiration, Reveal, Block, Mirage and Wildfire.
+The AI chose them, but never gave the final order. That mistake was in the
+original game.
 
 - If you see 4 Suul'ka where there was 1, that's Mirage. It makes 3 fake
-  copies. They're there to draw your fire, and they can't use powers.
+  copies to draw your fire. The AI's copies can't use powers.
 - Any other AI ship with psionic modules gets the same fix. Your own ships work
   the way they did.
-- Destroying a fake ship doesn't change what other empires think of you
-  anymore. It used to count as killing the real thing.
+- Destroying a fake ship from Mirage or False Friend doesn't change what other
+  empires think of you anymore. It used to count as killing the real thing.
 
 
 Crashes
 -------
 
 - A ship that died inside a Suul'ka's teleport bubble could crash the game,
-  often as the battle ended. The bubble now forgets ships that are gone.
-- The game crashed if a Loa fleet had too few battle riders to fill a wing on
-  its command ship. That could happen when you picked the fleet's composition,
-  or when the fleet ran out of cubes partway through a wing.
+  often as the battle ended. The bubble now skips ships that are gone. This fix
+  is in bin\x86\X3DAudio1_7.dll, so keep that file. If you don't want interface
+  scaling, set Height=0 in bin\x86\uiscale.ini instead.
+- Picking or building a Loa fleet could crash the game if it didn't have enough
+  battle riders of one design to fill a wing. It could also happen when the
+  fleet ran out of cubes partway through a wing.
 
 
 Fleets
 ------
 
-- A fleet that takes on a new base after a mission is ready for orders 1 or 2
-  turns sooner. It used to sit there with nothing left to do. It's 2 turns if
-  the new base is where the mission was, and 1 if it's in another system. AI
-  fleets use the same code. Colonizing takes as long as before.
+- A fleet that takes on a new base after a mission can be ready for orders up
+  to 2 turns sooner. It used to sit there with nothing left to do. It gets its
+  supplies when it settles in. AI fleets use the same code.
 - When you recycle a whole fleet, the news names the system. It used to say
   "Ships have been recycled in ."
 
@@ -90,20 +91,21 @@ What we tested
 
 - Teleport bubble: a battle that crashed the old build now finishes, and so did
   5 normal battles out of 5. The bubble came up in 2 of those.
-- Powers: on the old build, AI Suul'ka picked these powers 23 times and none
-  went off. On this one all eight do. With 3 copies out, the battle ran at
+- Powers: without the fix, the AI picked these powers 23 times and none went
+  off. With it, we've seen all 8 work. With 3 copies out, the battle ran at
   about 25 updates a second.
-- Fake ships: destroying 3 copies in one battle used to raise most empires'
-  opinion of you by around 475 points out of 2,000. Now the same battle moves
-  it by 7 at most.
-- Loa riders: we built 6 fleets on a turn 200 save. The old build crashed on 3
-  of them, and this one on none.
-- New bases: we compared surveys, station building and other missions on both
-  builds. A Hiver survey went from 6 turns to 4. Most of this ran only the
-  fleet movement part of each turn, plus 2 full turns.
-- Opinions: we broke treaties with each kind of penalty on both builds. The
-  other side now keeps its own number.
-- We opened all 12 mission screens on both builds and compared pictures.
+- Fake ships: in our test, destroying 3 copies raised most empires' opinion of
+  us by about 475 points out of 2,000. In the same battle on the new build, no
+  opinion moved by more than 7.
+- Loa riders: we built 6 fleets on a turn 200 save. The old build hit the crash
+  on 3 of them, and this one on none.
+- New bases: fleets saved 2 turns when the new base was where the mission was,
+  and 1 when it was in another system. A Hiver survey took 4 turns instead of
+  6. Most of this ran only the fleet movement part of each turn, plus 2 full
+  turns.
+- Opinions: we tried the penalties that lower your relationship, start a war,
+  or do both, on both builds. The other empire now keeps its own opinion.
+- We compared pictures of 12 mission screens on both builds.
 
 Not tested: multiplayer, Loa ships with psionic powers, full-length Suul'ka
 battles, and a teleport you order yourself. We haven't seen the reaction window
@@ -115,10 +117,14 @@ Known issues
 
 - In multiplayer, money offered to another player with a treaty never reaches
   them, even if they accept. Use the normal window for giving money.
-- Declaring war, or reacting to a fleet, still replaces the other empire's
-  opinion of you with yours of them.
-- In the window for a Loa fleet's composition, removing one of two identical
-  carriers can clear the other one's battle riders.
+- If you declare war yourself, or attack when reacting to a fleet, the game can
+  still replace the other empire's opinion of you with yours of them.
+- An AI Suul'ka can put up a teleport bubble, but it never picks where to go.
+- He Does Not Hear can't use Block, because its own side is immune to psionics.
+- If you remove one of two identical Loa carriers from a fleet's composition,
+  the other one's riders can vanish from the window. They stay in the fleet.
+- Loa carriers other than the command ship can get more riders than the window
+  shows, and you pay for them.
 - A Hiver fleet can still take an extra turn when it comes back to a new base
   through a gate.
 - AI truce offers are rare because they cost diplomacy points. The AI never
@@ -138,9 +144,10 @@ Known issues
 - Keep a backup of any save you care about.
 
 Found a crash? Open an issue on GitHub with the save and the log from
-"[USER]\AppData\Local\Sword of the Stars II\log\". For display problems,
-include bin\x86\uiscale.log too. You can remove your Windows username from
-the logs before posting.
+"[USER]\AppData\Local\Sword of the Stars II\log\". For display problems and
+crashes in battle, include bin\x86\uiscale.log too. Copy it before you start
+the game again. You can remove your Windows username from the logs before
+posting.
 
 
 Thanks
