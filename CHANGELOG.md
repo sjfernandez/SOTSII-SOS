@@ -5,7 +5,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 ## Unreleased
 
 **Fixed**
-- When you sign a new relationship, an AI empire keeps its own opinion of you, and any goodwill your gift bought. Unless it ended a war, signing used to swap that for your opinion of them, which could go either way.
+- When you sign a new relationship, an AI empire keeps its own opinion of you, and any goodwill your gift bought. Signing used to swap that for your opinion of them, which could go either way. Treaties that ended a war already kept it, unless the AI peace rule was set to No.
 
 ## v2.0.0-beta13 (2026-12-31)
 
