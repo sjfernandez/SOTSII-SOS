@@ -52,8 +52,8 @@ What we tested
 
 - We made the crash happen on purpose, by stopping the shield from hearing that
   its targets were gone. The old build crashed 2 times out of 2, in the same
-  part of the code as a player's crash report. This one kept playing 2 times
-  out of 2.
+  part of the code as a player's crash report. This one kept playing 3 times
+  out of 3.
 - In a normal battle with missiles, torpedoes and ships dying around the
   shield, it checked over 13,000 targets and didn't ignore a single good one.
 - We couldn't get the crash in a normal battle, so we don't know what set it
