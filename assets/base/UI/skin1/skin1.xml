@@ -21050,7 +21050,8 @@
         </scrollbar>
 
 
-        <scrollbar id="vscroll" horizontal="false" left="parent:left" top="0" bottom="parent:bottom" width="8" clipping="false" children_input="false">
+        <!-- The drop-down cuts off anything left of it, so the bar goes inside on the right. -->
+        <scrollbar id="vscroll" horizontal="false" right="parent:right" top="0" bottom="parent:bottom" width="8" clipping="false" children_input="false">
           <panel id="track_idle" input="false" shape="parent" children_input="false" clipping="false">
             <image id="tc" sprite="v_track_cap" top="parent:top"></image>
             <image id="bc" sprite="v_track_cap" flipy="true" bottom="parent:bottom"></image>
@@ -21084,7 +21085,7 @@
         <!--Define viewports for when various scroll bars are visible.-->
         <panel id="viewport_none"     hidden="true" input="false" left="5" top="0" right="parent:right" bottom="parent:bottom"></panel>
         <panel id="viewport_hscroll"  hidden="true" input="false" left="5" top="0" right="parent:right" bottom="parent:bottom"></panel>
-        <panel id="viewport_vscroll"  hidden="true" input="false" left="5" top="0" right="parent:right" bottom="parent:bottom"></panel>
+        <panel id="viewport_vscroll"  hidden="true" input="false" left="5" top="0" right="parent:right-10" bottom="parent:bottom"></panel>
         <panel id="viewport_both"     hidden="true" input="false" left="5" top="0" right="parent:right" bottom="parent:bottom"></panel>
       </list_box2>
 
