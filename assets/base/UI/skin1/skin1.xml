@@ -24588,6 +24588,7 @@
                 </panel>
                 <panel height="parent:height" hcenter="parent:hcenter">
                   <label id="lblConsequences" text="@UI_TREATY_CONSEQUENCES" font="StandardMedTitle_Bold"  color="150,150,150"/>
+                  <label id="lblBreaksNote" left="138" width="234" text="" font="StandardMedTitle_Bold" color="235,170,90" input="false"/>
                   <panel template="boxpanel_scale" height="80" top="lblConsequences:bottom" width="250" input="false">
                     <var id="box_bgcolor" value="0,0,0,150"/>
                     <var id="box_olcolor" value="70,88,112" />
