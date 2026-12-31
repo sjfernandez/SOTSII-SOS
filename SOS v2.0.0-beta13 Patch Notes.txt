@@ -1,8 +1,8 @@
 Save Our SOTS2 Extended v2.0.0-beta13
 =====================================
 
-A small beta with one crash fix. The reflect shield some Suul'ka can raise in
-battle could crash the game.
+A small beta with one crash fix. Firing Tempest Arrays at a Suul'ka with its
+reflect shield up could crash the game.
 
 This community patch for Sword of the Stars II builds on WILLDIEH's SOS,
 Rossinna's updates and zerk-js's beta0. Here's what's changed since beta12.
@@ -31,11 +31,10 @@ same version.
 Fixed
 -----
 
-- A Suul'ka's reflect shield doesn't crash the game anymore if a ship or
-  missile it's blocking is destroyed at the wrong moment. The shield puts a
-  plate in front of each of them, and a plate could keep following one that
-  was gone. Now it checks first, and lets go. The shield works the same as
-  before.
+- Firing Tempest Arrays at a Suul'ka doesn't crash the game anymore when its
+  reflect shield is up. The shield puts a plate in front of each shot, and the
+  plate kept following shots that had already ended. Now it checks first, and
+  lets go. The shield works the same as before.
 
 
 If you've had this crash
@@ -50,14 +49,12 @@ play again.
 What we tested
 --------------
 
-- We made the crash happen on purpose, by stopping the shield from hearing that
-  its targets were gone. The old build crashed 2 times out of 2, in the same
-  part of the code as a player's crash report. This one kept playing 3 times
-  out of 3.
-- In a normal battle with missiles, torpedoes and ships dying around the
-  shield, it checked over 13,000 targets and didn't ignore a single good one.
-- We couldn't get the crash in a normal battle, so we don't know what set it
-  off in that player's game.
+- We played the same battle with Tempest Arrays on both builds. Beta12 crashed
+  2 times out of 2, in the same place as a player's crash report. This one
+  kept playing 2 times out of 2, and its log shows the fix stepping in.
+- In a battle with missiles, torpedoes and ships dying around the shield, it
+  checked over 13,000 targets and didn't ignore a single good one.
+- The Tempest Array tests ran for 30 seconds each, at up to 8x speed.
 
 We haven't tried it in multiplayer.
 
