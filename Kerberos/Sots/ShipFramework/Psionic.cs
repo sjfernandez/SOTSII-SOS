@@ -41,6 +41,16 @@ namespace Kerberos.Sots.ShipFramework
 		}
 
 		/// <summary>
+		/// Lets go of a power that goes off on the release. Deactivate can't do that, because it isn't active until then.
+		/// </summary>
+		public void Release()
+		{
+			if (this._isActive || this._isShutDown)
+				return;
+			this.PostSetProp("ReleasePsionic");
+		}
+
+		/// <summary>
 		/// Ends the power without using it. Releasing Movement only makes the engine wait for a destination, so its bubble stays; this removes it.
 		/// </summary>
 		public void Cancel()

@@ -47,9 +47,12 @@ namespace Kerberos.Sots.Combat
 					case SectionEnumerations.PsionicAbility.Fear:
 					case SectionEnumerations.PsionicAbility.WildFire:
 					case SectionEnumerations.PsionicAbility.Control:
-					case SectionEnumerations.PsionicAbility.Mirage:
 					case SectionEnumerations.PsionicAbility.FalseFriend:
 						num = 10f;
+						break;
+					case SectionEnumerations.PsionicAbility.Mirage:
+						// Its copies slow the whole battle down, so the AI leaves it alone for now.
+						num = 0.0f;
 						break;
 					case SectionEnumerations.PsionicAbility.Crush:
 					case SectionEnumerations.PsionicAbility.Reflector:
@@ -349,6 +352,9 @@ namespace Kerberos.Sots.Combat
 				}
 				else
 				{
+					// The engine starts these on the release, and only takes a target after it.
+					if (psionic1.Type != SectionEnumerations.PsionicAbility.AbaddonLaser)
+						psionic1.Release();
 					switch (psionic1.Type)
 					{
 						case SectionEnumerations.PsionicAbility.Repair:
@@ -360,7 +366,6 @@ namespace Kerberos.Sots.Combat
 							psionic1.PostSetProp("SetTarget", this.m_Ship.Target.ObjectID);
 							break;
 					}
-					psionic1.Deactivate();
 					this.m_State = PsionicControlState.Think;
 				}
 			}
