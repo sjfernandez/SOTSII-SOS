@@ -955,7 +955,11 @@ static BOOL __cdecl StillThere(BYTE *scene, BYTE *o)
 
 static void __cdecl WasGone(int plate)
 {
-	if (g_gone++ < 10) Log("reflect shield: plate %d let go of something that was gone", plate);
+	int lines = g_logLines;
+	if (g_gone++ >= 10) return;
+	g_logLines = 0; // say it even when the log is full, crash reports need it
+	Log("reflect shield: plate %d let go of something that was gone", plate);
+	g_logLines = lines;
 }
 
 static __declspec(naked) void ShieldShip(void)
