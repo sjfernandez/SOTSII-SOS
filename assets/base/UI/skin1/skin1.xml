@@ -24508,7 +24508,7 @@
   <panel_template id="dialogTreatyBroken_Limitation">
     <panel shape="parent" input="false">
       <image sprite="SolidWhite" color="0,0,0,160" shape="parent" layer="-50" input="true"></image>
-      <panel id="pnlDialogPanel" width="500" height="520"  hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
+      <panel id="pnlDialogPanel" width="500" height="545"  hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
         <panel template="Large_ChippedCorner_Panel" width="parent:width+20" hcenter="parent:hcenter" height="parent:height+20" vcenter="parent:vcenter">
           <var id="BG_color" value="0,0,0"></var>
           <var id="OL_color" value="213,50 ,55,150"></var>
@@ -24525,8 +24525,8 @@
         <panel id="pnlTreatyInfo" left="5" top="5" width="parent:width-10" bottom="btnAccept:top-75" clipping="false" hidden="false">
           <panel id="pnlLimitationTreaty" shape="parent"  clipping="false"  hidden="false" >
             <label id="lblTitle" left="5" top="0" right="parent:right-5" text="Limitation Treaty Broken" justify="hcenter" font="StandardMediumTitleBold"/>
-            <text_box2 id="lblLimitationTreatyDesc" width="parent:width" top="parent:bottom-160" height="50"  text="@UI_TREATY_REQUEST_LIMITATION_FORGEGEMWORLDS"  font="StandardHeaderBold" clipping="false" />
-            <text_box2 id="lblLimitationTreatyConsequences" top="lblLimitationTreatyDesc:bottom + 5" width="parent:width" height="50" text="@UI_TREATY_REQUEST_LIMITATION_CONSEQUENCES" font="StandardHeaderBold" />
+            <text_box2 id="lblLimitationTreatyDesc" width="parent:width" top="parent:bottom-185" height="75"  text="@UI_TREATY_REQUEST_LIMITATION_FORGEGEMWORLDS"  font="StandardHeaderBold" clipping="false" />
+            <text_box2 id="lblLimitationTreatyConsequences" top="lblLimitationTreatyDesc:bottom + 5" width="parent:width" height="75" text="@UI_TREATY_REQUEST_LIMITATION_CONSEQUENCES" font="StandardHeaderBold" />
             <panel template="boxpanel_scale"  top="lblLimitationTreatyConsequences:bottom+5" height="80" hcenter="parent:hcenter" width="parent:width-10" input="false">
               <var id="box_bgcolor" value="0,0,0,150"/>
             </panel>
@@ -24542,22 +24542,22 @@
 
     <panel shape="parent" input="false">
       <image sprite="SolidWhite" color="0,0,0,160" shape="parent" layer="-50" input="true"></image>
-      <panel width="600" height="275"  hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
+      <panel width="650" height="275"  hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
         <panel id="pnlBackground" template="DiploWindow" left="parent:left" right="parent:right" top="parent:top-12" bottom="parent:bottom"/>
-        <panel id="clmLeftSide" left="10" top="5" width="parent:width:55%" height="parent:height"  >
+        <panel id="clmLeftSide" left="10" top="5" width="372" height="parent:height"  >
           <panel id="pnlStandardTreaty" width="parent:width" height="30" >
-            <label text="@UI_TREATY_TREATYTYPE" left="4" top="2" font="StandardHeaderBold" width="parent:width:50%"/>
-            <panel id="lstTreatyType" template="menubuttondropdown" left="parent:width:50%" right="parent:right" top="6"/>
+            <label text="@UI_TREATY_TREATYTYPE" left="4" top="2" font="StandardHeaderBold" width="134"/>
+            <panel id="lstTreatyType" template="menubuttondropdown" left="138" right="parent:right" top="6"/>
           </panel>
           <panel id="pnlArmisticePanel" width="parent:width" top="pnlStandardTreaty:bottom+5" height="25" hidden="true">
             <label text="@UI_TREATY_ARMISTICETYPE" font="StandardMedTitle_Bold" top="6" color="150,150,150"/>
-            <panel id="lstArmisticeType" template="menubuttondropdown" left="parent:width:35%" right="parent:right"/>
+            <panel id="lstArmisticeType" template="menubuttondropdown" left="138" right="parent:right"/>
           </panel>
           <text_box2 id="lblArmisticeNote" left="4" width="parent:width-10" top="180" height="52" text="" font="StandardMedTitle_Bold" color="225,225,225" hidden="true"/>
           <panel  id="pnlDurationPanel" width="parent:width" top="pnlStandardTreaty:bottom+5" height="200">
             <panel id="pnlDurationRow" width="parent:width" height="20">
-              <label text="@UI_TREATY_DURATION" font="StandardMedTitle_Bold"  color="150,150,150" width="parent:width:50%" />
-              <edit_box id="txtDuration" right="parent:right" left="parent:width:50%" font="Standard_NO">
+              <label text="@UI_TREATY_DURATION" font="StandardMedTitle_Bold"  color="150,150,150" width="134" />
+              <edit_box id="txtDuration" right="parent:right" left="138" font="Standard_NO">
                 <image sprite="SolidWhite" color="0,0,0" shape="parent" input="false" />
               </edit_box>
               <panel id="spnDuration" template="tiny_spinner" right="parent:right-1" top="1" height="17">
@@ -24568,10 +24568,13 @@
 
             <panel  id="pnlLimitationPanel" left="parent:left" right="parent:right" top="pnlDurationRow:bottom+5" height="275">
               <column item_spacing="5" height="parent:height" width="parent:width" input="false">
-                <label text="@UI_TREATY_LIMITATIONTYPE" font="StandardMedTitle_Bold"  color="150,150,150" input="false"/>
+                <panel width="parent:width" height="20" input="false">
+                  <label text="@UI_TREATY_LIMITATIONTYPE" width="134" font="StandardMedTitle_Bold"  color="150,150,150" input="false"/>
+                  <panel id="lstLimitationType" template="menubuttondropdown" left="138" top="0" right="parent:right"/>
+                </panel>
                 <panel width="parent:width"  height="20" input="false">
-                  <panel id="lstLimitationType" template="menubuttondropdown" left="0" top="0" width="parent:width:45%"/>
-                  <edit_box id="txtLimitationValue" left="parent:width:50%" width="parent:width:50%" height="20">
+                  <label text="@UI_TREATY_VALUE" width="134" font="StandardMedTitle_Bold"  color="150,150,150" input="false"/>
+                  <edit_box id="txtLimitationValue" left="138" right="parent:right" height="20">
                     <image sprite="SolidWhite" color="0,0,0" shape="parent" input="false" />
                   </edit_box>
                   <panel id="spnLimitationValue" template="tiny_spinner" right="parent:right-1" top="1" height="17">
@@ -24579,9 +24582,9 @@
                     <var id="spinner_down_id" value="spnLimitationValue_down" />
                   </panel>
                 </panel>
-                <panel height="20">
-                  <label id="lblWeaponNote" left="4" top="2" width="parent:width:48%" text="" font="StandardMedTitle_Bold" color="225,225,225" input="false"/>
-                  <panel id="lstLimitationGroup" template="menubuttondropdown" top="0" left="parent:width:50%" width="parent:width:50%" />
+                <panel width="parent:width" height="20">
+                  <label id="lblWeaponNote" top="2" width="134" text="" font="StandardMedTitle_Bold" color="225,225,225" input="false"/>
+                  <panel id="lstLimitationGroup" template="menubuttondropdown" top="0" left="138" right="parent:right" />
                 </panel>
                 <panel height="parent:height" hcenter="parent:hcenter">
                   <label id="lblConsequences" text="@UI_TREATY_CONSEQUENCES" font="StandardMedTitle_Bold"  color="150,150,150"/>
@@ -24645,11 +24648,11 @@
         <column width="parent:width-20" hcenter="parent:hcenter" top="5">
           <panel width="parent:width" height="25" >
             <label text="@UI_TREATY_TYPE" color="150,150,150" font="StandardMedTitle_Bold" />
-            <panel id="lstType" template="menubuttondropdown" top="-1" left="parent:right-150" right="parent:right"/>
+            <panel id="lstType" template="menubuttondropdown" top="-1" left="parent:right-190" right="parent:right"/>
           </panel>
           <panel width="parent:width" height="25">
             <label text="@UI_TREATY_VALUE" color="150,150,150" font="StandardMedTitle_Bold" />
-            <edit_box id="txtValue" width="150" height="20" right="parent:right" font="Standard_NO">
+            <edit_box id="txtValue" width="190" height="20" right="parent:right" font="Standard_NO">
               <image sprite="SolidWhite" color="0,0,0" shape="parent" input="false" />
             </edit_box>
             <panel id="spnValue" template="tiny_spinner" right="parent:right-1" top="1" height="17">
@@ -24717,7 +24720,8 @@
   </panel_template>
 
   <panel_template id="treatyListItem">
-    <fleet_item left="parent:left" top="parent:top" height="20" width="parent:width-10" input="false">
+    <!-- List lines start 15 in, to leave room for the scroll bar. -->
+    <fleet_item left="parent:left" top="parent:top" height="20" width="parent:width-25" input="false">
       <panel id="header_idle" template="menubuttontrans" enable_dblclicks="true" enable_list_mode="true" left="parent:left" top="parent:top" right="parent:right" bottom="parent:bottom" children_input="false"/>
       <panel id="header_sel" template="menubuttonhalftrans" enable_dblclicks="true" enable_list_mode="true" left="parent:left" top="parent:top" hidden="true" right="parent:right" bottom="parent:bottom" children_input="false"/>
 
