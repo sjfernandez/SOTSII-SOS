@@ -63,7 +63,7 @@ Here are the lists up close:
 
 ![Three lists: mission time, how long the colony takes to develop, and the build time and cost of the extra ship](.github/images/mission-lists.jpg)
 
-In this example, the fleet waits one turn for an extra colonizer. The colony is fully developed after 106 turns.
+In this example, the fleet waits one turn for an extra colonizer. The colony is fully developed after 98 turns.
 
 Use the up and down arrows next to a ship in the fleet list to choose how many extra ships to order. The order goes through when you confirm the mission. You can check or cancel it in the build queue. Loa fleets still choose their ships after you confirm.
 
