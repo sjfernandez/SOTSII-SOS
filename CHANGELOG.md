@@ -2,7 +2,7 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
-## Unreleased
+## v2.0.0-beta13 (2026-12-31)
 
 **Fixed**
 - Firing Tempest Arrays at a Suul'ka doesn't crash the game anymore when its reflect shield is up.
