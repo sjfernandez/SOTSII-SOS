@@ -2,6 +2,11 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
+## Unreleased
+
+**Fixed**
+- When you sign a new relationship, an AI empire keeps its own opinion of you, and any goodwill your gift bought. Unless it ended a war, signing used to swap that for your opinion of them, which could go either way.
+
 ## v2.0.0-beta13 (2026-12-31)
 
 **Fixed**
