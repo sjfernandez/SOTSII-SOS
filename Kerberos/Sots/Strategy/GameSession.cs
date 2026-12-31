@@ -3708,12 +3708,15 @@ namespace Kerberos.Sots.Strategy
 				int proposerLiking = this.GameDatabase.GetDiplomacyInfo(proposer, other).Relations;
 				int otherLiking = this.GameDatabase.GetDiplomacyInfo(other, proposer).Relations;
 				this.GameDatabase.ChangeDiplomacyState(proposer, other, armisticeTreatyInfo.SuggestedDiplomacyState);
-				if (endsWar && this.GameDatabase.GetAIPeace())
+				bool aiPeace = endsWar && this.GameDatabase.GetAIPeace();
+				// Changing the state copies the proposer's liking to the other side, and any gift would be lost with it.
+				// After a war, left near zero, the AI would declare war again within five turns.
+				int least = aiPeace ? 900 : 0;
+				DiplomacyState state = this.GameDatabase.GetDiplomacyStateBetweenPlayers(proposer, other);
+				this.GameDatabase.UpdateDiplomacyState(proposer, other, state, Math.Max(proposerLiking, least), false);
+				this.GameDatabase.UpdateDiplomacyState(other, proposer, state, Math.Max(otherLiking, least), false);
+				if (aiPeace)
 				{
-					// Left near zero, the AI would declare war again within five turns.
-					DiplomacyState state = this.GameDatabase.GetDiplomacyStateBetweenPlayers(proposer, other);
-					this.GameDatabase.UpdateDiplomacyState(proposer, other, state, Math.Max(proposerLiking, 900), false);
-					this.GameDatabase.UpdateDiplomacyState(other, proposer, state, Math.Max(otherLiking, 900), false);
 					this.GameDatabase.InsertDiplomacyActionHistoryEntry(other, proposer, this.GameDatabase.GetTurnCount(), DiplomacyAction.TREATY, new int?((int)TreatyType.Armistice), new float?((float)state), new int?(), new int?(), new float?());
 				}
 				if (endsWar)
