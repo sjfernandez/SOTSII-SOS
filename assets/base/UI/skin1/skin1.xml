@@ -24467,7 +24467,7 @@
   <panel_template id="dialogTreatyRequest_Limitation">
     <panel shape="parent" input="false">
       <image sprite="SolidWhite" color="0,0,0,160" shape="parent" layer="-50" input="true"></image>
-      <panel id="pnlDialogPanel" width="500" height="550"  hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
+      <panel id="pnlDialogPanel" width="500" height="575"  hcenter="parent:hcenter" vcenter="parent:vcenter" clipping="false">
         <panel template="Large_ChippedCorner_Panel" width="parent:width+20" hcenter="parent:hcenter" height="parent:height+20" vcenter="parent:vcenter">
           <var id="BG_color" value="0,0,0"></var>
           <var id="OL_color" value="130,150,180,150"></var>
@@ -24492,7 +24492,7 @@
         <panel id="pnlTreatyInfo" left="5" top="5" width="parent:width-10" bottom="btnAccept:top-75" clipping="false" hidden="false">
           <panel id="pnlLimitationTreaty" shape="parent"  clipping="false"  hidden="false" >
             <label id="lblIncentives" left="5" top="0" right="parent:right-5" text="Limitation Treaty Offer" justify="hcenter" font="StandardMediumTitleBold"/>
-            <text_box2 id="lblLimitationTreatyDesc" width="parent:width" bottom="parent:bottom-50" height="160"  text="@UI_TREATY_REQUEST_LIMITATION_FORGEGEMWORLDS"  font="StandardHeaderBold"  clipping="false" />
+            <text_box2 id="lblLimitationTreatyDesc" width="parent:width" bottom="parent:bottom-50" height="185"  text="@UI_TREATY_REQUEST_LIMITATION_FORGEGEMWORLDS"  font="StandardHeaderBold"  clipping="false" />
             <label id="lblLimitationTreatyConsequences" top="lblLimitationTreatyDesc:bottom + 5" text="@UI_TREATY_REQUEST_LIMITATION_CONSEQUENCES" font="StandardHeaderBold" />
             <panel template="boxpanel_scale"  top="lblLimitationTreatyConsequences:bottom+5" height="80" hcenter="parent:hcenter" width="parent:width-10" input="false">
               <var id="box_bgcolor" value="0,0,0,150"/>
