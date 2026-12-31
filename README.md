@@ -6,7 +6,7 @@ This community patch for **Sword of the Stars II** builds on WILLDIEH's original
 
 **[Download the latest beta](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases)** · [Forum thread](https://forums.kerberos-productions.com/phpBB3/viewtopic.php?t=58002) · [Report a bug](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/issues)
 
-![The full star map screen at turn 100, with dark slate panels, purple systems and fleet paths between them](.github/images/star-map.jpg)
+![The full star map screen at turn 100, with dark slate panels, purple systems and a turquoise nebula behind them](.github/images/star-map.jpg)
 
 ## Install
 
@@ -25,7 +25,7 @@ On 64-bit Windows you can also run the optional [4 GB patch](#4-gb-patch), which
 
 - **[Faster late-game turns](#faster-late-game-turns):** a turn 200 save went from 133 seconds a turn to 12.
 - **AI empires can make peace:** they can agree to end a war, or offer you a truce when they're losing or tired of fighting.
-- **New diplomacy screen:** pick an empire and see its status, actions, history and espionage side by side.
+- **[New diplomacy screen](#diplomacy-screen):** pick an empire and see its status, actions, history and espionage side by side.
 - **Fixed treaties:** weapon limits are enforced, and an AI empire only takes your money if it says yes.
 - **[Clearer mission screens](#mission-screens):** see when your fleet arrives, and order extra ships before you send it.
 - **Fixed missions:** evacuations bring people home, even after a recall or a retreat. Interdict missions stop an enemy's trade station from exporting.
@@ -66,6 +66,14 @@ Here are the lists up close:
 In this example, the fleet waits one turn for an extra colonizer. The colony is fully developed after 106 turns.
 
 Use the up and down arrows next to a ship in the fleet list to choose how many extra ships to order. The order goes through when you confirm the mission. You can check or cancel it in the build queue. Loa fleets still choose their ships after you confirm.
+
+## Diplomacy screen
+
+Since v2.0.0-beta12, every empire you've met is in one list. Pick one to see its status, actions, history and espionage side by side. They used to be behind small arrows on each card.
+
+![The diplomacy screen, with 5 empires in a list on the left and 4 cards about the chosen one](.github/images/diplomacy.jpg)
+
+Each empire's color runs along the top of its cards, so you can tell two empires of the same race apart. The cards also show how many points you can spend on that empire.
 
 ## Interface size
 
