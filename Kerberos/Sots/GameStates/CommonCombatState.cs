@@ -5391,7 +5391,12 @@ namespace Kerberos.Sots.GameStates
 							{
 								DiplomacyInfo diplomacyInfo = this.App.GameDatabase.GetDiplomacyInfo(initialDiploState.Key, keyValuePair.Key);
 								if (diplomacyInfo != null)
-									this.App.Game.GameDatabase.UpdateDiplomacyState(initialDiploState.Key, keyValuePair.Key, keyValuePair.Value, diplomacyInfo.Relations, true);
+								{
+									// Only the state is shared. Copying the liking too would swap one side's opinion for the other's after every battle.
+									int otherLiking = this.App.GameDatabase.GetDiplomacyInfo(keyValuePair.Key, initialDiploState.Key).Relations;
+									this.App.Game.GameDatabase.UpdateDiplomacyState(initialDiploState.Key, keyValuePair.Key, keyValuePair.Value, diplomacyInfo.Relations, false);
+									this.App.Game.GameDatabase.UpdateDiplomacyState(keyValuePair.Key, initialDiploState.Key, keyValuePair.Value, otherLiking, false);
+								}
 							}
 						}
 					}
