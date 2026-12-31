@@ -935,15 +935,16 @@ static void PathsBehind(void)
 
 // ---- the Suul'ka reflect shield ----
 // The shield puts a plate in front of each ship and missile aimed at the Suul'ka, and the plate follows it
-// by a bare pointer. If that object is destroyed and the plate isn't told, the next move reads freed memory
-// and the game can crash. The engine takes an object off its list of live ones as soon as it's removed,
+// by a bare pointer. It does the same with Tempest Array shots, but only missiles and torpedoes tell the
+// shield when they end, so the plate's next move reads freed memory and the game can crash. The engine takes an object off its list of live ones as soon as it's removed,
 // whatever removed it, so look there first: plates let go of what's gone, and never pick it up.
 static void *p_ship, *p_shipSkip, *p_missile, *p_missileSkip, *p_plate, *p_plateSkip, *p_letGo;
 static int g_gone;
 
 static BOOL __cdecl StillThere(BYTE *scene, BYTE *o)
 {
-	BYTE *n = *(BYTE **)(*(BYTE **)(scene + 0x2c) + 4); int id = *(int *)(o + 8);
+	BYTE *n = *(BYTE **)(*(BYTE **)(scene + 0x2c) + 4); int id;
+	if (!ReadProcessMemory(GetCurrentProcess(), o + 8, &id, 4, 0)) return FALSE; // its memory may be gone too
 	while (!n[0x15])
 	{
 		int is = *(int *)(n + 0xc);
