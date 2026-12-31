@@ -9,7 +9,7 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 - When you sign a new relationship, an AI empire keeps its own opinion of you, and any goodwill your gift bought. Signing used to swap that for your opinion of them, which could go either way. Treaties that ended a war already kept it, unless the AI peace rule was set to No.
 - AI ships use more of their psionic powers. Reflector, Invisibility, False Friend, Inspiration, Reveal, Block, Mirage and Wildfire never went off when the AI picked them. This makes AI Suul'ka tougher, and any AI ship with psionic modules.
 - Destroying a fake ship made by Mirage or False Friend no longer changes what other empires think of you.
-- A battle no longer replaces an empire's opinion of you with your opinion of them. The same goes for a broken treaty that lowers your relationship.
+- A battle no longer replaces an empire's opinion of you with your opinion of them. The same goes for a broken treaty that lowers your relationship or starts a war.
 - A fleet that takes on a new base after a mission is ready for orders 1 or 2 turns sooner. It used to sit at its new base with nothing left to do. This helps AI fleets too.
 - The news about recycled ships names the system when you recycle a whole fleet. It used to say "Ships have been recycled in ."
 - The game doesn't crash anymore when a Loa fleet has too few battle riders to fill a wing. That could happen when you picked the fleet's composition, or when it ran out of cubes partway through a wing.
