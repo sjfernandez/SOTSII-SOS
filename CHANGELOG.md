@@ -6,6 +6,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 
 **Fixed**
 - When you sign a new relationship, an AI empire keeps its own opinion of you, and any goodwill your gift bought. Signing used to swap that for your opinion of them, which could go either way. Treaties that ended a war already kept it, unless the AI peace rule was set to No.
+- AI ships use more of their psionic powers. Reflector, Invisibility, False Friend, Inspiration, Reveal and Wildfire never went off when the AI picked them. This makes AI Suul'ka tougher, and any AI ship with psionic modules. The AI doesn't use Mirage or Block yet.
 - A battle no longer replaces an empire's opinion of you with your opinion of them. The same goes for a broken treaty that lowers your relationship.
 
 ## v2.0.0-beta13 (2026-12-31)
