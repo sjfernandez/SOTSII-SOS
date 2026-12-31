@@ -4063,10 +4063,8 @@ namespace Kerberos.Sots.StarFleet
 							   return classriders.Count<DesignInfo>((Func<DesignInfo, bool>)(j => j.ID == x1.ID)) >= wd.SlotIndexes.Count;
 						   return false;
 					   }));*/
-						BattleRiderTypes SelectedType = (from x in classriders
-														 where classriders.Count((DesignInfo j) => j.ID == x.ID) >= wd.SlotIndexes.Count
-														 select x).First<DesignInfo>().GetMissionSectionAsset().BattleRiderType;
-						DesignInfo designInfo = classriders.FirstOrDefault((DesignInfo x) => x.GetMissionSectionAsset().BattleRiderType == SelectedType && classriders.Count((DesignInfo j) => j.ID == x.ID) >= wd.SlotIndexes.Count);
+						// None may fit: these riders can belong to a smaller wing on another ship, or the cubes ran out halfway through the last wing.
+						DesignInfo designInfo = classriders.FirstOrDefault((DesignInfo x) => classriders.Count((DesignInfo j) => j.ID == x.ID) >= wd.SlotIndexes.Count);
 						// ISSUE: reference to a compiler-generated field
 						foreach (int slotIndex in wd.SlotIndexes)
 						{

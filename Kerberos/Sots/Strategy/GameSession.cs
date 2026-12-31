@@ -75,6 +75,8 @@ namespace Kerberos.Sots.Strategy
 		private List<ReactionInfo> _reactions;
 		private MultiCombatCarryOverData m_MCCarryOverData;
 		private readonly EvacueesInBattle _evacueesInBattle = new EvacueesInBattle();
+		// Missions that did something this turn, and the step they did.
+		private readonly Dictionary<int, WaypointInfo> _missionsAtWork = new Dictionary<int, WaypointInfo>();
 		private OpenCloseSystemToggleData m_OCSystemToggleData;
 
 		private void VerifyNotTreaty(DiplomacyAction action)
@@ -1569,6 +1571,7 @@ namespace Kerberos.Sots.Strategy
 			{
 				this.Phase5_Results();
 				this.Phase6_EndOfTurnBookKeeping();
+				this.FinishRebases();
 			}
 			this.PullTradeIncome();
 			this.UpdatePlayerViews();
@@ -2960,12 +2963,7 @@ namespace Kerberos.Sots.Strategy
 								state = DiplomacyState.NON_AGGRESSION;
 								break;
 						}
-						int victimLiking = db.GetDiplomacyInfo(receivingPlayer, offendingPlayer).Relations;
-						db.ChangeDiplomacyState(offendingPlayer, receivingPlayer, state);
-						// Changing the state copies the offender's liking to the victim.
-						DiplomacyInfo victimInfo = db.GetDiplomacyInfo(receivingPlayer, offendingPlayer);
-						victimInfo.Relations = victimLiking;
-						db.UpdateDiplomacyInfo(victimInfo);
+						GameSession.PunishWithState(db, offendingPlayer, receivingPlayer, state);
 						continue;
 					case ConsequenceType.Trade:
 						using (List<TreatyInfo>.Enumerator enumerator = db.GetTreatyInfos().ToList<TreatyInfo>().GetEnumerator())
@@ -3002,13 +3000,23 @@ namespace Kerberos.Sots.Strategy
 						db.UpdateGenericDiplomacyPoints(receivingPlayer, playerInfo2.GenericDiplomacyPoints + points);
 						continue;
 					case ConsequenceType.War:
-						db.ChangeDiplomacyState(offendingPlayer, receivingPlayer, DiplomacyState.WAR);
+						GameSession.PunishWithState(db, offendingPlayer, receivingPlayer, DiplomacyState.WAR);
 						db.InsertGovernmentAction(offendingPlayer, App.Localize("@GA_DECLAREWAR"), "DeclareWar", 0, 0);
 						continue;
 					default:
 						continue;
 				}
 			}
+		}
+
+		private static void PunishWithState(GameDatabase db, int offendingPlayer, int victimPlayer, DiplomacyState state)
+		{
+			int victimLiking = db.GetDiplomacyInfo(victimPlayer, offendingPlayer).Relations;
+			db.ChangeDiplomacyState(offendingPlayer, victimPlayer, state);
+			// Changing the state copies the offender's liking to the victim.
+			DiplomacyInfo victimInfo = db.GetDiplomacyInfo(victimPlayer, offendingPlayer);
+			victimInfo.Relations = victimLiking;
+			db.UpdateDiplomacyInfo(victimInfo);
 		}
 
 		// Says who broke it. Both sides have to keep to a limit.
@@ -5748,14 +5756,22 @@ namespace Kerberos.Sots.Strategy
 
 		// Taking on a new base takes no time once the fleet is there, same as a plain relocation.
 		// Without this, the fleet sat at its new base for up to two turns with nothing left to do.
-		private void FinishRebase(int missionId, int fleetId, WaypointInfo done)
+		// It waits until the rest of the turn is over, because reactions, battles and some of the bookkeeping depend on who still has a mission.
+		private void FinishRebases()
 		{
-			FleetInfo fleet = this._db.GetFleetInfo(fleetId);
-			MissionInfo mission = this._db.GetMissionByFleetID(fleetId);
-			if (fleet == null || fleet.SystemID == 0 || (mission == null || mission.ID != missionId))
+			foreach (KeyValuePair<int, WaypointInfo> atWork in this._missionsAtWork.ToList<KeyValuePair<int, WaypointInfo>>())
+				this.FinishRebase(atWork.Key, atWork.Value);
+			this._missionsAtWork.Clear();
+		}
+
+		private void FinishRebase(int missionId, WaypointInfo done)
+		{
+			MissionInfo mission = this._db.GetMissionInfo(missionId);
+			FleetInfo fleet = mission != null ? this._db.GetFleetInfo(mission.FleetID) : null;
+			if (fleet == null || fleet.SystemID == 0)
 				return;
-			// Some things later in the turn still need the mission: the window for a self-sufficient colony,
-			// the fight with a blockade, and AI Loa turning cubes back into ships before a battle.
+			// The window for a self-sufficient colony still needs its mission, and a blockaded fleet stays put.
+			// Accelerators end their own way.
 			if (done != null && done.Type == WaypointType.CheckSupportColony || mission.Type == MissionType.DEPLOY_NPG || this.IsFleetInterdicted(fleet))
 				return;
 			List<WaypointInfo> rest = this._db.GetWaypointsByMissionID(missionId).ToList<WaypointInfo>();
@@ -5766,10 +5782,17 @@ namespace Kerberos.Sots.Strategy
 			foreach (WaypointInfo waypoint in rest)
 				this.ProcessWaypoint(waypoint, fleet, mission.UseDirectRoute);
 			// With no room at the new base, the fleet has just been sent home instead.
-			fleet = this._db.GetFleetInfo(fleetId);
-			mission = this._db.GetMissionByFleetID(fleetId);
-			if (fleet == null || mission == null || (mission.ID != missionId || this._db.GetNextWaypointForMission(missionId) != null))
+			fleet = this._db.GetFleetInfo(fleet.ID);
+			mission = this._db.GetMissionInfo(missionId);
+			if (fleet == null || mission == null || this._db.GetNextWaypointForMission(missionId) != null)
 				return;
+			// Fleets at their base were supplied before the battles, when this wasn't its base yet.
+			if (fleet.SystemID == fleet.SupportingSystemID)
+			{
+				fleet.SupplyRemaining = Kerberos.Sots.StarFleet.StarFleet.GetSupplyCapacity(this._db, fleet.ID);
+				fleet.TurnsAway = 0;
+				this._db.UpdateFleetInfo(fleet);
+			}
 			this._db.RemoveMission(missionId);
 			GameSession.Trace("Fleet " + fleet.Name + " has completed " + (object)mission.Type + " mission to system " + (object)mission.TargetSystemID);
 			this.CompleteMission(fleet);
@@ -5814,7 +5837,7 @@ namespace Kerberos.Sots.Strategy
 						}
 						else
 							this.ProcessWaypoint(waypointForMission, fleetInfo, mission.UseDirectRoute);
-						this.FinishRebase(mission.ID, fleetInfo.ID, waypointForMission);
+						this._missionsAtWork[mission.ID] = waypointForMission;
 					}
 					foreach (int standardPlayerId in this._db.GetStandardPlayerIDs())
 					{
