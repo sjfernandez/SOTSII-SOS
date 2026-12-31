@@ -2286,12 +2286,17 @@ namespace Kerberos.Sots.UI
 						return;
 					List<string> stringList = new List<string>();
 					int fleetID = 0;
+					int systemID = 0;
 					bool flag = false;
 					foreach (int num in this._shipsToScrap)
 					{
 						int ship = num;
 						stringList.Add(this.App.GameDatabase.GetShipInfo(ship, false).ShipName);
 						fleetID = this.App.GameDatabase.GetShipInfo(ship, false).FleetID;
+						// Look this up now. The fleet goes away with its last ship.
+						FleetInfo shipFleet = this.App.GameDatabase.GetFleetInfo(fleetID);
+						if (shipFleet != null)
+							systemID = shipFleet.SystemID;
 						if (this.App.GameDatabase.GetShipInfo(ship, true).DesignInfo.Class == ShipClass.Station && !this.App.GameDatabase.GetShipInfo(ship, true).IsPlatform())
 						{
 							StationInfo stationInfo = this.App.GameDatabase.GetStationInfos().FirstOrDefault<StationInfo>((Func<StationInfo, bool>)(x => x.ShipID == ship));
@@ -2324,7 +2329,7 @@ namespace Kerberos.Sots.UI
 						EventType = TurnEventType.EV_SHIPS_RECYCLED,
 						EventMessage = TurnEventMessage.EM_SHIPS_RECYCLED,
 						PlayerID = this.App.LocalPlayer.ID,
-						SystemID = fleetID != 0 ? (this.App.GameDatabase.GetFleetInfo(fleetID) != null ? this.App.GameDatabase.GetFleetInfo(fleetID).SystemID : 0) : 0,
+						SystemID = systemID,
 						NamesList = str2,
 						TurnNumber = this.App.GameDatabase.GetTurnCount(),
 						ShowsDialog = false

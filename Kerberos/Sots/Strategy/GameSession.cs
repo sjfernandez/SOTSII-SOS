@@ -5746,6 +5746,35 @@ namespace Kerberos.Sots.Strategy
 			});
 		}
 
+		// Taking on a new base takes no time once the fleet is there, same as a plain relocation.
+		// Without this, the fleet sat at its new base for up to two turns with nothing left to do.
+		private void FinishRebase(int missionId, int fleetId, WaypointInfo done)
+		{
+			FleetInfo fleet = this._db.GetFleetInfo(fleetId);
+			MissionInfo mission = this._db.GetMissionByFleetID(fleetId);
+			if (fleet == null || fleet.SystemID == 0 || (mission == null || mission.ID != missionId))
+				return;
+			// Some things later in the turn still need the mission: the window for a self-sufficient colony,
+			// the fight with a blockade, and AI Loa turning cubes back into ships before a battle.
+			if (done != null && done.Type == WaypointType.CheckSupportColony || mission.Type == MissionType.DEPLOY_NPG || this.IsFleetInterdicted(fleet))
+				return;
+			List<WaypointInfo> rest = this._db.GetWaypointsByMissionID(missionId).ToList<WaypointInfo>();
+			if (rest.Count == 0 && (done == null || done.Type != WaypointType.ReBase))
+				return;
+			if (rest.Any<WaypointInfo>((Func<WaypointInfo, bool>)(x => x.Type != WaypointType.ReBase && (x.Type != WaypointType.TravelTo || x.SystemID != fleet.SystemID))))
+				return;
+			foreach (WaypointInfo waypoint in rest)
+				this.ProcessWaypoint(waypoint, fleet, mission.UseDirectRoute);
+			// With no room at the new base, the fleet has just been sent home instead.
+			fleet = this._db.GetFleetInfo(fleetId);
+			mission = this._db.GetMissionByFleetID(fleetId);
+			if (fleet == null || mission == null || (mission.ID != missionId || this._db.GetNextWaypointForMission(missionId) != null))
+				return;
+			this._db.RemoveMission(missionId);
+			GameSession.Trace("Fleet " + fleet.Name + " has completed " + (object)mission.Type + " mission to system " + (object)mission.TargetSystemID);
+			this.CompleteMission(fleet);
+		}
+
 		public void ProcessMission(MissionInfo mission)
 		{
 			FleetInfo fleetInfo = this._db.GetFleetInfo(mission.FleetID);
@@ -5785,6 +5814,7 @@ namespace Kerberos.Sots.Strategy
 						}
 						else
 							this.ProcessWaypoint(waypointForMission, fleetInfo, mission.UseDirectRoute);
+						this.FinishRebase(mission.ID, fleetInfo.ID, waypointForMission);
 					}
 					foreach (int standardPlayerId in this._db.GetStandardPlayerIDs())
 					{
