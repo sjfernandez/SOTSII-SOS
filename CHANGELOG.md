@@ -2,7 +2,7 @@
 
 The main changes in each beta, newest first. The patch notes in each download have more detail, including what was tested and what wasn't.
 
-## Unreleased
+## v2.0.0-beta12 (2026-12-31)
 
 **New**
 - The diplomacy screen has a list of the empires you've met. Pick one to see its status, actions, history and espionage side by side. They used to be behind small arrows on each card that were easy to miss.
