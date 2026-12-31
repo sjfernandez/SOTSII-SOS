@@ -2963,7 +2963,7 @@ namespace Kerberos.Sots.Strategy
 								state = DiplomacyState.NON_AGGRESSION;
 								break;
 						}
-						GameSession.PunishWithState(db, offendingPlayer, receivingPlayer, state);
+						db.ChangeDiplomacyState(offendingPlayer, receivingPlayer, state);
 						continue;
 					case ConsequenceType.Trade:
 						using (List<TreatyInfo>.Enumerator enumerator = db.GetTreatyInfos().ToList<TreatyInfo>().GetEnumerator())
@@ -3000,23 +3000,13 @@ namespace Kerberos.Sots.Strategy
 						db.UpdateGenericDiplomacyPoints(receivingPlayer, playerInfo2.GenericDiplomacyPoints + points);
 						continue;
 					case ConsequenceType.War:
-						GameSession.PunishWithState(db, offendingPlayer, receivingPlayer, DiplomacyState.WAR);
+						db.ChangeDiplomacyState(offendingPlayer, receivingPlayer, DiplomacyState.WAR);
 						db.InsertGovernmentAction(offendingPlayer, App.Localize("@GA_DECLAREWAR"), "DeclareWar", 0, 0);
 						continue;
 					default:
 						continue;
 				}
 			}
-		}
-
-		private static void PunishWithState(GameDatabase db, int offendingPlayer, int victimPlayer, DiplomacyState state)
-		{
-			int victimLiking = db.GetDiplomacyInfo(victimPlayer, offendingPlayer).Relations;
-			db.ChangeDiplomacyState(offendingPlayer, victimPlayer, state);
-			// Changing the state copies the offender's liking to the victim.
-			DiplomacyInfo victimInfo = db.GetDiplomacyInfo(victimPlayer, offendingPlayer);
-			victimInfo.Relations = victimLiking;
-			db.UpdateDiplomacyInfo(victimInfo);
 		}
 
 		// Says who broke it. Both sides have to keep to a limit.
@@ -3722,7 +3712,6 @@ namespace Kerberos.Sots.Strategy
 				int otherLiking = this.GameDatabase.GetDiplomacyInfo(other, proposer).Relations;
 				this.GameDatabase.ChangeDiplomacyState(proposer, other, armisticeTreatyInfo.SuggestedDiplomacyState);
 				bool aiPeace = endsWar && this.GameDatabase.GetAIPeace();
-				// Changing the state copies the proposer's liking to the other side, and any gift would be lost with it.
 				// After a war, left near zero, the AI would declare war again within five turns.
 				int least = aiPeace ? 900 : 0;
 				DiplomacyState state = this.GameDatabase.GetDiplomacyStateBetweenPlayers(proposer, other);

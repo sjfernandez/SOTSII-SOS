@@ -7627,7 +7627,10 @@ namespace Kerberos.Sots.Data
 					TurnNumber = this.GetTurnCount(),
 					ShowsDialog = false
 				});
-			this.UpdateDiplomacyState(playerID, towardsPlayerID, state, diplomacyInfo.Relations, true);
+			// Only the state is shared. Each side keeps its own opinion of the other.
+			int otherLiking = this.GetDiplomacyInfo(towardsPlayerID, playerID).Relations;
+			this.UpdateDiplomacyState(playerID, towardsPlayerID, state, diplomacyInfo.Relations, false);
+			this.UpdateDiplomacyState(towardsPlayerID, playerID, state, otherLiking, false);
 		}
 
 		public void InsertDiplomacyReactionHistoryEntry(
