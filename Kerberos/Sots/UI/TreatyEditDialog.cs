@@ -321,6 +321,7 @@ namespace Kerberos.Sots.UI
 			LimitationTreatyInfo editedTreaty = (LimitationTreatyInfo)this._editedTreaty;
 			editedTreaty.LimitationAmount = (float)e.NewValue;
 			this._app.UI.SetText("txtLimitationValue", editedTreaty.LimitationAmount.ToString());
+			this.SyncLimitNotes();
 		}
 
 		private void _durationSpinner_ValueChanged(object sender, ValueChangedEventArgs e)
@@ -524,18 +525,20 @@ namespace Kerberos.Sots.UI
 		}
 
 		// You have to keep to it too.
-		private void SyncWeaponNote()
+		private void SyncLimitNotes()
 		{
 			LimitationTreatyInfo limitation = this._editedTreaty as LimitationTreatyInfo;
 			string note = string.Empty;
 			if (limitation != null && limitation.LimitationType == LimitationTreatyType.Weapon && !string.IsNullOrEmpty(limitation.LimitationGroup))
 				note = string.Format(App.Localize("@UI_TREATY_WEAPON_YOUR_SHIPS"), (object)GameSession.CountShipsWithWeapon(this._app.GameDatabase, limitation.InitiatingPlayerId, limitation.LimitationGroup));
 			this._app.UI.SetText("lblWeaponNote", note);
+			bool picked = limitation != null && (!TreatyEditDialog.EnableGroupList.Contains(limitation.LimitationType) || !string.IsNullOrEmpty(limitation.LimitationGroup));
+			this._app.UI.SetText("lblBreaksNote", picked && GameSession.BreaksLimit(this._app.GameDatabase, limitation, limitation.InitiatingPlayerId) ? App.Localize("@UI_TREATY_YOU_BREAK_IT") : string.Empty);
 		}
 
 		private void SyncLimitationGroup(LimitationTreatyType ltt)
 		{
-			this.SyncWeaponNote();
+			this.SyncLimitNotes();
 			this._app.UI.ClearItems("lstLimitationGroup");
 			switch (ltt)
 			{
@@ -573,7 +576,7 @@ namespace Kerberos.Sots.UI
 						break;
 					}
 				case LimitationTreatyType.ResearchTech:
-					using (List<Tech>.Enumerator enumerator = this._app.AssetDatabase.MasterTechTree.Technologies.GetEnumerator())
+					using (IEnumerator<Tech> enumerator = this._app.AssetDatabase.MasterTechTree.Technologies.OrderBy<Tech, string>(x => x.Name).GetEnumerator())
 					{
 						while (enumerator.MoveNext())
 						{
@@ -726,7 +729,7 @@ namespace Kerberos.Sots.UI
 							editedTreaty.LimitationGroup = msgParams[0];
 							break;
 					}
-					this.SyncWeaponNote();
+					this.SyncLimitNotes();
 					this.SyncRDPCost((TreatyInfo)editedTreaty);
 				}
 				else if (panelId == "lstConsequences")
@@ -817,7 +820,10 @@ namespace Kerberos.Sots.UI
 				{
 					float result = 0.0f;
 					if (float.TryParse(msgParams[0], out result))
+					{
 						((LimitationTreatyInfo)this._editedTreaty).LimitationAmount = result;
+						this.SyncLimitNotes();
+					}
 				}
 			}
 			base.OnPanelMessage(panelId, msgType, msgParams);

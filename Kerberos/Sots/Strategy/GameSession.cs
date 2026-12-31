@@ -11484,7 +11484,8 @@ namespace Kerberos.Sots.Strategy
 			int turn = this._db.GetTurnCount();
 			List<TreatyInfo> list2 = list1.Where<TreatyInfo>((Func<TreatyInfo, bool>)(x =>
 		   {
-			   if (x.Type == TreatyType.Trade && x.StartingTurn < turn && x.StartingTurn + x.Duration > turn)
+			   // 0 turns means it never runs out
+			   if (x.Type == TreatyType.Trade && x.StartingTurn < turn && (x.Duration == 0 || x.StartingTurn + x.Duration > turn))
 				   return x.Active;
 			   return false;
 		   })).ToList<TreatyInfo>();

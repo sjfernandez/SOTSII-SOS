@@ -18,11 +18,15 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - Gifts and fines in a treaty can't be negative anymore. An AI could say yes to one and pay you.
 - You can't offer more money with treaties than you have. That counts your other offers that are still waiting for an answer.
 - A treaty can't last a negative number of turns. That earned you diplomacy points, even if the other side said no. The cost on the Done button now changes with the length.
-- Changing the type of treaty keeps the length and the gift you added. The gift stayed on the list but was never sent.
+- Changing the type of treaty keeps the length and the gift you added. The gift used to stay on the list without being sent.
 - Gifts and fines of 10,000,000 or more show the full number in all the treaty windows. It used to say 1E+07. Long penalty names aren't cut off anymore either.
+- Long names fit in the treaty windows. Some limits, weapons and technologies were cut off in their lists, and so was the message about a broken treaty.
 - Opening a gift or a fine to edit it keeps its amount. It used to go back to 50,000.
 - The note that says an empire is unlikely to agree now takes your gift into account.
 - AI empires turn down a limitation treaty if they already break the limit or can't afford the fine. They used to toss a coin without looking, so you could ask for a tiny fleet with a huge fine and collect the money next turn.
+- Trade treaties with a length of 0 turns work. The window starts at 0, which means it never runs out, but trade never happened under one. Treaties like that in your old saves start working too.
+- The treaty window warns you if you'd break a limitation treaty right away. You have to keep to the limit as well.
+- You can scroll the long lists in the treaty window. They ran off the bottom of the screen, so you couldn't pick most weapons or technologies. Technologies are in alphabetical order too.
 - Weapon limitation treaties work. They never caught anyone before. Now an empire breaks one if any ship in its fleets carries the weapon. Reserve ships, defense ships and Suul'ka don't count, and drones, boarding pods, shuttles and bio missiles are off the list. The treaty window tells you how many of your own ships have it, and an AI that signs stops designing ships with it. Weapon treaties signed before this version run out without being checked.
 
 ## v2.0.0-beta11 (2026-12-29)
