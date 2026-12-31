@@ -573,7 +573,7 @@ namespace Kerberos.Sots.UI
 						break;
 					}
 				case LimitationTreatyType.ResearchTech:
-					using (List<Tech>.Enumerator enumerator = this._app.AssetDatabase.MasterTechTree.Technologies.GetEnumerator())
+					using (IEnumerator<Tech> enumerator = this._app.AssetDatabase.MasterTechTree.Technologies.OrderBy<Tech, string>(x => x.Name).GetEnumerator())
 					{
 						while (enumerator.MoveNext())
 						{

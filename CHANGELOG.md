@@ -24,6 +24,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 - Opening a gift or a fine to edit it keeps its amount. It used to go back to 50,000.
 - The note that says an empire is unlikely to agree now takes your gift into account.
 - AI empires turn down a limitation treaty if they already break the limit or can't afford the fine. They used to toss a coin without looking, so you could ask for a tiny fleet with a huge fine and collect the money next turn.
+- You can scroll the long lists in the treaty window. They ran off the bottom of the screen, so you couldn't pick most weapons or technologies. Technologies are in alphabetical order too.
 - Weapon limitation treaties work. They never caught anyone before. Now an empire breaks one if any ship in its fleets carries the weapon. Reserve ships, defense ships and Suul'ka don't count, and drones, boarding pods, shuttles and bio missiles are off the list. The treaty window tells you how many of your own ships have it, and an AI that signs stops designing ships with it. Weapon treaties signed before this version run out without being checked.
 
 ## v2.0.0-beta11 (2026-12-29)

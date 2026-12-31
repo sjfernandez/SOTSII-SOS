@@ -21016,7 +21016,7 @@
 
       <panel id="list_shape" left="0" top="20" width="parent:width" clipping="true" input="false"></panel>
 
-      <list_box2 id="list" selection_template="StandardListBoxSelection" left="-15" width="parent:width+15" clipping="false" dynamic_size="true"  stretch_items="true" item_template="menubutton2">
+      <list_box2 id="list" selection_template="StandardListBoxSelection" left="-15" width="parent:width+15" clipping="false" dynamic_size="true" max_dynamic_height="315" stretch_items="true" item_template="menubutton2">
         <var id="color_idle"        value="var:BorderBlueIdle"></var>
         <var id="color_mouse_over"  value="var:BorderBlueMouseOver"></var>
         <var id="color_pressed"     value="var:BorderBluePressed"></var>
