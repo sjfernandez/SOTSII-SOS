@@ -2,6 +2,11 @@
 
 The main changes in each beta, newest first. The [patch notes](docs/patch-notes) for each one have more detail, including what was tested and what wasn't.
 
+## Unreleased
+
+**Fixed**
+- Starting a war no longer replaces the other empire's opinion of you with your opinion of them. That happened with a surprise attack, and each time you attacked a fleet you reacted to.
+
 ## v2.0.0-beta14 (2026-12-31)
 
 **Fixed**
