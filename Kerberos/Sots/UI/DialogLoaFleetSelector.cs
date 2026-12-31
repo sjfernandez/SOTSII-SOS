@@ -93,134 +93,76 @@ namespace Kerberos.Sots.UI
 				this.selectedcompo = new int?(Compositionid);
 				List<DesignInfo> list = Kerberos.Sots.StarFleet.StarFleet.GetDesignBuildOrderForComposition(this._app.Game, this._basefleet.ID, loaFleetComposition, this._mission).ToList<DesignInfo>();
 				int fleetLoaCubeValue = Kerberos.Sots.StarFleet.StarFleet.GetFleetLoaCubeValue(this._app.Game, this._basefleet.ID);
-				int num = 0;
+				List<DesignInfo> riders = list.Where<DesignInfo>((Func<DesignInfo, bool>)(x => x.Class == ShipClass.BattleRider)).ToList<DesignInfo>();
 				DesignInfo command = list.FirstOrDefault<DesignInfo>((Func<DesignInfo, bool>)(x => x.GetCommandPoints() > 0));
 				bool nothingBuilt = false;
-				List<DesignInfo> list2 = (from X in list
-										  where X.Class == ShipClass.BattleRider
-										  select X).ToList<DesignInfo>();
-				this._app.UI.ClearItems(this._app.UI.Path(new string[]
+				// Each hull with its riders, and whether there are cubes for them. This follows BuildFleetFromCompositionID.
+				List<List<KeyValuePair<DesignInfo, bool>>> groups = new List<List<KeyValuePair<DesignInfo, bool>>>();
+				foreach (DesignInfo hull in list)
 				{
-					base.ID,
-					DialogLoaFleetSelector.UIShipList
-				}));
-				foreach (DesignInfo designInfo in list)
-				{
-					if (designInfo.Class != ShipClass.BattleRider && !(designInfo.GetRealShipClass() == RealShipClasses.BoardingPod) && !(designInfo.GetRealShipClass() == RealShipClasses.Drone) && !(designInfo.GetRealShipClass() == RealShipClasses.EscapePod))
+					if (hull.Class == ShipClass.BattleRider || hull.GetRealShipClass() == RealShipClasses.BoardingPod || hull.GetRealShipClass() == RealShipClasses.Drone || hull.GetRealShipClass() == RealShipClasses.EscapePod)
+						continue;
+					int cost = hull.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null);
+					bool affordable = !nothingBuilt && cost <= fleetLoaCubeValue;
+					// Without its command ship the fleet isn't built at all.
+					if (hull == command)
 					{
-						this._app.UI.AddItem(this._app.UI.Path(new string[]
-						{
-							base.ID,
-							DialogLoaFleetSelector.UIShipList
-						}), "", DialogLoaFleetSelector.designlistid, designInfo.Name);
-						string itemGlobalID = this._app.UI.GetItemGlobalID(this._app.UI.Path(new string[]
-						{
-							base.ID,
-							DialogLoaFleetSelector.UIShipList
-						}), "", DialogLoaFleetSelector.designlistid, "");
-						this._app.UI.SetText(this._app.UI.Path(new string[]
-						{
-							itemGlobalID,
-							"designName"
-						}), designInfo.Name);
-						this._app.UI.SetVisible(this._app.UI.Path(new string[]
-						{
-							itemGlobalID,
-							"designDeleteButton"
-						}), false);
-						bool affordable = !nothingBuilt && num + designInfo.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null) <= fleetLoaCubeValue;
-						// Without its command ship the fleet isn't built at all.
-						if (designInfo == command)
-						{
-							nothingBuilt = !affordable;
-							command = null; // the same design can be in the fleet twice
-						}
-						if (affordable)
-						{
-							this._app.UI.SetPropertyColor(this._app.UI.Path(new string[]
-							{
-								itemGlobalID,
-								"designName"
-							}), "color", new Vector3(255f, 255f, 255f));
-							num += designInfo.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null);
-						}
-						else
-						{
-							this._app.UI.SetPropertyColor(this._app.UI.Path(new string[]
-							{
-								itemGlobalID,
-								"designName"
-							}), "color", new Vector3(255f, 0f, 0f));
-						}
-						DialogLoaFleetSelector.designlistid++;
-						List<CarrierWingData> list3 = RiderManager.GetDesignBattleriderWingData(this._app, designInfo).ToList<CarrierWingData>();
-						using (List<CarrierWingData>.Enumerator enumerator2 = list3.GetEnumerator())
-						{
-							while (enumerator2.MoveNext())
-							{
-								//DialogLoaFleetSelector.<> c__DisplayClass16 CS$<> 8__locals2 = new DialogLoaFleetSelector.<> c__DisplayClass16();
-								//CS$<> 8__locals2.CS$<> 8__locals14 = CS$<> 8__locals1;
-								CarrierWingData wd = enumerator2.Current;
-								List<DesignInfo> classriders = (from x in list2
-																where StrategicAI.BattleRiderMountSet.GetMatchingTurretClass(x) == wd.Class
-																select x).ToList<DesignInfo>();
-								if (classriders.Any<DesignInfo>() && wd.SlotIndexes.Any<int>())
-								{
-									DesignInfo designInfo2 = classriders.FirstOrDefault((DesignInfo x) => classriders.Count((DesignInfo j) => j.ID == x.ID) >= wd.SlotIndexes.Count);
-									foreach (int num2 in wd.SlotIndexes)
-									{
-										if (designInfo2 != null)
-										{
-											this._app.UI.AddItem(this._app.UI.Path(new string[]
-											{
-												base.ID,
-												DialogLoaFleetSelector.UIShipList
-											}), "", DialogLoaFleetSelector.designlistid, designInfo2.Name);
-											itemGlobalID = this._app.UI.GetItemGlobalID(this._app.UI.Path(new string[]
-											{
-												base.ID,
-												DialogLoaFleetSelector.UIShipList
-											}), "", DialogLoaFleetSelector.designlistid, "");
-											this._app.UI.SetText(this._app.UI.Path(new string[]
-											{
-												itemGlobalID,
-												"designName"
-											}), designInfo2.Name);
-											this._app.UI.SetVisible(this._app.UI.Path(new string[]
-											{
-												itemGlobalID,
-												"designDeleteButton"
-											}), false);
-											// Riders aren't built without their carrier.
-											if (affordable && num + designInfo2.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null) <= fleetLoaCubeValue)
-											{
-												this._app.UI.SetPropertyColor(this._app.UI.Path(new string[]
-												{
-													itemGlobalID,
-													"designName"
-												}), "color", new Vector3(255f, 255f, 255f));
-												num += designInfo2.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null);
-											}
-											else
-											{
-												this._app.UI.SetPropertyColor(this._app.UI.Path(new string[]
-												{
-													itemGlobalID,
-													"designName"
-												}), "color", new Vector3(255f, 0f, 0f));
-											}
-											list2.Remove(designInfo2);
-											DialogLoaFleetSelector.designlistid++;
-										}
-									}
-								}
-							}
-						}
+						nothingBuilt = !affordable;
+						command = null; // the same design can be in the fleet twice
 					}
+					List<KeyValuePair<DesignInfo, bool>> group = new List<KeyValuePair<DesignInfo, bool>>() { new KeyValuePair<DesignInfo, bool>(hull, affordable) };
+					groups.Add(group);
+					if (!affordable)
+						continue;
+					fleetLoaCubeValue -= cost;
+					foreach (DesignInfo rider in this.TakeRiders(riders, hull))
+					{
+						cost = rider.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null);
+						group.Add(new KeyValuePair<DesignInfo, bool>(rider, cost <= fleetLoaCubeValue));
+						if (cost <= fleetLoaCubeValue)
+							fleetLoaCubeValue -= cost;
+					}
+				}
+				// Riders nobody else took are listed with the carriers that won't be built.
+				foreach (List<KeyValuePair<DesignInfo, bool>> group in groups.Where<List<KeyValuePair<DesignInfo, bool>>>((Func<List<KeyValuePair<DesignInfo, bool>>, bool>)(x => !x[0].Value)))
+					group.AddRange(this.TakeRiders(riders, group[0].Key).Select<DesignInfo, KeyValuePair<DesignInfo, bool>>((Func<DesignInfo, KeyValuePair<DesignInfo, bool>>)(x => new KeyValuePair<DesignInfo, bool>(x, false))));
+				string shipList = this._app.UI.Path(base.ID, DialogLoaFleetSelector.UIShipList);
+				this._app.UI.ClearItems(shipList);
+				foreach (KeyValuePair<DesignInfo, bool> ship in groups.SelectMany<List<KeyValuePair<DesignInfo, bool>>, KeyValuePair<DesignInfo, bool>>((Func<List<KeyValuePair<DesignInfo, bool>>, IEnumerable<KeyValuePair<DesignInfo, bool>>>)(x => x)))
+				{
+					this._app.UI.AddItem(shipList, "", DialogLoaFleetSelector.designlistid, ship.Key.Name);
+					string itemGlobalID = this._app.UI.GetItemGlobalID(shipList, "", DialogLoaFleetSelector.designlistid, "");
+					this._app.UI.SetText(this._app.UI.Path(itemGlobalID, "designName"), ship.Key.Name);
+					this._app.UI.SetVisible(this._app.UI.Path(itemGlobalID, "designDeleteButton"), false);
+					this._app.UI.SetPropertyColor(this._app.UI.Path(itemGlobalID, "designName"), "color", ship.Value ? new Vector3(255f, 255f, 255f) : new Vector3(255f, 0f, 0f));
+					DialogLoaFleetSelector.designlistid++;
 				}
 				this.SyncCompoInfo(loaFleetComposition);
 			}
 		}
+
+		// Fills the carrier's wings from the riders that are left.
+		private List<DesignInfo> TakeRiders(List<DesignInfo> riders, DesignInfo carrier)
+		{
+			List<DesignInfo> taken = new List<DesignInfo>();
+			foreach (CarrierWingData carrierWingData in RiderManager.GetDesignBattleriderWingData(this._app, carrier))
+			{
+				CarrierWingData wd = carrierWingData;
+				if (!wd.SlotIndexes.Any<int>())
+					continue;
+				List<DesignInfo> classriders = riders.Where<DesignInfo>((Func<DesignInfo, bool>)(x => StrategicAI.BattleRiderMountSet.GetMatchingTurretClass(x) == wd.Class)).ToList<DesignInfo>();
+				DesignInfo design = classriders.FirstOrDefault<DesignInfo>((Func<DesignInfo, bool>)(x => classriders.Count<DesignInfo>((Func<DesignInfo, bool>)(j => j.ID == x.ID)) >= wd.SlotIndexes.Count));
+				if (design == null)
+					continue;
+				foreach (int slot in wd.SlotIndexes)
+				{
+					taken.Add(design);
+					riders.Remove(design);
+				}
+			}
+			return taken;
+		}
+
 		protected void SyncCompoInfo(LoaFleetComposition composition)
 		{
 			List<DesignInfo> source = new List<DesignInfo>();
