@@ -1048,6 +1048,100 @@ static void ReflectShield(void)
 	Log(i ? "reflect shield only follows what's still there" : "COULD NOT CHANGE THE REFLECT SHIELD");
 }
 
+// ---- the Suul'ka teleport bubble ----
+// Movement keeps a list of the ships in its bubble, by bare pointers too, and nothing takes a ship off it when
+// it dies. The list is rebuilt while the power is held, but not after that, and the next use of a dead ship crashes.
+// Three loops walk the list: clearing the bubble, fading the ships and moving them. Each skips what's gone.
+static void *b_clear, *b_clearSkip, *b_fade, *b_fadeSkip, *b_move, *b_moveSkip;
+static int g_bubbleGone;
+
+static BOOL __cdecl InBubble(BYTE *owner, BYTE *ship)
+{
+	int lines = g_logLines;
+	if (!ship) return FALSE;
+	if (StillThere(*(BYTE **)(owner + 0x3c), ship)) return TRUE;
+	if (g_bubbleGone++ < 10)
+	{
+		g_logLines = 0; // as above, even when the log is full
+		Log("teleport bubble: skipped a ship that was gone");
+		g_logLines = lines;
+	}
+	return FALSE;
+}
+
+static __declspec(naked) void BubbleClear(void)
+{
+	__asm {
+		push dword ptr [edi]
+		push dword ptr [ebp + 0xc]
+		call InBubble
+		add esp, 8
+		test eax, eax
+		jz gone
+		mov eax, [edi]
+		jmp dword ptr [b_clear]
+	gone:
+		jmp dword ptr [b_clearSkip]
+	}
+}
+
+static __declspec(naked) void BubbleFade(void)
+{
+	__asm {
+		push dword ptr [esi]
+		push dword ptr [ebp + 0xc]
+		call InBubble
+		add esp, 8
+		test eax, eax
+		jz gone
+		mov eax, [esi]
+		jmp dword ptr [b_fade]
+	gone:
+		jmp dword ptr [b_fadeSkip]
+	}
+}
+
+static __declspec(naked) void BubbleMove(void)
+{
+	__asm {
+		push dword ptr [edi]
+		push dword ptr [ebp + 0xc]
+		call InBubble
+		add esp, 8
+		test eax, eax
+		jz gone
+		fldz
+		mov ecx, [edi]
+		fst dword ptr [esp + 0x90]
+		jmp dword ptr [b_move]
+	gone:
+		jmp dword ptr [b_moveSkip]
+	}
+}
+
+static void TeleportBubble(void)
+{
+	static const Code code[] = {
+		{ 0x12cbcf, 6, "\x8b\xbb\xbc\x07\x00\x00" },                         // the list
+		{ 0x12cce7, 13, "\x8b\x07\x85\xc0\x74\x22\xc6\x80\x02\x02\x00\x00\x00" },
+		{ 0x12cd0f, 7, "\x83\xc7\x14\x89\x7c\x24\x10" },
+		{ 0x12cf27, 11, "\x8b\x06\x85\xc0\x74\x0e\x80\x7c\x24\x12\x00" },
+		{ 0x12cf56, 9, "\x83\xc6\x14\x3b\xb3\xc0\x07\x00\x00" },
+		{ 0x12d030, 18, "\xd9\xee\x8b\x0f\xd9\x94\x24\x90\x00\x00\x00\xd9\x94\x24\x94\x00\x00\x00" },
+		{ 0x12d248, 9, "\x83\xc7\x14\x3b\xbb\xc0\x07\x00\x00" },
+		{ 0xaafce, 9, "\x8d\x44\x24\x14\x8d\x77\x04\x50\x8d" },               // for StillThere, as in the shield
+		{ 0x1ad57c, 7, "\x8b\x4a\x04\x80\x79\x15\x00" },
+		{ 0x1ad588, 3, "\x39\x79\x0c" },
+	};
+	BYTE *b = (BYTE *)GetModuleHandleW(0); int i;
+	if (!Known(code, sizeof(code) / sizeof(code[0]))) { Log("not the mars.exe we know, teleport bubble left alone"); return; }
+	b_clear = b + 0x12cced; b_clearSkip = b + 0x12cd0f; b_fade = b + 0x12cf2d; b_fadeSkip = b + 0x12cf56;
+	b_move = b + 0x12d03b; b_moveSkip = b + 0x12d248;
+	i = PatchCode(b + 0x12cce7, "\xe9", 1, BubbleClear, 6) && PatchCode(b + 0x12cf27, "\xe9", 1, BubbleFade, 6)
+		&& PatchCode(b + 0x12d030, "\xe9", 1, BubbleMove, 11);
+	Log(i ? "teleport bubble skips ships that are gone" : "COULD NOT CHANGE THE TELEPORT BUBBLE");
+}
+
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 {
 	wchar_t p[MAX_PATH]; int n, ok, sharp;
@@ -1071,6 +1165,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD why, void *r)
 	EmptySlots();
 	PathsBehind();
 	ReflectShield();
+	TeleportBubble();
 	Log("edge smoothing %s, softer corners %s, soft shadows %s, colors %s", g_smooth ? "on" : "off", g_occlude ? "on" : "off", g_shadows ? "on" : "off", g_colors ? "on" : "off");
 	if (g_target <= 0 && !g_smooth && !g_occlude && !g_shadows && !g_colors) return TRUE;
 	ok = HookImport("d3d10.dll", "D3D10CreateDeviceAndSwapChain", h_Create, (void **)&o_Create);
