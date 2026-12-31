@@ -1,0 +1,72 @@
+name: Bug report
+description: Something crashed, broke or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. This project is meant for a clean copy of the game, without other mods.
+
+        **Issues are public, and logs contain your Windows username.** Replace it first if you'd rather keep it private.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: It's in the name of the file you downloaded.
+      placeholder: v2.0.0-beta14
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Tell us what you expected too, if it isn't obvious.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Load the save
+        2. End the turn
+        3. ...
+  - type: input
+    id: race
+    attributes:
+      label: Your race
+      placeholder: Tarka
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Single player or multiplayer?
+      options:
+        - Single player
+        - Multiplayer
+    validations:
+      required: true
+  - type: dropdown
+    id: mods
+    attributes:
+      label: Have you used other mods, in this install or this save?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: |
+        Put these in a zip and drag it in here:
+        - the newest log from `%LOCALAPPDATA%\Sword of the Stars II\log`, and the `.dmp` file next to it if the game crashed
+        - a save from just before it happened, from `%USERPROFILE%\Saved Games\Sword of the Stars II`
+        - `bin\x86\uiscale.log` from the game folder, for crashes in battle and display problems. Copy it before you start the game again.
+  - type: input
+    id: card
+    attributes:
+      label: Graphics card and screen size
+      description: Only for display problems.
+      placeholder: RTX 3060, 2560x1440

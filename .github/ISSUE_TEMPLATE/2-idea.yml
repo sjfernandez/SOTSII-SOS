@@ -1,0 +1,33 @@
+name: Idea
+description: Suggest a change, or ask before you build something big
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project stays close to the original game. We fix what's clearly broken and finish what Kerberos clearly started. New systems and big rebalances don't fit here, even good ones.
+  - type: textarea
+    id: now
+    attributes:
+      label: What's the problem?
+      description: What happens in the game now?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: Why does it suit the original game?
+    validations:
+      required: true
+  - type: checkboxes
+    id: work
+    attributes:
+      label: Would you make it yourself?
+      options:
+        - label: I'd like to work on this

@@ -4,9 +4,9 @@ Thanks for wanting to help. You don't need to write code: a clear bug report is 
 
 ## Report a bug
 
-Open an [issue](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/issues) and tell us:
+Open an [issue](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/issues/new/choose) and pick the bug report. It asks for:
 
-- which version you're on, for example v2.0.0-beta9
+- which version you're on, for example v2.0.0-beta14
 - what happened and what you expected
 - how to make it happen again
 - your race, and whether it was single player or multiplayer
@@ -16,13 +16,23 @@ This project is meant for a clean copy of the game. If you've used other mods, c
 
 Attach a zip with the newest log from `%LOCALAPPDATA%\Sword of the Stars II\log` and a save from just before the problem. Issues are public and logs contain your Windows username, so replace it first if you'd rather keep it private.
 
+Just have a question? Ask in [Discussions](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/discussions).
+
 ## Suggest a change
 
 This mod stays close to the original game. We fix what's clearly broken and finish what Kerberos clearly started, so current players don't have to relearn anything. Exploits count as broken. New systems and big rebalances don't fit here, even good ones.
 
 Tell us why you think your idea suits the base game.
 
-Open an issue before you start on anything big. Changes to game balance need a yes there first, even when the old numbers look wrong. Loa play differently from every other race, and that has to stay.
+Before you spend time on it, check where your change fits:
+
+| | What |
+|---|---|
+| **Send a pull request** | Bug fixes, typos and text, guides, speed fixes with timings |
+| **Ask in an issue first** | Game balance, new features, new art, anything big, anything that changes what's stored in a save |
+| **Not for this project** | Built `.dll` or `.exe` files, other mods merged in, new game systems, clean-ups across the whole code |
+
+Changes to game balance need a yes in the issue, even when the old numbers look wrong. Loa play differently from every other race, and that has to stay.
 
 ## Send a change
 
