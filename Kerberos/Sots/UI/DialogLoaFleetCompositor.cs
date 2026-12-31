@@ -319,51 +319,20 @@ namespace Kerberos.Sots.UI
 			return true;
 		}
 
-		private void RemoveDesign(int designid, bool listid = true)
+		private void RemoveDesign(int listid)
 		{
-			int removedinex = 0;
-			if (listid)
+			int designid = this.ListDesignMap[listid];
+			int removedinex = this.SelectedDesigns[designid]--;
+			DialogLoaFleetCompositor.RiderStruct carrier = this.RiderListMap.FirstOrDefault<DialogLoaFleetCompositor.RiderStruct>((Func<DialogLoaFleetCompositor.RiderStruct, bool>)(x => x.CarrierDesignID == designid && x.SelectedDesignCarrierKey == removedinex));
+			if (carrier != null)
 			{
-				removedinex = this.SelectedDesigns[this.ListDesignMap[designid]];
-				if (this.SelectedDesigns.ContainsKey(this.ListDesignMap[designid]))
-				{
-					Dictionary<int, int> selectedDesigns;
-					int listDesign;
-					(selectedDesigns = this.SelectedDesigns)[listDesign = this.ListDesignMap[designid]] = selectedDesigns[listDesign] - 1;
-				}
-				designid = this.ListDesignMap[designid];
+				// Its own riders go with it. The same design may also be in another carrier's wing.
+				foreach (int rider in carrier.WingData.SelectMany<DialogLoaFleetCompositor.RiderWingStruct, int>((Func<DialogLoaFleetCompositor.RiderWingStruct, IEnumerable<int>>)(x => x.riders)))
+					--this.SelectedDesigns[rider];
+				this.RiderListMap.Remove(carrier);
+				if (this.SelectedClass == RealShipClasses.BattleRider || this.SelectedClass == RealShipClasses.BattleShip || this.SelectedClass == RealShipClasses.BattleCruiser)
+					this.SyncDesignListList(this.SelectedClass);
 			}
-			else if (this.SelectedDesigns.ContainsKey(designid))
-			{
-				Dictionary<int, int> selectedDesigns;
-				int index;
-				(selectedDesigns = this.SelectedDesigns)[index = designid] = selectedDesigns[index] - 1;
-			}
-			bool flag = false;
-			foreach (DialogLoaFleetCompositor.RiderStruct riderStruct in this.RiderListMap.Where<DialogLoaFleetCompositor.RiderStruct>((Func<DialogLoaFleetCompositor.RiderStruct, bool>)(x =>
-		   {
-			   if (x.CarrierDesignID == designid)
-				   return x.SelectedDesignCarrierKey == removedinex;
-			   return false;
-		   })))
-			{
-				flag = true;
-				foreach (DialogLoaFleetCompositor.RiderWingStruct riderWingStruct in riderStruct.WingData)
-				{
-					using (List<int>.Enumerator enumerator = riderWingStruct.riders.GetEnumerator())
-					{
-						if (enumerator.MoveNext())
-							this.RemoveDesign(enumerator.Current, false);
-					}
-				}
-			}
-			if (flag)
-				this.RiderListMap.Remove(this.RiderListMap.First<DialogLoaFleetCompositor.RiderStruct>((Func<DialogLoaFleetCompositor.RiderStruct, bool>)(x =>
-			   {
-				   if (x.CarrierDesignID == designid)
-					   return x.SelectedDesignCarrierKey == removedinex;
-				   return false;
-			   })));
 			DesignInfo designInfo = this._app.GameDatabase.GetDesignInfo(designid);
 			if (designInfo.Class != ShipClass.BattleRider)
 				return;
@@ -484,7 +453,7 @@ namespace Kerberos.Sots.UI
 				{
 					if (!(panelName == "gameWorkingFleet"))
 						return;
-					this.RemoveDesign(int.Parse(msgParams[0].Split('|')[0]), true);
+					this.RemoveDesign(int.Parse(msgParams[0].Split('|')[0]));
 					this.SyncDesignWorkingList();
 				}
 			}
@@ -515,7 +484,7 @@ namespace Kerberos.Sots.UI
 					this.namedialog = this._app.UI.CreateDialog((Dialog)new GenericTextEntryDialog(this._app, "Enter Name for Composition", "input a name for your fleet composition", "Composition", 1024, 3, false, EditBoxFilterMode.None), null);
 				else if (panelName.StartsWith("designDeleteButton"))
 				{
-					this.RemoveDesign(int.Parse(panelName.Split('|')[2]), true);
+					this.RemoveDesign(int.Parse(panelName.Split('|')[2]));
 					this.SyncDesignWorkingList();
 				}
 				else
