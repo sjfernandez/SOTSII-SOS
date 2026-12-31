@@ -106,7 +106,8 @@ Testing
   compared 23,856 cases and got the same answers.
 - We checked the diplomacy screen at 2560x1440 and 1920x1080.
 - The longest run with treaties in place was 12 turns, with no errors.
-- [TO FILL IN: turns played by hand on this build]
+- We played 5 turns by hand and sent 2 treaties. One was signed and broken,
+  the other was turned down. There were no errors in the log.
 
 We haven't tried any of this in multiplayer, at 4K or in exclusive fullscreen.
 
