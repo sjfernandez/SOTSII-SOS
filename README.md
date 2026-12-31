@@ -96,7 +96,7 @@ The script sets the Large Address Aware flag in your own `bin\x86\mars.exe`. It 
 
 ## Contributing
 
-Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to report a bug, build the code and send a change.
+Bug reports and pull requests are welcome. [CONTRIBUTING.md](.github/CONTRIBUTING.md) explains how to report a bug, build the code and send a change.
 
 The interface scaling source is in `tools/uiscale/`. To build the helper and its test program, run `build.sh` from Git Bash with LLVM and the Windows 10 SDK installed.
 
