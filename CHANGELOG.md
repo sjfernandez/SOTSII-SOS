@@ -5,7 +5,7 @@ The main changes in each beta, newest first. The patch notes in each download ha
 ## Unreleased
 
 **Fixed**
-- A Suul'ka's reflect shield doesn't crash the game anymore if a ship or missile it's blocking is destroyed at the wrong moment.
+- Firing Tempest Arrays at a Suul'ka doesn't crash the game anymore when its reflect shield is up.
 
 ## v2.0.0-beta12 (2026-12-31)
 
