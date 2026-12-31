@@ -5248,6 +5248,7 @@ namespace Kerberos.Sots.GameStates
 						ShipName = string.Empty
 					};
 					state1 = (IGameObject)Ship.CreateShip(this.App.Game, world, shipInfo, parentId, this._input.ObjectID, playerId, this._starSystemObjects.IsDeepSpace, (IEnumerable<Player>)this._playersInCombat);
+					((Ship)state1).IsMirage = flag;
 					state1.PostSetProp("IsMirage", flag);
 				}
 			}
