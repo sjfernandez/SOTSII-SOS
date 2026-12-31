@@ -94,6 +94,8 @@ namespace Kerberos.Sots.UI
 				List<DesignInfo> list = Kerberos.Sots.StarFleet.StarFleet.GetDesignBuildOrderForComposition(this._app.Game, this._basefleet.ID, loaFleetComposition, this._mission).ToList<DesignInfo>();
 				int fleetLoaCubeValue = Kerberos.Sots.StarFleet.StarFleet.GetFleetLoaCubeValue(this._app.Game, this._basefleet.ID);
 				int num = 0;
+				DesignInfo command = list.FirstOrDefault<DesignInfo>((Func<DesignInfo, bool>)(x => x.GetCommandPoints() > 0));
+				bool nothingBuilt = false;
 				List<DesignInfo> list2 = (from X in list
 										  where X.Class == ShipClass.BattleRider
 										  select X).ToList<DesignInfo>();
@@ -126,7 +128,14 @@ namespace Kerberos.Sots.UI
 							itemGlobalID,
 							"designDeleteButton"
 						}), false);
-						if (num + designInfo.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null) <= fleetLoaCubeValue)
+						bool affordable = !nothingBuilt && num + designInfo.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null) <= fleetLoaCubeValue;
+						// Without its command ship the fleet isn't built at all.
+						if (designInfo == command)
+						{
+							nothingBuilt = !affordable;
+							command = null; // the same design can be in the fleet twice
+						}
+						if (affordable)
 						{
 							this._app.UI.SetPropertyColor(this._app.UI.Path(new string[]
 							{
@@ -182,7 +191,8 @@ namespace Kerberos.Sots.UI
 												itemGlobalID,
 												"designDeleteButton"
 											}), false);
-											if (num + designInfo2.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null) <= fleetLoaCubeValue)
+											// Riders aren't built without their carrier.
+											if (affordable && num + designInfo2.GetPlayerProductionCost(this._app.GameDatabase, this._basefleet.PlayerID, false, null) <= fleetLoaCubeValue)
 											{
 												this._app.UI.SetPropertyColor(this._app.UI.Path(new string[]
 												{
