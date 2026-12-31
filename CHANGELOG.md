@@ -6,7 +6,7 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 
 **Fixed**
 - When you put a Loa fleet together, removing one of several carriers leaves the battle riders on the others alone. It could empty another carrier's wing, so the rider count was wrong and you could add more than there was room for.
-- The list of a Loa fleet's ships shows what you'll get for your cubes. Battle riders are red if there aren't enough for their carrier, and don't use up cubes. If there aren't enough for the command ship, everything is red, because the fleet can't be built.
+- The list of a Loa fleet's ships is closer to what you'll get for your cubes. Battle riders are red if there aren't enough for their carrier, and don't use up cubes. If there aren't enough for the command ship, everything is red, because the fleet can't be built.
 
 ## v2.0.0-beta14 (2026-12-31)
 
