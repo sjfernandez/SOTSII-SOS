@@ -1,0 +1,161 @@
+Save Our SOTS2 Extended v2.0.0-beta12
+=====================================
+
+This one is about diplomacy. The screen is easier to use, and treaties do what
+they say. A few of them were free money or free points before.
+
+This community patch for Sword of the Stars II builds on WILLDIEH's SOS,
+Rossinna's updates and zerk-js's beta0. Here's what's changed since beta11.
+
+
+Install
+-------
+
+Install this on a clean copy of the game, without other mods. If you've used
+mods, uninstall the game in Steam, delete what's left of its folder, then
+reinstall it. Saves from a modded game may not load, so start a new game. You
+can install beta12 over an earlier beta.
+
+1. Back up bin\x86\sots2_managed.dll and the assets folder in your Sword of
+   the Stars II install folder.
+2. If you've changed bin\x86\uiscale.ini, write down your settings. The archive
+   replaces that file.
+3. Extract the whole archive into the Sword of the Stars II folder that
+   contains bin and assets. Overwrite when asked.
+4. For the optional 4 GB patch, follow the README in "SOS 4GB Patch".
+
+Saves from earlier betas load in beta12. In multiplayer, everyone needs the
+same version.
+
+
+The diplomacy screen
+--------------------
+
+- There's a list of the empires you've met. Pick one to see its status,
+  actions, history and espionage side by side. They used to be behind small
+  arrows on each card that were easy to miss.
+- The cards and their windows have the same slate look as the other screens.
+  Each empire's color is a stripe along the top and a frame around its
+  portrait, so you can tell two empires of the same race apart.
+- The cards show how many diplomacy points you can really spend on an empire,
+  like "RDP 0 (140 to spend)". They used to leave out your general points,
+  which are worth half.
+- The crossed rifles that mark an empire that hates you now show in the
+  Declare War, Surprise Attack and Lobby windows too.
+- Declaring war, lobbying, requests and demands check the points you have for
+  the empire you're dealing with. They used to check your points for your own
+  race. AI empires had the same mistake when declaring war or lobbying.
+
+
+Treaties
+--------
+
+What the AI does now:
+
+- It only takes the money you offer if it says yes. It used to take it first
+  and keep it even if it said no.
+- It turns down a limitation treaty if it already breaks the limit or can't
+  afford the fine. It used to toss a coin without looking, so you could ask
+  for a tiny fleet with a huge fine and collect the money next turn.
+- It turns down negative gifts and fines.
+
+Weapon limitation treaties work now. They never caught anyone before. An
+empire breaks one if any ship in its fleets carries the weapon. Reserve ships,
+defense ships and Suul'ka don't count. Drones, boarding pods, shuttles and bio
+missiles are off the list. An AI that signs stops designing ships with that
+weapon.
+
+Trade treaties with a length of 0 turns work now. 0 means the treaty never
+runs out, and it's what the window starts with, but no trade ever happened
+under one. If you have one in an old save, it starts trading.
+
+The treaty window:
+
+- It tells you when an AI empire is unlikely to agree to a new relationship,
+  and counts your gift. "Unlikely" means a chance under 25%.
+- Weapons have proper names in alphabetical order, and it says how many of
+  your own ships carry the one you pick.
+- It warns you if you'd break a limitation treaty right away. You have to keep
+  to the limit too.
+- You can scroll the long lists. They ran off the bottom of the screen, so you
+  couldn't pick most weapons or technologies.
+- Long names of limits, weapons and technologies aren't cut off.
+- You can't offer more money than you have. Your other offers that are still
+  waiting for an answer count too.
+- A treaty can't last a negative number of turns. That earned you diplomacy
+  points. The cost on the Done button now changes with the length.
+- Changing the type of treaty keeps your gift. It used to stay on the list but
+  was never sent, and editing it crashed.
+- Editing a gift or a fine keeps its amount. It used to go back to 50,000.
+- Big amounts show the full number. It used to say 1E+07.
+
+Weapon treaties signed before beta12 run out without being checked. The other
+treaties in your save carry on.
+
+
+What we'd like you to test
+--------------------------
+
+Open the diplomacy screen, look around, and send a few treaties. Tell us:
+
+- whether anything is cut off or in the wrong place, and your screen size
+- whether an AI's answer makes no sense to you
+- whether anyone gets fined for a limit they didn't break
+
+
+Testing
+-------
+
+- We ran all of this in the game on copies of a turn 100 save with eight
+  empires. A test script pressed the buttons and read the results.
+- We sent the same 4,320 treaty offers with a gift in the old and new builds.
+  The old AI said no 3,018 times and kept every gift. The new one said no
+  2,954 times and kept none.
+- The other limitation treaties are checked by the same rules as before. We
+  compared 23,856 cases and got the same answers.
+- We ran trade between all eight empires under treaties of different lengths.
+  A length of 0 now trades the same as 20 turns. In the old build it was none.
+- We checked the diplomacy screen at 2560x1440 and 1920x1080.
+- The longest run with treaties in place was 12 turns, with no errors.
+- We played 5 turns by hand and sent 2 treaties. One was signed and broken,
+  the other was turned down. There were no errors in the log.
+
+We haven't tried any of this in multiplayer, at 4K or in exclusive fullscreen.
+
+
+Known issues
+------------
+
+- In multiplayer, money offered to another player with a treaty never reaches
+  them, even if they accept. Use the normal window for giving money.
+- AI truce offers are rare because they cost diplomacy points. The AI never
+  offers trade or limitation treaties.
+- The ? button on the diplomacy screen does nothing.
+- After an evacuation, the game can turn 1,000 imperials into civilians.
+  The colony stays and its population grows back.
+- On very big colonies, the Xombie Plague can die out on the first turn.
+- Any ship that can salvage starts a salvage project every time. The game
+  seems to mean it to be a small chance.
+- Fleet lists still say "1 Ships".
+- Independent races are still off because of an unexplained crash.
+- Morrigi colony traps may still put multiplayer games out of sync.
+- The 3D picture has still only been tried on one graphics card, an Nvidia RTX
+  5070 Ti.
+- Interface scaling is still untested at 4K and in exclusive fullscreen.
+- Keep a backup of any save you care about.
+
+Found a crash? Open an issue on GitHub with the save and the log from
+"[USER]\AppData\Local\Sword of the Stars II\log\". For display problems,
+include bin\x86\uiscale.log too. You can remove your Windows username from
+the logs before posting.
+
+
+Thanks
+------
+
+Thanks to WILLDIEH for SOS, Rossinna for keeping it alive and zerk-js for
+beta0.
+
+NGC 1300 photo by NASA, ESA and The Hubble Heritage Team (STScI/AURA).
+SMAA is by Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro and
+Diego Gutierrez.
