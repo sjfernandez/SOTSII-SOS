@@ -1,6 +1,6 @@
 # Changelog
 
-The main changes in each beta, newest first. The [patch notes](docs/patch-notes) for each one have more detail, including what was tested and what wasn't.
+The main changes in each version, newest first. The [release pages](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/releases), from beta3 on, say what was tested and what wasn't.
 
 ## Unreleased
 
@@ -16,6 +16,9 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 - If you call off a deep space construction mission halfway, or the fleet you're chasing is destroyed, your fleet flies home from where it is. It could jump to the middle of the map.
 - If you cancel a Loa accelerator mission on the turn you give it, the fleet stays where it is, or goes home if it's away from its base. It used to fly the route anyway.
 - The list of a Loa fleet's ships is closer to what you'll get for your cubes. Battle riders are red if there aren't enough for their carrier, and don't use up cubes. If there aren't enough for the command ship, everything is red, because the fleet can't be built.
+
+**Under the hood**
+- The download has this one changelog. It replaces the separate patch notes for every version.
 
 ## v2.0.0-beta14 (2026-12-31)
 
@@ -259,4 +262,33 @@ The project's new name is Save Our SOTS2 Extended. It's the same mod, and the ol
 
 ## v2.0.0-beta0 (2019-11-20)
 
-zerk-js's version, which this mod started from. It builds on WILLDIEH's original SOS and Rossinna's updates. Their changes are listed in `SOS Patch Release Notes.txt`.
+zerk-js's version, which this mod started from. It builds on Rossinna's updates and WILLDIEH's original SOS.
+
+## Rossinna's updates (April to November 2019)
+
+- Merged SOS with PH's version, without PH's economy, tech and weapon changes.
+- Turned AI trade back on.
+- AI empires research shields, riders and cybernetics on purpose, use strike and invasion fleets more, and can attack several planets at once.
+- Rebalanced burst ammo, burst torpedoes, the Ripper and the Blast Storm.
+- Turned independent races off because of a random crash.
+
+## The original SOS (March to April 2019)
+
+WILLDIEH's patch, which started it all.
+
+- AI players no longer share the same random numbers.
+- Reworked how the AI handles budgets, trade, colonies, fleets, stations, research and ship design.
+- Loa, Hiver, Morrigi and Zuul AI play more to their race's strengths.
+- Finished counter-intelligence missions.
+- Diplomacy: treaty answers are no longer a coin toss, lobbying shows your chance of success, and declaring war hurts relations.
+- New events, like a gate being set up, and a warning when you end a turn with no research.
+- Grappler modules for Zuul, Tarka and Hiver.
+- Fixed missing sounds, icons and damage models.
+
+WILLDIEH's [full notes](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/blob/v2.0.0-beta14/docs/patch-notes/SOS%20Patch%20Release%20Notes.txt) and [Rossinna's](https://github.com/sjfernandez/Save-Our-SOTS2-Extended/blob/v2.0.0-beta14/docs/patch-notes/RSlog.txt) are still on GitHub.
+
+## Thanks
+
+- WILLDIEH for SOS, Rossinna for keeping it alive, and zerk-js for beta0.
+- NGC 1300 photo by NASA, ESA and The Hubble Heritage Team (STScI/AURA).
+- SMAA is by Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro and Diego Gutierrez.
