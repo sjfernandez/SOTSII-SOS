@@ -124,6 +124,12 @@ namespace Kerberos.Sots.UI
 			this._selectedPlanetForColonize = value;
 		}
 
+		protected override void PickTargetPlanet()
+		{
+			if (!this.IsInTargetSystem(this._selectedPlanetForColonize))
+				this.SetSelectedPlanet(this.GetMissionTargetPlanets().FirstOrDefault<int>(), "");
+		}
+
 		private void SetSelectedPlanet(int value, string trigger)
 		{
 			if (this._selectedPlanetForColonize == value && trigger != "onenter")

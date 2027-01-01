@@ -106,6 +106,12 @@ namespace Kerberos.Sots.UI
 				this.App.UI.SetEnabled("gameConfirmMissionButton", false);
 		}
 
+		protected override void PickTargetPlanet()
+		{
+			if (!this.IsInTargetSystem(this._selectedPlanetForInvasion))
+				this.SetSelectedPlanet(this.GetMissionTargetPlanets().FirstOrDefault<int>(), "");
+		}
+
 		private void SetSelectedPlanet(int value, string trigger)
 		{
 			if (this._selectedPlanetForInvasion == value)

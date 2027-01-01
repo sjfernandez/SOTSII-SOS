@@ -117,6 +117,12 @@ namespace Kerberos.Sots.UI
 			this._supportTripsSpinner.SetValue((double)numSupportTrips);
 		}
 
+		protected override void PickTargetPlanet()
+		{
+			if (!this.IsInTargetSystem(this._selectedPlanetForSupport))
+				this.SetSelectedPlanet(this.GetMissionTargetPlanets().FirstOrDefault<int>(), "");
+		}
+
 		private void SetSelectedPlanet(int value, string trigger)
 		{
 			if (this._selectedPlanetForSupport == value)

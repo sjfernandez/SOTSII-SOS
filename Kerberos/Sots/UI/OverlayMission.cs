@@ -1447,8 +1447,20 @@ namespace Kerberos.Sots.UI
 			this._fleetWidget.SelectedFleet = this.SelectedFleet;
 			if (this._systemWidget != null)
 				this._systemWidget.Sync(this.TargetSystem);
+			this.PickTargetPlanet();
 			this.RefreshMissionDetails(StationType.INVALID_TYPE, 1);
 			this.UpdateCanConfirmMission();
+		}
+
+		// For missions aimed at a planet. Without it the last system's planet stays picked, and the fleet goes to one system to work on another's.
+		protected virtual void PickTargetPlanet()
+		{
+		}
+
+		protected bool IsInTargetSystem(int planet)
+		{
+			OrbitalObjectInfo orbital = planet == 0 ? null : this.App.GameDatabase.GetOrbitalObjectInfo(planet);
+			return orbital != null && orbital.StarSystemID == this.TargetSystem;
 		}
 
 		public void UpdateCanRebaseToTarget()
