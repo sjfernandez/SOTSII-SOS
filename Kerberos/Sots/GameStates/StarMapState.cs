@@ -999,18 +999,19 @@ namespace Kerberos.Sots.GameStates
 				this.App.UI.SetEnabled(panelId14, flag16);
 				this.App.UI.SetEnabled(panelId16, flag18);
 				MissionReasons reasons = new MissionReasons(this.App, num1);
-				this.App.UI.SetTooltip(panelId1, flag3 ? "" : reasons.Why(MissionType.SURVEY));
-				this.App.UI.SetTooltip(panelId2, flag4 ? "" : reasons.Why(MissionType.COLONIZATION));
-				this.App.UI.SetTooltip(panelId3, flag5 ? "" : reasons.Why(MissionType.EVACUATE));
-				this.App.UI.SetTooltip(panelId4, flag6 ? "" : reasons.Why(MissionType.RELOCATION));
-				this.App.UI.SetTooltip(panelId5, flag7 ? "" : reasons.Why(MissionType.PATROL));
-				this.App.UI.SetTooltip(panelId6, flag8 ? "" : reasons.Why(MissionType.INTERDICTION));
-				this.App.UI.SetTooltip(panelId7, flag9 ? "" : reasons.Why(MissionType.STRIKE));
-				this.App.UI.SetTooltip(panelId8, flag10 ? "" : reasons.Why(MissionType.INVASION));
-				this.App.UI.SetTooltip(panelId9, flag11 ? "" : reasons.Why(MissionType.SUPPORT));
-				this.App.UI.SetTooltip(panelId10, flag12 ? "" : reasons.Why(MissionType.CONSTRUCT_STN));
-				this.App.UI.SetTooltip(panelId11, flag13 ? "" : reasons.Why(MissionType.UPGRADE_STN));
-				this.App.UI.SetTooltip(panelId16, flag18 ? "" : reasons.Why(MissionType.PIRACY));
+				this.ShowMissionReason("gameSurveyRow", flag3, reasons, MissionType.SURVEY);
+				this.ShowMissionReason("gameColonizeRow", flag4, reasons, MissionType.COLONIZATION);
+				this.ShowMissionReason("gameEvacuateRow", flag5, reasons, MissionType.EVACUATE);
+				this.ShowMissionReason("gameRelocateRow", flag6, reasons, MissionType.RELOCATION);
+				this.ShowMissionReason("gamePatrolRow", flag7, reasons, MissionType.PATROL);
+				this.ShowMissionReason("gameInterdictRow", flag8, reasons, MissionType.INTERDICTION);
+				this.ShowMissionReason("gameStrikeRow", flag9, reasons, MissionType.STRIKE);
+				this.ShowMissionReason("gameInvadeRow", flag10, reasons, MissionType.INVASION);
+				this.ShowMissionReason("gameSupportRow", flag11, reasons, MissionType.SUPPORT);
+				this.ShowMissionReason("gameConstructStationRow", flag12, reasons, MissionType.CONSTRUCT_STN);
+				this.ShowMissionReason("gameUpgradeStationRow", flag13, reasons, MissionType.UPGRADE_STN);
+				this.ShowMissionReason("gamePiracyRow", flag18, reasons, MissionType.PIRACY);
+				this.App.UI.SetVisible(this.App.UI.Path(this._contextMenuID, "gameEvacuateRow"), this.App.GameDatabase.HasEndOfFleshExpansion());
 				this.App.UI.SetVisible(panelId15, flag14);
 				this.App.UI.SetEnabled(panelId15, flag14);
 				this.App.UI.SetVisible(panelId17, flag19);
@@ -1038,6 +1039,14 @@ namespace Kerberos.Sots.GameStates
 				this.App.UI.ForceLayout(this._contextMenuID);
 				this.App.UI.ForceLayout(this._contextMenuID);
 			}
+		}
+
+		private void ShowMissionReason(string row, bool enabled, MissionReasons reasons, MissionType type)
+		{
+			string reason = enabled ? "" : reasons.Why(type);
+			string panel = this.App.UI.Path(this._contextMenuID, row, "missionReason");
+			this.App.UI.SetVisible(panel, reason != "");
+			this.App.UI.SetText(this.App.UI.Path(panel, "reason_text"), reason);
 		}
 
 		private void ShowResearchContext()
