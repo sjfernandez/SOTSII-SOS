@@ -4625,21 +4625,14 @@ namespace Kerberos.Sots.Strategy
 		public bool DoInterceptMission(MissionInfo mission, WaypointInfo waypoint, FleetInfo fleet)
 		{
 			FleetInfo fi = this._db.GetFleetInfo(mission.TargetFleetID);
-			MoveOrderInfo orderInfoByFleetId1 = this._db.GetMoveOrderInfoByFleetID(fleet.ID);
 			if (fi == null)
 			{
-				// The target is gone. The move order is the only record of where this fleet is, so go home from here.
-				int home = this._db.GetHomeSystem(fleet);
-				if (home != 0 && orderInfoByFleetId1 != null && orderInfoByFleetId1.FromSystemID == 0 && orderInfoByFleetId1.ToSystemID == 0)
-				{
-					Vector3 coords = this._db.GetFleetLocation(fleet.ID, false).Coords;
-					this._db.RemoveMoveOrder(orderInfoByFleetId1.ID);
-					this._db.InsertMoveOrder(fleet.ID, 0, coords, home, Vector3.Zero);
-				}
+				Kerberos.Sots.StarFleet.StarFleet.LeaveChase(this, fleet);
 				return true;
 			}
 			this.AssetDatabase.GetFaction(this._db.GetPlayerInfo(fi.PlayerID).FactionID);
 			this.AssetDatabase.GetFaction(this._db.GetPlayerInfo(fleet.PlayerID).FactionID);
+			MoveOrderInfo orderInfoByFleetId1 = this._db.GetMoveOrderInfoByFleetID(fleet.ID);
 			Vector3 coords1 = this._db.GetFleetLocation(fi.ID, true).Coords;
 			Vector3 targetPosition = coords1;
 			Vector3 coords2 = this._db.GetFleetLocation(fleet.ID, false).Coords;

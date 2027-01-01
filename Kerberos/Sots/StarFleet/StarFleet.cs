@@ -1140,17 +1140,10 @@ namespace Kerberos.Sots.StarFleet
 						game.GameDatabase.RemoveMoveOrder(orderInfoByFleetId.ID);
 					}
 				}
-				else if ((missionByFleetId.Type == MissionType.INTERCEPT || missionByFleetId.Type == MissionType.SPECIAL_CONSTRUCT_STN) && orderInfoByFleetId != null && orderInfoByFleetId.FromSystemID == 0 && orderInfoByFleetId.ToSystemID == 0)
+				else if (missionByFleetId.Type == MissionType.INTERCEPT || missionByFleetId.Type == MissionType.SPECIAL_CONSTRUCT_STN)
 				{
-					// Halfway through a chase. The move order is the only record of where the fleet is, so swap it for one that goes home from here.
-					// Only for chases: Loa accelerator routes have legs like this too, with more queued behind them.
-					int home = game.GameDatabase.GetHomeSystem(fleetInfo);
-					if (home != 0)
-					{
-						Vector3 coords = game.GameDatabase.GetFleetLocation(fleetInfo.ID, false).Coords;
-						game.GameDatabase.RemoveMoveOrder(orderInfoByFleetId.ID);
-						game.GameDatabase.InsertMoveOrder(fleetInfo.ID, 0, coords, home, Vector3.Zero);
-					}
+					// Only for chases: Loa accelerator routes have legs that end in open space too.
+					Kerberos.Sots.StarFleet.StarFleet.LeaveChase(game, fleetInfo);
 				}
 				missionByFleetId.Type = MissionType.RETURN;
 				missionByFleetId.TargetSystemID = 0;
@@ -1168,6 +1161,22 @@ namespace Kerberos.Sots.StarFleet
 			if (stationInfo == null || stationInfo.DesignInfo.StationLevel != 0)
 				return;
 			game.GameDatabase.DestroyStation(game, targetOrbitalObjectId, missionByFleetId.ID);
+		}
+
+		// A chase leg ends in open space, and the move order is the only record of where the fleet is. Swap it for one that goes home from here.
+		public static void LeaveChase(GameSession game, FleetInfo fleet)
+		{
+			GameDatabase db = game.GameDatabase;
+			List<MoveOrderInfo> legs = db.GetMoveOrderInfos().Where<MoveOrderInfo>((Func<MoveOrderInfo, bool>)(x => x.FleetID == fleet.ID)).ToList<MoveOrderInfo>();
+			int home = db.GetHomeSystem(fleet);
+			if (home == 0 || !legs.Any<MoveOrderInfo>((Func<MoveOrderInfo, bool>)(x => x.ToSystemID == 0)))
+				return;
+			Vector3 coords = db.GetFleetLocation(fleet.ID, false).Coords;
+			foreach (MoveOrderInfo leg in legs)
+				db.RemoveMoveOrder(leg.ID);
+			// From a system, the way home gets planned like any other trip.
+			if (db.GetFleetInfo(fleet.ID).SystemID == 0)
+				db.InsertMoveOrder(fleet.ID, 0, coords, home, Vector3.Zero);
 		}
 
 		public static ShipSectionAsset GetStationAsset(
