@@ -162,7 +162,6 @@ namespace Kerberos.Sots.UI
 			bool tired = false;
 			bool based = false;
 			bool unfit = false;
-			bool moving = false;
 			FleetInfo nearest = null;
 			float nearestRange = 0.0f;
 			foreach (FleetInfo fleet in this._fleets)
@@ -186,10 +185,7 @@ namespace Kerberos.Sots.UI
 					float range = Kerberos.Sots.StarFleet.StarFleet.GetFleetRange(this._game, fleet);
 					if (this.Distance(fleet) <= range)
 						return null;
-					// The game measures these from the middle of the map, so the numbers mean nothing.
-					if (fleet.SystemID == 0)
-						moving = true;
-					else if (nearest == null || this.Distance(fleet) - range < this.Distance(nearest) - nearestRange)
+					if (nearest == null || this.Distance(fleet) - range < this.Distance(nearest) - nearestRange)
 					{
 						nearest = fleet;
 						nearestRange = range;
@@ -204,8 +200,6 @@ namespace Kerberos.Sots.UI
 				string tip = nearest.TurnsAway > 0 ? "TIP_AWAY" : (this._loa ? "TIP_ENGINES" : (this._app.LocalPlayer.Faction.CanUseGate() ? "TIP_GATE" : "TIP_ENDURANCE"));
 				return MissionReasons.Text("OUT_OF_RANGE", (object)nearest.Name, (object)distance, (object)reach) + " " + MissionReasons.Text(tip);
 			}
-			if (moving)
-				return MissionReasons.Text("OUT_OF_RANGE_MOVING");
 			if (tired)
 				return MissionReasons.Text("TIRED");
 			if (based && type == MissionType.EVACUATE)
@@ -254,8 +248,7 @@ namespace Kerberos.Sots.UI
 			float distance;
 			if (!this._distances.TryGetValue(fleet.ID, out distance))
 			{
-				int turns;
-				Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(this._game, fleet.ID, fleet.SystemID, this._system, out turns, out distance, false, new float?(), new float?());
+				distance = Kerberos.Sots.StarFleet.StarFleet.GetTripDistance(this._game, fleet, this._system);
 				this._distances.Add(fleet.ID, distance);
 			}
 			return distance;

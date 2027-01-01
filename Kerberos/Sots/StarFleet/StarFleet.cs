@@ -539,10 +539,42 @@ namespace Kerberos.Sots.StarFleet
 			if (Kerberos.Sots.StarFleet.StarFleet.FleetsAlwaysInRange)
 				return true;
 			float num = fleetRange.HasValue ? fleetRange.Value : Kerberos.Sots.StarFleet.StarFleet.GetFleetRange(game, fleet);
+			return (double)Kerberos.Sots.StarFleet.StarFleet.GetTripDistance(game, fleet, systemID, travelSpeed, nodeTravelSpeed) <= (double)num;
+		}
+
+		// How far a fleet has to go from where it is now.
+		public static float GetTripDistance(
+		  GameSession game,
+		  FleetInfo fleet,
+		  int systemID,
+		  float? travelSpeed = null,
+		  float? nodeTravelSpeed = null)
+		{
 			int tripTime;
 			float tripDistance;
-			Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleet.ID, fleet.SystemID, systemID, out tripTime, out tripDistance, false, travelSpeed, nodeTravelSpeed);
-			return (double)tripDistance <= (double)num;
+			MoveOrderInfo move = fleet.SystemID == 0 ? game.GameDatabase.GetMoveOrderInfoByFleetID(fleet.ID) : null;
+			if (move == null)
+			{
+				Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleet.ID, fleet.SystemID, systemID, out tripTime, out tripDistance, false, travelSpeed, nodeTravelSpeed);
+				return tripDistance;
+			}
+			// A new mission doesn't turn a fleet around between stars. It finishes the leg it's on and goes on from there.
+			float leg = game.GetMoveOrderDistance(move, fleet) * Math.Max(1f - move.Progress, 0.0f);
+			if (move.ToSystemID == 0)
+			{
+				// Loa laying accelerators have a leg queued for each one. They keep those if the mission is canceled, and fly them all first.
+				foreach (MoveOrderInfo queued in game.GameDatabase.GetMoveOrderInfos().Where<MoveOrderInfo>((Func<MoveOrderInfo, bool>)(x => x.FleetID == fleet.ID && x.ID != move.ID)).ToList<MoveOrderInfo>())
+				{
+					leg += game.GetMoveOrderDistance(queued, fleet);
+					move = queued;
+				}
+				if (move.ToSystemID == 0)
+					return leg + (game.GameDatabase.GetStarSystemOrigin(systemID) - move.ToCoords).Length;
+			}
+			if (move.ToSystemID == systemID)
+				return leg;
+			Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleet.ID, move.ToSystemID, systemID, out tripTime, out tripDistance, false, travelSpeed, nodeTravelSpeed);
+			return leg + tripDistance;
 		}
 
 		public static List<FleetInfo> GetFleetsInRangeOfSystem(
@@ -554,10 +586,7 @@ namespace Kerberos.Sots.StarFleet
 			List<FleetInfo> fleetInfoList = new List<FleetInfo>();
 			foreach (KeyValuePair<FleetInfo, FleetRangeData> fleetRange in fleetRanges)
 			{
-				int tripTime;
-				float tripDistance;
-				Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleetRange.Key.ID, fleetRange.Key.SystemID, systemID, out tripTime, out tripDistance, false, fleetRange.Value.FleetTravelSpeed, fleetRange.Value.FleetNodeTravelSpeed);
-				if ((double)tripDistance <= (double)fleetRange.Value.FleetRange * (double)scale)
+				if ((double)Kerberos.Sots.StarFleet.StarFleet.GetTripDistance(game, fleetRange.Key, systemID, fleetRange.Value.FleetTravelSpeed, fleetRange.Value.FleetNodeTravelSpeed) <= (double)fleetRange.Value.FleetRange * (double)scale)
 					fleetInfoList.Add(fleetRange.Key);
 			}
 			return fleetInfoList;
@@ -1111,17 +1140,10 @@ namespace Kerberos.Sots.StarFleet
 						game.GameDatabase.RemoveMoveOrder(orderInfoByFleetId.ID);
 					}
 				}
-				else if (missionByFleetId.Type == MissionType.INTERCEPT && orderInfoByFleetId != null && orderInfoByFleetId.FromSystemID == 0 && orderInfoByFleetId.ToSystemID == 0)
+				else if (missionByFleetId.Type == MissionType.INTERCEPT || missionByFleetId.Type == MissionType.SPECIAL_CONSTRUCT_STN)
 				{
-					// Halfway through a chase. The move order is the only record of where the fleet is, so swap it for one that goes home from here.
-					// Only for chases: Loa accelerator routes have legs like this too, with more queued behind them.
-					int home = game.GameDatabase.GetHomeSystem(fleetInfo);
-					if (home != 0)
-					{
-						Vector3 coords = game.GameDatabase.GetFleetLocation(fleetInfo.ID, false).Coords;
-						game.GameDatabase.RemoveMoveOrder(orderInfoByFleetId.ID);
-						game.GameDatabase.InsertMoveOrder(fleetInfo.ID, 0, coords, home, Vector3.Zero);
-					}
+					// Only for chases: Loa accelerator routes have legs that end in open space too.
+					Kerberos.Sots.StarFleet.StarFleet.LeaveChase(game, fleetInfo);
 				}
 				missionByFleetId.Type = MissionType.RETURN;
 				missionByFleetId.TargetSystemID = 0;
@@ -1139,6 +1161,22 @@ namespace Kerberos.Sots.StarFleet
 			if (stationInfo == null || stationInfo.DesignInfo.StationLevel != 0)
 				return;
 			game.GameDatabase.DestroyStation(game, targetOrbitalObjectId, missionByFleetId.ID);
+		}
+
+		// A chase leg ends in open space, and the move order is the only record of where the fleet is. Swap it for one that goes home from here.
+		public static void LeaveChase(GameSession game, FleetInfo fleet)
+		{
+			GameDatabase db = game.GameDatabase;
+			List<MoveOrderInfo> legs = db.GetMoveOrderInfos().Where<MoveOrderInfo>((Func<MoveOrderInfo, bool>)(x => x.FleetID == fleet.ID)).ToList<MoveOrderInfo>();
+			int home = db.GetHomeSystem(fleet);
+			if (home == 0 || !legs.Any<MoveOrderInfo>((Func<MoveOrderInfo, bool>)(x => x.ToSystemID == 0)))
+				return;
+			Vector3 coords = db.GetFleetLocation(fleet.ID, false).Coords;
+			foreach (MoveOrderInfo leg in legs)
+				db.RemoveMoveOrder(leg.ID);
+			// From a system, the way home gets planned like any other trip.
+			if (db.GetFleetInfo(fleet.ID).SystemID == 0)
+				db.InsertMoveOrder(fleet.ID, 0, coords, home, Vector3.Zero);
 		}
 
 		public static ShipSectionAsset GetStationAsset(
@@ -1390,7 +1428,9 @@ namespace Kerberos.Sots.StarFleet
 				case MissionType.SUPPORT:
 					for (int index = 0; index < numTrips; ++index)
 					{
-						if (gameDatabase.GetFleetInfo(fleetID).SupportingSystemID != systemID)
+						// A fleet based here comes home after each trip, but it can be somewhere else when it gets the order.
+						FleetInfo fleetInfo = gameDatabase.GetFleetInfo(fleetID);
+						if (fleetInfo.SupportingSystemID != systemID || index == 0 && fleetInfo.SystemID != systemID)
 							gameDatabase.InsertWaypoint(missionID, WaypointType.TravelTo, new int?(systemID));
 						gameDatabase.InsertWaypoint(missionID, WaypointType.DoMission, new int?());
 						gameDatabase.InsertWaypoint(missionID, type1, new int?());
