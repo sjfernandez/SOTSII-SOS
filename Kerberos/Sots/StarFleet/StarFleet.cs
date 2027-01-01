@@ -539,10 +539,33 @@ namespace Kerberos.Sots.StarFleet
 			if (Kerberos.Sots.StarFleet.StarFleet.FleetsAlwaysInRange)
 				return true;
 			float num = fleetRange.HasValue ? fleetRange.Value : Kerberos.Sots.StarFleet.StarFleet.GetFleetRange(game, fleet);
+			return (double)Kerberos.Sots.StarFleet.StarFleet.GetTripDistance(game, fleet, systemID, travelSpeed, nodeTravelSpeed) <= (double)num;
+		}
+
+		// How far a fleet has to go from where it is now.
+		public static float GetTripDistance(
+		  GameSession game,
+		  FleetInfo fleet,
+		  int systemID,
+		  float? travelSpeed = null,
+		  float? nodeTravelSpeed = null)
+		{
 			int tripTime;
 			float tripDistance;
-			Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleet.ID, fleet.SystemID, systemID, out tripTime, out tripDistance, false, travelSpeed, nodeTravelSpeed);
-			return (double)tripDistance <= (double)num;
+			MoveOrderInfo move = fleet.SystemID == 0 ? game.GameDatabase.GetMoveOrderInfoByFleetID(fleet.ID) : null;
+			if (move == null)
+			{
+				Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleet.ID, fleet.SystemID, systemID, out tripTime, out tripDistance, false, travelSpeed, nodeTravelSpeed);
+				return tripDistance;
+			}
+			// A new mission doesn't turn a fleet around between stars. It finishes the leg it's on and goes on from there.
+			float leg = game.GetMoveOrderDistance(move, fleet) * Math.Max(1f - move.Progress, 0.0f);
+			if (move.ToSystemID == systemID)
+				return leg;
+			if (move.ToSystemID == 0)
+				return leg + (game.GameDatabase.GetStarSystemOrigin(systemID) - move.ToCoords).Length;
+			Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleet.ID, move.ToSystemID, systemID, out tripTime, out tripDistance, false, travelSpeed, nodeTravelSpeed);
+			return leg + tripDistance;
 		}
 
 		public static List<FleetInfo> GetFleetsInRangeOfSystem(
@@ -554,10 +577,7 @@ namespace Kerberos.Sots.StarFleet
 			List<FleetInfo> fleetInfoList = new List<FleetInfo>();
 			foreach (KeyValuePair<FleetInfo, FleetRangeData> fleetRange in fleetRanges)
 			{
-				int tripTime;
-				float tripDistance;
-				Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleetRange.Key.ID, fleetRange.Key.SystemID, systemID, out tripTime, out tripDistance, false, fleetRange.Value.FleetTravelSpeed, fleetRange.Value.FleetNodeTravelSpeed);
-				if ((double)tripDistance <= (double)fleetRange.Value.FleetRange * (double)scale)
+				if ((double)Kerberos.Sots.StarFleet.StarFleet.GetTripDistance(game, fleetRange.Key, systemID, fleetRange.Value.FleetTravelSpeed, fleetRange.Value.FleetNodeTravelSpeed) <= (double)fleetRange.Value.FleetRange * (double)scale)
 					fleetInfoList.Add(fleetRange.Key);
 			}
 			return fleetInfoList;

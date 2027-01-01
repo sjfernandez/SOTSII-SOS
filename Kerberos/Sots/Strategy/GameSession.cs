@@ -7500,6 +7500,16 @@ namespace Kerberos.Sots.Strategy
 			return (_db.GetStarSystemInfo(system1).Origin - _db.GetStarSystemInfo(system2).Origin).Length;
 		}
 
+		// The length of a whole leg, however far along it the fleet is.
+		public float GetMoveOrderDistance(MoveOrderInfo moveOrder, FleetInfo fi)
+		{
+			if (moveOrder.FromSystemID != 0 && moveOrder.ToSystemID != 0)
+				return !this._app.AssetDatabase.GetFaction(this._db.GetPlayerFactionID(fi.PlayerID)).CanUseGravityWell() || this._db.FleetHasCurvatureComp(fi) ? GameSession.GetSystemToSystemDistance(this._db, moveOrder.FromSystemID, moveOrder.ToSystemID) : GameSession.GetGravityWellTravelDistance(this._db, moveOrder);
+			Vector3 from = moveOrder.FromSystemID == 0 ? moveOrder.FromCoords : this._db.GetStarSystemInfo(moveOrder.FromSystemID).Origin;
+			Vector3 to = moveOrder.ToSystemID == 0 ? moveOrder.ToCoords : this._db.GetStarSystemInfo(moveOrder.ToSystemID).Origin;
+			return (to - from).Length;
+		}
+
 		private bool UpdateLinearMove(
 		  MoveOrderInfo moveOrder,
 		  FleetInfo fi,
@@ -7509,18 +7519,8 @@ namespace Kerberos.Sots.Strategy
 		  ref float remainingNodeDistance)
 		{
 			float num1 = usePermNodeLines | useTempNodeLines ? remainingNodeDistance : Kerberos.Sots.StarFleet.StarFleet.GetFleetTravelSpeed(this, moveOrder.FleetID, false);
-			float val2;
+			float val2 = this.GetMoveOrderDistance(moveOrder, fi);
 			Vector3 vector3_1;
-			if (moveOrder.FromSystemID != 0 && moveOrder.ToSystemID != 0)
-			{
-				val2 = !this._app.AssetDatabase.GetFaction(this._db.GetPlayerFactionID(fi.PlayerID)).CanUseGravityWell() || this._db.FleetHasCurvatureComp(fi) ? GameSession.GetSystemToSystemDistance(this.App.Game.GameDatabase, moveOrder.FromSystemID, moveOrder.ToSystemID) : GameSession.GetGravityWellTravelDistance(this._db, moveOrder);
-			}
-			else
-			{
-				Vector3 vector3_2 = moveOrder.FromSystemID == 0 ? moveOrder.FromCoords : this._db.GetStarSystemInfo(moveOrder.FromSystemID).Origin;
-				vector3_1 = (moveOrder.ToSystemID == 0 ? moveOrder.ToCoords : this._db.GetStarSystemInfo(moveOrder.ToSystemID).Origin) - vector3_2;
-				val2 = vector3_1.Length;
-			}
 			if ((double)val2 > 0.0)
 			{
 				float num2 = num1 / val2;
