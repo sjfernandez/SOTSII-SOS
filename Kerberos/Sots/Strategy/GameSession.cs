@@ -8031,7 +8031,8 @@ namespace Kerberos.Sots.Strategy
 			return str;
 		}
 
-		public static float GetGravityWellTravelDistance(GameDatabase gamedb, MoveOrderInfo moveOrder)
+		// Pass the systems a player can see to leave the others out.
+		public static float GetGravityWellTravelDistance(GameDatabase gamedb, MoveOrderInfo moveOrder, ICollection<int> seen = null)
 		{
 			if (moveOrder.FromSystemID != 0 && moveOrder.FromSystemID == moveOrder.ToSystemID)
 				return 0.0f;
@@ -8042,6 +8043,8 @@ namespace Kerberos.Sots.Strategy
 			double progress = (double)moveOrder.Progress;
 			foreach (GameSession.IntersectingSystem intersectingSystem in GameSession.GetIntersectingSystems(gamedb, from, to, 2f))
 			{
+				if (seen != null && !seen.Contains(intersectingSystem.SystemID))
+					continue;
 				if (intersectingSystem.SystemID == moveOrder.FromSystemID || intersectingSystem.SystemID == moveOrder.ToSystemID)
 					num1 += 4f;
 				else if (intersectingSystem.StartOrEnd)

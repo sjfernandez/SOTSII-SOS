@@ -1405,9 +1405,11 @@ namespace Kerberos.Sots.UI
 		// Fleets that can't take the mission aren't in the list. Says how many there are, and why on hover. Null hides it.
 		protected void ShowFleetsThatCantGo(List<FleetInfo> offered)
 		{
+			if (this._missionType == MissionType.REACTION) // That window doesn't have the line.
+				return;
 			int count = 0;
 			string reasons = "";
-			if (offered != null && !this._fleetCentric && this._missionType != MissionType.REACTION)
+			if (offered != null && !this._fleetCentric)
 				reasons = new MissionReasons(this.App, this.TargetSystem).CantGo(this._missionType, offered.Select<FleetInfo, int>((Func<FleetInfo, int>)(x => x.ID)), out count);
 			string panel = this.App.UI.Path(this.ID, "fleetsCantGo");
 			this.App.UI.SetVisible(panel, count > 0);

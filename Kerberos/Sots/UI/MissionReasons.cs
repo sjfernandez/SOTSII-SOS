@@ -31,6 +31,8 @@ namespace Kerberos.Sots.UI
 		}
 
 		private const int MaxNames = 5;
+		private HashSet<int> _seen;
+		private readonly Dictionary<int, float> _seenDistances = new Dictionary<int, float>();
 		private readonly Dictionary<int, float> _distances = new Dictionary<int, float>();
 		private readonly Dictionary<int, float> _ranges = new Dictionary<int, float>();
 		private readonly App _app;
@@ -72,7 +74,7 @@ namespace Kerberos.Sots.UI
 			{
 				// Fleets often share a name. Out of range, each has its own distance, the nearest miss first.
 				bool tooFar = group.Key == Hitch.TooFar;
-				List<List<FleetInfo>> entries = (tooFar ? group.OrderBy<FleetInfo, float>((Func<FleetInfo, float>)(x => this.Distance(x) - this.Range(x))).GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.ID.ToString())) : group.GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.Name))).Take<IGrouping<string, FleetInfo>>(MissionReasons.MaxNames).Select<IGrouping<string, FleetInfo>, List<FleetInfo>>((Func<IGrouping<string, FleetInfo>, List<FleetInfo>>)(x => x.ToList<FleetInfo>())).ToList<List<FleetInfo>>();
+				List<List<FleetInfo>> entries = (tooFar ? group.OrderBy<FleetInfo, float>((Func<FleetInfo, float>)(x => this.SeenDistance(x) - this.Range(x))).GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.ID.ToString())) : group.GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.Name))).Take<IGrouping<string, FleetInfo>>(MissionReasons.MaxNames).Select<IGrouping<string, FleetInfo>, List<FleetInfo>>((Func<IGrouping<string, FleetInfo>, List<FleetInfo>>)(x => x.ToList<FleetInfo>())).ToList<List<FleetInfo>>();
 				string list = string.Join(", ", entries.Select<List<FleetInfo>, string>((Func<List<FleetInfo>, string>)(x =>
 			   {
 				   if (tooFar)
@@ -263,7 +265,7 @@ namespace Kerberos.Sots.UI
 						tired = true;
 						break;
 					case Hitch.TooFar:
-						if (nearest == null || this.Distance(fleet) - this.Range(fleet) < this.Distance(nearest) - this.Range(nearest))
+						if (nearest == null || this.SeenDistance(fleet) - this.Range(fleet) < this.SeenDistance(nearest) - this.Range(nearest))
 							nearest = fleet;
 						break;
 					default:
@@ -349,7 +351,7 @@ namespace Kerberos.Sots.UI
 		// Rounded apart, so it never says a fleet can go exactly as far as it needs to.
 		private string TripText(FleetInfo fleet)
 		{
-			return (Math.Ceiling((double)this.Distance(fleet) * 10.0) / 10.0).ToString("0.0");
+			return (Math.Ceiling((double)this.SeenDistance(fleet) * 10.0) / 10.0).ToString("0.0");
 		}
 
 		private string RangeText(FleetInfo fleet)
@@ -366,6 +368,35 @@ namespace Kerberos.Sots.UI
 				this._ranges.Add(fleet.ID, range);
 			}
 			return range;
+		}
+
+		// Liir trips get longer with every star they pass, also stars that aren't on the map yet. Those only count for whether a fleet
+		// can go. The number shown leaves them out, and is never less than the range.
+		private float SeenDistance(FleetInfo fleet)
+		{
+			if (!this._app.LocalPlayer.Faction.CanUseGravityWell() || this._db.FleetHasCurvatureComp(fleet))
+				return this.Distance(fleet);
+			float distance;
+			if (this._seenDistances.TryGetValue(fleet.ID, out distance))
+				return distance;
+			if (this._seen == null)
+				this._seen = new HashSet<int>(this._db.GetVisibleStarSystemInfos(this._player).Select<StarSystemInfo, int>((Func<StarSystemInfo, int>)(x => x.ID)));
+			MoveOrderInfo move = fleet.SystemID == 0 ? this._db.GetMoveOrderInfoByFleetID(fleet.ID) : (MoveOrderInfo)null;
+			if (fleet.SystemID == 0 && (move == null || move.FromSystemID == 0 || move.ToSystemID == 0))
+				distance = this.Distance(fleet);
+			else if (move == null)
+				distance = this.SeenLeg(fleet.SystemID, this._system);
+			else
+				distance = this.SeenLeg(move.FromSystemID, move.ToSystemID) * Math.Max(1f - move.Progress, 0.0f) + this.SeenLeg(move.ToSystemID, this._system);
+			if ((double)this.Distance(fleet) > (double)this.Range(fleet))
+				distance = Math.Max(distance, this.Range(fleet) + 0.01f);
+			this._seenDistances.Add(fleet.ID, distance);
+			return distance;
+		}
+
+		private float SeenLeg(int from, int to)
+		{
+			return GameSession.GetGravityWellTravelDistance(this._db, new MoveOrderInfo() { FromSystemID = from, ToSystemID = to }, this._seen);
 		}
 
 		private float Distance(FleetInfo fleet)
