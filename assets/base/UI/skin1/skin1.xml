@@ -6069,9 +6069,30 @@
     </panel>
   </panel_template>
 
+  <!-- A mission in a system's menu. missionReason covers the button while it's gray and says why beside it.
+       It can't be a tooltip: the menu is one itself, and the next tooltip closes it. -->
+  <panel_template id="missionbutton">
+    <panel clipping="false">
+      <panel id="var:missionButton" shape="parent" template="menubutton"></panel>
+      <button2 id="missionReason" shape="parent" hidden="true" children_input="false" clipping="false">
+        <image id="idle" shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
+        <panel id="mouse_over" shape="parent" input="false" clipping="false">
+          <image shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
+          <panel template="boxpanel_scale" left="parent:right+8" top="parent:top" width="reason_text:width+8" height="reason_text:height-12" input="false">
+            <var id="box_bgcolor" value="18,24,33,250"></var>
+            <var id="box_olcolor" value="120,140,165,170"></var>
+            <text_box2 id="reason_text" font="Standard_NO" dynamic_size="true" dynamic_width="true" left="4" max_dynamic_width="260" width="260" top="3" input="false"></text_box2>
+          </panel>
+        </panel>
+        <image id="pressed" shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
+        <image id="disabled" shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
+      </button2>
+    </panel>
+  </panel_template>
+
   <panel_template id="StarMapContextMenu">
 
-    <panel shape="parent" input="false">
+    <panel shape="parent" input="false" clipping="false">
 
       <panel id="star_outline" template="OutlineBorder"
        width="system_name:width+80"
@@ -6082,47 +6103,61 @@
       </panel>
 
 
-      <panel id="list" template="BluePopupBorder" left="64" top="30"
-             width="210"
-             height="contents:native_height+8">
+      <!-- The game moves "list" until all of it is on the screen. It's wide enough for the reasons beside the menu, so they stay on it too. -->
+      <panel id="list" left="64" top="30" width="210+8+268" height="menu:height" input="false" clipping="false">
+        <panel id="menu" template="BluePopupBorder" left="parent:left" top="parent:top"
+               width="210"
+               height="contents:native_height+8" clipping="false">
 
-        <column id="contents" shape="content" stretch_items="true" ignore_hidden="true">
+        <column id="contents" shape="content" stretch_items="true" ignore_hidden="true" clipping="false">
           <var id="buttonWidth" value="50"/>
           <var id="buttonHeight" value="20"/>
-          <panel id="gameSurveyButton" height="var:buttonHeight" width="var:buttonWidth" template="menubutton">
+          <panel id="gameSurveyRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameSurveyButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_SURVEY"></var>
           </panel>
-          <panel id="gameColonizeButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameColonizeRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameColonizeButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_COLONIZE"></var>
           </panel>
-          <panel id="gameEvacuateButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameEvacuateRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameEvacuateButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_EVACUATE"></var>
           </panel>
-          <panel id="gameSupportButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameSupportRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameSupportButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_SUPPORT"></var>
           </panel>
-          <panel id="gameRelocateButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameRelocateRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameRelocateButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_RELOCATE"></var>
           </panel>
-          <panel id="gamePatrolButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gamePatrolRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gamePatrolButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_PATROL"></var>
           </panel>
-          <panel id="gameInterdictButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameInterdictRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameInterdictButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_INTERDICT"></var>
           </panel>
-          <panel id="gameInvadeButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameInvadeRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameInvadeButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_INVADE"></var>
           </panel>
-          <panel id="gameStrikeButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameStrikeRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameStrikeButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_STRIKE"></var>
           </panel>
-          <panel id="gamePiracyButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gamePiracyRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gamePiracyButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_PIRACY"></var>
           </panel>
-          <panel id="gameConstructStationButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameConstructStationRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameConstructStationButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_BUILD_STATION"></var>
           </panel>
-          <panel id="gameUpgradeStationButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
+          <panel id="gameUpgradeStationRow" height="var:buttonHeight" width="var:buttonWidth" template="missionbutton">
+            <var id="missionButton" value="gameUpgradeStationButton"></var>
             <var id="menuLabel" value="@UI_MENULABEL_UPGRADE_STATION"></var>
           </panel>
           <panel id="gameContextStationManagerButton" height="var:buttonHeight" width="var:buttonWidth"  template="menubutton">
@@ -6141,6 +6176,7 @@
             <var id="menuLabel" value="DEPLOY NPG" />
           </panel>
         </column>
+        </panel>
       </panel>
     </panel>
   </panel_template>

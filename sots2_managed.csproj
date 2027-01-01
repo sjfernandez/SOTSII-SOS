@@ -1096,6 +1096,7 @@
     <Compile Include="Kerberos\Sots\UI\DialogSuperNova.cs" />
     <Compile Include="Kerberos\Sots\UI\DialogTechIntel.cs" />
     <Compile Include="Kerberos\Sots\UI\DiplomacyCard.cs" />
+    <Compile Include="Kerberos\Sots\UI\MissionReasons.cs" />
     <Compile Include="Kerberos\Sots\UI\OverlayMission.cs" />
     <Compile Include="Kerberos\Sots\UI\OverlayConstructionMission.cs" />
     <Compile Include="Kerberos\Sots\UI\OverlaySpecialConstructionMission.cs" />
