@@ -69,11 +69,18 @@ namespace Kerberos.Sots.UI
 			   return hitch == Hitch.None ? Hitch.Unknown : hitch;
 		   })).OrderBy<IGrouping<Hitch, FleetInfo>, Hitch>((Func<IGrouping<Hitch, FleetInfo>, Hitch>)(x => x.Key)))
 			{
-				List<string> names = group.Key == Hitch.TooFar ? group.OrderBy<FleetInfo, float>((Func<FleetInfo, float>)(x => this.Distance(x) - this.Range(x))).Select<FleetInfo, string>((Func<FleetInfo, string>)(x => MissionReasons.Text("FLEET_TRIP", (object)x.Name, (object)this.TripText(x), (object)this.RangeText(x)))).ToList<string>()
-					: group.GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.Name)).Select<IGrouping<string, FleetInfo>, string>((Func<IGrouping<string, FleetInfo>, string>)(x => x.Count<FleetInfo>() == 1 ? x.Key : x.Key + " x" + (object)x.Count<FleetInfo>())).ToList<string>();
-				string list = string.Join(", ", names.Take<string>(MissionReasons.MaxNames).ToArray<string>());
-				if (names.Count > MissionReasons.MaxNames)
-					list = MissionReasons.Text("AND_MORE", (object)list, (object)(names.Count - MissionReasons.MaxNames));
+				// Fleets often share a name. Out of range, each has its own distance, the nearest miss first.
+				bool tooFar = group.Key == Hitch.TooFar;
+				List<List<FleetInfo>> entries = (tooFar ? group.OrderBy<FleetInfo, float>((Func<FleetInfo, float>)(x => this.Distance(x) - this.Range(x))).GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.ID.ToString())) : group.GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.Name))).Take<IGrouping<string, FleetInfo>>(MissionReasons.MaxNames).Select<IGrouping<string, FleetInfo>, List<FleetInfo>>((Func<IGrouping<string, FleetInfo>, List<FleetInfo>>)(x => x.ToList<FleetInfo>())).ToList<List<FleetInfo>>();
+				string list = string.Join(", ", entries.Select<List<FleetInfo>, string>((Func<List<FleetInfo>, string>)(x =>
+			   {
+				   if (tooFar)
+					   return MissionReasons.Text("FLEET_TRIP", (object)x[0].Name, (object)this.TripText(x[0]), (object)this.RangeText(x[0]));
+				   return x.Count == 1 ? x[0].Name : x[0].Name + " x" + (object)x.Count;
+			   })).ToArray<string>());
+				int more = group.Count<FleetInfo>() - entries.Sum<List<FleetInfo>>((Func<List<FleetInfo>, int>)(x => x.Count));
+				if (more > 0)
+					list = MissionReasons.Text("AND_MORE", (object)list, (object)more);
 				lines.Add(MissionReasons.Text(this.GroupText(type, group.Key), (object)list, (object)Math.Max(this._db.GetRemainingSupportPoints(this._game, this._system, this._player), 0)));
 			}
 			return string.Join("\n", lines.ToArray());
