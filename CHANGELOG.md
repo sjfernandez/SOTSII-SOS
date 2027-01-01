@@ -14,6 +14,7 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 - Whether a fleet between stars can take a new mission now depends on how far it has to go: to the end of the leg it's on, then to the target. The game used to measure from the middle of the map, so a fleet on its way home could be refused a system nearby, or offered one that was too far.
 - If you tell a fleet that's away from its base to support a colony there, it now flies home first. It used to stay where it was, and either help from there or do nothing.
 - If you call off a deep space construction mission halfway, or the fleet you're chasing is destroyed, your fleet flies home from where it is. It could jump to the middle of the map.
+- If you cancel a Loa accelerator mission on the turn you give it, the fleet stays where it is, or goes home if it's away from its base. It used to fly the route anyway.
 - The list of a Loa fleet's ships is closer to what you'll get for your cubes. Battle riders are red if there aren't enough for their carrier, and don't use up cubes. If there aren't enough for the command ship, everything is red, because the fleet can't be built.
 
 ## v2.0.0-beta14 (2026-12-31)
