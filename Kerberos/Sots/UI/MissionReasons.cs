@@ -49,6 +49,8 @@ namespace Kerberos.Sots.UI
 		private string WrongSystem(MissionType type)
 		{
 			bool mine = this._db.GetColonyInfosForSystem(this._system).Any<ColonyInfo>((Func<ColonyInfo, bool>)(x => x.PlayerID == this._player));
+			int? owner = this._db.GetSystemOwningPlayer(this._system);
+			bool owned = owner.HasValue && owner.Value == this._player;
 			switch (type)
 			{
 				case MissionType.SURVEY:
@@ -71,19 +73,24 @@ namespace Kerberos.Sots.UI
 				case MissionType.INTERDICTION:
 					return this._db.CanInterdict(this._player, this._system) ? null : MissionReasons.Text("NOBODY_TO_BLOCKADE");
 				case MissionType.STRIKE:
-					return mine ? MissionReasons.Text("YOURS") : null;
+					return owned ? MissionReasons.Text("YOURS") : null;
 				case MissionType.INVASION:
 					return this._db.CanInvade(this._player, this._system) ? null : MissionReasons.Text("NOBODY_TO_INVADE");
 				case MissionType.PIRACY:
 					if (!this._db.GetStratModifier<bool>(StratModifiers.AllowPrivateerMission, this._player, false))
 						return MissionReasons.Text("NEEDS_TECH", App.Localize("@TECH_NAME_CCC_Commerce_Raiding"));
-					if (this._db.GetMissionsBySystemDest(this._system).Any<MissionInfo>((Func<MissionInfo, bool>)(x => x.Type == MissionType.PIRACY && this._fleets.Any<FleetInfo>((Func<FleetInfo, bool>)(y => y.ID == x.FleetID)))))
+					if (this.IsOnMyWay(MissionType.PIRACY))
 						return MissionReasons.Text("ALREADY_RAIDING");
-					return this._db.SystemContainsEnemyColony(this._player, this._system) ? null : MissionReasons.Text("NOBODY_TO_RAID");
+					if (owned)
+						return MissionReasons.Text("YOURS");
+					return this.KnowsOfOthers() ? null : MissionReasons.Text("NOBODY_TO_RAID");
 				case MissionType.CONSTRUCT_STN:
 					if (!this._db.IsSurveyed(this._player, this._system))
 						return MissionReasons.Text("SURVEY_FIRST");
 					if (this._db.SystemContainsEnemyColony(this._player, this._system) && !mine && !StarMapState.SystemHasIndependentColony(this._game, this._system))
+						return MissionReasons.Text("NOT_YOURS_TO_BUILD");
+					// You live here, so you know who owns it.
+					if (mine && owner.HasValue && !owned && !StarMapState.SystemHasIndependentColony(this._game, this._system))
 						return MissionReasons.Text("NOT_YOURS_TO_BUILD");
 					if (!mine && !StarMapState.SystemHasIndependentColony(this._game, this._system) && !this._db.GetStratModifier<bool>(StratModifiers.AllowDeepSpaceConstruction, this._player))
 						return MissionReasons.Text("NO_COLONY_TO_BUILD");
@@ -91,19 +98,42 @@ namespace Kerberos.Sots.UI
 						return null;
 					return MissionReasons.Text("NO_MORE_STATIONS");
 				case MissionType.UPGRADE_STN:
-					return this._game.GetUpgradableStations(this._db.GetStationForSystemAndPlayer(this._system, this._player).ToList<StationInfo>()).Count > 0 ? null : MissionReasons.Text("NO_UPGRADES");
+					if (this._game.GetUpgradableStations(this._db.GetStationForSystemAndPlayer(this._system, this._player).ToList<StationInfo>()).Count <= 0)
+						return MissionReasons.Text("NO_UPGRADES");
+					// Upgrades are held to the same rule as new stations.
+					return this._db.CanConstructStation(this._app, this._player, this._system, this._app.LocalPlayer.Faction.CanUseGate()) ? null : MissionReasons.Text("NO_COLONY_TO_UPGRADE");
 				default:
 					return null;
 			}
 		}
 
+		// Anyone can be raided except you, teammates included.
+		private bool KnowsOfOthers()
+		{
+			return this._db.CanInterdict(this._player, this._system) || this._db.GetStarSystemOrbitalObjectInfos(this._system).Any<OrbitalObjectInfo>((Func<OrbitalObjectInfo, bool>)(x =>
+		   {
+			   AIColonyIntel intel = this._db.GetColonyIntelForPlanet(this._player, x.ID);
+			   return intel != null && intel.OwningPlayerID != this._player;
+		   }));
+		}
+
+		private bool IsOnMyWay(MissionType type)
+		{
+			return this._db.GetMissionsBySystemDest(this._system).Any<MissionInfo>((Func<MissionInfo, bool>)(x => x.Type == type && this._fleets.Any<FleetInfo>((Func<FleetInfo, bool>)(y => y.ID == x.FleetID))));
+		}
+
 		// A fleet could get there, so the button being gray already says something's in the way.
+		// These don't say what, because the player may not know it.
 		private string Unseen(MissionType type)
 		{
 			switch (type)
 			{
 				case MissionType.COLONIZATION:
-					return MissionReasons.Text("NO_PLANET");
+					return MissionReasons.Text(this.IsOnMyWay(MissionType.COLONIZATION) ? "ALREADY_COLONIZING" : "NO_PLANET");
+				case MissionType.CONSTRUCT_STN:
+					return MissionReasons.Text("CANT_BUILD");
+				case MissionType.PIRACY:
+					return MissionReasons.Text("CANT_RAID");
 				case MissionType.STRIKE:
 					return MissionReasons.Text("SURVEY_FIRST");
 				default:
@@ -120,31 +150,34 @@ namespace Kerberos.Sots.UI
 			bool tired = false;
 			bool based = false;
 			bool unfit = false;
-			bool noRoute = false;
+			bool moving = false;
 			FleetInfo nearest = null;
 			float nearestRange = 0.0f;
 			foreach (FleetInfo fleet in this._fleets)
 			{
 				if (this.IsBusy(type, this._db.GetMissionByFleetID(fleet.ID)))
 					busy = true;
-				else if ((type == MissionType.EVACUATE || type == MissionType.RELOCATION) && fleet.SupportingSystemID == this._system)
+				else if (type == MissionType.RELOCATION && fleet.SupportingSystemID == this._system)
 					based = true;
 				else if (this.IsUnfit(type, fleet))
 					unfit = true;
+				else if (type == MissionType.EVACUATE && fleet.SupportingSystemID == this._system)
+					based = true;
 				else if (type == MissionType.CONSTRUCT_STN || type == MissionType.UPGRADE_STN)
-					noRoute = true; // Any free fleet will do, however far away it is.
+					return null; // Any free fleet will do, however far away it is.
 				else if (type == MissionType.RELOCATION)
 					return null;
-				else if (Kerberos.Sots.StarFleet.StarFleet.IsFleetExhausted(this._game, fleet))
+				else if (type != MissionType.PIRACY && Kerberos.Sots.StarFleet.StarFleet.IsFleetExhausted(this._game, fleet)) // Raids take tired fleets.
 					tired = true;
-				else if (this.Distance(fleet) == float.MaxValue)
-					noRoute = true;
 				else
 				{
 					float range = Kerberos.Sots.StarFleet.StarFleet.GetFleetRange(this._game, fleet);
 					if (this.Distance(fleet) <= range)
 						return null;
-					if (nearest == null || this.Distance(fleet) - range < this.Distance(nearest) - nearestRange)
+					// The game measures these from the middle of the map, so the numbers mean nothing.
+					if (fleet.SystemID == 0)
+						moving = true;
+					else if (nearest == null || this.Distance(fleet) - range < this.Distance(nearest) - nearestRange)
 					{
 						nearest = fleet;
 						nearestRange = range;
@@ -156,16 +189,19 @@ namespace Kerberos.Sots.UI
 				// Rounded apart, so it never says a fleet can go exactly as far as it needs to.
 				string distance = (Math.Ceiling((double)this.Distance(nearest) * 10.0) / 10.0).ToString("0.0");
 				string reach = (Math.Floor((double)nearestRange * 10.0) / 10.0).ToString("0.0");
-				return MissionReasons.Text(nearest.TurnsAway > 0 ? "OUT_OF_RANGE_AWAY" : "OUT_OF_RANGE", (object)nearest.Name, (object)distance, (object)reach);
+				string tip = nearest.TurnsAway > 0 ? "TIP_AWAY" : (this._loa ? "TIP_ENGINES" : (this._app.LocalPlayer.Faction.CanUseGate() ? "TIP_GATE" : "TIP_ENDURANCE"));
+				return MissionReasons.Text("OUT_OF_RANGE", (object)nearest.Name, (object)distance, (object)reach) + " " + MissionReasons.Text(tip);
 			}
+			if (moving)
+				return MissionReasons.Text("OUT_OF_RANGE_MOVING");
 			if (tired)
 				return MissionReasons.Text("TIRED");
-			if (noRoute)
-				return MissionReasons.Text("NO_ROUTE");
+			if (based && type == MissionType.EVACUATE)
+				return MissionReasons.Text("BASED_HERE");
 			if (unfit)
 				return MissionReasons.Text(type == MissionType.RELOCATION ? "TOO_BIG" : (type == MissionType.PIRACY ? "TOO_LARGE_TO_RAID" : "NO_COLONIZER"), (object)Math.Max(this._db.GetRemainingSupportPoints(this._game, this._system, this._player), 0));
 			if (based)
-				return MissionReasons.Text(type == MissionType.RELOCATION ? "ALREADY_BASED" : "BASED_HERE");
+				return MissionReasons.Text("ALREADY_BASED");
 			return busy ? MissionReasons.Text("BUSY") : null;
 		}
 
