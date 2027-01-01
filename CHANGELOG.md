@@ -11,7 +11,7 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 - Starting a war no longer replaces the other empire's opinion of you with your opinion of them. That happened with a surprise attack, and each time you attacked a fleet you reacted to.
 - When you put a Loa fleet together, removing one of several carriers leaves the battle riders on the others alone. It could empty another carrier's wing, so the rider count was wrong and you could add more than there was room for.
 - Whether a fleet between stars can take a new mission now depends on how far it has to go: to the end of the leg it's on, then to the target. The game used to measure from the middle of the map, so a fleet on its way home could be refused a system nearby, or offered one that was too far.
-- A fleet supporting a colony in its home system has to get there first. It used to do it from wherever it was.
+- If you tell a fleet that's away from its base to support a colony there, it now flies home first. It used to stop where it was.
 - If you call off a deep space construction mission halfway, or the fleet you're chasing is destroyed, your fleet flies home from where it is. It could jump to the middle of the map.
 - The list of a Loa fleet's ships is closer to what you'll get for your cubes. Battle riders are red if there aren't enough for their carrier, and don't use up cubes. If there aren't enough for the command ship, everything is red, because the fleet can't be built.
 
