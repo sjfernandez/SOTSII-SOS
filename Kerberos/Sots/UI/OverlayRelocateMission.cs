@@ -237,6 +237,7 @@ namespace Kerberos.Sots.UI
 				}
 				this._fleetWidget.MissionMode = MissionType.NO_MISSION;
 				this._fleetWidget.SetSyncedFleets(fleets);
+				this.ShowFleetsThatCantGo(null);
 				this._app.UI.SetVisible(this.UI.Path(this.ID, "caravanFade"), true);
 			}
 			else

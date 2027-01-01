@@ -7495,6 +7495,19 @@
     </panel>
   </panel_template>
 
+  <panel_template id="FleetsCantGo">
+    <panel width="250" height="22" input="false">
+      <button2 id="cantGoHover" shape="parent">
+        <image id="idle"       shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
+        <image id="mouse_over" shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
+        <image id="pressed"    shape="parent" input="false" sprite="SolidWhite" color="238,144,33,32"></image>
+        <image id="disabled"   shape="parent" input="false" sprite="SolidWhite" color="0,0,0,0"></image>
+      </button2>
+      <label id="cantGoLabel" font="MissionListCompact" color="176,186,200" left="8" right="parent:right-24" vcenter="parent:vcenter" justify="left" input="false"/>
+      <image right="parent:right-6" vcenter="parent:vcenter" width="14" height="14" input="false" sprite="MissionHelp" color="140,152,170"/>
+    </panel>
+  </panel_template>
+
   <panel_template id="MissionListItem">
     <label  font="StandardSmallTitleBold"></label>
   </panel_template>
@@ -25302,7 +25315,8 @@
         </panel>
 
 
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel id="gameSystemList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
@@ -25461,7 +25475,8 @@
           <panel id="partMiniSystem" template="SystemMiniMap" shape="UnSurveyed" />
         </panel>
 
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
           <var id="box_bgcolor" value="0,10,20,190"/>
@@ -25617,7 +25632,8 @@
           <panel id="partMiniSystem" template="SystemMiniMap" shape="UnSurveyed" />
         </panel>
 
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel id="gameSystemList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
@@ -25762,7 +25778,8 @@
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
 
 
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel id="gameSystemList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
@@ -25904,7 +25921,8 @@
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
 
 
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel id="gameSystemList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
@@ -26035,7 +26053,8 @@
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
 
 
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel id="gameSystemList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
@@ -26163,7 +26182,8 @@
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
           <var id="box_bgcolor" value="0,10,20,190"/>
@@ -26270,7 +26290,8 @@
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
           <var id="box_bgcolor" value="0,10,20,190"/>
@@ -26439,7 +26460,8 @@
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="Mission Placeholder" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:bottom-260" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:bottom-286" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
         <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
           <var id="box_bgcolor" value="0,10,20,190"/>
@@ -26592,16 +26614,17 @@
         </panel>
 
         <label font="StandardLargeTitle" id="gameMissionTitle" text="@MISSIONTITLE_CONSTRUCTION_MISSION" color="var:M_Orange" left="5" right="parent:right" top="-4"/>
-        <panel id="gameFleetList" left="12" width="250" top="83" bottom="parent:vcenter" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
-        <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="gameFleetList:bottom+3" draw_layer="-3" input="false">
+        <panel id="fleetsCantGo" template="FleetsCantGo" left="12" width="250" bottom="parent:vcenter" hidden="true"/>
+        <panel id="gameFleetList" left="12" width="250" top="83" bottom="fleetsCantGo:top-2" template="v3ListBox" item_template="GeneralFleetItem" selection_template="" stretch_items="true" input="false"/>
+        <panel template="boxpanel_scale" left="gameFleetList:left-2" right="gameFleetList:right" top="gameFleetList:top-3" bottom="fleetsCantGo:bottom+3" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
           <var id="box_bgcolor" value="0,10,20,190"/>
         </panel>
-        <panel template="boxpanel_scale" left="gameFleetList:left-2" width="388" top="gameFleetList:bottom+30" bottom="parent:bottom-8" draw_layer="-3" input="false">
+        <panel template="boxpanel_scale" left="gameFleetList:left-2" width="388" top="fleetsCantGo:bottom+30" bottom="parent:bottom-8" draw_layer="-3" input="false">
           <var id="box_olcolor" value="120,140,165,110"/>
           <var id="box_bgcolor" value="0,10,20,190"/>
         </panel>
-        <panel template="SysListInRange" left="gameFleetList:left-10" width="330" top="gameFleetList:top -30" bottom="gameFleetList:bottom+5" input="false">
+        <panel template="SysListInRange" left="gameFleetList:left-10" width="330" top="gameFleetList:top -30" bottom="fleetsCantGo:bottom+5" input="false">
           <label font="Standard_NO" color="255,255,255,150" text="@UI_SURVEYMISSION_FLEETS_IN_RANGE" left="60" right="parent:right" top="2"/>
           <var id="headerlabel" value=""></var>
         </panel>
@@ -26640,7 +26663,7 @@
 
         </panel>
 
-        <panel id="stationTypes" template="SysListInRange" left="gameFleetList:left-10" top="gameFleetList:bottom+5"  width="396" bottom="parent:bottom-10" input="false">
+        <panel id="stationTypes" template="SysListInRange" left="gameFleetList:left-10" top="fleetsCantGo:bottom+5"  width="396" bottom="parent:bottom-10" input="false">
           <var id="headerlabel" value="Upgradable Stations"></var>
           <panel id="station_list" template="v3ListBox" item_template="navalStation_DetailsCard" selection_template="" left="3" width="460" top="30" bottom="parent:bottom-10" input="false"></panel>
         </panel>
