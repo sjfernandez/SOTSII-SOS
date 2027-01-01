@@ -16,7 +16,7 @@ Save Our SOTS2 Extended is a community patch for Sword of the Stars II. It's a f
 | `assets/` | Layouts, textures and data that override the game's own files |
 | `tools/uiscale/` | Source of `X3DAudio1_7.dll`, a helper that patches the engine in memory |
 | `tools/SOS 4GB Patch/` | A script that lets the game use up to 4 GB of memory on 64-bit Windows |
-| `docs/patch-notes/` | One file per release, and the notes from the original SOS |
+| `CHANGELOG.md` | Every version's changes. The only notes that go in the download |
 | `dist/` | Local only: releases, backups, test files, handbook |
 
 The engine, `mars.exe`, is a native 32-bit program from Kerberos. We don't have its source, and we don't ship it. It loads our managed DLL and talks to it by messages.
@@ -125,18 +125,18 @@ This is for the agents on the owner's PC. If you're contributing from outside, s
 - Commit messages: a plain summary line in the present tense, then why, if it isn't obvious. End with your own co-author line.
 - Code comments say why. Leave out anything the code already says.
 - Text for players is short and plain, with contractions and US spelling. No em dashes, no hype.
-- Patch notes are ASCII with CRLF line ends and at most 80 characters a line.
+- The changelog is ASCII. Release page text is too, with at most 80 characters a line.
 - The README covers standout features that are already released. Everything else goes in the changelog.
 
 ## Releasing
 
 Only after a yes from the owner:
 
-1. Patch notes for the version in `docs/patch-notes`, and its section in `CHANGELOG.md`.
+1. The version's section in `CHANGELOG.md`, and the text for its release page: how to install it, what was tested, what wasn't, and known issues.
 2. A clean Release build from `master`, searched for private names.
-3. An archive with `assets`, `SOS 4GB Patch` (from `tools`), every file in `docs/patch-notes` at the top level, and `sots2_managed.dll`, `X3DAudio1_7.dll` and `uiscale.ini` in `bin\x86`.
+3. An archive with `assets`, `SOS 4GB Patch` (from `tools`), `CHANGELOG.md` as `CHANGELOG.txt` with the formatting taken out, and `sots2_managed.dll`, `X3DAudio1_7.dll` and `uiscale.ini` in `bin\x86`.
 4. Compare its file list with the last release.
-5. Annotated tag, then a GitHub pre-release with the notes as its text.
+5. Annotated tag, then a GitHub pre-release with the release page text.
 6. Download it back and compare the hash.
 
 Git may cut off pushes with big textures. `git -c http.postBuffer=157286400 push` gets them through. Check the remote afterwards, because a failed push can still say "Everything up-to-date".
