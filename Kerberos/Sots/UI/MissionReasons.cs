@@ -11,7 +11,8 @@ using System.Linq;
 namespace Kerberos.Sots.UI
 {
 	// Says why a mission is gray in a system's menu. It follows the checks in StarFleet.CollectAvailableFleets and changes none of them.
-	// It only says what the player could find out anyway: nothing about colonies or fleets they haven't seen.
+	// WrongSystem only looks at what the player knows. Otherwise two systems out of reach could say different things,
+	// and that would give away who lives there.
 	internal class MissionReasons
 	{
 		private readonly Dictionary<int, float> _distances = new Dictionary<int, float>();
@@ -37,7 +38,7 @@ namespace Kerberos.Sots.UI
 		// Empty if there's nothing useful to say.
 		public string Why(MissionType type)
 		{
-			return this.WrongSystem(type) ?? this.NoFleet(type) ?? "";
+			return this.WrongSystem(type) ?? this.NoFleet(type) ?? this.Unseen(type) ?? "";
 		}
 
 		private static string Text(string name, params object[] values)
@@ -55,9 +56,8 @@ namespace Kerberos.Sots.UI
 				case MissionType.COLONIZATION:
 					if (this._db.GetLastTurnExploredByPlayer(this._player, this._system) < 1)
 						return MissionReasons.Text("SURVEY_FIRST");
-					if (this._db.CanColonize(this._player, this._system, this._db.GetStratModifier<int>(StratModifiers.MaxColonizableHazard, this._player)) && StarSystemDetailsUI.CollectPlanetListItemsForColonizeMission(this._app, this._system, this._player).Any<int>())
-						return null;
-					return MissionReasons.Text("NO_PLANET");
+					int hazard = this._db.GetStratModifier<int>(StratModifiers.MaxColonizableHazard, this._player);
+					return this._db.GetStarSystemPlanets(this._system).ToList<int>().Any<int>((Func<int, bool>)(x => this._db.CanColonizePlanet(this._player, x, hazard))) ? null : MissionReasons.Text("NO_PLANET");
 				case MissionType.EVACUATE:
 					return StarSystemDetailsUI.CollectPlanetListItemsForEvacuateMission(this._app, this._system, this._player).Any<int>() ? null : MissionReasons.Text("NO_CIVILIANS");
 				case MissionType.SUPPORT:
@@ -71,9 +71,7 @@ namespace Kerberos.Sots.UI
 				case MissionType.INTERDICTION:
 					return this._db.CanInterdict(this._player, this._system) ? null : MissionReasons.Text("NOBODY_TO_BLOCKADE");
 				case MissionType.STRIKE:
-					if (this._db.CanStrike(this._player, this._system))
-						return null;
-					return MissionReasons.Text(mine ? "YOURS" : "SURVEY_FIRST");
+					return mine ? MissionReasons.Text("YOURS") : null;
 				case MissionType.INVASION:
 					return this._db.CanInvade(this._player, this._system) ? null : MissionReasons.Text("NOBODY_TO_INVADE");
 				case MissionType.PIRACY:
@@ -81,7 +79,7 @@ namespace Kerberos.Sots.UI
 						return MissionReasons.Text("NEEDS_TECH", App.Localize("@TECH_NAME_CCC_Commerce_Raiding"));
 					if (this._db.GetMissionsBySystemDest(this._system).Any<MissionInfo>((Func<MissionInfo, bool>)(x => x.Type == MissionType.PIRACY && this._fleets.Any<FleetInfo>((Func<FleetInfo, bool>)(y => y.ID == x.FleetID)))))
 						return MissionReasons.Text("ALREADY_RAIDING");
-					return this._db.CanPirate(this._player, this._system) ? null : MissionReasons.Text("NOBODY_TO_RAID");
+					return this._db.SystemContainsEnemyColony(this._player, this._system) ? null : MissionReasons.Text("NOBODY_TO_RAID");
 				case MissionType.CONSTRUCT_STN:
 					if (!this._db.IsSurveyed(this._player, this._system))
 						return MissionReasons.Text("SURVEY_FIRST");
@@ -94,6 +92,20 @@ namespace Kerberos.Sots.UI
 					return MissionReasons.Text("NO_MORE_STATIONS");
 				case MissionType.UPGRADE_STN:
 					return this._game.GetUpgradableStations(this._db.GetStationForSystemAndPlayer(this._system, this._player).ToList<StationInfo>()).Count > 0 ? null : MissionReasons.Text("NO_UPGRADES");
+				default:
+					return null;
+			}
+		}
+
+		// A fleet could get there, so the button being gray already says something's in the way.
+		private string Unseen(MissionType type)
+		{
+			switch (type)
+			{
+				case MissionType.COLONIZATION:
+					return MissionReasons.Text("NO_PLANET");
+				case MissionType.STRIKE:
+					return MissionReasons.Text("SURVEY_FIRST");
 				default:
 					return null;
 			}
