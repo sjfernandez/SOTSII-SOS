@@ -6,6 +6,7 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 
 **New**
 - Hover over a gray mission in a system's menu to see why you can't pick it. If your fleets are out of range, it says which one gets closest, how far away the system is and how far that fleet can go.
+- The mission window says how many of your fleets can't go. Hover over the line to see which ones and why.
 
 **Fixed**
 - Starting a war no longer replaces the other empire's opinion of you with your opinion of them. That happened with a surprise attack, and each time you attacked a fleet you reacted to.

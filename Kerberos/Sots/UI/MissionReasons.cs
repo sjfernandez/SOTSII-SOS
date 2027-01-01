@@ -11,12 +11,30 @@ using System.Linq;
 
 namespace Kerberos.Sots.UI
 {
-	// Says why a mission is gray in a system's menu. It follows the checks in StarFleet.CollectAvailableFleets and changes none of them.
+	// Says why a mission is gray in a system's menu, and why a fleet isn't offered in the mission window. It follows the checks in StarFleet.CollectAvailableFleets and changes none of them.
 	// WrongSystem only looks at what the player knows. Otherwise two systems out of reach could say different things,
 	// and that would give away who lives there.
 	internal class MissionReasons
 	{
+		// Why a fleet can't take a mission, in the order the window lists them.
+		private enum Hitch
+		{
+			None,
+			TooFar,
+			Tired,
+			Empty,
+			Unfit,
+			Based,
+			InSpace,
+			Busy,
+			Unknown,
+		}
+
+		private const int MaxNames = 5;
+		private HashSet<int> _seen;
+		private readonly Dictionary<int, float> _seenDistances = new Dictionary<int, float>();
 		private readonly Dictionary<int, float> _distances = new Dictionary<int, float>();
+		private readonly Dictionary<int, float> _ranges = new Dictionary<int, float>();
 		private readonly App _app;
 		private readonly GameSession _game;
 		private readonly GameDatabase _db;
@@ -40,6 +58,72 @@ namespace Kerberos.Sots.UI
 		public string Why(MissionType type)
 		{
 			return this.WrongSystem(type) ?? this.NoFleet(type) ?? this.Unseen(type) ?? "";
+		}
+
+		// For the mission window: the fleets it doesn't offer, by reason.
+		public string CantGo(MissionType type, IEnumerable<int> offered, out int count)
+		{
+			List<FleetInfo> left = this._fleets.Where<FleetInfo>((Func<FleetInfo, bool>)(x => !offered.Contains<int>(x.ID))).ToList<FleetInfo>();
+			count = left.Count;
+			List<string> lines = new List<string>();
+			foreach (IGrouping<Hitch, FleetInfo> group in left.GroupBy<FleetInfo, Hitch>((Func<FleetInfo, Hitch>)(x =>
+		   {
+			   Hitch hitch = this.Check(type, x);
+			   return hitch == Hitch.None ? Hitch.Unknown : hitch;
+		   })).OrderBy<IGrouping<Hitch, FleetInfo>, Hitch>((Func<IGrouping<Hitch, FleetInfo>, Hitch>)(x => x.Key)))
+			{
+				// Fleets often share a name. Out of range, each has its own distance, the nearest miss first.
+				bool tooFar = group.Key == Hitch.TooFar;
+				List<List<FleetInfo>> entries = (tooFar ? group.OrderBy<FleetInfo, float>((Func<FleetInfo, float>)(x => this.SeenDistance(x) - this.Range(x))).GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.ID.ToString())) : group.GroupBy<FleetInfo, string>((Func<FleetInfo, string>)(x => x.Name))).Take<IGrouping<string, FleetInfo>>(MissionReasons.MaxNames).Select<IGrouping<string, FleetInfo>, List<FleetInfo>>((Func<IGrouping<string, FleetInfo>, List<FleetInfo>>)(x => x.ToList<FleetInfo>())).ToList<List<FleetInfo>>();
+				string list = string.Join(", ", entries.Select<List<FleetInfo>, string>((Func<List<FleetInfo>, string>)(x =>
+			   {
+				   if (tooFar)
+					   return MissionReasons.Text("FLEET_TRIP", (object)x[0].Name, (object)this.TripText(x[0]), (object)this.RangeText(x[0]));
+				   return x.Count == 1 ? x[0].Name : x[0].Name + " x" + (object)x.Count;
+			   })).ToArray<string>());
+				int more = group.Count<FleetInfo>() - entries.Sum<List<FleetInfo>>((Func<List<FleetInfo>, int>)(x => x.Count));
+				if (more > 0)
+					list = MissionReasons.Text("AND_MORE", (object)list, (object)more);
+				lines.Add(MissionReasons.Text(this.GroupText(type, group.Key), (object)list, (object)Math.Max(this._db.GetRemainingSupportPoints(this._game, this._system, this._player), 0)));
+			}
+			return string.Join("\n", lines.ToArray());
+		}
+
+		private string GroupText(MissionType type, Hitch hitch)
+		{
+			switch (hitch)
+			{
+				case Hitch.TooFar:
+					return "LIST_TOO_FAR";
+				case Hitch.Tired:
+					return "LIST_TIRED";
+				case Hitch.Empty:
+					return "LIST_EMPTY";
+				case Hitch.Based:
+					return type == MissionType.EVACUATE ? "LIST_BASED_EVACUATE" : "LIST_BASED";
+				case Hitch.InSpace:
+					return "LIST_IN_SPACE";
+				case Hitch.Busy:
+					return "LIST_BUSY";
+				case Hitch.Unfit:
+					switch (type)
+					{
+						case MissionType.RELOCATION:
+							return "LIST_TOO_BIG";
+						case MissionType.PIRACY:
+							return "LIST_TOO_LARGE_TO_RAID";
+						case MissionType.GATE:
+							return "LIST_NO_GATE_SHIP";
+						case MissionType.DEPLOY_NPG:
+							return "LIST_NO_CUBES";
+						case MissionType.SPECIAL_CONSTRUCT_STN:
+							return "LIST_NO_CONSTRUCTOR";
+						default:
+							return "LIST_NO_COLONIZER";
+					}
+				default:
+					return "LIST_UNKNOWN";
+			}
 		}
 
 		private static string Text(string name, params object[] values)
@@ -163,42 +247,35 @@ namespace Kerberos.Sots.UI
 			bool based = false;
 			bool unfit = false;
 			FleetInfo nearest = null;
-			float nearestRange = 0.0f;
 			foreach (FleetInfo fleet in this._fleets)
 			{
-				if (this.IsBusy(type, this._db.GetMissionByFleetID(fleet.ID)))
-					busy = true;
-				else if (type == MissionType.RELOCATION && fleet.SupportingSystemID == this._system)
-					based = true;
-				else if (this.IsUnfit(type, fleet))
-					unfit = true;
-				else if (type == MissionType.EVACUATE && fleet.SupportingSystemID == this._system)
-					based = true;
-				else if (type == MissionType.CONSTRUCT_STN || type == MissionType.UPGRADE_STN)
-					return null; // Any free fleet will do, however far away it is.
-				else if (type == MissionType.RELOCATION)
-					return null;
-				else if (type != MissionType.PIRACY && Kerberos.Sots.StarFleet.StarFleet.IsFleetExhausted(this._game, fleet)) // Raids take tired fleets.
-					tired = true;
-				else
+				switch (this.Check(type, fleet))
 				{
-					float range = Kerberos.Sots.StarFleet.StarFleet.GetFleetRange(this._game, fleet);
-					if (this.Distance(fleet) <= range)
+					case Hitch.Busy:
+						busy = true;
+						break;
+					case Hitch.Based:
+						based = true;
+						break;
+					case Hitch.Unfit:
+						unfit = true;
+						break;
+					case Hitch.Tired:
+					case Hitch.Empty:
+						tired = true;
+						break;
+					case Hitch.TooFar:
+						if (nearest == null || this.SeenDistance(fleet) - this.Range(fleet) < this.SeenDistance(nearest) - this.Range(nearest))
+							nearest = fleet;
+						break;
+					default:
 						return null;
-					if (nearest == null || this.Distance(fleet) - range < this.Distance(nearest) - nearestRange)
-					{
-						nearest = fleet;
-						nearestRange = range;
-					}
 				}
 			}
 			if (nearest != null)
 			{
-				// Rounded apart, so it never says a fleet can go exactly as far as it needs to.
-				string distance = (Math.Ceiling((double)this.Distance(nearest) * 10.0) / 10.0).ToString("0.0");
-				string reach = (Math.Floor((double)nearestRange * 10.0) / 10.0).ToString("0.0");
 				string tip = nearest.TurnsAway > 0 ? "TIP_AWAY" : (this._loa ? "TIP_ENGINES" : (this._app.LocalPlayer.Faction.CanUseGate() ? "TIP_GATE" : "TIP_ENDURANCE"));
-				return MissionReasons.Text("OUT_OF_RANGE", (object)nearest.Name, (object)distance, (object)reach) + " " + MissionReasons.Text(tip);
+				return MissionReasons.Text("OUT_OF_RANGE", (object)nearest.Name, (object)this.TripText(nearest), (object)this.RangeText(nearest)) + " " + MissionReasons.Text(tip);
 			}
 			if (tired)
 				return MissionReasons.Text("TIRED");
@@ -211,12 +288,33 @@ namespace Kerberos.Sots.UI
 			return busy ? MissionReasons.Text("BUSY") : null;
 		}
 
+		private Hitch Check(MissionType type, FleetInfo fleet)
+		{
+			bool basedHere = fleet.SupportingSystemID == this._system;
+			if (this.IsBusy(type, this._db.GetMissionByFleetID(fleet.ID)))
+				return Hitch.Busy;
+			if (type == MissionType.RELOCATION && basedHere)
+				return Hitch.Based;
+			if (this.IsUnfit(type, fleet))
+				return Hitch.Unfit;
+			if (type == MissionType.EVACUATE && basedHere)
+				return Hitch.Based;
+			// Any free fleet will do for these, however far away it is.
+			if (type == MissionType.CONSTRUCT_STN || type == MissionType.UPGRADE_STN || (type == MissionType.RELOCATION || type == MissionType.INTERCEPT) || type == MissionType.SPECIAL_CONSTRUCT_STN)
+				return Hitch.None;
+			if (type == MissionType.DEPLOY_NPG && fleet.SystemID == 0)
+				return Hitch.InSpace;
+			if (type != MissionType.PIRACY && Kerberos.Sots.StarFleet.StarFleet.IsFleetExhausted(this._game, fleet)) // Raids take tired fleets.
+				return this._db.GetShipsByFleetID(fleet.ID).Any<int>() ? Hitch.Tired : Hitch.Empty; // A fleet with no ships has no endurance.
+			return this.Distance(fleet) <= this.Range(fleet) ? Hitch.None : Hitch.TooFar;
+		}
+
 		private bool IsBusy(MissionType type, MissionInfo mission)
 		{
-			if (mission == null)
+			if (mission == null || type == MissionType.SPECIAL_CONSTRUCT_STN)
 				return false;
 			// Fleets on patrol or on their way home can take on most missions.
-			if (type == MissionType.RELOCATION || type == MissionType.PIRACY || (type == MissionType.CONSTRUCT_STN || type == MissionType.UPGRADE_STN))
+			if (type == MissionType.INTERCEPT || type == MissionType.RELOCATION || type == MissionType.PIRACY || (type == MissionType.CONSTRUCT_STN || type == MissionType.UPGRADE_STN))
 				return true;
 			if (mission.Type == MissionType.RETURN)
 				return Kerberos.Sots.StarFleet.StarFleet.HasEvacuees(this._db, mission);
@@ -230,6 +328,13 @@ namespace Kerberos.Sots.UI
 				case MissionType.COLONIZATION:
 				case MissionType.EVACUATE:
 					return !this._loa && Kerberos.Sots.StarFleet.StarFleet.GetNumColonizationShips(this._game, fleet.ID) <= 0;
+				case MissionType.GATE:
+					return !this._db.GetShipInfoByFleetID(fleet.ID, true).Any<ShipInfo>((Func<ShipInfo, bool>)(x => x.DesignInfo.Role == ShipRole.GATE));
+				case MissionType.DEPLOY_NPG:
+					DesignInfo accelerator = this._db.GetDesignInfosForPlayer(this._player).FirstOrDefault<DesignInfo>((Func<DesignInfo, bool>)(x => x.IsAccelerator()));
+					return accelerator == null || Kerberos.Sots.StarFleet.StarFleet.GetFleetLoaCubeValue(this._game, fleet.ID) < ((IEnumerable<DesignSectionInfo>)accelerator.DesignSections).First<DesignSectionInfo>().ShipSectionAsset.ProductionCost;
+				case MissionType.SPECIAL_CONSTRUCT_STN:
+					return (double)Kerberos.Sots.StarFleet.StarFleet.GetConstructionPointsForFleet(this._game, fleet.ID) <= 0.0;
 				case MissionType.RELOCATION:
 					return !Kerberos.Sots.StarFleet.StarFleet.CanSystemSupportFleet(this._game, this._system, fleet.ID);
 				case MissionType.PIRACY:
@@ -241,6 +346,57 @@ namespace Kerberos.Sots.UI
 				default:
 					return false;
 			}
+		}
+
+		// Rounded apart, so it never says a fleet can go exactly as far as it needs to.
+		private string TripText(FleetInfo fleet)
+		{
+			return (Math.Ceiling((double)this.SeenDistance(fleet) * 10.0) / 10.0).ToString("0.0");
+		}
+
+		private string RangeText(FleetInfo fleet)
+		{
+			return (Math.Floor((double)this.Range(fleet) * 10.0) / 10.0).ToString("0.0");
+		}
+
+		private float Range(FleetInfo fleet)
+		{
+			float range;
+			if (!this._ranges.TryGetValue(fleet.ID, out range))
+			{
+				range = Kerberos.Sots.StarFleet.StarFleet.GetFleetRange(this._game, fleet);
+				this._ranges.Add(fleet.ID, range);
+			}
+			return range;
+		}
+
+		// Liir trips get longer with every star they pass, also stars that aren't on the map yet. Those only count for whether a fleet
+		// can go. The number shown leaves them out, and is never less than the range.
+		private float SeenDistance(FleetInfo fleet)
+		{
+			if (!this._app.LocalPlayer.Faction.CanUseGravityWell() || this._db.FleetHasCurvatureComp(fleet))
+				return this.Distance(fleet);
+			float distance;
+			if (this._seenDistances.TryGetValue(fleet.ID, out distance))
+				return distance;
+			if (this._seen == null)
+				this._seen = new HashSet<int>(this._db.GetVisibleStarSystemInfos(this._player).Select<StarSystemInfo, int>((Func<StarSystemInfo, int>)(x => x.ID)));
+			MoveOrderInfo move = fleet.SystemID == 0 ? this._db.GetMoveOrderInfoByFleetID(fleet.ID) : (MoveOrderInfo)null;
+			if (fleet.SystemID == 0 && (move == null || move.FromSystemID == 0 || move.ToSystemID == 0))
+				distance = this.Distance(fleet);
+			else if (move == null)
+				distance = this.SeenLeg(fleet.SystemID, this._system);
+			else
+				distance = this.SeenLeg(move.FromSystemID, move.ToSystemID) * Math.Max(1f - move.Progress, 0.0f) + this.SeenLeg(move.ToSystemID, this._system);
+			if ((double)this.Distance(fleet) > (double)this.Range(fleet))
+				distance = Math.Max(distance, this.Range(fleet) + 0.01f);
+			this._seenDistances.Add(fleet.ID, distance);
+			return distance;
+		}
+
+		private float SeenLeg(int from, int to)
+		{
+			return GameSession.GetGravityWellTravelDistance(this._db, new MoveOrderInfo() { FromSystemID = from, ToSystemID = to }, this._seen);
 		}
 
 		private float Distance(FleetInfo fleet)

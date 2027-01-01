@@ -1013,6 +1013,7 @@ namespace Kerberos.Sots.UI
 			this._fleetWidget.EnemySelectionEnabled = false;
 			List<FleetInfo> list = Kerberos.Sots.StarFleet.StarFleet.CollectAvailableFleets(this.App.Game, this.App.LocalPlayer.ID, this.TargetSystem, this._missionType, true).ToList<FleetInfo>();
 			this._fleetWidget.SetSyncedFleets(list);
+			this.ShowFleetsThatCantGo(list);
 			List<int> intList1 = new List<int>();
 			List<int> intList2 = new List<int>();
 			intList1.Add(this.TargetSystem);
@@ -1401,6 +1402,23 @@ namespace Kerberos.Sots.UI
 			this.RefreshUI(objectid);
 		}
 
+		// Fleets that can't take the mission aren't in the list. Says how many there are, and why on hover. Null hides it.
+		protected void ShowFleetsThatCantGo(List<FleetInfo> offered)
+		{
+			if (this._missionType == MissionType.REACTION) // That window doesn't have the line.
+				return;
+			int count = 0;
+			string reasons = "";
+			if (offered != null && !this._fleetCentric)
+				reasons = new MissionReasons(this.App, this.TargetSystem).CantGo(this._missionType, offered.Select<FleetInfo, int>((Func<FleetInfo, int>)(x => x.ID)), out count);
+			string panel = this.App.UI.Path(this.ID, "fleetsCantGo");
+			this.App.UI.SetVisible(panel, count > 0);
+			if (count == 0)
+				return;
+			this.App.UI.SetText(this.App.UI.Path(panel, "cantGoLabel"), count == 1 ? App.Localize("@UI_MISSIONREASON_ONE_CANT_GO") : string.Format(App.Localize("@UI_MISSIONREASON_SOME_CANT_GO"), (object)count));
+			this.App.UI.SetTooltip(this.App.UI.Path(panel, "cantGoHover"), reasons);
+		}
+
 		public void RefreshUI(int targetsystem)
 		{
 			this.TargetSystem = targetsystem;
@@ -1421,6 +1439,7 @@ namespace Kerberos.Sots.UI
 					this._extraShips.Clear();
 					this._fleetWidget.SetSyncedFleets(list1);
 				}
+				this.ShowFleetsThatCantGo(list1);
 			}
 			if (!this._fleetCentric)
 				this.SelectedFleet = 0;
