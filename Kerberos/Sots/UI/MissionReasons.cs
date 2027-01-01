@@ -22,6 +22,7 @@ namespace Kerberos.Sots.UI
 			None,
 			TooFar,
 			Tired,
+			Empty,
 			Unfit,
 			Based,
 			InSpace,
@@ -94,8 +95,10 @@ namespace Kerberos.Sots.UI
 					return "LIST_TOO_FAR";
 				case Hitch.Tired:
 					return "LIST_TIRED";
+				case Hitch.Empty:
+					return "LIST_EMPTY";
 				case Hitch.Based:
-					return "LIST_BASED";
+					return type == MissionType.EVACUATE ? "LIST_BASED_EVACUATE" : "LIST_BASED";
 				case Hitch.InSpace:
 					return "LIST_IN_SPACE";
 				case Hitch.Busy:
@@ -256,6 +259,7 @@ namespace Kerberos.Sots.UI
 						unfit = true;
 						break;
 					case Hitch.Tired:
+					case Hitch.Empty:
 						tired = true;
 						break;
 					case Hitch.TooFar:
@@ -299,7 +303,7 @@ namespace Kerberos.Sots.UI
 			if (type == MissionType.DEPLOY_NPG && fleet.SystemID == 0)
 				return Hitch.InSpace;
 			if (type != MissionType.PIRACY && Kerberos.Sots.StarFleet.StarFleet.IsFleetExhausted(this._game, fleet)) // Raids take tired fleets.
-				return Hitch.Tired;
+				return this._db.GetShipsByFleetID(fleet.ID).Any<int>() ? Hitch.Tired : Hitch.Empty; // A fleet with no ships has no endurance.
 			return this.Distance(fleet) <= this.Range(fleet) ? Hitch.None : Hitch.TooFar;
 		}
 
