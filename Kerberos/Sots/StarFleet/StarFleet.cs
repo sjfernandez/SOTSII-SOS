@@ -1123,6 +1123,13 @@ namespace Kerberos.Sots.StarFleet
 			bool flag = missionByFleetId.Type == MissionType.CONSTRUCT_STN && removeStation;
 			int targetOrbitalObjectId = missionByFleetId.TargetOrbitalObjectID;
 			bool evacuees = Kerberos.Sots.StarFleet.StarFleet.HasEvacuees(game.GameDatabase, missionByFleetId);
+			if (missionByFleetId.Type == MissionType.DEPLOY_NPG && orderInfoByFleetId != null && fleetInfo.SystemID != 0 && orderInfoByFleetId.FromSystemID == fleetInfo.SystemID && (double)orderInfoByFleetId.Progress == 0.0)
+			{
+				// An accelerator route is queued when the order is given. The fleet hasn't left yet, so drop it all or the fleet flies it anyway.
+				foreach (MoveOrderInfo leg in game.GameDatabase.GetMoveOrderInfos().Where<MoveOrderInfo>((Func<MoveOrderInfo, bool>)(x => x.FleetID == fleetInfo.ID)).ToList<MoveOrderInfo>())
+					game.GameDatabase.RemoveMoveOrder(leg.ID);
+				orderInfoByFleetId = (MoveOrderInfo)null;
+			}
 			if (orderInfoByFleetId == null && fleetInfo.SystemID == fleetInfo.SupportingSystemID && !evacuees)
 			{
 				game.GameDatabase.RemoveMission(missionByFleetId.ID);
