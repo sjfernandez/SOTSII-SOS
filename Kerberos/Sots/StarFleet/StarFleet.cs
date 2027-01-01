@@ -1419,7 +1419,9 @@ namespace Kerberos.Sots.StarFleet
 				case MissionType.SUPPORT:
 					for (int index = 0; index < numTrips; ++index)
 					{
-						if (gameDatabase.GetFleetInfo(fleetID).SupportingSystemID != systemID)
+						// A fleet based here comes home after each trip, but it can be somewhere else when it gets the order.
+						FleetInfo fleetInfo = gameDatabase.GetFleetInfo(fleetID);
+						if (fleetInfo.SupportingSystemID != systemID || index == 0 && fleetInfo.SystemID != systemID)
 							gameDatabase.InsertWaypoint(missionID, WaypointType.TravelTo, new int?(systemID));
 						gameDatabase.InsertWaypoint(missionID, WaypointType.DoMission, new int?());
 						gameDatabase.InsertWaypoint(missionID, type1, new int?());
