@@ -2,6 +2,7 @@
 using Kerberos.Sots.GameStates;
 using Kerberos.Sots.ShipFramework;
 using Kerberos.Sots.StarFleet;
+using Kerberos.Sots.StarMapElements;
 using Kerberos.Sots.Strategy;
 using Kerberos.Sots.Strategy.InhabitedPlanet;
 using System;
@@ -87,13 +88,19 @@ namespace Kerberos.Sots.UI
 				case MissionType.CONSTRUCT_STN:
 					if (!this._db.IsSurveyed(this._player, this._system))
 						return MissionReasons.Text("SURVEY_FIRST");
-					if (this._db.SystemContainsEnemyColony(this._player, this._system) && !mine && !StarMapState.SystemHasIndependentColony(this._game, this._system))
-						return MissionReasons.Text("NOT_YOURS_TO_BUILD");
 					// You live here, so you know who owns it.
 					if (mine && owner.HasValue && !owned && !StarMapState.SystemHasIndependentColony(this._game, this._system))
 						return MissionReasons.Text("NOT_YOURS_TO_BUILD");
-					if (!mine && !StarMapState.SystemHasIndependentColony(this._game, this._system) && !this._db.GetStratModifier<bool>(StratModifiers.AllowDeepSpaceConstruction, this._player))
-						return MissionReasons.Text("NO_COLONY_TO_BUILD");
+					if (!mine && !this.KnowsOfColony(x => this._app.AssetDatabase.GetFaction(x.FactionID).IsIndependent()))
+					{
+						if (this._db.SystemContainsEnemyColony(this._player, this._system))
+							return MissionReasons.Text("NOT_YOURS_TO_BUILD");
+						if (!this._db.GetStratModifier<bool>(StratModifiers.AllowDeepSpaceConstruction, this._player))
+							return MissionReasons.Text("NO_COLONY_TO_BUILD");
+					}
+					// The checks below see new colonies that the player can't.
+					if (!mine && !owned && !StarMap.IsInRange(this._db, this._player, this._system))
+						return null;
 					if (this._db.CanConstructStation(this._app, this._player, this._system, this._app.LocalPlayer.Faction.CanUseGate()) && Kerberos.Sots.GameStates.StarSystem.GetSystemCanSupportStations(this._game, this._system, this._player).Any<StationType>((Func<StationType, bool>)(x => x != StationType.DEFENCE)))
 						return null;
 					return MissionReasons.Text("NO_MORE_STATIONS");
@@ -110,10 +117,15 @@ namespace Kerberos.Sots.UI
 		// Anyone can be raided except you, teammates included.
 		private bool KnowsOfOthers()
 		{
-			return this._db.CanInterdict(this._player, this._system) || this._db.GetStarSystemOrbitalObjectInfos(this._system).Any<OrbitalObjectInfo>((Func<OrbitalObjectInfo, bool>)(x =>
+			return this.KnowsOfColony(x => x.ID != this._player) || this._db.GetStationForSystem(this._system).Any<StationInfo>((Func<StationInfo, bool>)(x => x.PlayerID != this._player && x.DesignInfo.StationType == StationType.NAVAL)) && StarMap.IsInRange(this._db, this._player, this._system);
+		}
+
+		private bool KnowsOfColony(Func<PlayerInfo, bool> owner)
+		{
+			return this._db.GetStarSystemOrbitalObjectInfos(this._system).Any<OrbitalObjectInfo>((Func<OrbitalObjectInfo, bool>)(x =>
 		   {
 			   AIColonyIntel intel = this._db.GetColonyIntelForPlanet(this._player, x.ID);
-			   return intel != null && intel.OwningPlayerID != this._player;
+			   return intel != null && owner(this._db.GetPlayerInfo(intel.OwningPlayerID));
 		   }));
 		}
 
@@ -123,7 +135,7 @@ namespace Kerberos.Sots.UI
 		}
 
 		// A fleet could get there, so the button being gray already says something's in the way.
-		// These don't say what, because the player may not know it.
+		// These only say what if it's the player's own doing. They may not know the rest.
 		private string Unseen(MissionType type)
 		{
 			switch (type)

@@ -4879,7 +4879,7 @@ UI_MISSIONREASON_NO_UPGRADES,You have no station here that's ready for an upgrad
 UI_MISSIONREASON_NO_FLEETS,You have no fleets.,
 UI_MISSIONREASON_OUT_OF_RANGE,Out of range. {0} gets closest: the trip is {1} ly and it can go {2} ly.,
 UI_MISSIONREASON_OUT_OF_RANGE_MOVING,Your free fleets are out of range.,
-UI_MISSIONREASON_TIP_AWAY,It loses range for every turn away from its base.,
+UI_MISSIONREASON_TIP_AWAY,Going back to base restores its range.,
 UI_MISSIONREASON_TIP_ENDURANCE,Faster engines and more endurance add range.,
 UI_MISSIONREASON_TIP_ENGINES,Faster engines add range.,
 UI_MISSIONREASON_TIP_GATE,A closer gate would help.,
