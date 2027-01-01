@@ -4,6 +4,9 @@ The main changes in each beta, newest first. The [patch notes](docs/patch-notes)
 
 ## Unreleased
 
+**New**
+- Hover over a gray mission in a system's menu to see why you can't pick it. If your fleets are out of range, it says which one gets closest, how far away the system is and how far that fleet can go.
+
 **Fixed**
 - Starting a war no longer replaces the other empire's opinion of you with your opinion of them. That happened with a surprise attack, and each time you attacked a fleet you reacted to.
 - When you put a Loa fleet together, removing one of several carriers leaves the battle riders on the others alone. It could empty another carrier's wing, so the rider count was wrong and you could add more than there was room for.
