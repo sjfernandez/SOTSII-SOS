@@ -560,10 +560,19 @@ namespace Kerberos.Sots.StarFleet
 			}
 			// A new mission doesn't turn a fleet around between stars. It finishes the leg it's on and goes on from there.
 			float leg = game.GetMoveOrderDistance(move, fleet) * Math.Max(1f - move.Progress, 0.0f);
+			if (move.ToSystemID == 0)
+			{
+				// Loa laying accelerators have a leg queued for each one. They keep those if the mission is canceled, and fly them all first.
+				foreach (MoveOrderInfo queued in game.GameDatabase.GetMoveOrderInfos().Where<MoveOrderInfo>((Func<MoveOrderInfo, bool>)(x => x.FleetID == fleet.ID && x.ID != move.ID)).ToList<MoveOrderInfo>())
+				{
+					leg += game.GetMoveOrderDistance(queued, fleet);
+					move = queued;
+				}
+				if (move.ToSystemID == 0)
+					return leg + (game.GameDatabase.GetStarSystemOrigin(systemID) - move.ToCoords).Length;
+			}
 			if (move.ToSystemID == systemID)
 				return leg;
-			if (move.ToSystemID == 0)
-				return leg + (game.GameDatabase.GetStarSystemOrigin(systemID) - move.ToCoords).Length;
 			Kerberos.Sots.StarFleet.StarFleet.GetBestTravelPath(game, fleet.ID, move.ToSystemID, systemID, out tripTime, out tripDistance, false, travelSpeed, nodeTravelSpeed);
 			return leg + tripDistance;
 		}
