@@ -93,7 +93,7 @@ namespace Kerberos.Sots.UI
 						return MissionReasons.Text("NOT_YOURS_TO_BUILD");
 					if (!mine && !this.KnowsOfColony(x => this._app.AssetDatabase.GetFaction(x.FactionID).IsIndependent()))
 					{
-						if (this._db.SystemContainsEnemyColony(this._player, this._system))
+						if (this.KnowsOfColony(x => x.ID != this._player))
 							return MissionReasons.Text("NOT_YOURS_TO_BUILD");
 						if (!this._db.GetStratModifier<bool>(StratModifiers.AllowDeepSpaceConstruction, this._player))
 							return MissionReasons.Text("NO_COLONY_TO_BUILD");
