@@ -221,6 +221,7 @@ namespace Kerberos.Sots.UI
 			{
 				if (this._selectedFleet == value)
 					return;
+				bool choosingBase = this.ReBaseToggle;
 				this._selectedFleet = value;
 				this.RebuildShipLists(this.SelectedFleet);
 				this.RefreshMissionDetails(this.GetSelectedStationtype(), 1);
@@ -270,6 +271,11 @@ namespace Kerberos.Sots.UI
 				this._baseIsTarget = false;
 				this.RebaseTarget = new int?(0);
 				this.UpdateRebaseUI();
+				if (!choosingBase || value == 0)
+					return;
+				// The time and the Confirm button above were worked out while still choosing a base.
+				this.RefreshMissionDetails(this.GetSelectedStationtype(), 1);
+				this.UpdateCanConfirmMission();
 			}
 		}
 
