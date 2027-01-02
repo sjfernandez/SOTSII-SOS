@@ -87,6 +87,7 @@ namespace Kerberos.Sots.UI
 		private int _rebasetarget;
 		protected bool PathDrawEnabled;
 		private bool _rebaseToggle;
+		private bool _baseIsTarget; // The window filled in the new base, the player didn't pick it.
 		protected StarMap _starMap;
 		private StarMapState _starMapState;
 		private StarMapViewFilter _lastFilter;
@@ -104,6 +105,7 @@ namespace Kerberos.Sots.UI
 			{
 				if (this._rebaseToggle)
 				{
+					this._baseIsTarget = false;
 					this.RebaseTarget = new int?(value);
 					this.UpdateRebaseUI();
 				}
@@ -265,6 +267,7 @@ namespace Kerberos.Sots.UI
 				}
 				if (this.ReBaseToggle)
 					this.ReBaseToggle = false;
+				this._baseIsTarget = false;
 				this.RebaseTarget = new int?(0);
 				this.UpdateRebaseUI();
 			}
@@ -393,7 +396,10 @@ namespace Kerberos.Sots.UI
 				this._starMap.SelectEnabled = true;
 				this._starMap.FocusEnabled = true;
 				if (Kerberos.Sots.StarFleet.StarFleet.CanDoRelocationMissionToTarget(this._app.Game, this.TargetSystem, this.SelectedFleet) || this.MissionType == MissionType.COLONIZATION)
+				{
+					this._baseIsTarget = true;
 					this.RebaseTarget = new int?(this.TargetSystem);
+				}
 			}
 			else
 			{
@@ -1126,7 +1132,6 @@ namespace Kerberos.Sots.UI
 
 		protected virtual void OnExit()
 		{
-			this.ReBaseToggle = false; // First, because it turns systems off on the map.
 			foreach (int key in this._starMap.Systems.Reverse.Keys)
 			{
 				this._starMap.Systems.Reverse[key].SetIsEnabled(true);
@@ -1432,8 +1437,9 @@ namespace Kerberos.Sots.UI
 			this.TargetSystem = targetsystem;
 			if (this.ReBaseToggle)
 				return;
-			if (lastSystem != targetsystem && this.RebaseTarget == lastSystem) // It was to be the base because the fleet was going there.
+			if (lastSystem != targetsystem && this._baseIsTarget) // The fleet isn't going there anymore.
 			{
+				this._baseIsTarget = false;
 				this.RebaseTarget = new int?(0);
 				this.UpdateRebaseUI();
 			}
