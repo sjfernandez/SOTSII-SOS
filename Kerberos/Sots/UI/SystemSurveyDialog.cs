@@ -47,8 +47,8 @@ namespace Kerberos.Sots.UI
 			this._app.UI.SetPropertyString(this._app.UI.Path(this.ID, "system_title"), "text", App.Localize("@SURVEY_OF") + " " + string.Format(App.Localize("@SURVEY_SYSTEM_THINGY"), (object)starSystemInfo.Name).ToUpperInvariant());
 			this._app.UI.SetVisible(this._app.UI.Path(this.ID, "system_map"), true);
 			this._app.UI.SetVisible(this._app.UI.Path(this.ID, "gameStarSystemViewport"), false);
-			this._app.UI.AddItem(this._app.UI.Path(this.ID, "gameViewportList"), "", 0, App.Localize("@SYSTEMDETAILS_SYS_MAP"));
-			this._app.UI.SetSelection(this._app.UI.Path(this.ID, "gameViewportList"), 0);
+			// The system map is the only view here, so there's nothing to pick.
+			this._app.UI.SetVisible(this._app.UI.Path(this.ID, "gameViewportList"), false);
 			StarSystemUI.SyncSystemDetailsWidget(this._app, this._app.UI.Path(this.ID, "system_details"), this._systemID, false, true);
 			StarSystemMapUI.Sync(this._app, this._systemID, this._app.UI.Path(this.ID, "system_map"), true);
 			this._currentFilterMode = SystemSurveyDialog.PlanetFilterMode.AllPlanets;
