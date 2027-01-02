@@ -33,6 +33,7 @@ The main changes in each version, newest first. The [release pages](https://gith
 - News about a station or treaty that's already gone no longer holds up the turn's next window.
 - The game no longer crashes when news comes up about a star, colony or treaty that's already gone, like a survey report for a star that was destroyed the same turn.
 - A battle report no longer crashes the game if the battle's star was destroyed later the same turn.
+- The screen before a loaded game shows your empire's current systems, technologies and savings. It used to show the starting numbers of a new game.
 - The download spells its folder names the way the game does. On Linux the old spelling made a second set of folders, so the game kept using some of its own screens and pictures instead of ours. If you've installed an earlier version on Linux, delete the extra folders first: `UI` in `assets/base` and `assets/eof`, `dreadnought` and `modules` in `assets/base/factions/hiver/models`, and `modules` in `assets/base/factions/tarkas/models`. Keep the ones spelled `ui`, `Dreadnought` and `Modules`. Windows isn't affected.
 
 **Under the hood**

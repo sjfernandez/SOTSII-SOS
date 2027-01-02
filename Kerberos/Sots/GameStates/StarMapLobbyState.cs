@@ -248,6 +248,22 @@ namespace Kerberos.Sots.GameStates
 			this._playerInitialSystemsSpinner.SetEnabled(flag && !player.Fixed);
 			this._playerInitialTechnologiesSpinner.SetEnabled(flag && !player.Fixed);
 			this._playerInitialTreasurySlider.SetEnabled(flag && !player.Fixed);
+			this.SyncSavedNumbers(player);
+		}
+
+		// A loaded game doesn't know what it started with, so it shows what the empire has now. Only the player's own, the rest are secret.
+		private void SyncSavedNumbers(PlayerSetup player)
+		{
+			bool loaded = this._enterState == LobbyEntranceState.SinglePlayerLoad || this.App.Network.IsHosting && this.App.Network.GameLoaded;
+			bool mine = loaded && player.localPlayer && this.App.Game != null;
+			this.App.UI.SetVisible("pnlInitialNumbers", !loaded);
+			this.App.UI.SetVisible("pnlSavedNumbers", mine);
+			if (!mine)
+				return;
+			GameDatabase db = this.App.GameDatabase;
+			this.App.UI.SetText("lblSavedSystems", db.GetPlayerColonySystemIDs(player.databaseId).Count<int>().ToString("N0"));
+			this.App.UI.SetText("lblSavedTechs", db.GetPlayerTechInfos(player.databaseId).Count<PlayerTechInfo>((Func<PlayerTechInfo, bool>)(x => x.State == TechStates.Researched)).ToString("N0"));
+			this.App.UI.SetText("lblSavedSavings", db.GetPlayerInfo(player.databaseId).Savings.ToString("N0"));
 		}
 
 		protected void UpdateShipColors(int index)
