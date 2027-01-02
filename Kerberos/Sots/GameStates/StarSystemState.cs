@@ -93,14 +93,14 @@ namespace Kerberos.Sots.GameStates
 				if (StarSystemDetailsUI.IsOutputRateSlider(panelName))
 				{
 					StarSystemDetailsUI.SetOutputRate(this.App, this.SelectedObject, panelName, msgParams[0]);
-					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, "colonyDetailsWidget", this.SelectedObject, "");
+					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, "colonyDetailsWidget", this.SelectedObject, panelName);
 				}
 				else if (panelName == "partOverharvestSlider")
 				{
 					ColonyInfo colonyInfoForPlanet = this.App.GameDatabase.GetColonyInfoForPlanet(this.SelectedObject);
 					colonyInfoForPlanet.OverharvestRate = StarSystemDetailsUI.SliderValueToOutputRate(int.Parse(msgParams[0]));
 					this.App.GameDatabase.UpdateColony(colonyInfoForPlanet);
-					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, "colonyDetailsWidget", this.SelectedObject, "");
+					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, "colonyDetailsWidget", this.SelectedObject, panelName);
 				}
 				else
 				{
@@ -108,6 +108,15 @@ namespace Kerberos.Sots.GameStates
 						return;
 					StarMapState.SetEmpireResearchRate(this.App.Game, msgParams[0], this._piechart);
 				}
+			}
+			else if (msgType == "slider_notched")
+			{
+				if (panelName != "partTradeSlider" || this.SelectedObject == StarSystemDetailsUI.StarItemID)
+					return;
+				ColonyInfo colonyInfoForPlanet = this.App.GameDatabase.GetColonyInfoForPlanet(this.SelectedObject);
+				if (colonyInfoForPlanet == null || colonyInfoForPlanet.PlayerID != this.App.LocalPlayer.ID)
+					return;
+				PlanetWidget.UpdateTradeSliderNotchInfo(this.App, colonyInfoForPlanet.ID, int.Parse(msgParams[0]));
 			}
 			else if (msgType == "button_clicked")
 			{
