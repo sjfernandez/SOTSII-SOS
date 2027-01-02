@@ -1917,7 +1917,7 @@ namespace Kerberos.Sots.GameStates
 					return db.GetStarSystemInfo(turnEvent.SystemID) == (StarSystemInfo)null;
 				case TurnEventType.EV_COLONY_ESTABLISHED:
 				case TurnEventType.EV_COLONY_SELF_SUFFICIENT:
-					return db.GetColonyInfoForPlanet(turnEvent.OrbitalID) == null;
+					return db.GetPlanetInfo(turnEvent.OrbitalID) == null; // They still work if only the colony is gone.
 				case TurnEventType.EV_SURVEY_INDEPENDENT_RACE_FOUND:
 				case TurnEventType.EV_SUPERWORLD_COMPLETE:
 					return db.GetColonyInfo(turnEvent.ColonyID) == null;
