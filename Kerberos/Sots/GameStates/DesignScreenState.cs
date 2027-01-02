@@ -169,6 +169,7 @@ namespace Kerberos.Sots.GameStates
 		private ModuleSelector _moduleSelector;
 		private PsionicSelector _psionicSelector;
 		private string _designName;
+		private bool _commitDialogActive;
 		private string _originalName;
 		private int _deleteItemID;
 		private string _deleteItemDialog;
@@ -475,6 +476,7 @@ namespace Kerberos.Sots.GameStates
 			this._camera.Active = true;
 			this._input.PostSetProp("DisableCombatInputMouseOver", true);
 			this.App.UI.SetScreen("Design");
+			this._commitDialogActive = false;
 			this._inWeaponTestScreen = false;
 			this.App.UI.GameEvent += new UIEventGameEvent(this.UICommChannel_GameEvent);
 			this.App.UI.SetVisible("gameDebugControls", this._showDebugControls);
@@ -963,6 +965,11 @@ namespace Kerberos.Sots.GameStates
 				if (panelName == DesignScreenState.DebugAnimEdit)
 					this.SetSelectedAnimTrack(msgParams[0], DesignScreenState.DebugAnimEdit);
 			}
+			else if (msgType == "edit_confirmed")
+			{
+				if (panelName == "edit_design_name")
+					this.ConfirmCommitDialog();
+			}
 			else if (msgType == "checkbox_clicked")
 			{
 				if (panelName.Contains("filter"))
@@ -1078,16 +1085,12 @@ namespace Kerberos.Sots.GameStates
 				else if (panelName == "gameCommitButton")
 					this.ShowCommitDialog();
 				else if (panelName == "submit_dialog_ok")
-				{
-					this.App.SteamHelper.DoAchievement(AchievementType.SOTS2_SHIPYARD_SUPERVISOR);
-					this.CommitDesign();
-					this.App.UI.SetVisible("DesignUpdate1", true);
-					this.App.UI.SetVisible("DesignUpdate2", true);
-					this.App.UI.SetVisible("DesignUpdate3", true);
-					this.App.UI.SetVisible("DesignUpdate4", true);
-				}
+					this.ConfirmCommitDialog();
 				else if (panelName == "submit_dialog_cancel")
+				{
 					this.App.UI.SetVisible("submit_dialog", false);
+					this._commitDialogActive = false;
+				}
 				else if ("starmap" == panelName)
 					this.App.SwitchGameState<StarMapState>();
 				else if ("combatAddCurrentDesign" == panelName)
@@ -1934,6 +1937,7 @@ namespace Kerberos.Sots.GameStates
 			this.HideWeaponSelector();
 			this.HideModuleSelector();
 			this.App.UI.SetVisible("submit_dialog", true);
+			this._commitDialogActive = true;
 			DesignInfo designInfo = this.SummarizeDesign(this.App.LocalPlayer.ID, false);
 			this._designName = this._RetrofitMode ? this.App.GameDatabase.ResolveNewDesignName(this.App.LocalPlayer.ID, this._originalName) : this.App.GameDatabase.ResolveNewDesignName(this.App.LocalPlayer.ID, designInfo.Name);
 			this.App.UI.SetText("edit_design_name", this._designName);
@@ -1947,6 +1951,20 @@ namespace Kerberos.Sots.GameStates
 				this.App.UI.SetText("submit_dialog_title", App.Localize("@UI_DESIGN_ENTER_DESIGN_NAME"));
 				this.App.UI.SetEnabled("edit_design_name", true);
 			}
+		}
+
+		private void ConfirmCommitDialog()
+		{
+			// Only while the box is open, so a second Enter or click doesn't save the design twice.
+			if (!this._commitDialogActive)
+				return;
+			this._commitDialogActive = false;
+			this.App.SteamHelper.DoAchievement(AchievementType.SOTS2_SHIPYARD_SUPERVISOR);
+			this.CommitDesign();
+			this.App.UI.SetVisible("DesignUpdate1", true);
+			this.App.UI.SetVisible("DesignUpdate2", true);
+			this.App.UI.SetVisible("DesignUpdate3", true);
+			this.App.UI.SetVisible("DesignUpdate4", true);
 		}
 
 		private void CommitDesign()
