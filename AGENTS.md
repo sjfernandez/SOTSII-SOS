@@ -108,9 +108,10 @@ This is for the agents on the owner's PC. If you're contributing from outside, s
 - One run is too noisy for a small gain. Alternate old and new builds.
 
 **Layouts and textures**
-- Layout files are XML in `assets/base/UI`. Shared pieces are in `skin1.xml`, so a change there can show up on a dozen screens.
+- Layout files are XML in `assets/base/ui`. Shared pieces are in `skin1.xml`, so a change there can show up on a dozen screens.
 - `label:native_width` is measured from the placeholder text. It doesn't update when the text changes.
 - The engine paints some bars itself, so colors set on them do nothing.
+- Spell files and folders under `assets` exactly the way the game does, upper and lower case too. Windows doesn't mind, but on Linux a folder called `UI` sits next to the game's `ui` and is ignored.
 - Files ending in `~` are compiled. In a compiled texture's mip table the third number is where the level ends, not its size. Getting it wrong crashes the graphics driver.
 - Textures with mips should be BC3, like the game's own.
 - UI text comes from `assets/base/locale/en/strings.csv`. A name that isn't in there shows up as `*@NAME`. Some text, like "1 Ships", is inside `mars.exe` and can't be changed there.
@@ -135,7 +136,7 @@ Only after a yes from the owner:
 1. The version's section in `CHANGELOG.md`, and the text for its release page: how to install it, what was tested, what wasn't, and known issues.
 2. A clean Release build from `master`, searched for private names.
 3. An archive with `assets`, `SOS 4GB Patch` (from `tools`), `CHANGELOG.md` as `CHANGELOG.txt` with the formatting taken out, and `sots2_managed.dll`, `X3DAudio1_7.dll` and `uiscale.ini` in `bin\x86`.
-4. Compare its file list with the last release.
+4. Compare its file list with the last release, and the spelling of its folders with the game's.
 5. Annotated tag, then a GitHub pre-release with the release page text.
 6. Download it back and compare the hash.
 
