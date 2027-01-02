@@ -806,7 +806,8 @@ namespace Kerberos.Sots.UI
 			}
 			else if (msgType == "text_changed")
 			{
-				if (panelId == "txtDuration")
+				// A hidden box keeps the keyboard, so these can come from one the picked type of treaty doesn't have.
+				if (panelId == "txtDuration" && this._editedTreaty.Type != TreatyType.Armistice)
 				{
 					int result = 0;
 					if (int.TryParse(msgParams[0], out result))
@@ -816,7 +817,7 @@ namespace Kerberos.Sots.UI
 							this._app.UI.SetText("txtDuration", this._editedTreaty.Duration.ToString());
 					}
 				}
-				else if (panelId == "txtLimitationValue")
+				else if (panelId == "txtLimitationValue" && this._editedTreaty.Type == TreatyType.Limitation)
 				{
 					float result = 0.0f;
 					if (float.TryParse(msgParams[0], out result))

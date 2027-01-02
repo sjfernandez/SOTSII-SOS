@@ -38,6 +38,7 @@ The main changes in each version, newest first. The [release pages](https://gith
 - The survey window doesn't show the "System Map" list anymore. It only ever had that one choice.
 - Hotkeys work again after you name a ship design or a build order, or set the size of a Loa cube. They stayed dead until you left the screen.
 - Letters you type after you close a build order's window don't change the ship's name anymore.
+- The treaty window doesn't crash anymore if you type a limit, pick an armistice and type again.
 - The download spells its folder names the way the game does. On Linux the old spelling made a second set of folders, so the game kept using some of its own screens and pictures instead of ours. If you've installed an earlier version on Linux, delete the extra folders first: `UI` in `assets/base` and `assets/eof`, `dreadnought` and `modules` in `assets/base/factions/hiver/models`, and `modules` in `assets/base/factions/tarkas/models`. Keep the ones spelled `ui`, `Dreadnought` and `Modules`. Windows isn't affected.
 
 **Under the hood**
