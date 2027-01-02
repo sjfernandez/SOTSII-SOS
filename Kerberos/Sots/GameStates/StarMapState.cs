@@ -357,7 +357,7 @@ namespace Kerberos.Sots.GameStates
 							this.App.UI.SetPropertyString(this.App.UI.Path(itemGlobalId, "partTradeSlider"), "id", "meTradeSlider|" + colonyInfo.OrbitalObjectID.ToString());
 							this.App.UI.ClearSliderNotches(this.App.UI.Path(itemGlobalId, "meTradeSlider|" + colonyInfo.OrbitalObjectID.ToString()));
 							foreach (double num in this.App.Game.GetTradeRatesForWholeExportsForColony(colonyInfo.ID))
-								this.App.UI.AddSliderNotch(this.App.UI.Path(itemGlobalId, "meTradeSlider|" + colonyInfo.OrbitalObjectID.ToString()), (int)(num * 100.0));
+								this.App.UI.AddSliderNotch(this.App.UI.Path(itemGlobalId, "meTradeSlider|" + colonyInfo.OrbitalObjectID.ToString()), (int)Math.Ceiling(num * 100.0)); // Rounded like the other trade sliders, or the notch isn't found
 							this.App.UI.ForceLayout("tradePopup");
 							this.App.UI.ForceLayout("tradePopup");
 						}
