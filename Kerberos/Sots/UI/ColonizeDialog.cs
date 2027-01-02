@@ -123,16 +123,18 @@ namespace Kerberos.Sots.UI
 
 		private void Confirm()
 		{
+			if (string.IsNullOrWhiteSpace(this._enteredColonyName))
+			{
+				this._app.UI.CreateDialog((Dialog)new GenericTextDialog(this._app, App.Localize("@INVALID_COLONY_NAME"), App.Localize("@INVALID_COLONY_NAME_TEXT"), "dialogGenericMessage"), null);
+				return;
+			}
 			OrbitalObjectInfo orbitalObjectInfo = this._app.GameDatabase.GetOrbitalObjectInfo(this._planetID);
 			if (orbitalObjectInfo != null)
 			{
 				orbitalObjectInfo.Name = this._enteredColonyName;
 				this._app.GameDatabase.UpdateOrbitalObjectInfo(orbitalObjectInfo);
 			}
-			if (!string.IsNullOrWhiteSpace(this._enteredColonyName) && this._enteredColonyName.Count<char>() > 0)
-				this._app.UI.CloseDialog((Dialog)this, true);
-			else
-				this._app.UI.CreateDialog((Dialog)new GenericTextDialog(this._app, App.Localize("@INVALID_COLONY_NAME"), App.Localize("@INVALID_COLONY_NAME_TEXT"), "dialogGenericMessage"), null);
+			this._app.UI.CloseDialog((Dialog)this, true);
 		}
 
 		protected override void OnPanelMessage(string panelName, string msgType, string[] msgParams)

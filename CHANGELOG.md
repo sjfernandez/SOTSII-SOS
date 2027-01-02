@@ -26,6 +26,7 @@ The main changes in each version, newest first. The [release pages](https://gith
 - If you patrol a fleet's own base, the window doesn't offer a new base anymore. A fleet at home never runs out of supplies, so the patrol didn't end and it never moved.
 - If you pick another fleet while choosing a new base, the Confirm button works again and the mission time is right.
 - If you choose a new base for a mission and open the base picker again, it keeps your choice. It used to switch to the mission's own system. You can click that system in the picker now if you want it.
+- If you clear a new colony's name and press Enter, closing the warning no longer opens the turn's next window on top of the one you're using. The blank name isn't saved anymore either.
 - The download spells its folder names the way the game does. On Linux the old spelling made a second set of folders, so the game kept using some of its own screens and pictures instead of ours. If you've installed an earlier version on Linux, delete the extra folders first: `UI` in `assets/base` and `assets/eof`, `dreadnought` and `modules` in `assets/base/factions/hiver/models`, and `modules` in `assets/base/factions/tarkas/models`. Keep the ones spelled `ui`, `Dreadnought` and `Modules`. Windows isn't affected.
 
 **Under the hood**
