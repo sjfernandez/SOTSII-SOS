@@ -1487,7 +1487,8 @@ namespace Kerberos.Sots.UI
 
 		public void UpdateCanRebaseToTarget()
 		{
-			if (this.MissionType == MissionType.GATE || this.MissionType == MissionType.INTERCEPT || (this.MissionType == MissionType.INTERDICTION || this.MissionType == MissionType.INVASION) || (this.MissionType == MissionType.RELOCATION || this.MissionType == MissionType.STRIKE || this.MissionType == MissionType.PIRACY))
+			// Fleets on these missions always go back to the base they have, or get a new one from the mission itself.
+			if (this.MissionType == MissionType.EVACUATE || this.MissionType == MissionType.DEPLOY_NPG || this.MissionType == MissionType.GATE || this.MissionType == MissionType.INTERCEPT || (this.MissionType == MissionType.INTERDICTION || this.MissionType == MissionType.INVASION) || (this.MissionType == MissionType.RELOCATION || this.MissionType == MissionType.STRIKE || this.MissionType == MissionType.PIRACY))
 			{
 				this.ReBaseToggle = false;
 				this._app.UI.SetVisible(this.UI.Path(this.ID, "gameRebaseToggle"), false);
