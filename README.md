@@ -14,8 +14,9 @@ This community patch for **Sword of the Stars II** builds on WILLDIEH's original
 
 Each release has one `.7z` file. That's the one you need.
 
-1. Open your Sword of the Stars II folder. Back up `bin\x86\sots2_managed.dll` and the `assets` folder.
-2. Extract the download into that folder and overwrite when asked.
+1. Open your Sword of the Stars II folder, the one with `bin` and `assets` in it. Back up `bin\x86\sots2_managed.dll` and the `assets` folder.
+2. Extract the download into that folder, not into `assets`, and overwrite when asked.
+3. Start a game to check that it worked. The panels should be dark slate instead of bright teal, and a mission's title should say "Arrives in 2 turns", not "ETA: 2 Turns".
 
 **Saves from the earlier betas still work.** Saves from a modded game may not load, so start a new game. Saves from the unpatched game haven't been tested, and neither has multiplayer with the new turn code.
 
