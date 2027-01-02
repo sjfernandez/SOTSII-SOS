@@ -57,7 +57,7 @@ namespace Kerberos.Sots.UI.Dialogs
 		public override void Initialize()
 		{
 			CombatData combat = this._app.Game.CombatData.GetCombat(this._app.GameDatabase, this._combatID, this._systemID, this._turn);
-			PlayerCombatData player = combat.GetPlayer(this._app.LocalPlayer.ID);
+			PlayerCombatData player = combat != null ? combat.GetPlayer(this._app.LocalPlayer.ID) : null; // A destroyed star takes its saved battles with it.
 			if (player == null)
 			{
 				this._app.UI.CloseDialog((Dialog)this, true);

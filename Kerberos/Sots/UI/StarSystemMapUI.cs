@@ -41,10 +41,10 @@ namespace Kerberos.Sots.UI
 
 		internal static void Sync(App game, int systemId, string mapPanelId, bool isClickable)
 		{
-			bool flag = StarMap.IsInRange(game.Game.GameDatabase, game.LocalPlayer.ID, game.GameDatabase.GetStarSystemInfo(systemId), (Dictionary<int, List<ShipInfo>>)null);
 			StarSystemMapUI.ResetMap(game, mapPanelId);
-			if (systemId == 0)
+			if (game.GameDatabase.GetStarSystemInfo(systemId) == (StarSystemInfo)null)
 				return;
+			bool flag = StarMap.IsInRange(game.Game.GameDatabase, game.LocalPlayer.ID, game.GameDatabase.GetStarSystemInfo(systemId), (Dictionary<int, List<ShipInfo>>)null);
 			float time = 0.0f;
 			GameDatabase gameDatabase = game.GameDatabase;
 			IEnumerable<OrbitalObjectInfo> orbitalObjectInfos = gameDatabase.GetStarSystemOrbitalObjectInfos(systemId);
