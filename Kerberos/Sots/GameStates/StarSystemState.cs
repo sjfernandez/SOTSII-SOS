@@ -109,6 +109,15 @@ namespace Kerberos.Sots.GameStates
 					StarMapState.SetEmpireResearchRate(this.App.Game, msgParams[0], this._piechart);
 				}
 			}
+			else if (msgType == "slider_notched")
+			{
+				if (panelName != "partTradeSlider" || this.SelectedObject == StarSystemDetailsUI.StarItemID)
+					return;
+				ColonyInfo colonyInfoForPlanet = this.App.GameDatabase.GetColonyInfoForPlanet(this.SelectedObject);
+				if (colonyInfoForPlanet == null || colonyInfoForPlanet.PlayerID != this.App.LocalPlayer.ID)
+					return;
+				PlanetWidget.UpdateTradeSliderNotchInfo(this.App, colonyInfoForPlanet.ID, int.Parse(msgParams[0]));
+			}
 			else if (msgType == "button_clicked")
 			{
 				if (panelName == "gameEmpireSummaryButton")
