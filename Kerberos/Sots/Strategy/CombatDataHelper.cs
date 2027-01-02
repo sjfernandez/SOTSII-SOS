@@ -64,7 +64,8 @@ namespace Kerberos.Sots.Strategy
 		{
 			foreach (CombatData combatData in this._combatData)
 			{
-				if (combatData.CombatID == combatID && combatData.SystemID == systemID && combatData.Turn == turn)
+				// The news has no system anymore if the star was destroyed after the battle.
+				if (combatData.CombatID == combatID && (combatData.SystemID == systemID || systemID == 0) && combatData.Turn == turn)
 					return combatData;
 			}
 			int version = 0;
