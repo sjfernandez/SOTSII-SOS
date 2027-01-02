@@ -43,7 +43,7 @@ namespace Kerberos.Sots.UI
 				StationUI.SyncStationDetailsWidget(this._app.Game, "detailsCard", this._stationID, true);
 				StarSystemInfo starSystemInfo = this._app.GameDatabase.GetStarSystemInfo(orbitalObjectInfo2.StarSystemID);
 				this._app.UI.SetText("gameStationName", orbitalObjectInfo1.Name);
-				this._enteredStationName = orbitalObjectInfo2.Name;
+				this._enteredStationName = orbitalObjectInfo1.Name;
 				this._app.UI.SetText(this._app.UI.Path(this.ID, "system_name"), string.Format(App.Localize("@STATION_BUILT"), (object)starSystemInfo.Name).ToUpperInvariant());
 			}
 		}
@@ -54,16 +54,18 @@ namespace Kerberos.Sots.UI
 			{
 				if (!(panelName == "event_dialog_close"))
 					return;
+				if (string.IsNullOrWhiteSpace(this._enteredStationName))
+				{
+					this._app.UI.CreateDialog((Dialog)new GenericTextDialog(this._app, App.Localize("@INVALID_STATION_NAME"), App.Localize("@INVALID_STATION_NAME_TEXT"), "dialogGenericMessage"), null);
+					return;
+				}
 				OrbitalObjectInfo orbitalObjectInfo = this._app.GameDatabase.GetOrbitalObjectInfo(this._stationID);
 				if (orbitalObjectInfo != null)
 				{
 					orbitalObjectInfo.Name = this._enteredStationName;
 					this._app.GameDatabase.UpdateOrbitalObjectInfo(orbitalObjectInfo);
 				}
-				if (!string.IsNullOrWhiteSpace(this._enteredStationName) && this._enteredStationName.Count<char>() > 0)
-					this._app.UI.CloseDialog((Dialog)this, true);
-				else
-					this._app.UI.CreateDialog((Dialog)new GenericTextDialog(this._app, App.Localize("@INVALID_STATION_NAME"), App.Localize("@INVALID_STATION_NAME_TEXT"), "dialogGenericMessage"), null);
+				this._app.UI.CloseDialog((Dialog)this, true);
 			}
 			else
 			{

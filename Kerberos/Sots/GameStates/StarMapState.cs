@@ -1622,7 +1622,8 @@ namespace Kerberos.Sots.GameStates
 				{
 					if (!(msgType == "dialog_closed") || this._mode != null && this._mode.OnUIDialogClosed(panelName, msgParams))
 						return;
-					if (this.App.UI.GetTopDialog() is ColonizeDialog) // Only its warning about the name closed. The next event has to wait.
+					Dialog stillOpen = this.App.UI.GetTopDialog();
+					if (stillOpen is ColonizeDialog || stillOpen is StationBuiltDialog || stillOpen is SystemSurveyDialog) // Only a window it opened closed, like the warning about the name. The next event has to wait.
 						return;
 					if (this._eventDialogShown)
 					{
