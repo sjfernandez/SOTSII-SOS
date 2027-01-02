@@ -326,14 +326,7 @@ namespace Kerberos.Sots.GameStates
 					this._selectedInvoiceItem = new int?();
 				}
 				else if (panelName == BuildScreenState.UISubmitDialogOk)
-				{
-					this.SubmitOrder(this._invoiceName);
-					this.App.UI.SetPropertyString(BuildScreenState.UIInvoiceName, "text", "");
-					this.App.UI.SetEnabled(BuildScreenState.UISubmitDialogOk, false);
-					this.App.UI.SetVisible("submit_dialog", false);
-					this._confirmInvoiceDialogActive = false;
-					this._selectedInvoiceItem = new int?();
-				}
+					this.ConfirmInvoiceDialog();
 				else if (panelName == BuildScreenState.UISubmitDialogCancel)
 				{
 					this.App.UI.SetVisible("submit_dialog", false);
@@ -506,6 +499,11 @@ namespace Kerberos.Sots.GameStates
 					this.App.UI.SetText(this.App.UI.Path("LoaCubeDialog", "LoaPointValue"), this._loacubeval.ToString());
 					this.SyncCost(this.App, this.App.GameDatabase.GetDesignInfo(this.SelectedDesign));
 				}
+			}
+			else if (msgType == "edit_confirmed")
+			{
+				if (panelName == BuildScreenState.UIInvoiceName && this._confirmInvoiceDialogActive)
+					this.ConfirmInvoiceDialog();
 			}
 			else if (msgType == "text_changed")
 			{
@@ -1306,6 +1304,16 @@ namespace Kerberos.Sots.GameStates
 			game.UI.SetText(game.UI.Path(panel, "gameShipConCost"), text2);
 			game.UI.SetText(game.UI.Path(panel, "gameShipUpkeepCost"), text3);
 			game.UI.SetText(game.UI.Path(panel, "gameShipResUpkeepCost"), text4);
+		}
+
+		private void ConfirmInvoiceDialog()
+		{
+			this.SubmitOrder(this._invoiceName);
+			this.App.UI.SetPropertyString(BuildScreenState.UIInvoiceName, "text", "");
+			this.App.UI.SetEnabled(BuildScreenState.UISubmitDialogOk, false);
+			this.App.UI.SetVisible("submit_dialog", false);
+			this._confirmInvoiceDialogActive = false;
+			this._selectedInvoiceItem = new int?();
 		}
 
 		private void SubmitOrder(string invoiceName)
