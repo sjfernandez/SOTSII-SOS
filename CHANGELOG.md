@@ -29,6 +29,8 @@ The main changes in each version, newest first. The [release pages](https://gith
 - If you clear a new colony's name and press Enter, closing the warning no longer opens the turn's next window on top of the one you're using. The blank name isn't saved anymore either.
 - The new station window had the same problem with a blank name, and that's fixed too. Closing the colony traps window no longer opens the turn's next window on top of the survey report.
 - A new station keeps the name shown in its window, like "Naval Station". If you pressed OK without typing, it used to get its planet's name instead. Stations you already have keep their names.
+- The game no longer crashes if the last news of the turn is about a self-sufficient colony whose fleet is gone.
+- News about a station or treaty that's already gone no longer holds up the turn's next window.
 - The download spells its folder names the way the game does. On Linux the old spelling made a second set of folders, so the game kept using some of its own screens and pictures instead of ours. If you've installed an earlier version on Linux, delete the extra folders first: `UI` in `assets/base` and `assets/eof`, `dreadnought` and `modules` in `assets/base/factions/hiver/models`, and `modules` in `assets/base/factions/tarkas/models`. Keep the ones spelled `ui`, `Dreadnought` and `Modules`. Windows isn't affected.
 
 **Under the hood**
