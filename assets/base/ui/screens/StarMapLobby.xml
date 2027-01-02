@@ -640,7 +640,7 @@
           <var id="spinnerHeight" value="20"/>
           <var id="sliderHeight" value="38"/>
 
-          <column item_spacing="10" left="200" right="parent:right-10" top="35" clipping="false" input="false">
+          <column id="pnlInitialNumbers" item_spacing="10" left="200" right="parent:right-10" top="35" clipping="false" input="false">
 
             <panel template="ValueSpinner" tooltip="@UI_TOOLTIP_STARTINGSYSTEMS" width="parent:width" height="var:spinnerHeight">
               <var id="vspinner_id" value="sldInitialSystems"/>
@@ -661,6 +661,22 @@
               <var id="text" value="@UI_GAMESETUP_INITIAL_TREASURY"/>
             </panel>
 
+          </column>
+
+          <!-- A loaded game: what the player's own empire has now -->
+          <column id="pnlSavedNumbers" item_spacing="10" left="200" right="parent:right-10" top="35" clipping="false" input="false" hidden="true">
+            <panel width="parent:width" height="var:spinnerHeight" input="false">
+              <label font="SubTitleBold" justify="left" text="@UI_GENERAL_SYSTEMS" input="false"/>
+              <label id="lblSavedSystems" font="Standard_NO" justify="right" text="" width="150" right="parent:right" input="false"/>
+            </panel>
+            <panel width="parent:width" height="var:spinnerHeight" input="false">
+              <label font="SubTitleBold" justify="left" text="@UI_GAMESETUP_TECHNOLOGIES" input="false"/>
+              <label id="lblSavedTechs" font="Standard_NO" justify="right" text="" width="150" right="parent:right" input="false"/>
+            </panel>
+            <panel width="parent:width" height="var:spinnerHeight" input="false">
+              <label font="SubTitleBold" justify="left" text="@UI_EMPIRESUMMARY_SAVINGS" input="false"/>
+              <label id="lblSavedSavings" font="Standard_NO" justify="right" text="" width="150" right="parent:right" input="false"/>
+            </panel>
           </column>
         </panel>
 
