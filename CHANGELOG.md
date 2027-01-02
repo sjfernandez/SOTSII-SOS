@@ -31,6 +31,7 @@ The main changes in each version, newest first. The [release pages](https://gith
 - A new station keeps the name shown in its window, like "Naval Station". If you pressed OK without typing, it used to get its planet's name instead. Stations you already have keep their names.
 - The game no longer crashes if the last news of the turn is about a self-sufficient colony whose fleet is gone.
 - News about a station or treaty that's already gone no longer holds up the turn's next window.
+- The game no longer crashes when news comes up about a star, colony or treaty that's already gone, like a survey report for a star that was destroyed the same turn.
 - The download spells its folder names the way the game does. On Linux the old spelling made a second set of folders, so the game kept using some of its own screens and pictures instead of ours. If you've installed an earlier version on Linux, delete the extra folders first: `UI` in `assets/base` and `assets/eof`, `dreadnought` and `modules` in `assets/base/factions/hiver/models`, and `modules` in `assets/base/factions/tarkas/models`. Keep the ones spelled `ui`, `Dreadnought` and `Modules`. Windows isn't affected.
 
 **Under the hood**
