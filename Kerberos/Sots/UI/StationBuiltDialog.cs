@@ -54,16 +54,18 @@ namespace Kerberos.Sots.UI
 			{
 				if (!(panelName == "event_dialog_close"))
 					return;
+				if (string.IsNullOrWhiteSpace(this._enteredStationName))
+				{
+					this._app.UI.CreateDialog((Dialog)new GenericTextDialog(this._app, App.Localize("@INVALID_STATION_NAME"), App.Localize("@INVALID_STATION_NAME_TEXT"), "dialogGenericMessage"), null);
+					return;
+				}
 				OrbitalObjectInfo orbitalObjectInfo = this._app.GameDatabase.GetOrbitalObjectInfo(this._stationID);
 				if (orbitalObjectInfo != null)
 				{
 					orbitalObjectInfo.Name = this._enteredStationName;
 					this._app.GameDatabase.UpdateOrbitalObjectInfo(orbitalObjectInfo);
 				}
-				if (!string.IsNullOrWhiteSpace(this._enteredStationName) && this._enteredStationName.Count<char>() > 0)
-					this._app.UI.CloseDialog((Dialog)this, true);
-				else
-					this._app.UI.CreateDialog((Dialog)new GenericTextDialog(this._app, App.Localize("@INVALID_STATION_NAME"), App.Localize("@INVALID_STATION_NAME_TEXT"), "dialogGenericMessage"), null);
+				this._app.UI.CloseDialog((Dialog)this, true);
 			}
 			else
 			{
