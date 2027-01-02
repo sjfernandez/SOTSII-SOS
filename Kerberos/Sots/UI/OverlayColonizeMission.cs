@@ -124,12 +124,21 @@ namespace Kerberos.Sots.UI
 			this._selectedPlanetForColonize = value;
 		}
 
+		protected override void PickTargetPlanet()
+		{
+			if (!this.IsInTargetSystem(this._selectedPlanetForColonize))
+				this.SetSelectedPlanet(this.GetMissionTargetPlanets().FirstOrDefault<int>(), "");
+		}
+
 		private void SetSelectedPlanet(int value, string trigger)
 		{
+			if (value != 0 && !this.IsInTargetSystem(value)) // A late click in the last system's list.
+				return;
 			if (this._selectedPlanetForColonize == value && trigger != "onenter")
 				return;
 			this._selectedPlanetForColonize = value;
 			this._planetWidget.Sync(this._selectedPlanetForColonize, false, false);
+			this.App.UI.SetVisible(this.App.UI.Path(this.ID, "planetDetailsCard"), value != 0); // It would go on showing the last planet.
 			StarSystemUI.SyncPlanetDetailsWidget(this.App.Game, "planetDetailsWidget", this.TargetSystem, this._selectedPlanetForColonize, this.GetPlanetViewGameObject(this.TargetSystem, this._selectedPlanetForColonize), this._planetView);
 			this.RefreshMissionDetails(StationType.INVALID_TYPE, 1);
 			this.UpdateCanConfirmMission();

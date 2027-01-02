@@ -117,12 +117,21 @@ namespace Kerberos.Sots.UI
 			this._supportTripsSpinner.SetValue((double)numSupportTrips);
 		}
 
+		protected override void PickTargetPlanet()
+		{
+			if (!this.IsInTargetSystem(this._selectedPlanetForSupport))
+				this.SetSelectedPlanet(this.GetMissionTargetPlanets().FirstOrDefault<int>(), "");
+		}
+
 		private void SetSelectedPlanet(int value, string trigger)
 		{
+			if (value != 0 && !this.IsInTargetSystem(value)) // A late click in the last system's list.
+				return;
 			if (this._selectedPlanetForSupport == value)
 				return;
 			this._selectedPlanetForSupport = value;
 			this._planetWidget.Sync(this._selectedPlanetForSupport, false, false);
+			this.App.UI.SetVisible(this.App.UI.Path(this.ID, "planetDetailsCard"), value != 0); // It would go on showing the last planet.
 			StarSystemUI.SyncPlanetDetailsWidget(this.App.Game, "planetDetailsWidget", this.TargetSystem, this._selectedPlanetForSupport, this.GetPlanetViewGameObject(this.TargetSystem, this._selectedPlanetForSupport), this._planetView);
 			this.RefreshMissionDetails(StationType.INVALID_TYPE, 1);
 			this.UpdateCanConfirmMission();

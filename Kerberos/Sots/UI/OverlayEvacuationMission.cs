@@ -130,12 +130,21 @@ namespace Kerberos.Sots.UI
 				this.App.UI.SetEnabled("gameConfirmMissionButton", false);
 		}
 
+		protected override void PickTargetPlanet()
+		{
+			if (!this.IsInTargetSystem(this._selectedPlanetToEvacuate))
+				this.SetSelectedPlanet(this.GetMissionTargetPlanets().FirstOrDefault<int>(), "");
+		}
+
 		private void SetSelectedPlanet(int value, string trigger)
 		{
+			if (value != 0 && !this.IsInTargetSystem(value)) // A late click in the last system's list.
+				return;
 			if (this._selectedPlanetToEvacuate == value)
 				return;
 			this._selectedPlanetToEvacuate = value;
 			this._planetWidget.Sync(this._selectedPlanetToEvacuate, false, false);
+			this.App.UI.SetVisible(this.App.UI.Path(this.ID, "planetDetailsCard"), value != 0); // It would go on showing the last planet.
 			StarSystemUI.SyncPlanetDetailsWidget(this.App.Game, "planetDetailsWidget", this.TargetSystem, this._selectedPlanetToEvacuate, this.GetPlanetViewGameObject(this.TargetSystem, this._selectedPlanetToEvacuate), this._planetView);
 			this.RefreshMissionDetails(StationType.INVALID_TYPE, 1);
 			this.UpdateCanConfirmMission();

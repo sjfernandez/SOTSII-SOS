@@ -11,6 +11,7 @@ The main changes in each version, newest first. The [release pages](https://gith
 **Fixed**
 - Starting a war no longer replaces the other empire's opinion of you with your opinion of them. That happened with a surprise attack, and each time you attacked a fleet you reacted to.
 - When you put a Loa fleet together, removing one of several carriers leaves the battle riders on the others alone. It could empty another carrier's wing, so the rider count was wrong and you could add more than there was room for.
+- If you start a colonize, evacuate, support or invade mission from a fleet's menu and pick another system, the window now picks a planet there. It used to keep the planet from the last system, so your fleet could fly to one system and settle a planet in another.
 - Whether a fleet between stars can take a new mission now depends on how far it has to go: to the end of the leg it's on, then to the target. The game used to measure from the middle of the map, so a fleet on its way home could be refused a system nearby, or offered one that was too far.
 - If you tell a fleet that's away from its base to support a colony there, it now flies home first. It used to stay where it was, and either help from there or do nothing.
 - If you call off a deep space construction mission halfway, or the fleet you're chasing is destroyed, your fleet flies home from where it is. It could jump to the middle of the map.
