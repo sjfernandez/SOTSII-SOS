@@ -105,7 +105,7 @@ namespace Kerberos.Sots.UI
 			{
 				if (this._rebaseToggle)
 				{
-					this._baseIsTarget = false;
+					this._baseIsTarget = value == this._TargetSystem;
 					this.RebaseTarget = new int?(value);
 					this.UpdateRebaseUI();
 				}
@@ -401,7 +401,17 @@ namespace Kerberos.Sots.UI
 				this.CompileListOfRelocatableSystemsForFleet(this.SelectedFleet, true);
 				this._starMap.SelectEnabled = true;
 				this._starMap.FocusEnabled = true;
-				if (Kerberos.Sots.StarFleet.StarFleet.CanDoRelocationMissionToTarget(this._app.Game, this.TargetSystem, this.SelectedFleet) || this.MissionType == MissionType.COLONIZATION)
+				if (this.MissionType == MissionType.COLONIZATION && this._starMap.Systems.Reverse.ContainsKey(this.TargetSystem)) // It can be the base once there's a colony.
+				{
+					this._starMap.Systems.Reverse[this.TargetSystem].SetIsEnabled(true);
+					this._starMap.Systems.Reverse[this.TargetSystem].SetIsSelectable(true);
+				}
+				if (this.RebaseTarget.HasValue) // Chosen before. Keep it.
+				{
+					this._rebaseToggle = true;
+					this.FocusOnStarSystem(this.RebaseTarget.Value);
+				}
+				else if (Kerberos.Sots.StarFleet.StarFleet.CanDoRelocationMissionToTarget(this._app.Game, this.TargetSystem, this.SelectedFleet) || this.MissionType == MissionType.COLONIZATION)
 				{
 					this._baseIsTarget = true;
 					this.RebaseTarget = new int?(this.TargetSystem);
@@ -409,8 +419,7 @@ namespace Kerberos.Sots.UI
 			}
 			else
 			{
-				if (this._fleetCentric) // First, because the map won't select a system that's switched off.
-					this.SystemCentricSystemUIRefresh();
+				this.SystemCentricSystemUIRefresh(); // First, because the map won't select a system that's switched off.
 				if (this._starMap.Systems.Reverse.ContainsKey(this.TargetSystem))
 				{
 					StarMapSystem starMapSystem = this._starMap.Systems.Reverse.FirstOrDefault<KeyValuePair<int, StarMapSystem>>((Func<KeyValuePair<int, StarMapSystem>, bool>)(x => x.Key == this.TargetSystem)).Value;
@@ -419,8 +428,6 @@ namespace Kerberos.Sots.UI
 				}
 				this._starMap.SelectEnabled = this._fleetCentric;
 				this._starMap.FocusEnabled = this._fleetCentric;
-				if (!this._fleetCentric)
-					this.SystemCentricSystemUIRefresh();
 			}
 			this._rebaseToggle = mode;
 			this.UpdateRebaseUI();
@@ -1418,7 +1425,7 @@ namespace Kerberos.Sots.UI
 
 		public void OnStarmapSelectedObjectChanged(App game, int objectid)
 		{
-			if (!this._shown || this.TargetSystem == objectid || (objectid == 0 || this.MissionType == MissionType.REACTION))
+			if (!this._shown || this.TargetSystem == objectid && !this.ReBaseToggle || (objectid == 0 || this.MissionType == MissionType.REACTION))
 				return;
 			this.RefreshUI(objectid);
 		}
