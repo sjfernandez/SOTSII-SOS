@@ -1903,9 +1903,35 @@ namespace Kerberos.Sots.GameStates
 			this.App.UI.SetVisible(this.App.UI.Path("turnEventNext", "newEventFlash"), (this.App.Game.TurnEvents.Any<TurnEvent>((Func<TurnEvent, bool>)(x => !x.EventViewed)) ? 1 : 0) != 0);
 		}
 
+		// A star, planet, colony or treaty can be gone by the time its news comes up. These windows would crash without it.
+		private bool IsEventSubjectGone(TurnEvent turnEvent)
+		{
+			GameDatabase db = this.App.GameDatabase;
+			switch (turnEvent.EventType)
+			{
+				case TurnEventType.EV_SUULKA_ARRIVES:
+				case TurnEventType.EV_SYSTEM_SURVEYED:
+				case TurnEventType.EV_INTEL_MISSION_HIGHEST_TRADE_SYSTEM:
+				case TurnEventType.EV_INTEL_MISSION_NEWEST_COLONY_SYSTEM:
+				case TurnEventType.EV_INTEL_MISSION_RANDOM_SYSTEM:
+					return db.GetStarSystemInfo(turnEvent.SystemID) == (StarSystemInfo)null;
+				case TurnEventType.EV_COLONY_ESTABLISHED:
+				case TurnEventType.EV_COLONY_SELF_SUFFICIENT:
+					return db.GetPlanetInfo(turnEvent.OrbitalID) == null; // They still work if only the colony is gone.
+				case TurnEventType.EV_SURVEY_INDEPENDENT_RACE_FOUND:
+				case TurnEventType.EV_SUPERWORLD_COMPLETE:
+					return db.GetColonyInfo(turnEvent.ColonyID) == null;
+				case TurnEventType.EV_TREATY_BROKEN_OFFENDER:
+				case TurnEventType.EV_TREATY_BROKEN_VICTIM:
+					return !db.GetTreatyInfos().Any<TreatyInfo>((Func<TreatyInfo, bool>)(x => x.ID == turnEvent.TreatyID));
+				default:
+					return false;
+			}
+		}
+
 		private void ShowEventDialog(TurnEvent turnEvent)
 		{
-			if (GameSession.SimAITurns > 0)
+			if (GameSession.SimAITurns > 0 || this.IsEventSubjectGone(turnEvent))
 				return;
 			if (turnEvent.EventType == TurnEventType.EV_COMBAT_WIN || turnEvent.EventType == TurnEventType.EV_COMBAT_LOSS || turnEvent.EventType == TurnEventType.EV_COMBAT_DRAW)
 				this.App.UI.CreateDialog((Dialog)new DialogPostCombat(this.App, turnEvent.SystemID, turnEvent.CombatID, turnEvent.TurnNumber, "postCombat"), null);
