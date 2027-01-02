@@ -43,7 +43,7 @@ namespace Kerberos.Sots.UI
 				StationUI.SyncStationDetailsWidget(this._app.Game, "detailsCard", this._stationID, true);
 				StarSystemInfo starSystemInfo = this._app.GameDatabase.GetStarSystemInfo(orbitalObjectInfo2.StarSystemID);
 				this._app.UI.SetText("gameStationName", orbitalObjectInfo1.Name);
-				this._enteredStationName = orbitalObjectInfo2.Name;
+				this._enteredStationName = orbitalObjectInfo1.Name;
 				this._app.UI.SetText(this._app.UI.Path(this.ID, "system_name"), string.Format(App.Localize("@STATION_BUILT"), (object)starSystemInfo.Name).ToUpperInvariant());
 			}
 		}
