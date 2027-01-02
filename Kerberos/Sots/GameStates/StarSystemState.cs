@@ -93,14 +93,14 @@ namespace Kerberos.Sots.GameStates
 				if (StarSystemDetailsUI.IsOutputRateSlider(panelName))
 				{
 					StarSystemDetailsUI.SetOutputRate(this.App, this.SelectedObject, panelName, msgParams[0]);
-					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, "colonyDetailsWidget", this.SelectedObject, "");
+					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, "colonyDetailsWidget", this.SelectedObject, panelName);
 				}
 				else if (panelName == "partOverharvestSlider")
 				{
 					ColonyInfo colonyInfoForPlanet = this.App.GameDatabase.GetColonyInfoForPlanet(this.SelectedObject);
 					colonyInfoForPlanet.OverharvestRate = StarSystemDetailsUI.SliderValueToOutputRate(int.Parse(msgParams[0]));
 					this.App.GameDatabase.UpdateColony(colonyInfoForPlanet);
-					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, "colonyDetailsWidget", this.SelectedObject, "");
+					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, "colonyDetailsWidget", this.SelectedObject, panelName);
 				}
 				else
 				{
