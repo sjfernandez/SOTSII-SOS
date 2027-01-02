@@ -403,6 +403,8 @@ namespace Kerberos.Sots.UI
 			}
 			else
 			{
+				if (this._fleetCentric) // First, because the map won't select a system that's switched off.
+					this.SystemCentricSystemUIRefresh();
 				if (this._starMap.Systems.Reverse.ContainsKey(this.TargetSystem))
 				{
 					StarMapSystem starMapSystem = this._starMap.Systems.Reverse.FirstOrDefault<KeyValuePair<int, StarMapSystem>>((Func<KeyValuePair<int, StarMapSystem>, bool>)(x => x.Key == this.TargetSystem)).Value;
@@ -411,7 +413,8 @@ namespace Kerberos.Sots.UI
 				}
 				this._starMap.SelectEnabled = this._fleetCentric;
 				this._starMap.FocusEnabled = this._fleetCentric;
-				this.SystemCentricSystemUIRefresh();
+				if (!this._fleetCentric)
+					this.SystemCentricSystemUIRefresh();
 			}
 			this._rebaseToggle = mode;
 			this.UpdateRebaseUI();
