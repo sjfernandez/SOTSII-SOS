@@ -80,6 +80,8 @@ namespace Kerberos.Sots.GameStates
 		private string _deleteInvoiceDialog;
 		private string _confirmDiscardInvoiceDialog;
 		private bool _confirmInvoiceDialogActive;
+		private bool _loaCubeDialogActive;
+		private string[] _invoiceSummaryNameBoxes = new string[0];
 		private int _loacubeval;
 		private float _totalShipProductionRate;
 		private int _selectedOrder;
@@ -149,6 +151,11 @@ namespace Kerberos.Sots.GameStates
 		protected override void OnEnter()
 		{
 			this.App.UI.SetScreen("Build");
+			// The engine keeps a window that was open when the player left the screen.
+			this.App.UI.SetVisible("submit_dialog", false);
+			this.App.UI.SetVisible("LoaCubeDialog", false);
+			this.App.UI.SetVisible(BuildScreenState.UIInvoiceSummaryPopup, false);
+			this._loaCubeDialogActive = false;
 			this._piechart = new BudgetPiechart(this.App.UI, "piechart", this.App.AssetDatabase);
 			this._confirmInvoiceDialogActive = false;
 			this.App.UI.ClearItems(BuildScreenState.UIDesignList);
@@ -305,7 +312,8 @@ namespace Kerberos.Sots.GameStates
 				}
 				else if (panelName == BuildScreenState.UICloseInvoiceSummary)
 				{
-					this.App.UI.SetVisible(BuildScreenState.UIInvoiceSummaryPopup, false);
+					// Each ship in the order has its own name box, and a hidden one would go on renaming its ship.
+					this.App.UI.HidePanelWithTextBox(BuildScreenState.UIInvoiceSummaryPopup, this._invoiceSummaryNameBoxes);
 					this.PopulateInvoiceList();
 				}
 				else if (panelName == BuildScreenState.UIFavInvoiceRemove)
@@ -329,16 +337,22 @@ namespace Kerberos.Sots.GameStates
 					this.ConfirmInvoiceDialog();
 				else if (panelName == BuildScreenState.UISubmitDialogCancel)
 				{
-					this.App.UI.SetVisible("submit_dialog", false);
+					this.App.UI.HidePanelWithTextBox("submit_dialog", BuildScreenState.UIInvoiceName);
 					this._confirmInvoiceDialogActive = false;
 				}
 				else if (panelName == BuildScreenState.UILoaDialogOk)
 				{
+					if (!this._loaCubeDialogActive)
+						return;
+					this._loaCubeDialogActive = false;
 					this.AddOrder(this._designList.First<DesignInfo>((Func<DesignInfo, bool>)(x => x.IsLoaCube())).ID, true, true);
-					this.App.UI.SetVisible("LoaCubeDialog", false);
+					this.App.UI.HidePanelWithTextBox("LoaCubeDialog", this.App.UI.Path("LoaCubeDialog", "LoaPointValue"));
 				}
 				else if (panelName == BuildScreenState.UILoaDialogCancel)
-					this.App.UI.SetVisible("LoaCubeDialog", false);
+				{
+					this._loaCubeDialogActive = false;
+					this.App.UI.HidePanelWithTextBox("LoaCubeDialog", this.App.UI.Path("LoaCubeDialog", "LoaPointValue"));
+				}
 				else if (panelName == "game_budget_pie")
 				{
 					this.App.UI.LockUI();
@@ -384,6 +398,7 @@ namespace Kerberos.Sots.GameStates
 					}
 					this.App.UI.SetEnabled(BuildScreenState.UISubmitDialogOk, true);
 					this.App.UI.SetPropertyString(BuildScreenState.UIInvoiceName, "text", this._invoiceName);
+					this.App.UI.SetEnabled(BuildScreenState.UIInvoiceName, true);
 					this.App.UI.SetVisible("submit_dialog", true);
 					this._confirmInvoiceDialogActive = true;
 				}
@@ -487,6 +502,7 @@ namespace Kerberos.Sots.GameStates
 						shipid = retrofitOrderInfo.ShipID;
 					}
 					this.SyncInvoiceItemsList(BuildScreenState.UIBuildOrderPanel, BuildScreenState.UIBuildOrderList, items, this.App.GameDatabase.GetInvoiceInstanceInfo(this._selectedInvoice.Value).Name, retrofitinvoice, shipid);
+					this._invoiceSummaryNameBoxes = items.Select<BuildScreenState.InvoiceItem, string>((Func<BuildScreenState.InvoiceItem, string>)(x => BuildScreenState.UIBuildOrderList + (object)x.TempOrderID)).ToArray<string>();
 					this.App.UI.SetVisible(BuildScreenState.UIInvoiceSummaryPopup, true);
 				}
 			}
@@ -1108,7 +1124,9 @@ namespace Kerberos.Sots.GameStates
 			DesignInfo designInfo = this.App.GameDatabase.GetDesignInfo(designId);
 			if (designInfo.IsLoaCube() && (!bypassLoa || this._loacubeval <= 0))
 			{
+				this.App.UI.SetEnabled(this.App.UI.Path("LoaCubeDialog", "LoaPointValue"), true);
 				this.App.UI.SetVisible("LoaCubeDialog", true);
+				this._loaCubeDialogActive = true;
 			}
 			else
 			{
@@ -1308,10 +1326,12 @@ namespace Kerberos.Sots.GameStates
 
 		private void ConfirmInvoiceDialog()
 		{
+			if (!this._confirmInvoiceDialogActive)
+				return;
 			this.SubmitOrder(this._invoiceName);
 			this.App.UI.SetPropertyString(BuildScreenState.UIInvoiceName, "text", "");
 			this.App.UI.SetEnabled(BuildScreenState.UISubmitDialogOk, false);
-			this.App.UI.SetVisible("submit_dialog", false);
+			this.App.UI.HidePanelWithTextBox("submit_dialog", BuildScreenState.UIInvoiceName);
 			this._confirmInvoiceDialogActive = false;
 			this._selectedInvoiceItem = new int?();
 		}

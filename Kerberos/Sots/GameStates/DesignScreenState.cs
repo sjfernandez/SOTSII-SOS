@@ -476,6 +476,8 @@ namespace Kerberos.Sots.GameStates
 			this._camera.Active = true;
 			this._input.PostSetProp("DisableCombatInputMouseOver", true);
 			this.App.UI.SetScreen("Design");
+			// The engine keeps the box if it was open when the player left the screen.
+			this.App.UI.SetVisible("submit_dialog", false);
 			this._commitDialogActive = false;
 			this._inWeaponTestScreen = false;
 			this.App.UI.GameEvent += new UIEventGameEvent(this.UICommChannel_GameEvent);
@@ -1088,7 +1090,7 @@ namespace Kerberos.Sots.GameStates
 					this.ConfirmCommitDialog();
 				else if (panelName == "submit_dialog_cancel")
 				{
-					this.App.UI.SetVisible("submit_dialog", false);
+					this.App.UI.HidePanelWithTextBox("submit_dialog", "edit_design_name");
 					this._commitDialogActive = false;
 				}
 				else if ("starmap" == panelName)
@@ -1969,7 +1971,7 @@ namespace Kerberos.Sots.GameStates
 
 		private void CommitDesign()
 		{
-			this.App.UI.SetVisible("submit_dialog", false);
+			this.App.UI.HidePanelWithTextBox("submit_dialog", "edit_design_name");
 			DesignInfo design = this.SummarizeDesign(this.App.LocalPlayer.ID, true);
 			design.Name = this.App.GameDatabase.ResolveNewDesignName(this.App.LocalPlayer.ID, design.Name);
 			if (this._RetrofitMode)

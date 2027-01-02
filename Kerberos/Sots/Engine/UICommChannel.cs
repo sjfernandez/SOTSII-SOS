@@ -20,6 +20,7 @@ namespace Kerberos.Sots.Engine
 		private ScriptMessageWriter _scriptMessageWriter = new ScriptMessageWriter();
 		private readonly UnicodeEncoding _stringcoder = new UnicodeEncoding();
 		private List<Dialog> _dialogStack = new List<Dialog>();
+		private readonly Dictionary<string, int> _panelsToHide = new Dictionary<string, int>();
 		public const string GameEventObjectClicked = "ObjectClicked";
 		public const string GameEventContextMenu = "ContextMenu";
 		public const string GameEventListContextMenu = "ListContextMenu";
@@ -83,6 +84,11 @@ namespace Kerberos.Sots.Engine
 		public void Update()
 		{
 			List<string> stringList = new List<string>();
+			foreach (string panelId in this._panelsToHide.Keys.ToList<string>())
+			{
+				if (--this._panelsToHide[panelId] <= 0)
+					this.SetVisible(panelId, false);
+			}
 			this._messageQueue.Update();
 			while (true)
 			{
@@ -215,8 +221,18 @@ namespace Kerberos.Sots.Engine
 			this.Send((object)"MoveToMouse", (object)panelId, (object)anchorPoint.ToString(), (object)positionOffset.X, (object)positionOffset.Y);
 		}
 
+		// A text box keeps the keyboard when it's hidden, so hotkeys stop working. It only lets go when
+		// it's drawn while disabled, so the panel stays up a moment longer. Two updates weren't always enough.
+		public void HidePanelWithTextBox(string panelId, params string[] textBoxIds)
+		{
+			foreach (string textBoxId in textBoxIds)
+				this.SetEnabled(textBoxId, false);
+			this._panelsToHide[panelId] = 10;
+		}
+
 		public void SetVisible(string panelId, bool value)
 		{
+			this._panelsToHide.Remove(panelId);
 			this.Send((object)nameof(SetVisible), (object)panelId, (object)value);
 		}
 
