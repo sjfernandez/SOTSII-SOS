@@ -21,6 +21,9 @@ The main changes in each version, newest first. The [release pages](https://gith
 - The game doesn't crash anymore when you move the trade slider with the star map's Trade view on. The slider also keeps its notch as the colony grows, like it does in the normal view.
 - If you move a colony's trade slider in the system view, it stays where you put it. If you'd set it on a notch before, the next turn used to move it back there.
 - The evacuate and Loa accelerator windows don't offer a new base anymore. They said the fleet would move there after the mission, but it kept its old base.
+- If you founded 2 colonies in one turn, clicking "hardened structures" in the second colony's window crashed the game. Fixed.
+- The new colony window remembers which notch you put the trade slider on, like the star map does.
+- If you patrol a fleet's own base, the window doesn't offer a new base anymore. A fleet at home never runs out of supplies, so the patrol didn't end and it never moved.
 - The download spells its folder names the way the game does. On Linux the old spelling made a second set of folders, so the game kept using some of its own screens and pictures instead of ours. If you've installed an earlier version on Linux, delete the extra folders first: `UI` in `assets/base` and `assets/eof`, `dreadnought` and `modules` in `assets/base/factions/hiver/models`, and `modules` in `assets/base/factions/tarkas/models`. Keep the ones spelled `ui`, `Dreadnought` and `Modules`. Windows isn't affected.
 
 **Under the hood**
