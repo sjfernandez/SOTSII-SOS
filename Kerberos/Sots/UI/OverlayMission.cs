@@ -419,9 +419,10 @@ namespace Kerberos.Sots.UI
 			}
 			else
 			{
-				this.SystemCentricSystemUIRefresh(); // First, because the map won't select a system that's switched off.
+				this.SystemCentricSystemUIRefresh();
 				if (this._starMap.Systems.Reverse.ContainsKey(this.TargetSystem))
 				{
+					this._starMap.Systems.Reverse[this.TargetSystem].SetIsSelectable(true); // The map won't go back to it otherwise.
 					StarMapSystem starMapSystem = this._starMap.Systems.Reverse.FirstOrDefault<KeyValuePair<int, StarMapSystem>>((Func<KeyValuePair<int, StarMapSystem>, bool>)(x => x.Key == this.TargetSystem)).Value;
 					this._starMap.Select((IGameObject)starMapSystem);
 					this._starMap.SetFocus((IGameObject)starMapSystem);
