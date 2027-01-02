@@ -403,8 +403,8 @@ namespace Kerberos.Sots.UI
 					this._starMap.Select((IGameObject)starMapSystem);
 					this._starMap.SetFocus((IGameObject)starMapSystem);
 				}
-				this._starMap.SelectEnabled = false;
-				this._starMap.FocusEnabled = false;
+				this._starMap.SelectEnabled = this._fleetCentric;
+				this._starMap.FocusEnabled = this._fleetCentric;
 				this.SystemCentricSystemUIRefresh();
 			}
 			this._rebaseToggle = mode;
@@ -1114,12 +1114,19 @@ namespace Kerberos.Sots.UI
 				if (!intList.Contains(fleetInfo.SystemID))
 					intList.Add(fleetInfo.SystemID);
 			}
+			if (this._fleetCentric) // The mission can still go to any system on the list.
+			{
+				intList.AddRange((IEnumerable<int>)this._ActiveSystems);
+				foreach (int key in this._starMap.Systems.Reverse.Keys)
+					this._starMap.Systems.Reverse[key].SetIsSelectable(this._ActiveSystems.Contains(key));
+			}
 			foreach (int key in this._starMap.Systems.Reverse.Keys)
 				this._starMap.Systems.Reverse[key].SetIsEnabled(intList.Contains(key));
 		}
 
 		protected virtual void OnExit()
 		{
+			this.ReBaseToggle = false; // First, because it turns systems off on the map.
 			foreach (int key in this._starMap.Systems.Reverse.Keys)
 			{
 				this._starMap.Systems.Reverse[key].SetIsEnabled(true);
@@ -1421,9 +1428,15 @@ namespace Kerberos.Sots.UI
 
 		public void RefreshUI(int targetsystem)
 		{
+			int lastSystem = this.TargetSystem;
 			this.TargetSystem = targetsystem;
 			if (this.ReBaseToggle)
 				return;
+			if (lastSystem != targetsystem && this.RebaseTarget == lastSystem) // It was to be the base because the fleet was going there.
+			{
+				this.RebaseTarget = new int?(0);
+				this.UpdateRebaseUI();
+			}
 			if (this._fleetCentric)
 			{
 				this._extraShips.Clear();
