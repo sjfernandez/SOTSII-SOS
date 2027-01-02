@@ -1842,16 +1842,24 @@ namespace Kerberos.Sots.GameStates
 				return;
 			this._currentEvent = this.App.TurnEvents.FirstOrDefault<TurnEvent>((Func<TurnEvent, bool>)(x => x.ID == eventid));
 			if (this._currentEvent.ShowsDialog && !this._currentEvent.dialogShown)
-			{
-				this.ShowEventDialog(this._currentEvent);
-				this._eventDialogShown = true;
-				this._currentEvent.dialogShown = true;
-				this.App.GameDatabase.UpdateTurnEventDialogShown(this._currentEvent.ID, true);
-			}
+				this.OpenEventDialog(this._currentEvent);
 			TurnEventUI.SyncTurnEventWidget(this.App.Game, "turnEventWidget", this._currentEvent);
 			this.App.PostRequestGuiSound("starmap_messagealert");
 			this._currentEvent.EventViewed = true;
 			this.App.UI.SetVisible(this.App.UI.Path("turnEventNext", "newEventFlash"), (this.App.Game.TurnEvents.Any<TurnEvent>((Func<TurnEvent, bool>)(x => !x.EventViewed)) ? 1 : 0) != 0);
+		}
+
+		// False if no window opened, because what the event is about is gone.
+		private bool OpenEventDialog(TurnEvent turnEvent)
+		{
+			Dialog top = this.App.UI.GetTopDialog();
+			this.ShowEventDialog(turnEvent);
+			turnEvent.dialogShown = true;
+			this.App.GameDatabase.UpdateTurnEventDialogShown(turnEvent.ID, true);
+			if (this.App.UI.GetTopDialog() == top)
+				return false;
+			this._eventDialogShown = true;
+			return true;
 		}
 
 		public void ShowNextEvent(bool reverse = false)
@@ -1871,12 +1879,11 @@ namespace Kerberos.Sots.GameStates
 					else
 						this._currentEvent = this.App.Game.TurnEvents[0];
 				}
-				if (this._currentEvent.ShowsDialog && !this._currentEvent.dialogShown)
+				if (this._currentEvent.ShowsDialog && !this._currentEvent.dialogShown && !this.OpenEventDialog(this._currentEvent) && !reverse && GameSession.SimAITurns <= 0 && this._currentEvent.ID != this.App.Game.TurnEvents.Last<TurnEvent>().ID)
 				{
-					this.ShowEventDialog(this._currentEvent);
-					this._eventDialogShown = true;
-					this._currentEvent.dialogShown = true;
-					this.App.GameDatabase.UpdateTurnEventDialogShown(this._currentEvent.ID, true);
+					// There's no window to close, so go on. It stays unread, and the arrows still get to it.
+					this.ShowNextEvent(false);
+					return;
 				}
 				TurnEventUI.SyncTurnEventWidget(this.App.Game, "turnEventWidget", this._currentEvent);
 				this.App.PostRequestGuiSound("starmap_messagealert");
@@ -1982,8 +1989,6 @@ namespace Kerberos.Sots.GameStates
 					this._selfSufficientDialog = new ColonySelfSufficientDialog(this.App, turnEvent.OrbitalID, turnEvent.MissionID);
 					this.App.UI.CreateDialog((Dialog)this._selfSufficientDialog, null);
 				}
-				else
-					this.ShowNextEvent(false);
 			}
 			else if (turnEvent.EventType == TurnEventType.EV_COLONY_ESTABLISHED)
 			{
