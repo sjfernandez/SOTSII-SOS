@@ -17,6 +17,7 @@ The main changes in each version, newest first. The [release pages](https://gith
 - If you call off a deep space construction mission halfway, or the fleet you're chasing is destroyed, your fleet flies home from where it is. It could jump to the middle of the map.
 - If you cancel a Loa accelerator mission on the turn you give it, the fleet stays where it is, or goes home if it's away from its base. It used to fly the route anyway.
 - The list of a Loa fleet's ships is closer to what you'll get for your cubes. Battle riders are red if there aren't enough for their carrier, and don't use up cubes. If there aren't enough for the command ship, everything is red, because the fleet can't be built.
+- The download spells its folder names the way the game does. On Linux the old spelling made a second set of folders, so the game kept using some of its own screens and pictures instead of ours. If you've installed an earlier version on Linux, delete the extra folders first: `UI` in `assets/base` and `assets/eof`, `dreadnought` and `modules` in `assets/base/factions/hiver/models`, and `modules` in `assets/base/factions/tarkas/models`. Keep the ones spelled `ui`, `Dreadnought` and `Modules`. Windows isn't affected.
 
 **Under the hood**
 - The download has this one changelog. It replaces the separate patch notes for every version.
