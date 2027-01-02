@@ -967,8 +967,7 @@ namespace Kerberos.Sots.GameStates
 			}
 			else if (msgType == "edit_confirmed")
 			{
-				// Only while the box is open, so a second Enter doesn't save the design twice.
-				if (panelName == "edit_design_name" && this._commitDialogActive)
+				if (panelName == "edit_design_name")
 					this.ConfirmCommitDialog();
 			}
 			else if (msgType == "checkbox_clicked")
@@ -1956,6 +1955,9 @@ namespace Kerberos.Sots.GameStates
 
 		private void ConfirmCommitDialog()
 		{
+			// Only while the box is open, so a second Enter or click doesn't save the design twice.
+			if (!this._commitDialogActive)
+				return;
 			this._commitDialogActive = false;
 			this.App.SteamHelper.DoAchievement(AchievementType.SOTS2_SHIPYARD_SUPERVISOR);
 			this.CommitDesign();
