@@ -1398,9 +1398,12 @@ namespace Kerberos.Sots.GameStates
 					this._missionOverlays["gameUpgradeStationButton"].Show(this._contextMenuSystem);
 				else if (panelName == "partHardenedStructure")
 				{
-					string panelName1 = this._dialogState == ESMDialogState.ESMD_ColonyEstablished ? "colony_event_dialog" : "colonyDetailsWidget";
-					int num = this._dialogState == ESMDialogState.ESMD_ColonyEstablished ? this._colonyEstablishedPlanet : this.SelectedPlanet;
+					ColonizeDialog newColony = this.App.UI.GetTopDialog() as ColonizeDialog;
+					string panelName1 = newColony != null ? "colony_event_dialog" : "colonyDetailsWidget";
+					int num = newColony != null ? newColony.PlanetID : this.SelectedPlanet;
 					ColonyInfo colonyInfoForPlanet = this.App.GameDatabase.GetColonyInfoForPlanet(num);
+					if (colonyInfoForPlanet == null)
+						return;
 					colonyInfoForPlanet.isHardenedStructures = !colonyInfoForPlanet.isHardenedStructures;
 					this.App.GameDatabase.UpdateColony(colonyInfoForPlanet);
 					StarSystemUI.SyncColonyDetailsWidget(this.App.Game, panelName1, num, panelName);
@@ -1548,6 +1551,8 @@ namespace Kerberos.Sots.GameStates
 					{
 						if (this.SelectedPlanet == StarSystemDetailsUI.StarItemID || this.SelectedPlanet == 0)
 							return;
+						if (this.App.UI.GetTopDialog() is ColonizeDialog) // It has the same sliders and takes care of its own.
+							return;
 						string panelName1 = this._dialogState == ESMDialogState.ESMD_ColonyEstablished ? "colony_event_dialog" : "colonyDetailsWidget";
 						if (StarSystemDetailsUI.IsOutputRateSlider(panelName))
 						{
@@ -1592,9 +1597,10 @@ namespace Kerberos.Sots.GameStates
 								PlanetWidget.UpdateTradeSliderNotchInfo(this.App, colonyInfoForPlanet.ID, int.Parse(msgParams[0]));
 						}
 					}
-					if (!panelName.Contains("partTradeSlider"))
+					if (panelName != "partTradeSlider") // Planet cards have it in their sliders' names and take care of their own.
 						return;
-					ColonyInfo colonyInfoForPlanet1 = this.App.GameDatabase.GetColonyInfoForPlanet(this.SelectedPlanet);
+					ColonizeDialog newColony = this.App.UI.GetTopDialog() as ColonizeDialog;
+					ColonyInfo colonyInfoForPlanet1 = this.App.GameDatabase.GetColonyInfoForPlanet(newColony != null ? newColony.PlanetID : this.SelectedPlanet);
 					if (colonyInfoForPlanet1 == null || colonyInfoForPlanet1.PlayerID != this.App.LocalPlayer.ID)
 						return;
 					PlanetWidget.UpdateTradeSliderNotchInfo(this.App, colonyInfoForPlanet1.ID, int.Parse(msgParams[0]));

@@ -29,6 +29,14 @@ namespace Kerberos.Sots.UI
 		private bool _homeworld;
 		private string _enteredColonyName;
 
+		public int PlanetID
+		{
+			get
+			{
+				return this._planetID;
+			}
+		}
+
 		public ColonizeDialog(App game, int planetid, bool homeworld = false)
 		  : base(game, "dialogColonizeEvent")
 		{

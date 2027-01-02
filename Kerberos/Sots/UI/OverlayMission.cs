@@ -221,6 +221,7 @@ namespace Kerberos.Sots.UI
 			{
 				if (this._selectedFleet == value)
 					return;
+				bool choosingBase = this.ReBaseToggle;
 				this._selectedFleet = value;
 				this.RebuildShipLists(this.SelectedFleet);
 				this.RefreshMissionDetails(this.GetSelectedStationtype(), 1);
@@ -270,6 +271,11 @@ namespace Kerberos.Sots.UI
 				this._baseIsTarget = false;
 				this.RebaseTarget = new int?(0);
 				this.UpdateRebaseUI();
+				if (!choosingBase || value == 0)
+					return;
+				// The time and the Confirm button above were worked out while still choosing a base.
+				this.RefreshMissionDetails(this.GetSelectedStationtype(), 1);
+				this.UpdateCanConfirmMission();
 			}
 		}
 
@@ -1485,12 +1491,27 @@ namespace Kerberos.Sots.UI
 			return orbital != null && orbital.StarSystemID == this.TargetSystem;
 		}
 
+		// A fleet at its base never runs out of supplies, so a patrol there doesn't end and the fleet would never move to its new base.
+		private bool IsPatrolAtOwnBase()
+		{
+			if (this.MissionType != MissionType.PATROL || this.SelectedFleet == 0)
+				return false;
+			FleetInfo fleet = this.App.GameDatabase.GetFleetInfo(this.SelectedFleet);
+			return fleet != null && fleet.SupportingSystemID == this.TargetSystem;
+		}
+
 		public void UpdateCanRebaseToTarget()
 		{
 			// Fleets on these missions always go back to the base they have, or get a new one from the mission itself.
-			if (this.MissionType == MissionType.EVACUATE || this.MissionType == MissionType.DEPLOY_NPG || this.MissionType == MissionType.GATE || this.MissionType == MissionType.INTERCEPT || (this.MissionType == MissionType.INTERDICTION || this.MissionType == MissionType.INVASION) || (this.MissionType == MissionType.RELOCATION || this.MissionType == MissionType.STRIKE || this.MissionType == MissionType.PIRACY))
+			if (this.IsPatrolAtOwnBase() || this.MissionType == MissionType.EVACUATE || this.MissionType == MissionType.DEPLOY_NPG || this.MissionType == MissionType.GATE || this.MissionType == MissionType.INTERCEPT || (this.MissionType == MissionType.INTERDICTION || this.MissionType == MissionType.INVASION) || (this.MissionType == MissionType.RELOCATION || this.MissionType == MissionType.STRIKE || this.MissionType == MissionType.PIRACY))
 			{
 				this.ReBaseToggle = false;
+				if (this.RebaseTarget.HasValue) // Chosen before the player picked the fleet's own base to patrol.
+				{
+					this._baseIsTarget = false;
+					this.RebaseTarget = new int?(0);
+					this.UpdateRebaseUI();
+				}
 				this._app.UI.SetVisible(this.UI.Path(this.ID, "gameRebaseToggle"), false);
 				this._app.UI.SetVisible(this.UI.Path(this.ID, "gameRebaseToggleStn"), false);
 				this._app.UI.SetVisible(this.UI.Path(this.ID, "gameEnterRebase"), false);
