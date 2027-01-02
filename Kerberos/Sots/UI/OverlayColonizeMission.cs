@@ -132,10 +132,13 @@ namespace Kerberos.Sots.UI
 
 		private void SetSelectedPlanet(int value, string trigger)
 		{
+			if (value != 0 && !this.IsInTargetSystem(value)) // A late click in the last system's list.
+				return;
 			if (this._selectedPlanetForColonize == value && trigger != "onenter")
 				return;
 			this._selectedPlanetForColonize = value;
 			this._planetWidget.Sync(this._selectedPlanetForColonize, false, false);
+			this.App.UI.SetVisible(this.App.UI.Path(this.ID, "planetDetailsCard"), value != 0); // It would go on showing the last planet.
 			StarSystemUI.SyncPlanetDetailsWidget(this.App.Game, "planetDetailsWidget", this.TargetSystem, this._selectedPlanetForColonize, this.GetPlanetViewGameObject(this.TargetSystem, this._selectedPlanetForColonize), this._planetView);
 			this.RefreshMissionDetails(StationType.INVALID_TYPE, 1);
 			this.UpdateCanConfirmMission();

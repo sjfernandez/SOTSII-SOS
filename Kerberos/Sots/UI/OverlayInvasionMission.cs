@@ -114,10 +114,13 @@ namespace Kerberos.Sots.UI
 
 		private void SetSelectedPlanet(int value, string trigger)
 		{
+			if (value != 0 && !this.IsInTargetSystem(value)) // A late click in the last system's list.
+				return;
 			if (this._selectedPlanetForInvasion == value)
 				return;
 			this._selectedPlanetForInvasion = value;
 			this._planetWidget.Sync(this._selectedPlanetForInvasion, false, false);
+			this.App.UI.SetVisible(this.App.UI.Path(this.ID, "planetDetailsCard"), value != 0); // It would go on showing the last planet.
 			StarSystemUI.SyncPlanetDetailsWidget(this.App.Game, "planetDetailsWidget", this.TargetSystem, this._selectedPlanetForInvasion, this.GetPlanetViewGameObject(this.TargetSystem, this._selectedPlanetForInvasion), this._planetView);
 			this.RefreshMissionDetails(StationType.INVALID_TYPE, 1);
 			this.UpdateCanConfirmMission();
