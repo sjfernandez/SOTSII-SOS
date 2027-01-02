@@ -1853,8 +1853,8 @@ namespace Kerberos.Sots.GameStates
 		private bool OpenEventDialog(TurnEvent turnEvent)
 		{
 			Dialog top = this.App.UI.GetTopDialog();
+			turnEvent.dialogShown = true; // First, because a window can close itself while it opens, and that asks for the next event.
 			this.ShowEventDialog(turnEvent);
-			turnEvent.dialogShown = true;
 			this.App.GameDatabase.UpdateTurnEventDialogShown(turnEvent.ID, true);
 			if (this.App.UI.GetTopDialog() == top)
 				return false;
