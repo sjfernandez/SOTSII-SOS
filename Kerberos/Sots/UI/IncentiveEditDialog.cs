@@ -125,7 +125,7 @@ namespace Kerberos.Sots.UI
 			}
 			else
 			{
-				if (!(msgType == "text_changed"))
+				if (!(msgType == "text_changed") || panelName != "txtValue")
 					return;
 				float result = 0.0f;
 				if (!float.TryParse(msgParams[0], out result))
